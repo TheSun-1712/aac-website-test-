@@ -628,7 +628,7 @@ export default function AdministrationPage() {
               pointerEvents: "auto",
             }}
           >
-            <GarcyLogoParticleField logoSrc="/images/logo.png" reactToScroll />
+            <GarcyLogoParticleField logoSrc="/images/aac-letters.jpg" reactToScroll />
           </div>
           {/* Subtitle tag */}
           <div

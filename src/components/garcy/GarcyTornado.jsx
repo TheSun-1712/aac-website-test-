@@ -372,7 +372,7 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
           className="relative z-10 w-56 h-28 sm:w-72 sm:h-36 mb-2 pointer-events-auto drop-shadow-[0_4px_18px_rgba(255,255,255,0.16)]"
           onPointerDown={(e) => e.stopPropagation()}
         >
-          <GarcyLogoParticleField logoSrc="/images/logo.png" darkBg />
+          <GarcyLogoParticleField logoSrc="/images/aac-letters.jpg" darkBg />
         </div>
 
         {/* Headline */}

@@ -9,7 +9,7 @@ import React, { useEffect, useRef } from "react";
  * - Reassembles smoothly via spring physics
  */
 export default function GarcyLogoParticleField({
-  logoSrc = "/images/logo.png",
+  logoSrc = "/images/aac-letters.jpg",
   reactToScroll = false,
   darkBg = false,
   className = "",
@@ -26,9 +26,9 @@ export default function GarcyLogoParticleField({
     const mouse = { x: -9999, y: -9999, active: false };
     let burstEnergy = 0;
     let lastScrollY = typeof window !== "undefined" ? window.scrollY || 0 : 0;
-    // Aspect-matched sampling grid for the cropped "AAC" letters
-    const SAMPLE_W = 210;
-    const SAMPLE_H = 98;
+    // Ultra-high-density aspect-matched sampling grid (~7,000 points) for crisp idle "AAC" letters
+    const SAMPLE_W = 400;
+    const SAMPLE_H = 176;
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -93,13 +93,13 @@ export default function GarcyLogoParticleField({
       off.height = SAMPLE_H;
       const oCtx = off.getContext("2d");
 
-      // Crop strictly to the "AAC" letters in /images/logo.png (excluding circular badge, shadow, gold arcs, and subtitle)
+      // Crop strictly to the "AAC" letters in /images/aac-letters.jpg (excluding "ADVANCED ACADEMIC CENTER")
       const iw = img.naturalWidth || img.width;
       const ih = img.naturalHeight || img.height;
-      const sx = iw * 0.215;
-      const sy = ih * 0.312;
-      const sw = iw * 0.59;
-      const sh = ih * 0.275;
+      const sx = 0;
+      const sy = ih * 0.235;
+      const sw = iw;
+      const sh = ih * 0.44;
 
       oCtx.drawImage(img, sx, sy, sw, sh, 0, 0, SAMPLE_W, SAMPLE_H);
       const data = oCtx.getImageData(0, 0, SAMPLE_W, SAMPLE_H).data;
@@ -115,7 +115,7 @@ export default function GarcyLogoParticleField({
           const a = data[idx + 3];
 
           // Skip transparent or white/near-white background pixels
-          const isWhiteBg = r > 222 && g > 222 && b > 222;
+          const isWhiteBg = r > 218 && g > 218 && b > 218;
           if (a > 60 && !isWhiteBg) {
             // Keep black magnet C legible on dark backgrounds while preserving its dark charcoal tone
             if (darkBg && r < 55 && g < 55 && b < 55) {
@@ -130,7 +130,7 @@ export default function GarcyLogoParticleField({
               g,
               b,
               a: Math.min(1, a / 255),
-              size: a > 200 ? 1.85 : 1.35,
+              size: a > 200 ? 1.15 : 0.9,
             });
           }
         }
@@ -190,10 +190,10 @@ export default function GarcyLogoParticleField({
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Gentle 3D harmonic breathing
-        const bx = p.tx + Math.sin(t + p.phase) * 1.1;
-        const by = p.ty + Math.cos(t * 0.9 + p.phase) * 1.1;
-        const bz = Math.sin(t * 0.7 + p.phase) * 4;
+        // Subtle 3D harmonic breathing (kept tight so the idle letters stay razor-sharp)
+        const bx = p.tx + Math.sin(t + p.phase) * 0.45;
+        const by = p.ty + Math.cos(t * 0.9 + p.phase) * 0.45;
+        const bz = Math.sin(t * 0.7 + p.phase) * 1.5;
 
         p.vx += (bx - p.x) * 0.085;
         p.vy += (by - p.y) * 0.085;
