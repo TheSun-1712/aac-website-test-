@@ -6,9 +6,9 @@ import {
   FaSearch,
   FaBars,
   FaTimes,
-  FaLayerGroup,
-  FaArrowRight,
   FaChevronDown,
+  FaSun,
+  FaMoon,
 } from "react-icons/fa";
 
 export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
@@ -16,17 +16,29 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
   const dropdownRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const stored = typeof window !== "undefined" ? localStorage.getItem("aac_theme") : null;
+    const dark = stored === "dark";
+    setIsDark(dark);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "");
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.setAttribute("data-theme", next ? "dark" : "");
+    localStorage.setItem("aac_theme", next ? "dark" : "light");
+  };
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -37,17 +49,19 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setMobileOpen(false);
     setMoreDropdownOpen(false);
   }, [router.pathname]);
 
-  const primaryNavItems = [
+  const leftNavItems = [
     { label: "Research", href: "/Research" },
     { label: "Projects", href: "/projects" },
     { label: "Events", href: "/Events" },
     { label: "News", href: "/News" },
+  ];
+
+  const rightNavItems = [
     { label: "Achievements", href: "/Achievements" },
     { label: "Administration", href: "/Administration" },
     { label: "About", href: "/About" },
@@ -70,217 +84,239 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
 
   const isMoreActive = moreNavItems.some((item) => isActive(item.href));
 
+  const navLinkClass = (href) =>
+    `px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 whitespace-nowrap ${
+      isActive(href)
+        ? "text-[#C59B27] bg-[#C59B27]/15 border border-[#C59B27]/45 font-bold"
+        : isDark
+        ? "text-[#9E988A] hover:text-white hover:bg-white/10"
+        : "text-[#5A554C] hover:text-[#1A1A1E] hover:bg-black/5"
+    }`;
+
   return (
     <>
-      <header className="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none transition-all duration-300">
-        <div className="max-w-[1480px] mx-auto flex items-center justify-between">
-          
-          {/* Studio Brand Logo Pill - Routes to /moment */}
+      <header
+        className={`fixed left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none transition-all duration-300 ${
+          scrolled ? "top-2" : "top-3"
+        }`}
+      >
+        {/* ONE SINGLE UNIFIED NAVBAR ENTITY */}
+        <div className="max-w-[1480px] mx-auto pointer-events-auto garcy-glass-header px-4 sm:px-6 py-3 shadow-xl flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center gap-4">
+          {/* LEFT SECTION */}
+          <nav className="hidden lg:flex items-center gap-1.5 justify-start">
+            {leftNavItems.map((item) => (
+              <Link key={item.href} href={item.href} className={navLinkClass(item.href)}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* CENTER: LARGER AAC LOGO (Routes back to /moment) */}
           <Link
             href="/moment"
-            className="pointer-events-auto garcy-glass-header px-3.5 py-2 flex items-center gap-2.5 group hover:border-[#E5A93C]/60 transition-all shadow-lg"
+            className="flex items-center gap-3.5 px-3 py-1 rounded-xl group hover:bg-[#C59B27]/10 transition-all mx-auto lg:mx-0"
           >
-            <div className="relative w-5 h-5 flex items-center justify-center">
+            <div className="relative w-10 h-10 flex items-center justify-center">
               <Image
                 src="/images/AAC3.png"
                 alt="AAC Logo"
-                width={20}
-                height={20}
-                className="object-contain drop-shadow-[0_0_8px_rgba(229, 169, 60,0.8)] group-hover:scale-110 transition-transform"
+                width={40}
+                height={40}
+                className="object-contain drop-shadow-[0_0_12px_rgba(197,155,39,0.85)] group-hover:scale-110 transition-transform"
               />
             </div>
-            <span className="font-extrabold text-xs sm:text-sm tracking-tight text-white font-sans uppercase">
-              AAC <span className="text-[#9E988A] font-normal group-hover:text-[#E5A93C] transition-colors">// GRIET</span>
-            </span>
+            <div className="flex flex-col leading-none text-left">
+              <span
+                className="font-extrabold text-base tracking-tight font-sans uppercase"
+                style={{ color: "var(--cloud-white)" }}
+              >
+                AAC
+              </span>
+              <span
+                className="text-[10px] font-mono uppercase tracking-widest mt-0.5"
+                style={{ color: "var(--garcy-accent)" }}
+              >
+                GRIET // HYD
+              </span>
+            </div>
           </Link>
 
-          {/* Desktop Section Navigation Center Pill */}
-          <nav className="hidden lg:flex items-center gap-1 garcy-glass-header px-2.5 py-1.5 pointer-events-auto shadow-xl">
-            {primaryNavItems.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 ${
-                    active
-                      ? "text-[#E5A93C] bg-[#E5A93C]/20 border border-[#E5A93C]/40 font-bold shadow-[0_0_12px_rgba(229, 169, 60,0.3)]"
-                      : "text-[#9E988A] hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+          {/* RIGHT SECTION */}
+          <div className="hidden lg:flex items-center gap-1.5 justify-end">
+            {rightNavItems.map((item) => (
+              <Link key={item.href} href={item.href} className={navLinkClass(item.href)}>
+                {item.label}
+              </Link>
+            ))}
 
-            {/* More Divisions Dropdown */}
+            {/* More Dropdown */}
             <div className="relative" ref={dropdownRef}>
               <button
                 type="button"
                 onClick={() => setMoreDropdownOpen((prev) => !prev)}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 flex items-center gap-1 ${
-                  isMoreActive || moreDropdownOpen
-                    ? "text-[#E5A93C] bg-[#E5A93C]/20 border border-[#E5A93C]/40 font-bold"
-                    : "text-[#9E988A] hover:text-white hover:bg-white/10"
+                className={`flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                  isMoreActive
+                    ? "text-[#C59B27] bg-[#C59B27]/15 border border-[#C59B27]/45 font-bold"
+                    : isDark
+                    ? "text-[#9E988A] hover:text-white hover:bg-white/10"
+                    : "text-[#5A554C] hover:text-[#1A1A1E] hover:bg-black/5"
                 }`}
               >
-                <span>More</span>
+                More
                 <FaChevronDown className={`text-[9px] transition-transform ${moreDropdownOpen ? "rotate-180" : ""}`} />
               </button>
-
               {moreDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-48 py-2 rounded-xl bg-[#08090C]/95 border border-[#E5A93C]/30 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.8)] z-50">
-                  {moreNavItems.map((item) => {
-                    const active = isActive(item.href);
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMoreDropdownOpen(false)}
-                        className={`flex items-center justify-between px-3.5 py-2 text-xs font-mono uppercase transition-colors ${
-                          active
-                            ? "text-[#E5A93C] bg-[#E5A93C]/20 font-bold"
-                            : "text-[#9E988A] hover:text-white hover:bg-white/10"
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#E5A93C]">
-                          {item.badge}
-                        </span>
-                      </Link>
-                    );
-                  })}
+                <div className="absolute right-0 top-full mt-3 w-48 garcy-glass-header rounded-xl shadow-2xl py-1.5 overflow-hidden z-50">
+                  {moreNavItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMoreDropdownOpen(false)}
+                      className="flex items-center justify-between px-3.5 py-2 text-xs font-mono uppercase tracking-wider hover:text-[#C59B27] hover:bg-[#C59B27]/10 transition-colors"
+                      style={{ color: "var(--garcy-hud)" }}
+                    >
+                      <span>{item.label}</span>
+                      <span className="text-[9px] px-1.5 py-0.5 rounded border border-current/20">
+                        {item.badge}
+                      </span>
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
-          </nav>
 
-          {/* Right Action Icons */}
-          <div className="header-actions pointer-events-auto flex items-center gap-2">
-            
-            {/* Quick Case Study Drawer Button */}
-            {onOpenCaseStudies && (
-              <button
-                type="button"
-                onClick={onOpenCaseStudies}
-                className="profile-button text-[#EAF1FF] hover:text-[#E5A93C] transition-colors"
-                title="View In-Depth Project Case Studies"
-                aria-label="Open Case Studies"
-              >
-                <FaLayerGroup />
-              </button>
-            )}
+            {/* Divider */}
+            <div className="h-5 w-px mx-1" style={{ background: "var(--garcy-border)" }} />
 
-            {/* Tactile ⌘K Search Shortcut Button */}
+            {/* Search */}
             <button
               type="button"
               onClick={onOpenSearch}
-              className="search-shortcut group"
-              title="Search Archive (⌘K)"
-              aria-label="Search Archive"
+              className="w-10 h-10 rounded-lg flex flex-col items-center justify-center hover:bg-[#C59B27]/10 transition-all group cursor-pointer"
+              aria-label="Search (⌘K)"
+              title="Quick Search (⌘K)"
             >
-              <div className="flex flex-col items-center leading-none">
-                <span className="text-[10px] text-[#9E988A] group-hover:text-[#E5A93C] transition-colors font-mono">⌘K</span>
-                <FaSearch className="text-[10px] mt-0.5 text-[#9E988A] group-hover:text-white transition-colors" />
-              </div>
+              <span className="text-[9px] font-mono" style={{ color: "var(--garcy-hud)" }}>
+                ⌘K
+              </span>
+              <FaSearch className="text-[10px] mt-0.5" style={{ color: "var(--garcy-hud)" }} />
             </button>
 
-            {/* Quick Portal CTA */}
-            <Link
-              href="/projects"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E5A93C]/20 hover:bg-[#E5A93C] text-[#E5A93C] hover:text-white text-xs font-mono font-semibold uppercase tracking-wider border border-[#E5A93C]/40 transition-all shadow-md"
-            >
-              <span>Projects</span>
-              <FaArrowRight className="text-[9px]" />
-            </Link>
-
-            {/* Mobile Drawer Hamburger */}
+            {/* Theme Toggle */}
             <button
               type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden w-9 h-9 rounded-lg bg-[#111318]/80 border border-white/10 flex items-center justify-center text-[#9E988A] hover:text-white"
-              aria-label="Menu"
+              onClick={toggleTheme}
+              className="w-10 h-10 rounded-lg flex items-center justify-center hover:bg-[#C59B27]/10 transition-all group cursor-pointer"
+              aria-label="Toggle theme"
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
-              {mobileOpen ? <FaTimes /> : <FaBars />}
+              {isDark ? (
+                <FaSun className="text-base text-[#E5A93C] group-hover:scale-110 transition-transform" />
+              ) : (
+                <FaMoon className="text-base text-[#5A554C] group-hover:text-[#C59B27] transition-colors group-hover:scale-110" />
+              )}
             </button>
           </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden w-10 h-10 rounded-lg flex items-center justify-center cursor-pointer"
+            aria-label="Menu"
+            style={{ color: "var(--garcy-hud)" }}
+          >
+            {mobileOpen ? <FaTimes className="text-lg" /> : <FaBars className="text-lg" />}
+          </button>
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-[#08090C]/98 backdrop-blur-2xl flex flex-col justify-start pt-20 px-6 pb-8 lg:hidden overflow-y-auto">
-          <div className="flex flex-col gap-1 text-sm font-mono uppercase tracking-widest text-[#9E988A] max-w-md mx-auto w-full">
-            <span className="text-[10px] font-mono text-[#E5A93C] uppercase tracking-widest px-3 py-1 font-bold">
+        <div
+          className="fixed inset-0 z-40 backdrop-blur-2xl flex flex-col justify-start pt-24 px-6 pb-8 lg:hidden overflow-y-auto"
+          style={{ background: "var(--bg)" }}
+        >
+          <div
+            className="flex flex-col gap-1 text-sm font-mono uppercase tracking-widest max-w-md mx-auto w-full"
+            style={{ color: "var(--garcy-hud)" }}
+          >
+            <span
+              className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 font-bold"
+              style={{ color: "var(--garcy-accent)" }}
+            >
               Core Divisions
             </span>
-            {primaryNavItems.map((item) => {
+            {[...leftNavItems, ...rightNavItems].map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors border-b border-white/5 ${
-                    active ? "text-[#E5A93C] bg-[#E5A93C]/15 font-bold" : "hover:text-[#E5A93C]"
+                  className={`flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors border-b border-current/10 ${
+                    active ? "font-bold" : ""
                   }`}
+                  style={active ? { color: "var(--garcy-accent)", background: "rgba(197,155,39,0.1)" } : {}}
                 >
                   <span>{item.label}</span>
-                  <span className="text-[#E5A93C] text-xs">&rarr;</span>
+                  <span style={{ color: "var(--garcy-accent)" }}>&rarr;</span>
                 </Link>
               );
             })}
-
-            <span className="text-[10px] font-mono text-[#E5A93C] uppercase tracking-widest px-3 pt-4 pb-1 font-bold">
-              More Repositories
+            <span
+              className="text-[10px] font-mono uppercase tracking-widest px-3 pt-4 pb-1 font-bold"
+              style={{ color: "var(--garcy-accent)" }}
+            >
+              More
             </span>
-            {moreNavItems.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors border-b border-white/5 ${
-                    active ? "text-[#E5A93C] bg-[#E5A93C]/15 font-bold" : "hover:text-[#E5A93C]"
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <span>{item.label}</span>
-                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#9E988A]">
-                      {item.badge}
-                    </span>
-                  </div>
-                  <span className="text-[#E5A93C] text-xs">&rarr;</span>
-                </Link>
-              );
-            })}
-            
+            {moreNavItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors border-b border-current/10"
+                style={{ color: "var(--garcy-hud)" }}
+              >
+                <div className="flex items-center gap-2">
+                  <span>{item.label}</span>
+                  <span className="text-[9px] px-1.5 py-0.5 rounded border border-current/20">{item.badge}</span>
+                </div>
+                <span style={{ color: "var(--garcy-accent)" }}>&rarr;</span>
+              </Link>
+            ))}
             <div className="pt-4 flex flex-col gap-2">
-              {onOpenCaseStudies && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenCaseStudies();
-                  }}
-                  className="flex items-center gap-3 text-left py-2.5 px-3 rounded-lg bg-[#111318] text-white font-bold border border-white/10"
-                >
-                  <FaLayerGroup className="text-[#E5A93C]" />
-                  <span>Project Case Studies Drawer</span>
-                </button>
-              )}
-
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  toggleTheme();
+                }}
+                className="flex items-center gap-3 text-left py-2.5 px-3 rounded-lg border font-bold"
+                style={{
+                  color: "var(--cloud-white)",
+                  background: "var(--surface)",
+                  borderColor: "var(--garcy-border)",
+                }}
+              >
+                {isDark ? <FaSun className="text-[#E5A93C]" /> : <FaMoon style={{ color: "var(--garcy-accent)" }} />}
+                <span>{isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
                   if (onOpenSearch) onOpenSearch();
                 }}
-                className="flex items-center gap-3 text-left py-2.5 px-3 rounded-lg bg-[#111318] text-[#E5A93C] font-bold border border-white/10"
+                className="flex items-center gap-3 text-left py-2.5 px-3 rounded-lg border font-bold"
+                style={{
+                  color: "var(--garcy-accent)",
+                  background: "var(--surface)",
+                  borderColor: "var(--garcy-border)",
+                }}
               >
                 <FaSearch />
-                <span>Search Directory (⌘K)</span>
+                <span>Search (⌘K)</span>
               </button>
             </div>
           </div>

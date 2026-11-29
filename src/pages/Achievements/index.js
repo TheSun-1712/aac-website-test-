@@ -6,7 +6,7 @@ import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyFooter from "@/components/garcy/GarcyFooter";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
-import Garcy3DZoomGallery from "@/components/garcy/Garcy3DZoomGallery";
+import GarcyArchiveSwitcher from "@/components/garcy/GarcyArchiveSwitcher";
 import { useDatabase } from "@/hooks/useDatabase";
 import {
   FaTrophy,
@@ -282,9 +282,9 @@ export default function AchievementsPage() {
             </div>
           </div>
 
-          {/* 3D Zoom Fly-Through Gallery */}
+          {/* Dual-Mode Toggle: Editorial Index + 3D Spotlight (Option D) */}
           <div className="mb-14">
-            <Garcy3DZoomGallery
+            <GarcyArchiveSwitcher
               items={filtered}
               category="achievements"
             />

@@ -80,19 +80,19 @@ const AchievementsCard = ({ achievements, index }) => {
   // Function to get category icon
   const getCategoryIcon = (category) => {
     const iconMap = {
-      'Awards': '🏆',
-      'Jobs': '💼',
-      'Internships': '🎓',
-      'Hackathons': '💻',
-      'Milestone': '🎯',
-      'Recognition': '🌟',
-      'Competition': '🏆',
-      'Collaboration': '🤝',
-      'Award': '🏅',
-      'Others': '🎉',
+      'Awards': 'AWD',
+      'Jobs': 'JOB',
+      'Internships': 'INT',
+      'Hackathons': 'HCK',
+      'Milestone': 'MLS',
+      'Recognition': 'REC',
+      'Competition': 'CMP',
+      'Collaboration': 'COL',
+      'Award': 'AWD',
+      'Others': 'OTH',
     };
     
-    return iconMap[category] || '🏆';
+    return iconMap[category] || 'AWD';
   };
   
   const gradientClass = getCategoryGradient(category);

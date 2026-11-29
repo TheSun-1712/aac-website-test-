@@ -10,6 +10,7 @@ import {
   FaCheck,
   FaArrowLeft,
   FaTerminal,
+  FaSearch,
 } from "react-icons/fa";
 import { useDatabase } from "@/hooks/useDatabase";
 
@@ -192,6 +193,9 @@ export default function GarcyProjectsGallery({
   const [selectedProject, setSelectedProject] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [domainFilter, setDomainFilter] = useState("All");
+  const [yearFilter, setYearFilter] = useState("All");
 
   // Close on Escape key
   useEffect(() => {
@@ -213,7 +217,18 @@ export default function GarcyProjectsGallery({
     }
   };
 
-  const projectsData = useMemo(() => {
+  const DOMAIN_MAP = {
+    uav: "Robotics",
+    nav: "App Dev",
+    pill: "Biomedical",
+    glove: "Robotics",
+    energy: "Embedded",
+    satellite: "Embedded",
+  };
+
+  const DOMAIN_FILTERS = ["All", "Robotics", "App Dev", "Biomedical", "Embedded"];
+
+  const allProjectsData = useMemo(() => {
     const list =
       dbProjects && dbProjects.length > 0
         ? dbProjects
@@ -226,12 +241,15 @@ export default function GarcyProjectsGallery({
         ? p.names.join(", ")
         : (Array.isArray(p.authors) ? p.authors.join(", ") : (p.names || p.author || p.team || "AAC Research Cohort"));
       const categoryStr = (p.categories || p.category || "Autonomous Systems").toUpperCase();
+      const id = p.id || p._id || p.slug || `proj-${Math.random()}`;
+      const inferredDomain = DOMAIN_MAP[id] || p.domain || p.category || p.field || "Robotics";
       return {
-        id: p.id || p._id || p.slug || `proj-${Math.random()}`,
+        id,
         title: p.title || "Engineering Project",
         subtitle: p.subtitle || p.tagline || `${categoryStr} Research Prototype`,
         client: p.client || p.lab || "AAC RESEARCH LAB // GRIET",
         field: p.field || p.domain || categoryStr,
+        domainCategory: inferredDomain,
         services: p.techStack || p.services || (p.technologies ? (Array.isArray(p.technologies) ? p.technologies.join(", ") : p.technologies) : categoryStr),
         image: p.mainImageUrl || p.image || "/images/pic.webp",
         link: p.website || p.demoLink || p.liveUrl || p.link || `/projects/${p.id || p._id || p.slug || ""}`,
@@ -245,6 +263,32 @@ export default function GarcyProjectsGallery({
       };
     });
   }, [dbProjects, initialProjects]);
+
+  const yearOptions = useMemo(() => {
+    const years = Array.from(
+      new Set(allProjectsData.map((p) => String(p.year || "").trim()).filter(Boolean))
+    ).sort((a, b) => b.localeCompare(a));
+    return ["All", ...years];
+  }, [allProjectsData]);
+
+  const projectsData = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return allProjectsData.filter((p) => {
+      const matchesSearch =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.field.toLowerCase().includes(q) ||
+        p.services.toLowerCase().includes(q) ||
+        p.desc.toLowerCase().includes(q);
+      const matchesDomain =
+        domainFilter === "All" ||
+        p.domainCategory.toLowerCase().includes(domainFilter.toLowerCase()) ||
+        p.field.toLowerCase().includes(domainFilter.toLowerCase());
+      const matchesYear =
+        yearFilter === "All" || String(p.year || "").trim() === yearFilter;
+      return matchesSearch && matchesDomain && matchesYear;
+    });
+  }, [allProjectsData, searchQuery, domainFilter, yearFilter]);
 
   // Dome coordinate state refs
   const stateRef = useRef({
@@ -310,16 +354,27 @@ export default function GarcyProjectsGallery({
 
     const s = stateRef.current;
     const count = projectsData.length;
+    const filterKey = `${searchQuery}::${domainFilter}::${yearFilter}::${count}`;
+
+    if (count === 0) {
+      s.lastFilterKey = filterKey;
+      s.lastCount = 0;
+      surface.innerHTML = "";
+      s.pool = [];
+      return;
+    }
+
     const periods = gridPeriods(count);
     const cols = Math.ceil((Math.ceil(s.width / s.stepX) + 2) / periods.columns) * periods.columns;
     const period = periods.rows;
     const nextRows = Math.ceil((Math.ceil(s.height / s.stepY) + 2) / period) * period;
 
-    if (cols === s.columns && nextRows === s.rows && s.pool.length > 0 && s.lastCount === count) return;
+    if (cols === s.columns && nextRows === s.rows && s.pool.length > 0 && s.lastCount === count && s.lastFilterKey === filterKey) return;
 
     s.columns = cols;
     s.rows = nextRows;
     s.lastCount = count;
+    s.lastFilterKey = filterKey;
     surface.innerHTML = "";
     s.pool = [];
 
@@ -404,7 +459,7 @@ export default function GarcyProjectsGallery({
     }
 
     surface.appendChild(fragment);
-  }, [projectsData]);
+  }, [projectsData, searchQuery, domainFilter, yearFilter]);
 
   const measure = useCallback(() => {
     const root = rootRef.current;
@@ -550,9 +605,15 @@ export default function GarcyProjectsGallery({
     };
   }, [measure, paint]);
 
+  // Rebuild pool when filtered projects change
+  useEffect(() => {
+    buildPool();
+    paint();
+  }, [buildPool, paint]);
+
   // Pointer interactions: Drag anywhere in 2D
   const handlePointerDown = (e) => {
-    if (e.button !== 0 || e.target.closest("button") || e.target.closest(".case-modal")) return;
+    if (e.button !== 0 || e.target.closest("button") || e.target.closest("input") || e.target.closest("select") || e.target.closest(".projects-filter-bar") || e.target.closest(".case-modal")) return;
     const s = stateRef.current;
     s.pointer = e.pointerId;
     s.dragDistance = 0;
@@ -689,7 +750,7 @@ export default function GarcyProjectsGallery({
       onPointerLeave={() => {
         stateRef.current.lensTarget = 0;
       }}
-      className={`projects relative w-full h-full overflow-hidden select-none bg-[#08090C] text-[#FAF6ED] ${
+      className={`projects relative w-full h-full overflow-hidden select-none bg-[var(--bg)] text-[var(--cloud-white)] ${
         isDragging ? "dome-dragging cursor-grabbing" : "cursor-grab"
       }`}
       style={{
@@ -698,34 +759,108 @@ export default function GarcyProjectsGallery({
         touchAction: "none",
       }}
     >
-      {/* Top Breadcrumb Navigation */}
-      <div className="relative z-30 flex items-center justify-between px-6 sm:px-10 pt-3 pb-2 border-b border-[#2A261F] pointer-events-auto">
+      {/* Top Breadcrumb & Filter Bar — Positioned cleanly BELOW fixed navbar */}
+      <div
+        className="relative z-30 flex flex-wrap items-center justify-between gap-3 px-6 sm:px-10 pt-24 sm:pt-28 pb-3 border-b pointer-events-auto backdrop-blur-md"
+        style={{
+          borderColor: "var(--garcy-border)",
+          background: "color-mix(in srgb, var(--bg) 82%, transparent)",
+        }}
+      >
         <div className="flex items-center gap-3">
           {onNavigateBack ? (
             <button
               type="button"
               onClick={onNavigateBack}
-              className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#E5A93C] hover:text-[#F6C463] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="font-mono text-[10.5px] uppercase tracking-[0.2em] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+              style={{ color: "var(--garcy-accent)" }}
             >
               <span>← 02 // 3D HELIX</span>
             </button>
           ) : (
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#E5A93C] font-semibold">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] font-semibold" style={{ color: "var(--garcy-accent)" }}>
               03 // SHOWCASE
             </span>
           )}
-          <span className="text-[#9E988A]/40">/</span>
-          <h2 className="font-sans font-bold text-xs sm:text-sm uppercase tracking-wider text-white">
-            Engineering Projects &amp; Autonomous Systems
+          <span style={{ color: "var(--garcy-hud)", opacity: 0.4 }}>/</span>
+          <h2 className="font-sans font-bold text-xs sm:text-sm uppercase tracking-wider" style={{ color: "var(--cloud-white)" }}>
+            Engineering Projects
           </h2>
         </div>
 
-        <div className="hidden sm:flex items-center gap-2">
-          <span className="font-mono text-[9px] uppercase tracking-widest text-[#9E988A]">
-            DRAG ANYWHERE IN 2D OR SCROLL TO EXPLORE
-          </span>
+        <div className="projects-filter-bar flex flex-wrap items-center gap-2">
+          {/* Search by Name */}
+          <div className="relative flex items-center">
+            <FaSearch className="absolute left-2.5 text-[10px] pointer-events-none" style={{ color: "var(--garcy-hud)" }} />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects..."
+              className="pl-7 pr-3 py-1.5 rounded-lg border focus:border-[#C59B27] focus:outline-none text-[11px] font-mono w-44 sm:w-52 transition-colors"
+              style={{
+                background: "var(--surface)",
+                borderColor: "var(--garcy-border)",
+                color: "var(--cloud-white)",
+              }}
+            />
+          </div>
+
+          {/* Domain Filters */}
+          <div className="flex items-center gap-1 flex-wrap">
+            {DOMAIN_FILTERS.map((dom) => (
+              <button
+                key={dom}
+                type="button"
+                onClick={() => setDomainFilter(dom)}
+                className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer border ${
+                  domainFilter === dom
+                    ? "bg-[#C59B27]/20 text-[#C59B27] border-[#C59B27]/60 font-bold"
+                    : "hover:border-[#C59B27]/40"
+                }`}
+                style={
+                  domainFilter === dom
+                    ? undefined
+                    : {
+                        background: "var(--surface)",
+                        borderColor: "var(--garcy-border)",
+                        color: "var(--garcy-hud)",
+                      }
+                }
+              >
+                {dom}
+              </button>
+            ))}
+          </div>
+
+          {/* Year Filter */}
+          <select
+            value={yearFilter}
+            onChange={(e) => setYearFilter(e.target.value)}
+            aria-label="Filter projects by year"
+            className="px-2.5 py-1.5 rounded-lg border focus:border-[#C59B27] focus:outline-none text-[10px] font-mono uppercase tracking-wider cursor-pointer"
+            style={{
+              background: "var(--surface)",
+              borderColor: "var(--garcy-border)",
+              color: "var(--cloud-white)",
+            }}
+          >
+            {yearOptions.map((yr) => (
+              <option key={yr} value={yr}>
+                {yr === "All" ? "All Years" : yr}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
+
+      {projectsData.length === 0 && (
+        <div className="relative z-30 flex items-center justify-center h-[55vh] pointer-events-none">
+          <div className="text-center font-mono text-xs" style={{ color: "var(--garcy-hud)" }}>
+            No projects match &ldquo;{searchQuery || domainFilter}&rdquo;{yearFilter !== "All" ? ` (${yearFilter})` : ""}.
+          </div>
+        </div>
+      )}
 
       {/* Infinite 2D Dome Canvas Surface */}
       <div

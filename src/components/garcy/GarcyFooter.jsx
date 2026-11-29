@@ -23,11 +23,18 @@ export default function GarcyFooter() {
   ];
 
   return (
-    <footer className="relative bg-[#08090C] text-[#9E988A] pt-20 pb-12 px-4 sm:px-6 border-t border-white/10">
+    <footer
+      className="relative pt-20 pb-12 px-4 sm:px-6 border-t"
+      style={{
+        background: "var(--surface)",
+        color: "var(--garcy-hud)",
+        borderColor: "var(--garcy-border)",
+      }}
+    >
       <div className="max-w-7xl mx-auto">
         
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b" style={{ borderColor: "var(--garcy-border)" }}>
           
           {/* Brand & Mission Column */}
           <div className="md:col-span-5">
@@ -41,8 +48,8 @@ export default function GarcyFooter() {
                   className="object-contain"
                 />
               </div>
-              <span className="text-xl font-extrabold tracking-tight text-[#EAF1FF] font-sans uppercase">
-                AAC <span className="text-[#9E988A] font-normal">// GRIET</span>
+              <span className="text-xl font-extrabold tracking-tight font-sans uppercase" style={{ color: "var(--cloud-white)" }}>
+                AAC <span className="font-normal" style={{ color: "var(--garcy-hud)" }}>// GRIET</span>
               </span>
             </div>
 

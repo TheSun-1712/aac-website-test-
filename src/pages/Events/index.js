@@ -6,13 +6,16 @@ import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyFooter from "@/components/garcy/GarcyFooter";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
-import Garcy3DZoomGallery from "@/components/garcy/Garcy3DZoomGallery";
+import GarcyMagazineBook from "@/components/garcy/GarcyMagazineBook";
+import GarcyTimelineSpine from "@/components/garcy/GarcyTimelineSpine";
 import { useDatabase } from "@/hooks/useDatabase";
 import {
   FaCalendarAlt,
   FaSearch,
   FaTimes,
   FaFilter,
+  FaBookOpen,
+  FaStream,
 } from "react-icons/fa";
 
 export default function EventsPage() {
@@ -22,6 +25,7 @@ export default function EventsPage() {
   const [selectedYear, setSelectedYear] = useState("all");
   const [searchOpen, setSearchOpen] = useState(false);
   const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
+  const [viewMode, setViewMode] = useState("magazine"); // "magazine" | "timeline"
 
   const defaultEvents = [
     {
@@ -31,7 +35,14 @@ export default function EventsPage() {
       category: "symposium",
       status: "ANNUAL FLAGSHIP",
       badgeColor: "#E5A93C",
-      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1730537987/AAC-web/news_events/expo2023/wxvfrd1n979puot2zgny.jpg",
+      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1730825381/AAC-web/news_events/opulence2023/s1gv2z0j7nzctxmyyrxh.jpg",
+      galleryImages: [
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730825381/AAC-web/news_events/opulence2023/s1gv2z0j7nzctxmyyrxh.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730825550/AAC-web/news_events/opulence2023/xewna19isjw3rzcdmf5f.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730825381/AAC-web/news_events/opulence2023/elfucxyscblhhnazhxcu.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730825380/AAC-web/news_events/opulence2023/gor2ysygdbqylqjgqybv.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730825381/AAC-web/news_events/opulence2023/zdcnmfzelmh4u20wyr1x.jpg",
+      ],
       description: "AAC's flagship symposium with 400+ participants and distinguished speakers: Pranali Bose (ML Engineer), Raunak Bagga (Koolgen CEO), Srikanth Reddy (Great Honey Co). Included Ideathon (21 teams), G-Prime (42 teams), and LLM workshops.",
       path: "/Events/Opulence2023",
       venue: "GRIET Campus, Hyderabad",
@@ -45,6 +56,10 @@ export default function EventsPage() {
       status: "RESULTS LIVE",
       badgeColor: "#E5A93C",
       mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100162/AAC-web/news_events/Juniorshackathon2_opwpyj.jpg",
+      galleryImages: [
+        "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100162/AAC-web/news_events/Juniorshackathon2_opwpyj.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730825550/AAC-web/news_events/opulence2023/xewna19isjw3rzcdmf5f.jpg",
+      ],
       description: "Premier competitive programming contest featuring Rapidfire speed testing, Cascade problem sets, and Data Structures challenges with sub-second judging.",
       path: "/gprime2026-results",
       venue: "AAC Labs & Distributed Engine",
@@ -57,7 +72,14 @@ export default function EventsPage() {
       category: "symposium",
       status: "COMPLETED",
       badgeColor: "#E5A93C",
-      mainImageUrl: "/images/pic.webp",
+      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1730537988/AAC-web/news_events/expo2023/x8cavlem9zanuaoqvbbs.jpg",
+      galleryImages: [
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730537988/AAC-web/news_events/expo2023/x8cavlem9zanuaoqvbbs.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730537987/AAC-web/news_events/expo2023/wxvfrd1n979puot2zgny.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730537987/AAC-web/news_events/expo2023/hii5cxqnnt9ekjikleyq.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730537987/AAC-web/news_events/expo2023/lvkx4w5x2uxolt150lmh.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1730537987/AAC-web/news_events/expo2023/fnrbjznpwfwttmdv3ufi.jpg",
+      ],
       description: "Annual project expo showcasing revolutionary student prototypes in IoT, deep learning, biomedical sensing, and autonomous hardware.",
       path: "/Events/Expo2023",
       venue: "GRIET Campus, Hyderabad",
@@ -70,7 +92,14 @@ export default function EventsPage() {
       category: "symposium",
       status: "KEYNOTE SESSIONS",
       badgeColor: "#E5A93C",
-      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100167/AAC-web/news_events/nrsc5_e8it62.jpg",
+      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/conclave%20data%20analytics/dataconclave2_z2ywmk.jpg",
+      galleryImages: [
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/conclave%20data%20analytics/dataconclave2_z2ywmk.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/conclave%20data%20analytics/dataconclave5_c7y3bg.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085801/AAC-web/news_events/conclave%20data%20analytics/dataconclave4_kmen6q.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/conclave%20data%20analytics/dataconclave3_v0oibd.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085799/AAC-web/news_events/conclave%20data%20analytics/dataconclave1_vauoxi.jpg",
+      ],
       description: "Impactful data science platform led by Mr. Satish Yellanki (20+ years IT exposure, Oracle database optimization and business intelligence expert).",
       path: "/Events/Conclave",
       venue: "GRIET Campus, Hyderabad",
@@ -83,7 +112,13 @@ export default function EventsPage() {
       category: "hackathon",
       status: "PROJECT CERTIFICATION",
       badgeColor: "#E5A93C",
-      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100184/AAC-web/news_events/vishwakarma_zzzwlh.jpg",
+      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1666085804/AAC-web/news_events/aac%20award/award4_sdipga.jpg",
+      galleryImages: [
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085804/AAC-web/news_events/aac%20award/award4_sdipga.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085803/AAC-web/news_events/aac%20award/award2_f2nfyb.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085803/AAC-web/news_events/aac%20award/award3_z3pyxp.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085803/AAC-web/news_events/aac%20award/award1_rpypyb.jpg",
+      ],
       description: "First-ever road show of completed student projects inaugurated by Chief Guest A.V.V. Prasad (NRSC), Guest of Honor M.G. Sekharam, and Dean Dr. Ramamurthy Suri.",
       path: "/Events/Awards",
       venue: "GRIET Campus Auditorium",
@@ -96,7 +131,14 @@ export default function EventsPage() {
       category: "symposium",
       status: "EDUCATIONAL",
       badgeColor: "#E5A93C",
-      mainImageUrl: "/images/AAC2.png",
+      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/Cyber/seminar5_dqqcl6.jpg",
+      galleryImages: [
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/Cyber/seminar5_dqqcl6.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/Cyber/seminar4_dwaux4.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/Cyber/seminar2_fmf5un.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085799/AAC-web/news_events/Cyber/seminar3_i9q4eu.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085799/AAC-web/news_events/Cyber/seminar1_lz6zzy.jpg",
+      ],
       description: "Cyber security symposium covering enterprise attack vectors, vulnerability scanning, and secure firmware development with guest expert Mr. M. Prasanna.",
       path: "/Events/CyberSecuritySeminar",
       venue: "GRIET Campus, Hyderabad",
@@ -109,7 +151,14 @@ export default function EventsPage() {
       category: "bootcamp",
       status: "ACTIVE 24/7 LAB",
       badgeColor: "#E5A93C",
-      mainImageUrl: "/images/8.webp",
+      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1666085802/AAC-web/news_events/aac%20lab%20inaugural/inauguration7_gw5x8k.jpg",
+      galleryImages: [
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085802/AAC-web/news_events/aac%20lab%20inaugural/inauguration7_gw5x8k.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085802/AAC-web/news_events/aac%20lab%20inaugural/inauguration1_b2oyum.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085802/AAC-web/news_events/aac%20lab%20inaugural/inauguration8_rmwzso.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085802/AAC-web/news_events/aac%20lab%20inaugural/inauguration3_ndi6na.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1666085801/AAC-web/news_events/aac%20lab%20inaugural/inauguration2_qgnkgz.jpg",
+      ],
       description: "Official opening of AAC's dedicated laboratory space in Block 3, Room 3614, boosted by Dr. M.G. Sekharam, Dr. J. Praveen, and Dr. S. Ramamurthy.",
       path: "/Events/Labstart",
       venue: "Block 3, Room 3614, GRIET",
@@ -122,7 +171,14 @@ export default function EventsPage() {
       category: "symposium",
       status: "COMPLETED",
       badgeColor: "#E5A93C",
-      mainImageUrl: "/images/AAC1.png",
+      mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1667145729/AAC-web/news_events/expo2022/DSC_0020_r9zqem.jpg",
+      galleryImages: [
+        "https://res.cloudinary.com/aacgriet/image/upload/v1667145729/AAC-web/news_events/expo2022/DSC_0020_r9zqem.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1667145731/AAC-web/news_events/expo2022/DSC_0008_rrbc8y.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1667145731/AAC-web/news_events/expo2022/DSC_0462_kfsrq6.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1667145730/AAC-web/news_events/expo2022/DSC_0569_d1dg8n.jpg",
+        "https://res.cloudinary.com/aacgriet/image/upload/v1667145733/AAC-web/news_events/expo2022/DSC_0383_cqn39u.jpg",
+      ],
       description: "Exposition of undergraduate technical projects, hardware models, and research prototypes developed under faculty guidance.",
       path: "/Events/Expo2022",
       venue: "GRIET Campus, Hyderabad",
@@ -285,19 +341,63 @@ export default function EventsPage() {
                 </div>
               )}
 
-              {/* Results count indicator */}
-              <div className="text-[11px] font-mono text-[#9E988A] pt-1">
-                Showing <span className="text-[#E5A93C] font-bold">{filteredEvents.length}</span> of {displayEvents.length} events
+              {/* Results count & Small View Toggle (3D Magazine vs Option C Timeline) */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div className="text-[11px] font-mono text-[#9E988A]">
+                  Showing <span className="text-[#E5A93C] font-bold">{filteredEvents.length}</span> of {displayEvents.length} events
+                </div>
+
+                <div
+                  className="inline-flex items-center p-1 rounded-xl border shadow-sm"
+                  style={{
+                    background: "var(--surface)",
+                    borderColor: "var(--garcy-border)",
+                  }}
+                  role="tablist"
+                  aria-label="Events layout mode"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === "magazine"}
+                    onClick={() => setViewMode("magazine")}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer"
+                    style={
+                      viewMode === "magazine"
+                        ? { background: "var(--garcy-accent)", color: "#08090C" }
+                        : { color: "var(--garcy-hud)" }
+                    }
+                  >
+                    <FaBookOpen className="text-[9px]" />
+                    <span>3D Magazine</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === "timeline"}
+                    onClick={() => setViewMode("timeline")}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer"
+                    style={
+                      viewMode === "timeline"
+                        ? { background: "var(--garcy-accent)", color: "#08090C" }
+                        : { color: "var(--garcy-hud)" }
+                    }
+                  >
+                    <FaStream className="text-[9px]" />
+                    <span>Timeline</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* 3D Zoom Fly-Through Gallery */}
+          {/* 3D Magazine Book (Primary) or Option C Timeline */}
           <div className="mb-14">
-            <Garcy3DZoomGallery
-              items={filteredEvents}
-              category="events"
-            />
+            {viewMode === "magazine" ? (
+              <GarcyMagazineBook items={filteredEvents} category="events" />
+            ) : (
+              <GarcyTimelineSpine items={filteredEvents} category="events" />
+            )}
           </div>
         </section>
 

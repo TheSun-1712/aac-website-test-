@@ -6,14 +6,15 @@ import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyTornado from "@/components/garcy/GarcyTornado";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
+import GarcyEventsCarousel from "@/components/garcy/GarcyEventsCarousel";
+import GarcyContactFooterBar from "@/components/garcy/GarcyContactFooterBar";
 
 export default function MomentPage() {
   const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
   const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
-  const isNavigatingRef = useRef(false);
+  const eventsRef = useRef(null);
 
-  // Mouse spotlight tracking
   useEffect(() => {
     const handleMouseMove = (e) => {
       const xPercent = (e.clientX / window.innerWidth) * 100;
@@ -25,7 +26,6 @@ export default function MomentPage() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  // ⌘K / Ctrl+K for command palette
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
@@ -37,10 +37,16 @@ export default function MomentPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  const scrollToEvents = () => {
+    if (eventsRef.current) {
+      eventsRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       <Head>
-        <title>3D SPIRAL HELIX // AAC GRIET</title>
+        <title>AAC GRIET // Home</title>
         <meta
           name="description"
           content="Interactive 3D Spiral Helix exploration at Advanced Academic Center GRIET."
@@ -52,46 +58,44 @@ export default function MomentPage() {
       <div className="reel-dither" aria-hidden="true" />
       <div className="spotlight" aria-hidden="true" />
 
-      {/* Full-viewport stage — no footer, no overflow, fixed to viewport */}
-      <main
+      {/* Floating Navbar */}
+      <GarcyNavbar
+        onOpenSearch={() => setSearchOpen(true)}
+        onOpenCaseStudies={() => setCaseStudiesOpen(true)}
+      />
+
+      {/* Section 1: 3D Helix — full viewport */}
+      <div
         style={{
-          position: "fixed",
-          inset: "4px",
-          borderRadius: "20px",
-          background: "#08090C",
+          height: "100vh",
+          position: "relative",
+          background: "var(--bg)",
           overflow: "hidden",
-          display: "flex",
-          flexDirection: "column",
-          isolation: "isolate",
-          border: "1px solid #2A261F",
         }}
       >
-        {/* Floating Navbar */}
-        <GarcyNavbar
-          onOpenSearch={() => setSearchOpen(true)}
-          onOpenCaseStudies={() => setCaseStudiesOpen(true)}
+        <GarcyTornado
+          onNavigateHome={() => router.push("/")}
+          onScrollDown={scrollToEvents}
         />
+      </div>
 
-        {/* 3D Spiral Helix — fills remaining space */}
-        <div style={{ flex: 1, position: "relative", minHeight: 0 }}>
-          <GarcyTornado
-            onNavigateProjects={() => router.push("/projects")}
-            onNavigateHome={() => router.push("/")}
-          />
-        </div>
+      {/* Section 2: Events Carousel */}
+      <div ref={eventsRef}>
+        <GarcyEventsCarousel />
+      </div>
 
-        {/* Search Palette */}
-        <GarcyCommandPalette
-          isOpen={searchOpen}
-          onClose={() => setSearchOpen(false)}
-        />
+      {/* Section 3: Contact Footer Bar */}
+      <GarcyContactFooterBar />
 
-        {/* Case Studies Drawer */}
-        <GarcyCaseStudies
-          isOpen={caseStudiesOpen}
-          onClose={() => setCaseStudiesOpen(false)}
-        />
-      </main>
+      {/* Overlays */}
+      <GarcyCommandPalette
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+      />
+      <GarcyCaseStudies
+        isOpen={caseStudiesOpen}
+        onClose={() => setCaseStudiesOpen(false)}
+      />
     </>
   );
 }

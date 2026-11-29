@@ -82,7 +82,7 @@ const EventCard = ({ event, date, path, img, index = 0, status, location, catego
         {/* Location */}
         {location && (
           <p className="text-gray-500 text-xs mb-4 flex items-center gap-1">
-            <span>📍</span>
+            <span className="text-[10px] font-mono text-amber-400">LOC:</span>
             {location}
           </p>
         )}

@@ -6,6 +6,44 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
 
 :root {
+  color-scheme: light;
+  --void-black: #FAF8F5;
+  --deep-navy: #FFFFFF;
+  --electric-blue: #C59B27;
+  --ice-blue: #D4AF37;
+  --cloud-white: #1A1A1E;
+  --steel-grey: #5A554C;
+
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --border: #E8E0CC;
+  --accent: #C59B27;
+  --accent-hover: #D4AF37;
+  --hud-text: #5A554C;
+
+  --garcy-bg: #FAF8F5;
+  --garcy-surface: #FFFFFF;
+  --garcy-surface-elevated: #F5F0E8;
+  --garcy-glass: rgba(197, 155, 39, 0.08);
+  --garcy-border: #E8E0CC;
+  --garcy-border-subtle: #F0EBE0;
+  --garcy-accent: #C59B27;
+  --garcy-accent-hover: #D4AF37;
+  --garcy-hud: #5A554C;
+  
+  --garcy-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --garcy-body: 'Inter', system-ui, sans-serif;
+  --garcy-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --garcy-serif: 'Playfair Display', Georgia, serif;
+  
+  --card-width: 420px;
+  --card-height: 104px;
+  --card-gap: 12px;
+  --light-x: 50%;
+  --light-y: 45%;
+}
+
+[data-theme="dark"] {
   color-scheme: dark;
   --void-black: #08090C;
   --deep-navy: #111318;
@@ -30,28 +68,77 @@
   --garcy-accent: #E5A93C;
   --garcy-accent-hover: #F6C463;
   --garcy-hud: #9E988A;
-  
-  --garcy-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --garcy-body: 'Inter', system-ui, sans-serif;
-  --garcy-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
-  --garcy-serif: 'Playfair Display', Georgia, serif;
-  
-  --card-width: 420px;
-  --card-height: 104px;
-  --card-gap: 12px;
-  --light-x: 50%;
-  --light-y: 45%;
+}
+
+.garcy-glass-header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--garcy-border);
+  border-radius: 12px;
+  color: var(--cloud-white);
+}
+
+[data-theme="dark"] .garcy-glass-header {
+  background: rgba(17, 19, 24, 0.85);
 }
 
 /* Base Document Setup */
 html, body {
-  background: var(--void-black);
+  background: var(--bg);
   color: var(--cloud-white);
   font-family: var(--garcy-body);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Light Mode Global Surface & Typography Overrides (when data-theme !== "dark") */
+:root:not([data-theme="dark"]) .stage {
+  background: var(--bg) !important;
+  border-color: var(--garcy-border) !important;
+  box-shadow: 0 0 0 1px rgba(197, 155, 39, 0.12), 0 16px 48px rgba(26, 26, 30, 0.08) !important;
+  color: var(--cloud-white) !important;
+}
+
+:root:not([data-theme="dark"]) .garcy-glass-card {
+  background: var(--surface) !important;
+  border-color: var(--garcy-border) !important;
+  color: var(--cloud-white) !important;
+  box-shadow: 0 8px 30px rgba(26, 26, 30, 0.06) !important;
+}
+
+:root:not([data-theme="dark"]) .stage .text-white,
+:root:not([data-theme="dark"]) .stage .text-\[\#EAF1FF\],
+:root:not([data-theme="dark"]) .stage .text-\[\#FAF6ED\] {
+  color: var(--cloud-white) !important;
+}
+
+:root:not([data-theme="dark"]) .stage .bg-\[\#111318\],
+:root:not([data-theme="dark"]) .stage .bg-\[\#111318\]\/60,
+:root:not([data-theme="dark"]) .stage .bg-\[\#111318\]\/50,
+:root:not([data-theme="dark"]) .stage .bg-\[\#08090C\] {
+  background-color: var(--surface) !important;
+  border-color: var(--garcy-border) !important;
+}
+
+:root:not([data-theme="dark"]) .stage .border-\[\#2A261F\],
+:root:not([data-theme="dark"]) .stage .border-white\/10,
+:root:not([data-theme="dark"]) .stage .border-white\/15 {
+  border-color: var(--garcy-border) !important;
+}
+
+:root:not([data-theme="dark"]) .tornado-scene .text-white,
+:root:not([data-theme="dark"]) .tornado-scene .text-\[\#FAF6ED\] {
+  color: var(--cloud-white) !important;
+}
+
+:root:not([data-theme="dark"]) .tornado-scene .tornado-card-item {
+  background: var(--surface) !important;
+  border-color: var(--garcy-border) !important;
+  box-shadow: 0 12px 32px rgba(26, 26, 30, 0.12) !important;
 }
 
 h1, h2, h3, h4, .font-heading {

@@ -43,19 +43,19 @@ const ExploreSection = () => {
     {
       title: "Vision & Mission",
       description: "AAC aspires to be a pre-eminent student-focused research unit, preparing young minds in design thinking and innovation for societal problems.",
-      icon: "🚀",
+      icon: "01",
       link: "#vision",
     },
     {
       title: "Who We Are",
       description: "An inter-disciplinary research centre committed to excellence in teaching, learning, and research, bringing together experts with diverse backgrounds.",
-      icon: "🔍",
+      icon: "02",
       link: "#who-we-are",
     },
     {
       title: "What We Offer",
       description: "Workshops, mentorship from industry experts, sponsored R&D projects, and opportunities to learn scientific and technical skills for real-world applications.",
-      icon: "🎓",
+      icon: "03",
       link: "#what-we-offer",
     }
   ];

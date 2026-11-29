@@ -81,17 +81,17 @@ const NewsCard = ({ news, index }) => {
   // Function to get category icon
   const getCategoryIcon = (category) => {
     const iconMap = {
-      'news': '📰',
-      'Event': '🎉',
-      'Talks': '🎤',
-      'Book': '📚',
-      'NOTICE': '📢',
-      'ACHIEVEMENT': '🏆',
-      'RESEARCH': '🔬',
-      'UPDATE': '🔄',
+      'news': 'NEWS',
+      'Event': 'EVT',
+      'Talks': 'TLK',
+      'Book': 'BK',
+      'NOTICE': 'NTC',
+      'ACHIEVEMENT': 'AWD',
+      'RESEARCH': 'R&D',
+      'UPDATE': 'UPD',
     };
     
-    return iconMap[category] || '📰';
+    return iconMap[category] || 'NEWS';
   };
   
   const gradientClass = getCategoryGradient(news.categories);

@@ -68,12 +68,12 @@ export default function ProjectsPage({ initialProjects = [] }) {
           position: "fixed",
           inset: "4px",
           borderRadius: "20px",
-          background: "#08090C",
+          background: "var(--bg)",
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
           isolation: "isolate",
-          border: "1px solid #2A261F",
+          border: "1px solid var(--garcy-border)",
         }}
       >
         {/* Floating Header */}

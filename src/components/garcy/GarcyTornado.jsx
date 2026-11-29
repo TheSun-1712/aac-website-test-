@@ -100,7 +100,7 @@ const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => t * t * (3 - 2 * t);
 
-export default function GarcyTornado({ onNavigateProjects, onNavigateHome }) {
+export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavigateHome }) {
   const router = useRouter();
   const sceneRef = useRef(null);
   const galleryRef = useRef(null);
@@ -286,15 +286,24 @@ export default function GarcyTornado({ onNavigateProjects, onNavigateHome }) {
     }
   };
 
-  // Wheel navigation: Smooth down-scroll transitions to /projects
+  // Wheel navigation: Smooth down-scroll transitions to Events or Projects
   useEffect(() => {
     const handleWheel = (e) => {
       if (pointerRef.current !== null || isNavigatingRef.current) return;
       if (e.deltaY > 55) {
         isNavigatingRef.current = true;
-        if (onNavigateProjects) onNavigateProjects();
-        else router.push("/projects");
+        if (onScrollDown) {
+          onScrollDown();
+          setTimeout(() => {
+            isNavigatingRef.current = false;
+          }, 600);
+        } else if (onNavigateProjects) {
+          onNavigateProjects();
+        } else {
+          router.push("/projects");
+        }
       } else if (e.deltaY < -55) {
+        if (onScrollDown && window.scrollY > 10) return;
         isNavigatingRef.current = true;
         if (onNavigateHome) onNavigateHome();
         else router.push("/");
@@ -302,7 +311,7 @@ export default function GarcyTornado({ onNavigateProjects, onNavigateHome }) {
     };
     window.addEventListener("wheel", handleWheel, { passive: true });
     return () => window.removeEventListener("wheel", handleWheel);
-  }, [onNavigateProjects, onNavigateHome, router]);
+  }, [onNavigateProjects, onScrollDown, onNavigateHome, router]);
 
   const handleCardClick = (link, e) => {
     if (e && e.stopPropagation) e.stopPropagation();
@@ -321,7 +330,7 @@ export default function GarcyTornado({ onNavigateProjects, onNavigateHome }) {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className={`tornado-scene relative w-full h-full flex items-center justify-center overflow-hidden select-none bg-[#08090C] ${
+      className={`tornado-scene relative w-full h-full flex items-center justify-center overflow-hidden select-none bg-[var(--bg)] ${
         isDragging ? "cursor-grabbing" : "cursor-grab"
       }`}
       style={{
@@ -468,18 +477,19 @@ export default function GarcyTornado({ onNavigateProjects, onNavigateHome }) {
 
       {/* Hint Text (.tornado-hint) */}
       <p className="tornado-hint" style={{ color: "#9E988A" }} aria-hidden="true">
-        DRAG TO ROTATE HELIX &bull; SCROLL DOWN TO PROJECTS
+        DRAG TO ROTATE HELIX &bull; SCROLL DOWN TO EVENTS
       </p>
 
-      {/* Down arrow to navigate to /projects */}
+      {/* Down arrow to scroll to Events or navigate to /projects */}
       <button
         type="button"
         onClick={() => {
-          if (onNavigateProjects) onNavigateProjects();
+          if (onScrollDown) onScrollDown();
+          else if (onNavigateProjects) onNavigateProjects();
           else router.push("/projects");
         }}
         className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center cursor-pointer group pointer-events-auto"
-        aria-label="Continue to projects"
+        aria-label={onScrollDown ? "Scroll to events" : "Continue to projects"}
       >
         <div className="w-10 h-10 rounded-full border border-[#2A261F] bg-[#111318]/70 backdrop-blur-md flex items-center justify-center text-[#9E988A] group-hover:border-[#E5A93C] group-hover:text-[#E5A93C] transition-all shadow-lg">
           <svg width="12" height="12" viewBox="0 0 10 10" fill="none">

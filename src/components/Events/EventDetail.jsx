@@ -19,12 +19,12 @@ const EventDetail = ({ title, description, images = [], date, location, organize
   const navigationPrevRef = useRef(null);
   const navigationNextRef = useRef(null);
   const { data: eventsData } = useLocalStorage(STORAGE_KEYS.EVENTS);
-  
+
   // Split description into paragraphs (handle both HTML and plain text)
   const paragraphs = description ? description.split('<br /><br />').filter(p => p.trim()) : [];
-  
+
   // Format the header text by capitalizing first character of each word
-  const formattedTitle = title ? title.split(' ').map(word => 
+  const formattedTitle = title ? title.split(' ').map(word =>
     word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
   ).join(' ') : 'Event';
 
@@ -53,14 +53,14 @@ const EventDetail = ({ title, description, images = [], date, location, organize
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-y-12 animate-pulse"></div>
         </div>
-        
+
         <div className="container mx-auto mt-7 px-4 relative z-10 text-center">
           {/* Enhanced badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-white/20 to-white/10 backdrop-blur-md text-white rounded-full mb-6 border border-white/20 shadow-lg">
             <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
             <span className="text-sm font-medium">Event Details</span>
           </div>
-          
+
           {/* Title with gradient effect */}
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
             <span className="bg-gradient-to-r from-white via-blue-100 to-indigo-200 bg-clip-text text-transparent">
@@ -75,7 +75,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
               </>
             )}
           </h1>
-          
+
           <p className="text-xl md:text-2xl text-blue-100/90 max-w-4xl mx-auto leading-relaxed">
             Discover workshops, seminars, competitions, and exhibitions organized by AAC
           </p>
@@ -88,7 +88,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
           </div>
         </div>
       </div>
-    
+
       <div className="container mx-auto px-4 pb-24">
         {/* Go back button */}
         <motion.div
@@ -105,7 +105,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
             <span>Back to Events</span>
           </Link>
         </motion.div>
-        
+
         {/* Event metadata */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -120,21 +120,21 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                 <span>{date}</span>
               </div>
             )}
-            
+
             {location && (
               <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-emerald-300 rounded-full border border-white/20 shadow-lg">
                 <FaMapMarkerAlt className="text-emerald-400" />
                 <span>{location}</span>
               </div>
             )}
-            
+
             {organizer && (
               <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-purple-300 rounded-full border border-white/20 shadow-lg">
                 <FaUser className="text-purple-400" />
                 <span>{organizer}</span>
               </div>
             )}
-            
+
             {category && (
               <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-amber-300 rounded-full border border-white/20 shadow-lg">
                 <FaTag className="text-amber-400" />
@@ -143,7 +143,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
             )}
           </div>
         </motion.div>
-        
+
         {/* Image Carousel and Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
           {/* Image Gallery */}
@@ -195,7 +195,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                       </div>
                     </SwiperSlide>
                   ))}
-                  
+
                   {/* Custom navigation buttons */}
                   <div className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10">
                     <button
@@ -227,7 +227,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                 </div>
               )}
             </div>
-            
+
             {/* Thumbnail Preview - only show if multiple images */}
             {displayImages.length > 1 && (
               <div className="p-4">
@@ -240,11 +240,10 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                           swiperRef.current.slideTo(index);
                         }
                       }}
-                      className={`relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 transition-all border ${
-                        activeImageIndex === index 
-                          ? 'ring-2 ring-blue-500 opacity-100 scale-105 border-blue-500/50' 
+                      className={`relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 transition-all border ${activeImageIndex === index
+                          ? 'ring-2 ring-blue-500 opacity-100 scale-105 border-blue-500/50'
                           : 'opacity-60 hover:opacity-90 border-white/20 hover:border-white/40'
-                      }`}
+                        }`}
                     >
                       <Image
                         src={image}
@@ -258,7 +257,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
               </div>
             )}
           </motion.div>
-            
+
           {/* Event Description */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
@@ -269,9 +268,9 @@ const EventDetail = ({ title, description, images = [], date, location, organize
             <div className="backdrop-blur-sm bg-white/5 rounded-2xl shadow-xl p-6 mb-6 flex-grow border border-white/10 hover:border-white/20 transition-all duration-300">
               {/* Gradient section line */}
               <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-500 h-1.5 w-24 mb-6 rounded-full shadow-lg"></div>
-              
+
               <h2 className="text-2xl font-bold mb-6 text-white">About This Event</h2>
-              
+
               <div className="space-y-4 text-gray-300">
                 {paragraphs.length > 0 ? paragraphs.map((paragraph, index) => (
                   <p key={index} className="leading-relaxed" dangerouslySetInnerHTML={{ __html: paragraph }}></p>
@@ -280,11 +279,11 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                 )}
               </div>
             </div>
-            
+
             {/* CTA Button if provided */}
             {cta && cta.text && cta.link && (
               <div className="text-center">
-                <Link 
+                <Link
                   href={cta.link}
                   className="group/btn inline-flex items-center justify-center gap-2 px-8 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg transition-all duration-300 relative overflow-hidden hover:scale-105"
                 >
@@ -298,7 +297,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
             )}
           </motion.div>
         </div>
-        
+
         {/* Highlight Tiles */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -312,17 +311,17 @@ const EventDetail = ({ title, description, images = [], date, location, organize
               <div className="text-center lg:text-left">
                 {/* Animated gradient line */}
                 <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-500 h-1.5 w-24 mx-auto lg:mx-0 mb-8 rounded-full shadow-lg"></div>
-                
+
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                   <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
                     Event Highlights
                   </span>
                 </h2>
-                
+
                 <p className="text-gray-400 text-lg md:text-xl leading-relaxed">
                   Discover the key features that make this event special
                 </p>
-                
+
                 {/* Decorative dots */}
                 <div className="hidden lg:block mt-8">
                   <div className="flex items-center gap-3">
@@ -333,7 +332,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                 </div>
               </div>
             </div>
-            
+
             {/* Cards Grid */}
             <div className="lg:w-2/3">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -343,60 +342,60 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                   className="group relative backdrop-blur-sm bg-white/5 rounded-2xl shadow-xl overflow-hidden h-full flex flex-col border border-white/10 hover:border-white/20 transition-all duration-300"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
-                  
+
                   <div className="p-6 relative z-10">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                      <span className="text-2xl">💡</span>
+                      <span className="text-sm font-mono font-bold text-white">01</span>
                     </div>
-                    
+
                     <h3 className="text-xl font-bold mb-3 text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
                       Innovation
                     </h3>
-                    
+
                     <p className="text-gray-400 text-sm leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
                       Pushing boundaries and exploring new ideas through creative thinking and cutting-edge solutions.
                     </p>
                   </div>
                 </motion.div>
-                
+
                 <motion.div
                   whileHover={{ y: -8, scale: 1.03 }}
                   transition={{ type: "spring", stiffness: 400, damping: 20 }}
                   className="group relative backdrop-blur-sm bg-white/5 rounded-2xl shadow-xl overflow-hidden h-full flex flex-col border border-white/10 hover:border-white/20 transition-all duration-300"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-indigo-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
-                  
+
                   <div className="p-6 relative z-10">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                      <span className="text-2xl">🤝</span>
+                      <span className="text-sm font-mono font-bold text-white">02</span>
                     </div>
-                    
+
                     <h3 className="text-xl font-bold mb-3 text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
                       Collaboration
                     </h3>
-                    
+
                     <p className="text-gray-400 text-sm leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
                       Working together to achieve common goals through shared knowledge and diverse perspectives.
                     </p>
                   </div>
                 </motion.div>
-                
+
                 <motion.div
                   whileHover={{ y: -8, scale: 1.03 }}
                   transition={{ type: "spring", stiffness: 400, damping: 20 }}
                   className="group relative backdrop-blur-sm bg-white/5 rounded-2xl shadow-xl overflow-hidden h-full flex flex-col border border-white/10 hover:border-white/20 transition-all duration-300"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-teal-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
-                  
+
                   <div className="p-6 relative z-10">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
                       <span className="text-2xl">⭐</span>
                     </div>
-                    
+
                     <h3 className="text-xl font-bold mb-3 text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
                       Excellence
                     </h3>
-                    
+
                     <p className="text-gray-400 text-sm leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
                       Striving for the highest standards in everything we do, aiming to inspire and lead by example.
                     </p>
@@ -406,7 +405,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
             </div>
           </div>
         </motion.div>
-        
+
         {/* Related Events Section */}
         {otherEvents.length > 0 && (
           <motion.div
@@ -426,7 +425,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                   Discover other exciting events organized by AAC
                 </p>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {otherEvents.map((event, index) => (
                   <motion.div
@@ -439,7 +438,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                   >
                     <Link href={`/Events/${event.id}`}>
                       <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
-                      
+
                       <div className="h-40 relative overflow-hidden rounded-t-2xl">
                         <Image
                           src={event.img || event.images?.[0] || 'https://via.placeholder.com/400x160/1a2535/ffffff?text=Event'}
@@ -449,7 +448,7 @@ const EventDetail = ({ title, description, images = [], date, location, organize
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                       </div>
-                      
+
                       <div className="p-4 relative z-10">
                         <h3 className="font-bold text-white line-clamp-2 mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
                           {event.event}

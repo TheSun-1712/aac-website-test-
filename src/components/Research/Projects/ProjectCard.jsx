@@ -78,27 +78,27 @@ const ProjectCard = ({ project }) => {
   // Get category icon
   const getCategoryIcon = (category) => {
     const iconMap = {
-      'Machine Learning': '🤖',
-      'Deep Learning': '🧠',
-      'Web Development': '🌐',
-      'Mobile Development': '📱',
-      'IoT': '🌐',
-      'Internet of Things': '🌐',
-      'Robotics': '🤖',
-      'Data Science': '📊',
-      'Cybersecurity': '🔒',
-      'Blockchain': '⛓️',
-      'AI/ML': '🤖',
-      'Healthcare': '🏥',
-      'Computer Vision': '👁️',
-      'CV': '👁️',
-      'WEB': '🌐',
-      'Drone Technology': '🚁',
-      'Project': '💡',
-      'project': '💡',
+      'Machine Learning': 'ML',
+      'Deep Learning': 'DL',
+      'Web Development': 'WEB',
+      'Mobile Development': 'APP',
+      'IoT': 'IOT',
+      'Internet of Things': 'IOT',
+      'Robotics': 'ROB',
+      'Data Science': 'DS',
+      'Cybersecurity': 'SEC',
+      'Blockchain': 'BLC',
+      'AI/ML': 'AI',
+      'Healthcare': 'MED',
+      'Computer Vision': 'CV',
+      'CV': 'CV',
+      'WEB': 'WEB',
+      'Drone Technology': 'UAV',
+      'Project': 'PRJ',
+      'project': 'PRJ',
     };
     
-    return iconMap[category] || '💡';
+    return iconMap[category] || 'PRJ';
   };
 
   const handleCardClick = (e) => {

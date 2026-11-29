@@ -168,7 +168,7 @@ const NewsDetailPage = () => {
         <div className="container mx-auto px-4 pb-24">
           <div className="text-center py-20">
             <div className="w-24 h-24 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center mx-auto mb-8 shadow-lg">
-              <span className="text-4xl">🔍</span>
+              <span className="text-xl font-mono font-bold text-white">404</span>
             </div>
             <h3 className="text-3xl font-bold text-white mb-4">Article Not Found</h3>
             <p className="text-gray-400 text-lg mb-8">The news article you're looking for doesn't exist or has been removed.</p>
@@ -445,7 +445,7 @@ const NewsDetailPage = () => {
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-sm">📈</span>
+                    <span className="text-[10px] font-mono font-bold text-white">01</span>
                   </div>
                   <div>
                     <h4 className="font-semibold text-white mb-1">Latest Updates</h4>
@@ -455,7 +455,7 @@ const NewsDetailPage = () => {
                 
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-sm">🎯</span>
+                    <span className="text-[10px] font-mono font-bold text-white">02</span>
                   </div>
                   <div>
                     <h4 className="font-semibold text-white mb-1">Key Insights</h4>
@@ -465,7 +465,7 @@ const NewsDetailPage = () => {
                 
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-sm">🔗</span>
+                    <span className="text-[10px] font-mono font-bold text-white">03</span>
                   </div>
                   <div>
                     <h4 className="font-semibold text-white mb-1">Connected Stories</h4>

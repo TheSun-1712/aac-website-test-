@@ -304,45 +304,17 @@ export default function GarcyDomainsGlobeShowcase() {
               <span>{current.shortName}</span> &bull; <span>DOMAIN {current.code}</span> &bull; <span>{current.technologies.length} TECHNOLOGIES</span>
             </div>
 
-            {/* Main Domain Title & Subtitle */}
+            {/* Main Domain Title */}
             <div>
               <h3 className="font-sans font-extrabold text-3xl sm:text-4xl text-white tracking-tight leading-tight">
                 {current.title}
               </h3>
-              <p className="font-sans text-xs text-[#9E988A] mt-1 font-normal">
-                {current.tagline}
-              </p>
-            </div>
-
-            {/* High-Impact Hero Metric (Matching "4 800 m" from video) */}
-            <div className="py-2 border-y border-[#2A261F]">
-              <div
-                className="font-sans font-extrabold text-4xl sm:text-5xl tracking-tight transition-colors duration-500"
-                style={{ color: current.accent }}
-              >
-                {current.heroMetric}
-              </div>
-              <div className="font-mono text-[9.5px] text-[#9E988A] uppercase tracking-wider mt-1">
-                {current.heroMetricLabel}
-              </div>
-
-              {/* Sub-metrics */}
-              <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-[#2A261F]/60 font-mono text-[10px]">
-                <div>
-                  <span className="text-[#9E988A] block">{current.subMetric1}</span>
-                  <span className="text-white font-semibold">{current.subMetric1Val}</span>
-                </div>
-                <div>
-                  <span className="text-[#9E988A] block">{current.subMetric2}</span>
-                  <span className="text-white font-semibold">{current.subMetric2Val}</span>
-                </div>
-              </div>
             </div>
 
             {/* Core Technologies Pills */}
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 pt-2 border-t border-[#2A261F]">
               <span className="font-mono text-[9.5px] text-[#9E988A] uppercase tracking-wider block">
-                CORE STACK:
+                LANGUAGES &amp; CORE STACK:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {current.technologies.map((tech) => (
@@ -355,11 +327,6 @@ export default function GarcyDomainsGlobeShowcase() {
                 ))}
               </div>
             </div>
-
-            {/* Narrative description */}
-            <p className="font-sans text-xs text-[#9E988A] leading-relaxed font-normal">
-              {current.description}
-            </p>
           </div>
 
           {/* Action Link Button */}
