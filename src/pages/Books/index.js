@@ -129,7 +129,7 @@ export default function BooksPage() {
               <div
                 key={book.id}
                 onClick={() => setSelectedBook(book)}
-                className="garcy-glass-card p-6 flex flex-col justify-between hover:border-[#E5A93C]/70 transition-all duration-300 group hover:-translate-y-1 cursor-pointer border border-white/15 shadow-xl bg-gradient-to-br from-[#111318] to-[#08090C]"
+                className="garcy-glass-card garcy-book-tilt p-6 flex flex-col justify-between hover:border-[#E5A93C]/70 transition-all duration-300 group cursor-pointer border border-white/15 shadow-xl bg-gradient-to-br from-[#111318] to-[#08090C]"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono uppercase text-[#9E988A] mb-4">

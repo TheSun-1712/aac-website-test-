@@ -141,6 +141,47 @@ html, body {
   box-shadow: 0 12px 32px rgba(26, 26, 30, 0.12) !important;
 }
 
+/* Site-Wide Repository Micro-Interactions */
+.garcy-gold-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.garcy-gold-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(229, 169, 60, 0.16) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.garcy-gold-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+.garcy-book-tilt {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  transform-style: preserve-3d;
+}
+.garcy-book-tilt:hover {
+  transform: perspective(900px) rotateY(-6deg) translateY(-4px);
+}
+
+@keyframes garcyFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage section {
+  animation: garcyFadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 h1, h2, h3, h4, .font-heading {
   font-family: var(--garcy-sans);
 }

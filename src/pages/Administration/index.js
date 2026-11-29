@@ -4,6 +4,7 @@ import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyFooter from "@/components/garcy/GarcyFooter";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
+import GarcyLogoParticleField from "@/components/garcy/GarcyLogoParticleField";
 import { useDatabase } from "@/hooks/useDatabase";
 import { coreCommitteeData, getAvailableYears } from "@/components/Data/coreCommitteeData";
 import { FaLinkedin, FaEnvelope, FaTimes } from "react-icons/fa";
@@ -614,6 +615,21 @@ export default function AdministrationPage() {
             minHeight: "135vh",
           }}
         >
+          {/* Open Upper-Right Whitespace: Interactive 3D Particle Disintegration AAC Letters */}
+          <div
+            className="hidden md:block"
+            style={{
+              position: "absolute",
+              top: 24,
+              right: 28,
+              width: 240,
+              height: 120,
+              zIndex: 15,
+              pointerEvents: "auto",
+            }}
+          >
+            <GarcyLogoParticleField logoSrc="/images/logo.png" reactToScroll />
+          </div>
           {/* Subtitle tag */}
           <div
             style={{

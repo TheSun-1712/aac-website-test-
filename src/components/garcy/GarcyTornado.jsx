@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/router";
+import GarcyLogoParticleField from "./GarcyLogoParticleField";
 
 // Primary AAC Section Cards for the Spiral Helix
 const CARDS = [
@@ -366,16 +367,12 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
           }}
         />
 
-        {/* Club Logo Emblem */}
-        <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 mb-3 drop-shadow-[0_8px_24px_rgba(229,169,60,0.45)]">
-          <Image
-            src="/images/logo.png"
-            alt="Advanced Academic Center Logo"
-            width={80}
-            height={80}
-            priority
-            className="w-full h-full object-contain brightness-110"
-          />
+        {/* 3D Particle Disintegration AAC Letters (true club colors) */}
+        <div
+          className="relative z-10 w-56 h-28 sm:w-72 sm:h-36 mb-2 pointer-events-auto drop-shadow-[0_4px_18px_rgba(255,255,255,0.16)]"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <GarcyLogoParticleField logoSrc="/images/logo.png" darkBg />
         </div>
 
         {/* Headline */}

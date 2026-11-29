@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect, useCallback } from "react";
+import { motion } from "framer-motion";
 import { FaTimes, FaChevronLeft, FaChevronRight, FaExpand } from "react-icons/fa";
 
 const EVENT_IMAGES = [
@@ -122,7 +123,13 @@ export default function GarcyEventsCarousel() {
       }}
     >
       {/* Header */}
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px 16px" }}>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px 16px" }}
+      >
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
           <div>
             <div style={{ fontSize: 10, fontFamily: "IBM Plex Mono, monospace", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--garcy-accent)", fontWeight: 700, marginBottom: 8 }}>
@@ -154,7 +161,7 @@ export default function GarcyEventsCarousel() {
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Horizontal Carousel Track with vertical breathing room for hover-zoom */}
       <div

@@ -3,7 +3,8 @@ import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import { ChakraProvider, extendTheme } from '@chakra-ui/react';
 import { Inter, Merriweather, Plus_Jakarta_Sans, Sora, Work_Sans } from 'next/font/google';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import GarcyHyperspaceLoader from '@/components/garcy/GarcyHyperspaceLoader';
 import '../styles/globals.css';
 import '../styles/gprime2026-results.css';
 import '../styles/garcy.css';
@@ -76,33 +77,31 @@ const theme = extendTheme({
   },
 });
 
-// High-agency Garcy-calibrated minimal route transition loader
-const LoadingScreen = () => (
-  <div className="fixed inset-0 flex items-center justify-center bg-[#080808]/90 backdrop-blur-md z-[999] select-none">
-    <div className="flex flex-col items-center gap-3">
-      <div className="w-10 h-10 rounded-xl bg-black border border-white/20 flex items-center justify-center">
-        <div className="w-3 h-3 rounded-full bg-[#f3ff47] animate-ping" />
-      </div>
-      <p className="text-white text-xs font-mono tracking-widest uppercase text-gray-300">
-        Loading Node &bull; AAC
-      </p>
-    </div>
-  </div>
-);
-
 function MyApp({ Component, pageProps, router }) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Handle route change events for loading state
-    const handleStart = () => setLoading(true);
-    const handleComplete = () => setLoading(false);
+    let hideTimer;
+    let safetyTimer;
+    const handleStart = () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      if (safetyTimer) clearTimeout(safetyTimer);
+      setLoading(true);
+      // Failsafe: never allow hyperspace overlay to stay stuck
+      safetyTimer = setTimeout(() => setLoading(false), 1200);
+    };
+    const handleComplete = () => {
+      if (safetyTimer) clearTimeout(safetyTimer);
+      hideTimer = setTimeout(() => setLoading(false), 220);
+    };
 
     router.events.on('routeChangeStart', handleStart);
     router.events.on('routeChangeComplete', handleComplete);
     router.events.on('routeChangeError', handleComplete);
 
     return () => {
+      if (hideTimer) clearTimeout(hideTimer);
+      if (safetyTimer) clearTimeout(safetyTimer);
       router.events.off('routeChangeStart', handleStart);
       router.events.off('routeChangeComplete', handleComplete);
       router.events.off('routeChangeError', handleComplete);
@@ -126,11 +125,18 @@ function MyApp({ Component, pageProps, router }) {
       
       <main className={`${inter.variable} ${merriweather.variable} ${jakarta.variable} ${sora.variable} ${workSans.variable} font-sans`}>
         <ChakraProvider theme={theme}>
-          {loading && <LoadingScreen />}
-          
-          <AnimatePresence mode="wait">
-            <Component {...pageProps} key={router.route} />
+          <AnimatePresence>
+            {loading && <GarcyHyperspaceLoader key="hyperspace-loader" />}
           </AnimatePresence>
+          
+          <motion.div
+            key={router.asPath}
+            initial={{ opacity: 0, scale: 0.99 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Component {...pageProps} />
+          </motion.div>
         </ChakraProvider>
       </main>
     </>

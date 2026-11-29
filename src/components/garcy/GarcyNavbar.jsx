@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/router";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FaSearch,
   FaBars,
@@ -84,14 +85,31 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
 
   const isMoreActive = moreNavItems.some((item) => isActive(item.href));
 
-  const navLinkClass = (href) =>
-    `px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 whitespace-nowrap ${
-      isActive(href)
-        ? "text-[#C59B27] bg-[#C59B27]/15 border border-[#C59B27]/45 font-bold"
-        : isDark
-        ? "text-[#9E988A] hover:text-white hover:bg-white/10"
-        : "text-[#5A554C] hover:text-[#1A1A1E] hover:bg-black/5"
-    }`;
+  const renderNavLink = (item) => {
+    const active = isActive(item.href);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        className={`relative px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors duration-200 whitespace-nowrap ${
+          active
+            ? "text-[#C59B27] font-bold"
+            : isDark
+            ? "text-[#9E988A] hover:text-white"
+            : "text-[#5A554C] hover:text-[#1A1A1E]"
+        }`}
+      >
+        {active && (
+          <motion.span
+            layoutId="nav-active-pill"
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            className="absolute inset-0 rounded-lg bg-[#C59B27]/15 border border-[#C59B27]/45 -z-0"
+          />
+        )}
+        <span className="relative z-10">{item.label}</span>
+      </Link>
+    );
+  };
 
   return (
     <>
@@ -104,11 +122,7 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
         <div className="max-w-[1480px] mx-auto pointer-events-auto garcy-glass-header px-4 sm:px-6 py-3 shadow-xl flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center gap-4">
           {/* LEFT SECTION */}
           <nav className="hidden lg:flex items-center gap-1.5 justify-start">
-            {leftNavItems.map((item) => (
-              <Link key={item.href} href={item.href} className={navLinkClass(item.href)}>
-                {item.label}
-              </Link>
-            ))}
+            {leftNavItems.map((item) => renderNavLink(item))}
           </nav>
 
           {/* CENTER: LARGER AAC LOGO (Routes back to /moment) */}
@@ -116,15 +130,20 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
             href="/moment"
             className="flex items-center gap-3.5 px-3 py-1 rounded-xl group hover:bg-[#C59B27]/10 transition-all mx-auto lg:mx-0"
           >
-            <div className="relative w-10 h-10 flex items-center justify-center">
+            <motion.div
+              whileHover={{ scale: 1.12, rotate: 4 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+              className="relative w-10 h-10 flex items-center justify-center"
+            >
               <Image
                 src="/images/AAC3.png"
                 alt="AAC Logo"
                 width={40}
                 height={40}
-                className="object-contain drop-shadow-[0_0_12px_rgba(197,155,39,0.85)] group-hover:scale-110 transition-transform"
+                className="object-contain drop-shadow-[0_0_12px_rgba(197,155,39,0.85)]"
               />
-            </div>
+            </motion.div>
             <div className="flex flex-col leading-none text-left">
               <span
                 className="font-extrabold text-base tracking-tight font-sans uppercase"
@@ -143,11 +162,7 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
 
           {/* RIGHT SECTION */}
           <div className="hidden lg:flex items-center gap-1.5 justify-end">
-            {rightNavItems.map((item) => (
-              <Link key={item.href} href={item.href} className={navLinkClass(item.href)}>
-                {item.label}
-              </Link>
-            ))}
+            {rightNavItems.map((item) => renderNavLink(item))}
 
             {/* More Dropdown */}
             <div className="relative" ref={dropdownRef}>
@@ -165,24 +180,32 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
                 More
                 <FaChevronDown className={`text-[9px] transition-transform ${moreDropdownOpen ? "rotate-180" : ""}`} />
               </button>
-              {moreDropdownOpen && (
-                <div className="absolute right-0 top-full mt-3 w-48 garcy-glass-header rounded-xl shadow-2xl py-1.5 overflow-hidden z-50">
-                  {moreNavItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMoreDropdownOpen(false)}
-                      className="flex items-center justify-between px-3.5 py-2 text-xs font-mono uppercase tracking-wider hover:text-[#C59B27] hover:bg-[#C59B27]/10 transition-colors"
-                      style={{ color: "var(--garcy-hud)" }}
-                    >
-                      <span>{item.label}</span>
-                      <span className="text-[9px] px-1.5 py-0.5 rounded border border-current/20">
-                        {item.badge}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              )}
+              <AnimatePresence>
+                {moreDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                    transition={{ duration: 0.18 }}
+                    className="absolute right-0 top-full mt-3 w-48 garcy-glass-header rounded-xl shadow-2xl py-1.5 overflow-hidden z-50"
+                  >
+                    {moreNavItems.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMoreDropdownOpen(false)}
+                        className="flex items-center justify-between px-3.5 py-2 text-xs font-mono uppercase tracking-wider hover:text-[#C59B27] hover:bg-[#C59B27]/10 transition-colors"
+                        style={{ color: "var(--garcy-hud)" }}
+                      >
+                        <span>{item.label}</span>
+                        <span className="text-[9px] px-1.5 py-0.5 rounded border border-current/20">
+                          {item.badge}
+                        </span>
+                      </Link>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Divider */}

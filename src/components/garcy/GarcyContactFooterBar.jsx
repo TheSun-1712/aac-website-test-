@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { FaInstagram, FaLinkedin, FaEnvelope, FaGithub, FaMapMarkerAlt } from "react-icons/fa";
 
 const SOCIAL_LINKS = [
@@ -36,7 +37,13 @@ export default function GarcyContactFooterBar() {
         padding: "24px",
       }}
     >
-      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        style={{ maxWidth: 1200, margin: "0 auto" }}
+      >
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 16 }}>
           <div>
             <div style={{ fontFamily: "Space Grotesk, sans-serif", fontWeight: 800, fontSize: 16, color: "var(--cloud-white)", letterSpacing: "-0.01em" }}>
@@ -105,7 +112,7 @@ export default function GarcyContactFooterBar() {
             &copy; {new Date().getFullYear()} AAC GRIET. All rights reserved.
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

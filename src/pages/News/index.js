@@ -6,13 +6,15 @@ import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyFooter from "@/components/garcy/GarcyFooter";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
-import GarcyArchiveSwitcher from "@/components/garcy/GarcyArchiveSwitcher";
+import GarcyNewsGazette from "@/components/garcy/GarcyNewsGazette";
+import GarcyEditorialArchive from "@/components/garcy/GarcyEditorialArchive";
 import { useDatabase } from "@/hooks/useDatabase";
 import {
   FaRegNewspaper,
   FaSearch,
   FaTimes,
   FaFilter,
+  FaListUl,
 } from "react-icons/fa";
 
 export default function NewsPage() {
@@ -22,6 +24,7 @@ export default function NewsPage() {
   const [selectedYear, setSelectedYear] = useState("all");
   const [searchOpen, setSearchOpen] = useState(false);
   const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
+  const [viewMode, setViewMode] = useState("gazette"); // "gazette" | "index"
 
   const fallbackNews = [
     {
@@ -209,19 +212,63 @@ export default function NewsPage() {
                 </div>
               )}
 
-              {/* Results count indicator */}
-              <div className="text-[11px] font-mono text-[#9E988A] pt-1">
-                Showing <span className="text-[#E5A93C] font-bold">{filteredNews.length}</span> of {newsList.length} articles
+              {/* Results count & View Toggle (3D Gazette vs Editorial Index) */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div className="text-[11px] font-mono text-[#9E988A]">
+                  Showing <span className="text-[#E5A93C] font-bold">{filteredNews.length}</span> of {newsList.length} articles
+                </div>
+
+                <div
+                  className="inline-flex items-center p-1 rounded-xl border shadow-sm"
+                  style={{
+                    background: "var(--surface)",
+                    borderColor: "var(--garcy-border)",
+                  }}
+                  role="tablist"
+                  aria-label="News layout mode"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === "gazette"}
+                    onClick={() => setViewMode("gazette")}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer"
+                    style={
+                      viewMode === "gazette"
+                        ? { background: "var(--garcy-accent)", color: "#08090C" }
+                        : { color: "var(--garcy-hud)" }
+                    }
+                  >
+                    <FaRegNewspaper className="text-[9px]" />
+                    <span>3D Gazette</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === "index"}
+                    onClick={() => setViewMode("index")}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer"
+                    style={
+                      viewMode === "index"
+                        ? { background: "var(--garcy-accent)", color: "#08090C" }
+                        : { color: "var(--garcy-hud)" }
+                    }
+                  >
+                    <FaListUl className="text-[9px]" />
+                    <span>Index</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Dual-Mode Toggle: Editorial Index + 3D Spotlight (Option D) */}
+          {/* 3D Folded Broadsheet Gazette (Option N1) or Editorial Index */}
           <div className="mb-14">
-            <GarcyArchiveSwitcher
-              items={filteredNews}
-              category="news"
-            />
+            {viewMode === "gazette" ? (
+              <GarcyNewsGazette items={filteredNews} />
+            ) : (
+              <GarcyEditorialArchive items={filteredNews} category="news" />
+            )}
           </div>
         </section>
 

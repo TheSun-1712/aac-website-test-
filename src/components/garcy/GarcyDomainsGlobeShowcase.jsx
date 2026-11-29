@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   FaChevronLeft,
   FaChevronRight,
@@ -316,16 +317,30 @@ export default function GarcyDomainsGlobeShowcase() {
               <span className="font-mono text-[9.5px] text-[#9E988A] uppercase tracking-wider block">
                 LANGUAGES &amp; CORE STACK:
               </span>
-              <div className="flex flex-wrap gap-1.5">
+              <motion.div
+                key={activeDomain}
+                initial="hidden"
+                animate="show"
+                variants={{
+                  hidden: {},
+                  show: { transition: { staggerChildren: 0.04 } },
+                }}
+                className="flex flex-wrap gap-1.5"
+              >
                 {current.technologies.map((tech) => (
-                  <span
+                  <motion.span
                     key={tech}
+                    variants={{
+                      hidden: { opacity: 0, y: 8, scale: 0.92 },
+                      show: { opacity: 1, y: 0, scale: 1 },
+                    }}
+                    transition={{ duration: 0.25 }}
                     className="px-2.5 py-1 rounded-lg bg-[#111318] border border-[#2A261F] text-[10.5px] font-mono text-white/90"
                   >
                     {tech}
-                  </span>
+                  </motion.span>
                 ))}
-              </div>
+              </motion.div>
             </div>
           </div>
 

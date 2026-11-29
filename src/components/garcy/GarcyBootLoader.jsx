@@ -55,13 +55,20 @@ function AACAboutModal({ onClose }) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-widest font-bold transition-all cursor-pointer ${
+              className={`relative px-3 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-widest font-bold transition-colors cursor-pointer ${
                 activeTab === tab.id
-                  ? "text-[#E5A93C] border border-[#E5A93C]/50 bg-[#E5A93C]/10"
-                  : "text-[#9E988A] hover:text-white border border-transparent hover:border-white/10"
+                  ? "text-[#E5A93C]"
+                  : "text-[#9E988A] hover:text-white"
               }`}
             >
-              {tab.label}
+              {activeTab === tab.id && (
+                <motion.span
+                  layoutId="dossier-tab"
+                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  className="absolute inset-0 rounded-lg border border-[#E5A93C]/50 bg-[#E5A93C]/10"
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
             </button>
           ))}
         </div>
@@ -183,13 +190,16 @@ export default function GarcyBootLoader({ onComplete }) {
   };
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 1 }}
-        exit={{ opacity: 0, scale: 0.98 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-0 z-[100] bg-[#08090C] text-[#EAF1FF] flex flex-col justify-between p-6 sm:p-10 select-none overflow-hidden"
-      >
+    <>
+      <AnimatePresence>
+        <motion.div
+          key="bootloader-screen"
+          initial={{ opacity: 1, scale: 1 }}
+          animate={dismissed ? { opacity: 0, scale: 1.08, filter: "blur(6px)" } : { opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 1.08 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] bg-[#08090C] text-[#EAF1FF] flex flex-col justify-between p-6 sm:p-10 select-none overflow-hidden"
+        >
         {/* TOP WATERMARK HEADER */}
         <div className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 z-10 border-b border-white/5 pb-4">
           <div className="max-w-md space-y-1">
@@ -274,11 +284,12 @@ export default function GarcyBootLoader({ onComplete }) {
             <span className="text-white font-semibold">ROOM 3614 BLOCK 3</span>
           </div>
         </div>
-      </motion.div>
+        </motion.div>
+      </AnimatePresence>
 
       <AnimatePresence>
-        {showModal && <AACAboutModal onClose={() => setShowModal(false)} />}
+        {showModal && <AACAboutModal key="about-modal" onClose={() => setShowModal(false)} />}
       </AnimatePresence>
-    </AnimatePresence>
+    </>
   );
 }
