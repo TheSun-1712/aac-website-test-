@@ -153,6 +153,23 @@ const DOME_PROJECTS = [
   },
 ];
 
+// Decode GitHub camo proxy URLs to direct Cloudinary/source URLs and provide clean fallback
+function resolveProjectImage(url) {
+  if (!url || typeof url !== "string" || !url.trim()) return "/images/pic.webp";
+  const camoMatch = url.match(/camo\.githubusercontent\.com\/[^/]+\/([0-9a-fA-F]+)/);
+  if (camoMatch) {
+    try {
+      const hex = camoMatch[1];
+      let decoded = "";
+      for (let i = 0; i < hex.length; i += 2) {
+        decoded += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
+      }
+      if (decoded.startsWith("http")) return decoded;
+    } catch (e) {}
+  }
+  return url;
+}
+
 // Helper functions from the authentic Garcy dome.js
 const mod = (value, size) => ((value % size) + size) % size;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -233,8 +250,8 @@ export default function GarcyProjectsGallery({
       dbProjects && dbProjects.length > 0
         ? dbProjects
         : initialProjects && initialProjects.length > 0
-        ? initialProjects
-        : DOME_PROJECTS;
+          ? initialProjects
+          : DOME_PROJECTS;
 
     return list.map((p) => {
       const teamStr = Array.isArray(p.names)
@@ -251,7 +268,7 @@ export default function GarcyProjectsGallery({
         field: p.field || p.domain || categoryStr,
         domainCategory: inferredDomain,
         services: p.techStack || p.services || (p.technologies ? (Array.isArray(p.technologies) ? p.technologies.join(", ") : p.technologies) : categoryStr),
-        image: p.mainImageUrl || p.image || "/images/pic.webp",
+        image: resolveProjectImage(p.mainImageUrl || p.image),
         link: p.website || p.demoLink || p.liveUrl || p.link || `/projects/${p.id || p._id || p.slug || ""}`,
         githubRepo: p.githubRepo || p.github || p.githubUrl || p.repo || "https://github.com/AAC-GRIET",
         paperLink: p.paperLink || p.docLink || p.documentation || "",
@@ -335,7 +352,7 @@ export default function GarcyProjectsGallery({
         stateRef.current.y = parseFloat(savedY) || 0;
         stateRef.current.targetY = stateRef.current.y;
       }
-    } catch (e) {}
+    } catch (e) { }
   }, []);
 
   const saveState = useCallback(() => {
@@ -343,7 +360,7 @@ export default function GarcyProjectsGallery({
       sessionStorage.setItem("aac_dome_x", stateRef.current.x.toString());
       sessionStorage.setItem("aac_dome_y", stateRef.current.y.toString());
       sessionStorage.setItem("aac_last_section", "projects");
-    } catch (e) {}
+    } catch (e) { }
   }, []);
 
   // Build tile pool DOM elements
@@ -395,9 +412,16 @@ export default function GarcyProjectsGallery({
         card.dataset.id = project.id;
         card.dataset.index = projectIndex.toString();
 
-        // Image container
+        // Skeleton placeholder while image loads
+        const skel = document.createElement("div");
+        skel.className = "garcy-skeleton";
+        skel.style.position = "absolute";
+        skel.style.inset = "0";
+        card.appendChild(skel);
+
+        // Image container with automatic fallback
         const img = document.createElement("img");
-        img.src = project.image;
+        img.src = project.image || "/images/pic.webp";
         img.alt = project.title;
         img.draggable = false;
         img.loading = "eager";
@@ -408,9 +432,17 @@ export default function GarcyProjectsGallery({
         img.style.objectFit = "cover";
         img.style.pointerEvents = "none";
         img.style.willChange = "transform";
+        img.onload = () => {
+          skel.style.display = "none";
+        };
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = "/images/pic.webp";
+          skel.style.display = "none";
+        };
         card.appendChild(img);
 
-        // Caption overlay matching Garcy Studio exactly
+        // Caption overlay: Title, single domain tag, and year
         const caption = document.createElement("div");
         caption.className = "project-caption";
         caption.style.position = "absolute";
@@ -431,26 +463,38 @@ export default function GarcyProjectsGallery({
         h3.style.margin = "0";
         h3.style.fontSize = "16px";
         h3.style.fontWeight = "700";
-        h3.style.color = "#fff";
+        h3.style.color = "#F4EFE6";
         h3.style.letterSpacing = "-0.02em";
         h3.style.lineHeight = "1.15";
         titleDiv.appendChild(h3);
 
-        const servDiv = document.createElement("div");
-        servDiv.style.flexShrink = "0";
-        servDiv.style.textAlign = "right";
-        const span = document.createElement("span");
-        span.textContent = project.services;
-        span.style.fontFamily = "var(--garcy-mono, monospace)";
-        span.style.fontSize = "9.5px";
-        span.style.color = "#E5A93C";
-        span.style.textTransform = "uppercase";
-        span.style.letterSpacing = "0.08em";
-        span.style.fontWeight = "600";
-        servDiv.appendChild(span);
+        const metaDiv = document.createElement("div");
+        metaDiv.style.flexShrink = "0";
+        metaDiv.style.textAlign = "right";
+        metaDiv.style.display = "flex";
+        metaDiv.style.flexDirection = "column";
+        metaDiv.style.alignItems = "flex-end";
+        metaDiv.style.gap = "2px";
+
+        const domainSpan = document.createElement("span");
+        domainSpan.textContent = project.domainCategory || "Project";
+        domainSpan.style.fontFamily = "var(--garcy-mono, monospace)";
+        domainSpan.style.fontSize = "12px";
+        domainSpan.style.color = "#5A86D6";
+        domainSpan.style.fontWeight = "600";
+
+        const yearSpan = document.createElement("span");
+        yearSpan.textContent = project.year || "2025";
+        yearSpan.style.fontFamily = "var(--garcy-mono, monospace)";
+        yearSpan.style.fontSize = "12px";
+        yearSpan.style.color = "#E0A93B";
+        yearSpan.style.fontWeight = "600";
+
+        metaDiv.appendChild(domainSpan);
+        metaDiv.appendChild(yearSpan);
 
         caption.appendChild(titleDiv);
-        caption.appendChild(servDiv);
+        caption.appendChild(metaDiv);
         card.appendChild(caption);
 
         fragment.appendChild(card);
@@ -599,9 +643,19 @@ export default function GarcyProjectsGallery({
     };
     window.addEventListener("resize", handleResize);
 
+    let ro;
+    if (typeof ResizeObserver !== "undefined" && rootRef.current) {
+      ro = new ResizeObserver(() => {
+        measure();
+        paint();
+      });
+      ro.observe(rootRef.current);
+    }
+
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
       window.removeEventListener("resize", handleResize);
+      if (ro) ro.disconnect();
     };
   }, [measure, paint]);
 
@@ -750,9 +804,8 @@ export default function GarcyProjectsGallery({
       onPointerLeave={() => {
         stateRef.current.lensTarget = 0;
       }}
-      className={`projects relative w-full h-full overflow-hidden select-none bg-[var(--bg)] text-[var(--cloud-white)] ${
-        isDragging ? "dome-dragging cursor-grabbing" : "cursor-grab"
-      }`}
+      className={`projects relative w-full h-full overflow-hidden select-none bg-[var(--bg)] text-[var(--cloud-white)] ${isDragging ? "dome-dragging cursor-grabbing" : "cursor-grab"
+        }`}
       style={{
         position: "absolute",
         inset: 0,
@@ -813,19 +866,18 @@ export default function GarcyProjectsGallery({
                 key={dom}
                 type="button"
                 onClick={() => setDomainFilter(dom)}
-                className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer border ${
-                  domainFilter === dom
-                    ? "bg-[#C59B27]/20 text-[#C59B27] border-[#C59B27]/60 font-bold"
-                    : "hover:border-[#C59B27]/40"
-                }`}
+                className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer border ${domainFilter === dom
+                  ? "bg-[#C59B27]/20 text-[#C59B27] border-[#C59B27]/60 font-bold"
+                  : "hover:border-[#C59B27]/40"
+                  }`}
                 style={
                   domainFilter === dom
                     ? undefined
                     : {
-                        background: "var(--surface)",
-                        borderColor: "var(--garcy-border)",
-                        color: "var(--garcy-hud)",
-                      }
+                      background: "var(--surface)",
+                      borderColor: "var(--garcy-border)",
+                      color: "var(--garcy-hud)",
+                    }
                 }
               >
                 {dom}
@@ -916,7 +968,7 @@ export default function GarcyProjectsGallery({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-full h-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
-              
+
               {/* ====================================================================
                   LEFT COLUMN: THE BIG PANEL WITH UPLOADED IMAGE (50-55% width)
                   ==================================================================== */}
@@ -967,7 +1019,7 @@ export default function GarcyProjectsGallery({
                   RIGHT COLUMN: TWO STACKED PANELS
                   ==================================================================== */}
               <div className="lg:col-span-6 flex flex-col gap-4 lg:gap-6 h-full min-h-0">
-                
+
                 {/* ------------------------------------------------------------------
                     TOP-RIGHT PANEL: BRIEF, SPECS TABLE, AND PROJECT TITLE
                     ------------------------------------------------------------------ */}
