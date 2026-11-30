@@ -130,16 +130,7 @@ html, body {
   border-color: var(--garcy-border) !important;
 }
 
-:root:not([data-theme="dark"]) .tornado-scene .text-white,
-:root:not([data-theme="dark"]) .tornado-scene .text-\[\#FAF6ED\] {
-  color: var(--cloud-white) !important;
-}
-
-:root:not([data-theme="dark"]) .tornado-scene .tornado-card-item {
-  background: var(--surface) !important;
-  border-color: var(--garcy-border) !important;
-  box-shadow: 0 12px 32px rgba(26, 26, 30, 0.12) !important;
-}
+/* Home Helix (.tornado-scene) stays pure-black with distinct card palettes regardless of light/dark toggle */
 
 /* Site-Wide Repository Micro-Interactions */
 .garcy-gold-sheen {

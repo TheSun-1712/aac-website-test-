@@ -26,9 +26,10 @@ export default function GarcyLogoParticleField({
     const mouse = { x: -9999, y: -9999, active: false };
     let burstEnergy = 0;
     let lastScrollY = typeof window !== "undefined" ? window.scrollY || 0 : 0;
-    // Ultra-high-density aspect-matched sampling grid (~7,000 points) for crisp idle "AAC" letters
-    const SAMPLE_W = 400;
-    const SAMPLE_H = 176;
+    // 1:1 dense sampling grid (~11,200 points) + crisp transparent-PNG offscreen layer for razor-sharp idle rendering
+    const SAMPLE_W = 260;
+    const SAMPLE_H = 114;
+    let crispCanvas = null;
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -102,27 +103,40 @@ export default function GarcyLogoParticleField({
       const sh = ih * 0.44;
 
       oCtx.drawImage(img, sx, sy, sw, sh, 0, 0, SAMPLE_W, SAMPLE_H);
-      const data = oCtx.getImageData(0, 0, SAMPLE_W, SAMPLE_H).data;
+      const imgData = oCtx.getImageData(0, 0, SAMPLE_W, SAMPLE_H);
+      const data = imgData.data;
+
+      // Also build a clean transparent-background crisp canvas for razor-sharp idle rendering
+      const crisp = document.createElement("canvas");
+      crisp.width = SAMPLE_W;
+      crisp.height = SAMPLE_H;
+      const cCtx = crisp.getContext("2d");
+      const crispImgData = cCtx.createImageData(SAMPLE_W, SAMPLE_H);
+      const cData = crispImgData.data;
 
       const samples = [];
-      const step = 2;
-      for (let y = 0; y < SAMPLE_H; y += step) {
-        for (let x = 0; x < SAMPLE_W; x += step) {
+      for (let y = 0; y < SAMPLE_H; y++) {
+        for (let x = 0; x < SAMPLE_W; x++) {
           const idx = (y * SAMPLE_W + x) * 4;
           let r = data[idx];
           let g = data[idx + 1];
           let b = data[idx + 2];
           const a = data[idx + 3];
 
-          // Skip transparent or white/near-white background pixels
-          const isWhiteBg = r > 218 && g > 218 && b > 218;
+          // Skip transparent or white/near-white background pixels (including JPEG edge fringe)
+          const isWhiteBg = r > 205 && g > 205 && b > 205;
           if (a > 60 && !isWhiteBg) {
-            // Keep black magnet C legible on dark backgrounds while preserving its dark charcoal tone
+            // Keep black magnet C clearly legible on pure black backgrounds while preserving its dark gunmetal tone
             if (darkBg && r < 55 && g < 55 && b < 55) {
-              r += 48;
-              g += 54;
-              b += 66;
+              r += 76;
+              g += 84;
+              b += 98;
             }
+            cData[idx] = r;
+            cData[idx + 1] = g;
+            cData[idx + 2] = b;
+            cData[idx + 3] = a;
+
             samples.push({
               x,
               y,
@@ -130,11 +144,13 @@ export default function GarcyLogoParticleField({
               g,
               b,
               a: Math.min(1, a / 255),
-              size: a > 200 ? 1.15 : 0.9,
+              size: a > 200 ? 1.05 : 0.85,
             });
           }
         }
       }
+      cCtx.putImageData(crispImgData, 0, 0);
+      crispCanvas = crisp;
       rawSamples = samples;
       resize();
     };
@@ -187,17 +203,20 @@ export default function GarcyLogoParticleField({
 
       ctx.clearRect(0, 0, w, h);
 
+      let totalDisp = 0;
+      const isCalm = !mouse.active && burstEnergy < 0.25;
+
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Subtle 3D harmonic breathing (kept tight so the idle letters stay razor-sharp)
-        const bx = p.tx + Math.sin(t + p.phase) * 0.45;
-        const by = p.ty + Math.cos(t * 0.9 + p.phase) * 0.45;
-        const bz = Math.sin(t * 0.7 + p.phase) * 1.5;
+        // Lock cleanly to target when calm; gentle micro-shimmer only when active
+        const bx = isCalm ? p.tx : p.tx + Math.sin(t + p.phase) * 0.35;
+        const by = isCalm ? p.ty : p.ty + Math.cos(t * 0.9 + p.phase) * 0.35;
+        const bz = isCalm ? 0 : Math.sin(t * 0.7 + p.phase) * 1.2;
 
-        p.vx += (bx - p.x) * 0.085;
-        p.vy += (by - p.y) * 0.085;
-        p.vz += (bz - p.z) * 0.085;
+        p.vx += (bx - p.x) * 0.1;
+        p.vy += (by - p.y) * 0.1;
+        p.vz += (bz - p.z) * 0.1;
 
         // 3D pointer disintegration + curl turbulence
         if (mouse.active) {
@@ -231,14 +250,34 @@ export default function GarcyLogoParticleField({
         p.y += p.vy;
         p.z += p.vz;
 
-        // 3D perspective projection around center
+        totalDisp += Math.abs(p.x - p.tx) + Math.abs(p.y - p.ty) + Math.abs(p.z) * 0.35;
+      }
+
+      const avgDisp = particles.length > 0 ? totalDisp / particles.length : 999;
+      const crispAlpha = Math.max(0, Math.min(1, 1 - avgDisp / 3.2));
+
+      // Draw razor-sharp transparent-background AAC letters when settled
+      if (crispCanvas && crispAlpha > 0.02) {
+        const scale = Math.min((w * 0.92) / SAMPLE_W, (h * 0.88) / SAMPLE_H);
+        const drawW = SAMPLE_W * scale;
+        const drawH = SAMPLE_H * scale;
+        ctx.save();
+        ctx.globalAlpha = crispAlpha;
+        ctx.drawImage(crispCanvas, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+        ctx.restore();
+      }
+
+      // Draw 3D particles (fades slightly into the crisp layer when settled, full intensity on scatter)
+      const particleAlphaScale = 1 - crispAlpha * 0.65;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         const depthScale = Math.max(0.25, FOV / (FOV + p.z));
         const px = cx + (p.x - cx) * depthScale;
         const py = cy + (p.y - cy) * depthScale;
-        const radius = Math.max(0.7, p.size * depthScale);
+        const radius = Math.max(0.65, p.size * depthScale);
 
-        ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${p.a})`;
-        ctx.fillRect(px - radius * 0.5, py - radius * 0.5, radius * 1.45, radius * 1.45);
+        ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${p.a * particleAlphaScale})`;
+        ctx.fillRect(px - radius * 0.5, py - radius * 0.5, radius * 1.35, radius * 1.35);
       }
 
       animId = requestAnimationFrame(render);

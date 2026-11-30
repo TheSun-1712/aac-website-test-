@@ -64,12 +64,12 @@ export default function MomentPage() {
         onOpenCaseStudies={() => setCaseStudiesOpen(true)}
       />
 
-      {/* Section 1: 3D Helix — full viewport */}
+      {/* Section 1: 3D Helix — full viewport pure black */}
       <div
         style={{
           height: "100vh",
           position: "relative",
-          background: "var(--bg)",
+          background: "#000000",
           overflow: "hidden",
         }}
       >

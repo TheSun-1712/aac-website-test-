@@ -4,7 +4,9 @@ import Head from 'next/head';
 import { ChakraProvider, extendTheme } from '@chakra-ui/react';
 import { Inter, Merriweather, Plus_Jakarta_Sans, Sora, Work_Sans } from 'next/font/google';
 import { AnimatePresence, motion } from 'framer-motion';
-import GarcyHyperspaceLoader from '@/components/garcy/GarcyHyperspaceLoader';
+import GarcyHyperspaceLoader, {
+  preloadTunnelPhotos,
+} from '@/components/garcy/GarcyHyperspaceLoader';
 import '../styles/globals.css';
 import '../styles/gprime2026-results.css';
 import '../styles/garcy.css';
@@ -81,18 +83,20 @@ function MyApp({ Component, pageProps, router }) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    preloadTunnelPhotos();
+
     let hideTimer;
     let safetyTimer;
     const handleStart = () => {
       if (hideTimer) clearTimeout(hideTimer);
       if (safetyTimer) clearTimeout(safetyTimer);
       setLoading(true);
-      // Failsafe: never allow hyperspace overlay to stay stuck
-      safetyTimer = setTimeout(() => setLoading(false), 1200);
+      // Failsafe: never allow photo tunnel overlay to stay stuck
+      safetyTimer = setTimeout(() => setLoading(false), 1800);
     };
     const handleComplete = () => {
       if (safetyTimer) clearTimeout(safetyTimer);
-      hideTimer = setTimeout(() => setLoading(false), 220);
+      hideTimer = setTimeout(() => setLoading(false), 420);
     };
 
     router.events.on('routeChangeStart', handleStart);

@@ -4,96 +4,133 @@ import { useRouter } from "next/router";
 import GarcyLogoParticleField from "./GarcyLogoParticleField";
 
 // Primary AAC Section Cards for the Spiral Helix
+// Each card has a distinct, muted anodized-studio color palette and a real event/section photo
 const CARDS = [
   {
     id: "projects",
     title: "R&D Projects & Prototypes",
     tag: "50+ BUILDS",
     subtitle: "Autonomous UAVs, AI Systems, IoT Hardware",
-    image: "/images/pic.webp",
+    image:
+      "https://res.cloudinary.com/aacgriet/image/upload/v1730537988/AAC-web/news_events/expo2023/x8cavlem9zanuaoqvbbs.jpg",
     link: "/projects",
     scatter: -0.38,
     spin: -25,
+    surface: "#0E172A",
+    border: "rgba(96, 165, 250, 0.42)",
+    accent: "#7DD3FC",
   },
   {
     id: "research",
     title: "Research & Innovation Labs",
     tag: "DEEP TECH",
     subtitle: "Assistive wearables, cognitive AI & smart sensors",
-    image: "/images/8.webp",
+    image:
+      "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100167/AAC-web/news_events/nrsc5_e8it62.jpg",
     link: "/Research",
     scatter: 0.35,
     spin: 20,
+    surface: "#0A1D1F",
+    border: "rgba(45, 212, 191, 0.40)",
+    accent: "#5EEAD4",
   },
   {
     id: "events",
     title: "Events & Conclaves",
     tag: "HACKATHONS",
     subtitle: "Flagship championships, symposiums & bootcamps",
-    image: "/images/AAC2.png",
+    image:
+      "https://res.cloudinary.com/aacgriet/image/upload/v1730825381/AAC-web/news_events/opulence2023/s1gv2z0j7nzctxmyyrxh.jpg",
     link: "/Events",
     scatter: -0.25,
     spin: -15,
+    surface: "#1D150A",
+    border: "rgba(245, 158, 11, 0.42)",
+    accent: "#FCD34D",
   },
   {
     id: "patents",
     title: "Patents & Technology IP",
     tag: "IP PORTFOLIO",
     subtitle: "Officially published national patents & utility models",
-    image: "/images/AAC1.png",
+    image:
+      "https://res.cloudinary.com/aacgriet/image/upload/v1730537987/AAC-web/news_events/expo2023/wxvfrd1n979puot2zgny.jpg",
     link: "/Patents",
     scatter: 0.28,
     spin: 18,
+    surface: "#151129",
+    border: "rgba(167, 139, 250, 0.40)",
+    accent: "#C4B5FD",
   },
   {
     id: "publications",
     title: "Research Publications",
     tag: "PEER REVIEW",
     subtitle: "Scopus journals, conference papers & treatises",
-    image: "/images/AAC3.png",
+    image:
+      "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/conclave%20data%20analytics/dataconclave2_z2ywmk.jpg",
     link: "/Publications",
     scatter: -0.32,
     spin: -22,
+    surface: "#0B1E15",
+    border: "rgba(52, 211, 153, 0.40)",
+    accent: "#6EE7B7",
   },
   {
     id: "news",
     title: "News & Announcements",
     tag: "DISPATCHES",
     subtitle: "Hackathons, research MoUs, national updates",
-    image: "/images/AAC2.png",
+    image:
+      "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100162/AAC-web/news_events/Juniorshackathon2_opwpyj.jpg",
     link: "/News",
     scatter: 0.42,
     spin: 32,
+    surface: "#221015",
+    border: "rgba(251, 113, 133, 0.42)",
+    accent: "#FDA4AF",
   },
   {
     id: "achievements",
     title: "Achievements & Honors",
     tag: "AWARDS",
     subtitle: "AICTE National Vishwakarma & ISRO recognition",
-    image: "/images/AAC3.png",
+    image:
+      "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100184/AAC-web/news_events/vishwakarma_zzzwlh.jpg",
     link: "/Achievements",
     scatter: -0.22,
     spin: -18,
+    surface: "#21140B",
+    border: "rgba(251, 146, 60, 0.42)",
+    accent: "#FDBA74",
   },
   {
     id: "administration",
     title: "Administration & Mentors",
     tag: "LEADERSHIP",
     subtitle: "Faculty advisory, research guides, student core",
-    image: "/images/grietlogo.png",
+    image:
+      "https://res.cloudinary.com/aacgriet/image/upload/v1666085804/AAC-web/news_events/aac%20award/award4_sdipga.jpg",
     link: "/Administration",
     scatter: 0.35,
     spin: 22,
+    surface: "#141A24",
+    border: "rgba(148, 163, 184, 0.44)",
+    accent: "#CBD5E1",
   },
   {
     id: "about",
     title: "About AAC & Lab Ecosystem",
     tag: "ROOM 3614",
     subtitle: "20-year legacy of engineering curiosity & innovation",
-    image: "/images/AAC1.png",
+    image:
+      "https://res.cloudinary.com/aacgriet/image/upload/v1666085802/AAC-web/news_events/aac%20lab%20inaugural/inauguration7_gw5x8k.jpg",
     link: "/About",
     scatter: -0.45,
     spin: -30,
+    surface: "#1E1022",
+    border: "rgba(232, 121, 249, 0.38)",
+    accent: "#F0ABFC",
   },
 ];
 
@@ -331,22 +368,18 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className={`tornado-scene relative w-full h-full flex items-center justify-center overflow-hidden select-none bg-[var(--bg)] ${
+      className={`tornado-scene relative w-full h-full flex items-center justify-center overflow-hidden select-none bg-black ${
         isDragging ? "cursor-grabbing" : "cursor-grab"
       }`}
       style={{
         position: "absolute",
         inset: 0,
+        backgroundColor: "#000000",
         perspective: "1700px",
         WebkitPerspective: "1700px",
         touchAction: "none",
       }}
     >
-      {/* Background radial atmosphere */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-[#E5A93C]/5 blur-[220px]" />
-      </div>
-
       {/* ====================================================================
           CENTER LOGO & HEADLINE — PROTECTED FOREGROUND (zIndex: 50)
           The cards orbit gracefully behind and around this center stage
@@ -358,18 +391,18 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
           transform: "translate(-50%, -50%)",
         }}
       >
-        {/* Soft radial backdrop to preserve contrast */}
+        {/* Soft pure-black radial backdrop to preserve center contrast */}
         <div
           className="absolute inset-0 -m-20 rounded-full pointer-events-none"
           style={{
             background:
-              "radial-gradient(circle at center, rgba(8, 9, 12, 0.95) 0%, rgba(8, 9, 12, 0.8) 48%, rgba(8, 9, 12, 0) 75%)",
+              "radial-gradient(circle at center, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.82) 50%, rgba(0, 0, 0, 0) 76%)",
           }}
         />
 
-        {/* 3D Particle Disintegration AAC Letters (true club colors) */}
+        {/* 3D Particle Disintegration AAC Letters (true club colors + gunmetal magnet contrast on black) */}
         <div
-          className="relative z-10 w-56 h-28 sm:w-72 sm:h-36 mb-2 pointer-events-auto drop-shadow-[0_4px_18px_rgba(255,255,255,0.16)]"
+          className="relative z-10 w-56 h-28 sm:w-72 sm:h-36 mb-2 pointer-events-auto drop-shadow-[0_0_18px_rgba(255,255,255,0.24)]"
           onPointerDown={(e) => e.stopPropagation()}
         >
           <GarcyLogoParticleField logoSrc="/images/aac-letters.jpg" darkBg />
@@ -406,12 +439,10 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
             className="tornado-card-item absolute left-0 top-0 rounded-2xl overflow-hidden cursor-pointer transition-shadow duration-300 group"
             style={{
               transformOrigin: "center center",
-              background: "#111318",
-              backdropFilter: "blur(20px)",
-              WebkitBackdropFilter: "blur(20px)",
-              border: "1px solid #2A261F",
+              background: card.surface,
+              border: `1px solid ${card.border}`,
               boxShadow:
-                "0 20px 50px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+                "0 22px 54px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
               willChange: "transform, opacity",
             }}
             onMouseEnter={() => setHoveredCardId(card.id)}
@@ -423,49 +454,67 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
               }
             }}
           >
-            {/* Card Image Thumbnail */}
-            <div className="relative w-full h-[54%] overflow-hidden bg-[#08090C]">
-              <Image
-                src={card.image}
-                alt={card.title}
-                fill
-                sizes="270px"
-                className="object-cover object-center transition-transform duration-700 group-hover:scale-108 brightness-95 group-hover:brightness-110"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(to bottom, rgba(17,19,24,0.1) 0%, rgba(17,19,24,0.95) 100%)",
-                }}
-              />
-              {/* Category Pill */}
-              <div className="absolute top-3 left-3 z-10">
-                <span className="font-mono text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-[#08090C]/85 text-[#E5A93C] border border-[#2A261F] backdrop-blur-md">
+            {/* Full-Bleed Card Image */}
+            <Image
+              src={card.image}
+              alt={card.title}
+              fill
+              sizes="270px"
+              className="object-cover object-center transition-transform duration-700 group-hover:scale-108 brightness-95 group-hover:brightness-105"
+            />
+
+            {/* Tinted Gradient Scrim for Crisp Overlaid Readability */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background: `linear-gradient(to bottom, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.36) 40%, ${card.surface}E8 72%, ${card.surface}FA 100%)`,
+              }}
+            />
+
+            {/* Uniform Overlaid Content */}
+            <div className="relative z-10 h-full w-full p-4 flex flex-col justify-between">
+              {/* Top Category Pill */}
+              <div>
+                <span
+                  className="font-mono text-[9px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md inline-block"
+                  style={{
+                    color: card.accent,
+                    border: `1px solid ${card.border}`,
+                  }}
+                >
                   {card.tag}
                 </span>
               </div>
-            </div>
 
-            {/* Card Content Info */}
-            <div className="p-4 flex flex-col justify-between h-[46%]">
+              {/* Bottom Title, Subtitle & Explore Link */}
               <div>
-                <h3 className="font-bold text-[15px] sm:text-[16px] text-[#FAF6ED] font-sans leading-tight group-hover:text-[#F6C463] transition-colors">
+                <h3
+                  className="font-bold text-[15px] sm:text-[16px] text-white font-sans leading-tight transition-colors"
+                  style={{ textShadow: "0 2px 10px rgba(0,0,0,0.85)" }}
+                >
                   {card.title}
                 </h3>
-                <p className="font-sans text-[11.5px] text-[#9E988A] leading-relaxed mt-1.5 line-clamp-2">
+                <p
+                  className="font-sans text-[11.5px] text-[#E5E7EB] leading-relaxed mt-1.5 line-clamp-2"
+                  style={{ textShadow: "0 1px 6px rgba(0,0,0,0.9)" }}
+                >
                   {card.subtitle}
                 </p>
-              </div>
 
-              {/* Bottom link indicator */}
-              <div className="flex items-center justify-between pt-2 border-t border-[#2A261F] mt-auto">
-                <span className="font-mono text-[9px] uppercase tracking-widest text-[#E5A93C] font-semibold group-hover:text-[#F6C463]">
-                  Explore Section
-                </span>
-                <span className="text-[#9E988A] group-hover:text-white transition-colors text-xs font-mono">
-                  →
-                </span>
+                <div
+                  className="flex items-center justify-between pt-2.5 mt-3"
+                  style={{ borderTop: `1px solid ${card.border}` }}
+                >
+                  <span
+                    className="font-mono text-[9px] uppercase tracking-widest font-semibold"
+                    style={{ color: card.accent }}
+                  >
+                    Explore Section
+                  </span>
+                  <span className="text-white/80 group-hover:text-white group-hover:translate-x-0.5 transition-all text-xs font-mono">
+                    →
+                  </span>
+                </div>
               </div>
             </div>
           </div>
