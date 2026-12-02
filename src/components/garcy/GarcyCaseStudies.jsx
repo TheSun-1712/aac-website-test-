@@ -171,15 +171,15 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[120] bg-[#08090C]/96 backdrop-blur-2xl p-3 sm:p-5 lg:p-7 flex flex-col justify-center items-center pointer-events-auto animate-fadeIn overflow-y-auto">
+    <div className="fixed inset-0 z-[120] bg-[#171815]/85 backdrop-blur-xl p-3 sm:p-5 lg:p-7 flex flex-col justify-center items-center pointer-events-auto animate-fadeIn overflow-y-auto">
       <div className="w-full max-w-[1720px] h-full max-h-[96vh] flex flex-col">
         
         {/* Top Control Bar with Tabs */}
-        <div className="bg-[#111318] border border-[#2A261F] rounded-2xl px-4 sm:px-6 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+        <div className="bg-[#36372F] border border-[#535448] rounded-2xl px-4 sm:px-6 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
           <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E5A93C] animate-pulse" />
-            <span className="font-mono text-xs uppercase tracking-widest text-[#9E988A] font-bold">
-              AAC Case Study Specimen // {active.id.toUpperCase()}
+            <span className="w-2.5 h-2.5 rounded-full bg-[#B97858]" />
+            <span className="font-mono text-xs uppercase tracking-widest text-[#C0BBAE] font-bold">
+              AAC Case Study // {active.id.toUpperCase()}
             </span>
           </div>
 
@@ -191,8 +191,8 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
                 onClick={() => setSelectedCase(k)}
                 className={`px-3 py-1 rounded-lg text-[10.5px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
                   selectedCase === k
-                    ? "bg-[#E5A93C] text-[#08090C] font-extrabold shadow-md"
-                    : "bg-[#08090C] text-[#9E988A] hover:text-white border border-[#2A261F]"
+                    ? "bg-[#B97858] text-[#F0EDE3] font-bold shadow-md"
+                    : "bg-[#2D2E28] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
                 }`}
               >
                 {k.toUpperCase()}
@@ -202,7 +202,7 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="ml-2 w-8 h-8 rounded-lg bg-[#08090C] border border-[#2A261F] text-[#9E988A] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="ml-2 w-8 h-8 rounded-lg bg-[#2D2E28] border border-[#535448] text-[#C0BBAE] hover:text-[#F0EDE3] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Close"
             >
               <FaTimes className="text-xs" />
@@ -210,200 +210,177 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Main 2-Column Grid Matching the Reference Video */}
+        {/* Main 2-Column Grid */}
         <div className="w-full h-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch flex-1 min-h-0">
           
-          {/* ====================================================================
-              LEFT COLUMN: BIG PANEL WITH UPLOADED IMAGE (50% width)
-              ==================================================================== */}
-          <div className="lg:col-span-6 h-[440px] sm:h-[500px] lg:h-full relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#2A261F] bg-[#111318] shadow-[0_25px_60px_rgba(0,0,0,0.9)] group flex flex-col justify-between">
+          {/* LEFT COLUMN */}
+          <div className="lg:col-span-6 h-[440px] sm:h-[500px] lg:h-full relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#535448] bg-[#36372F] shadow-xl group flex flex-col justify-between">
             <img
               src={active.image}
               alt={active.title}
               className="w-full h-full object-cover absolute inset-0 select-none group-hover:scale-[1.02] transition-transform duration-700 ease-out"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#08090C]/90 via-transparent to-[#08090C]/70 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#171815]/85 via-transparent to-[#171815]/60 pointer-events-none" />
 
             {/* Top-Left Bar over image */}
             <div className="relative z-10 p-5 sm:p-7 flex items-center justify-between pointer-events-auto">
               <div className="flex flex-col gap-2.5">
-                <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/80 font-bold drop-shadow">
+                <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/90 font-bold drop-shadow">
                   aac // griet
                 </span>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white font-sans text-xs font-semibold hover:border-[#E5A93C] transition-all cursor-pointer shadow-lg active:scale-95 group/back"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2D2E28]/90 hover:bg-[#36372F] backdrop-blur-md border border-[#535448] text-[#F0EDE3] font-sans text-xs font-semibold hover:border-[#B97858] transition-all cursor-pointer shadow-lg active:scale-95 group/back"
                 >
-                  <FaArrowLeft className="text-[10px] text-[#E5A93C] group-hover/back:-translate-x-0.5 transition-transform" />
+                  <FaArrowLeft className="text-[10px] text-[#DDAF8D] group-hover/back:-translate-x-0.5 transition-transform" />
                   <span>Back</span>
                 </button>
               </div>
 
-              <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#E5A93C] uppercase tracking-wider font-bold">
+              <span className="px-3 py-1 rounded-full bg-[#2D2E28]/90 backdrop-blur-md border border-[#535448] text-[10px] font-mono text-[#DDAF8D] uppercase tracking-wider font-bold">
                 {active.services.split(",")[0]}
               </span>
             </div>
 
             {/* Bottom over image */}
             <div className="relative z-10 p-5 sm:p-7">
-              <span className="font-mono text-[9.5px] text-[#9E988A] uppercase tracking-widest block mb-0.5">
-                // SPECIMEN DOSSIER
-              </span>
               <p className="font-mono text-xs text-white/90 font-bold truncate">
-                REGISTRY: AAC-CASE-{active.id.toUpperCase()} // RESOLUTION: HIGH-DEF
+                {active.client}
               </p>
             </div>
           </div>
 
-          {/* ====================================================================
-              RIGHT COLUMN: TWO STACKED PANELS
-              ==================================================================== */}
+          {/* RIGHT COLUMN */}
           <div className="lg:col-span-6 flex flex-col gap-4 lg:gap-6 h-full min-h-0">
             
-            {/* Top-Right Panel: Brief, Specs Table, Title */}
-            <div className="flex-1 bg-[#111318] border border-[#2A261F] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
-              <div className="flex items-center justify-between border-b border-[#2A261F] pb-3 mb-4">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5A93C] font-bold">
-                  // CASE STUDY SPECIFICATION
+            {/* Top-Right Panel */}
+            <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
+              <div className="flex items-center justify-between border-b border-[#535448] pb-3 mb-4">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#DDAF8D] font-bold">
+                  Case Study Overview
                 </span>
-                <span className="font-mono text-[10px] text-[#9E988A] uppercase">
-                  STATUS: VERIFIED
+                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">
+                  {active.year}
                 </span>
               </div>
 
               <div className="space-y-3 mb-4">
-                <p className="font-sans text-xs sm:text-sm text-[#FAF6ED]/85 leading-relaxed font-normal">
+                <p className="font-sans text-xs sm:text-sm text-[#F0EDE3]/90 leading-relaxed font-normal">
                   {active.intro}
                 </p>
               </div>
 
               {/* Monospaced Specs Grid */}
-              <div className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 border-y border-[#2A261F] font-mono text-[10.5px] sm:text-[11.5px]">
+              <div className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 border-y border-[#535448] font-mono text-[10.5px] sm:text-[11.5px]">
                 <div>
-                  <span className="text-[#9E988A] uppercase tracking-wider block text-[10px] mb-0.5">CLIENT</span>
-                  <span className="text-white font-semibold uppercase">{active.client}</span>
+                  <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">CLIENT</span>
+                  <span className="text-[#F0EDE3] font-semibold uppercase">{active.client}</span>
                 </div>
                 <div>
-                  <span className="text-[#9E988A] uppercase tracking-wider block text-[10px] mb-0.5">FIELD</span>
-                  <span className="text-white font-semibold uppercase">{active.field}</span>
+                  <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">FIELD</span>
+                  <span className="text-[#F0EDE3] font-semibold uppercase">{active.field}</span>
                 </div>
                 <div>
-                  <span className="text-[#9E988A] uppercase tracking-wider block text-[10px] mb-0.5">SERVICES</span>
-                  <span className="text-white font-semibold uppercase truncate block" title={active.services}>
+                  <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">SERVICES</span>
+                  <span className="text-[#F0EDE3] font-semibold uppercase truncate block" title={active.services}>
                     {active.services}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#9E988A] uppercase tracking-wider block text-[10px] mb-0.5">YEAR</span>
-                  <span className="text-[#E5A93C] font-bold uppercase">{active.year}</span>
+                  <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">YEAR</span>
+                  <span className="text-[#DDAF8D] font-bold uppercase">{active.year}</span>
                 </div>
               </div>
 
               <div className="pt-3">
-                <h2 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-tight">
+                <h2 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#F0EDE3] tracking-tight leading-tight">
                   {active.title}
                 </h2>
-                <p className="font-sans text-xs sm:text-sm text-[#9E988A] mt-1.5 font-normal">
+                <p className="font-sans text-xs sm:text-sm text-[#C0BBAE] mt-1.5 font-normal">
                   {active.subtitle}
                 </p>
               </div>
             </div>
 
-            {/* Bottom-Right Panel: Telemetry Stats & Tactile Icon Buttons */}
-            <div className="flex-1 bg-[#111318] border border-[#2A261F] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
+            {/* Bottom-Right Panel */}
+            <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
               <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-[#2A261F] pb-3 font-mono text-[10px] text-[#9E988A] uppercase tracking-wider">
-                  <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    PERFORMANCE TELEMETRY
+                <div className="flex items-center justify-between border-b border-[#535448] pb-3 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-wider">
+                  <span className="flex items-center gap-1.5 text-[#719889] font-bold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#719889]" />
+                    Performance Summary
                   </span>
-                  <span className="text-[#9E988A]">GRIET HYDERABAD</span>
+                  <span className="text-[#C0BBAE]">GRIET HYDERABAD</span>
                 </div>
 
                 {/* 4 Stat Badges */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {active.stats.map((s) => (
-                    <div key={s.label} className="p-3 rounded-xl bg-[#08090C] border border-[#2A261F]">
-                      <div className="text-base sm:text-lg font-extrabold text-[#E5A93C] font-mono leading-none mb-1">
+                    <div key={s.label} className="p-3 rounded-xl bg-[#2D2E28] border border-[#535448]">
+                      <div className="text-base sm:text-lg font-extrabold text-[#DDAF8D] font-mono leading-none mb-1">
                         {s.value}
                       </div>
-                      <div className="text-[9px] font-mono text-[#9E988A] uppercase tracking-wider truncate">
+                      <div className="text-[10px] font-mono text-[#C0BBAE] uppercase tracking-wider truncate">
                         {s.label}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="font-sans text-xs text-[#9E988A] leading-relaxed max-h-24 overflow-y-auto pr-1 custom-scroll">
-                  <p className="text-white/80">{active.paragraph}</p>
+                <div className="font-sans text-xs sm:text-sm text-[#C0BBAE] leading-relaxed max-h-24 overflow-y-auto pr-1 custom-scroll">
+                  <p className="text-[#F0EDE3]/90">{active.paragraph}</p>
                 </div>
               </div>
 
               {/* Bottom Icon Action Buttons */}
-              <div className="pt-4 border-t border-[#2A261F] flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 font-mono text-[10px] text-[#9E988A] uppercase tracking-widest">
-                  <span>SPECIMEN ACTIONS // PROTOCOLS:</span>
+              <div className="pt-4 border-t border-[#535448] flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-2 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-widest">
+                  <span>Links &amp; Docs</span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  {/* GitHub Icon Button */}
                   <a
                     href={active.githubRepo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] hover:bg-[#181A20] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(229,169,60,0.35)] active:scale-95 cursor-pointer"
+                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                     aria-label="GitHub Repository"
                     title="Open GitHub Repository"
                   >
                     <FaGithub className="text-lg sm:text-xl" />
-                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#08090C] border border-[#2A261F] text-[9.5px] font-mono text-[#E5A93C] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-20">
-                      GitHub
-                    </span>
                   </a>
 
-                  {/* Live Project Icon Button */}
                   <a
                     href={active.link}
-                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] hover:bg-[#181A20] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(229,169,60,0.35)] active:scale-95 cursor-pointer"
+                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                     aria-label="Live Project Page"
                     title="Open Live Project Page"
                   >
                     <FaGlobe className="text-lg sm:text-xl" />
-                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#08090C] border border-[#2A261F] text-[9.5px] font-mono text-[#E5A93C] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-20">
-                      Live Project
-                    </span>
                   </a>
 
-                  {/* Documentation / Paper Icon Button */}
                   <a
                     href={active.paperLink || "/Research"}
-                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] hover:bg-[#181A20] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(229,169,60,0.35)] active:scale-95 cursor-pointer"
+                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                     aria-label="Documentation / Paper"
                     title="View Technical Paper / Patent"
                   >
                     <FaBookOpen className="text-base sm:text-lg" />
-                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#08090C] border border-[#2A261F] text-[9.5px] font-mono text-[#E5A93C] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-20">
-                      Technical Docs
-                    </span>
                   </a>
 
-                  {/* Share Icon Button */}
                   <button
                     type="button"
                     onClick={handleCopyRef}
-                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] hover:bg-[#181A20] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(229,169,60,0.35)] active:scale-95 cursor-pointer"
+                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                     aria-label="Share Link"
                     title="Share Link"
                   >
                     {copiedRef ? (
-                      <FaCheck className="text-emerald-400 text-sm" />
+                      <FaCheck className="text-[#719889] text-sm" />
                     ) : (
                       <FaShareAlt className="text-base" />
                     )}
-                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#08090C] border border-[#2A261F] text-[9.5px] font-mono text-[#E5A93C] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-20">
-                      {copiedRef ? "Copied!" : "Share Link"}
-                    </span>
                   </button>
                 </div>
               </div>

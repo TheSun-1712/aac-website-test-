@@ -6,8 +6,7 @@ import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyFooter from "@/components/garcy/GarcyFooter";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
-import GarcyAchievementsFolioShowcase from "@/components/garcy/GarcyAchievementsFolioShowcase";
-import GarcyEditorialArchive from "@/components/garcy/GarcyEditorialArchive";
+import GarcyAchievementsGallery from "@/components/garcy/GarcyAchievementsGallery";
 import { useDatabase } from "@/hooks/useDatabase";
 import {
   FaTrophy,
@@ -176,168 +175,20 @@ export default function AchievementsPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage relative overflow-hidden bg-[#08090C]/92 text-[#EAF1FF] min-h-screen pb-20">
-        
+      <main
+        className="stage achievements-page relative overflow-x-clip min-h-screen"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
         {/* Floating Header */}
         <GarcyNavbar
           onOpenSearch={() => setSearchOpen(true)}
           onOpenCaseStudies={() => setCaseStudiesOpen(true)}
         />
 
-        {/* Hero Section */}
-        <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#E5A93C]/15 border-[#E5A93C]/40 text-[#E5A93C]">
-              <FaTrophy className="text-[10px]" />
-              <span>Verifiable Milestones &bull; National Honors</span>
-            </div>
-
-            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#EAF1FF] uppercase font-sans">
-              Achievements &amp; <br />
-              <span className="italic font-serif font-normal text-[#E5A93C] lowercase tracking-normal text-3xl sm:text-5xl">
-                milestones
-              </span>{" "}
-              Earned.
-            </h1>
-
-            <p className="text-sm sm:text-base text-[#9E988A] leading-relaxed font-sans font-normal mb-8">
-              AICTE Vishwakarma Awards, strategic ISRO NRSC collaborations, official Indian Patent publications, and national hackathon podium finishes.
-            </p>
-
-            {/* Interactive Search Bar */}
-            <div className="relative max-w-lg mx-auto mb-6">
-              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9E988A] text-xs pointer-events-none" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search achievements by title, milestone, or registry..."
-                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#111318] border border-[#2A261F] text-white placeholder-[#9E988A]/60 text-xs font-sans focus:outline-none focus:border-[#E5A93C] transition-colors shadow-lg"
-              />
-              {searchTerm && (
-                <button
-                  type="button"
-                  onClick={() => setSearchTerm("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9E988A] hover:text-white text-xs p-1"
-                >
-                  <FaTimes />
-                </button>
-              )}
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="flex items-center justify-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-3">
-              {filters.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setSelectedFilter(f.id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-sans font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
-                    selectedFilter === f.id
-                      ? "bg-[#E5A93C] text-[#08090C] font-bold shadow-md"
-                      : "bg-[#111318] text-[#9E988A] hover:text-white border border-[#2A261F]"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Dynamic Year Filter Pills */}
-            {availableYears.length > 2 && (
-              <div className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none pb-2 mb-3">
-                <span className="text-[10px] font-mono text-[#9E988A] uppercase tracking-wider mr-1 flex items-center gap-1">
-                  <FaCalendarAlt className="text-[9px] text-[#E5A93C]" />
-                  Year:
-                </span>
-                {availableYears.map((yr) => (
-                  <button
-                    key={yr}
-                    type="button"
-                    onClick={() => setSelectedYear(yr)}
-                    className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-all cursor-pointer whitespace-nowrap ${
-                      selectedYear === yr
-                        ? "bg-[#E5A93C]/20 border border-[#E5A93C] text-[#E5A93C] font-bold"
-                        : "bg-[#111318]/60 text-[#9E988A] hover:text-white border border-white/5"
-                    }`}
-                  >
-                    {yr === "all" ? "All Years" : yr}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Result Counter & View Toggle (3D Honors vs Editorial Index) */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mt-2">
-              <div className="text-[11px] font-mono text-[#9E988A]">
-                Showing <span className="text-[#E5A93C] font-bold">{filtered.length}</span> of {displayAchievements.length} achievements
-                {(searchTerm || selectedFilter !== "all" || selectedYear !== "all") && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchTerm("");
-                      setSelectedFilter("all");
-                      setSelectedYear("all");
-                    }}
-                    className="ml-3 text-[10px] text-[#E5A93C] hover:underline cursor-pointer"
-                  >
-                    Reset filters
-                  </button>
-                )}
-              </div>
-
-              <div
-                className="inline-flex items-center p-1 rounded-xl border shadow-sm"
-                style={{
-                  background: "var(--surface)",
-                  borderColor: "var(--garcy-border)",
-                }}
-                role="tablist"
-                aria-label="Achievements layout mode"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === "honors"}
-                  onClick={() => setViewMode("honors")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer"
-                  style={
-                    viewMode === "honors"
-                      ? { background: "var(--garcy-accent)", color: "#08090C" }
-                      : { color: "var(--garcy-hud)" }
-                  }
-                >
-                  <FaAward className="text-[9px]" />
-                  <span>3D Honors</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === "index"}
-                  onClick={() => setViewMode("index")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer"
-                  style={
-                    viewMode === "index"
-                      ? { background: "var(--garcy-accent)", color: "#08090C" }
-                      : { color: "var(--garcy-hud)" }
-                  }
-                >
-                  <FaListUl className="text-[9px]" />
-                  <span>Index</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* 3D Top-Hinged Brass Folio (Option A2) or Editorial Index */}
-          <div className="mb-14">
-            {viewMode === "honors" ? (
-              <GarcyAchievementsFolioShowcase items={filtered} />
-            ) : (
-              <GarcyEditorialArchive items={filtered} category="achievements" />
-            )}
-          </div>
-        </section>
+        {/* Edge-to-Edge Full-Viewport 2.5D Trophy Promenade */}
+        <div className="pt-[104px] w-full">
+          <GarcyAchievementsGallery items={displayAchievements} />
+        </div>
 
         {/* Global Footer */}
         <GarcyFooter />

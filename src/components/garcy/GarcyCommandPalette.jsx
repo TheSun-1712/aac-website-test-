@@ -72,24 +72,24 @@ export default function GarcyCommandPalette({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[150] bg-[#08090C]/85 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-6 select-none"
+      className="fixed inset-0 z-[150] bg-[#171815]/82 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 select-none"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl bg-[#111318]/95 rounded-2xl relative border border-[#E5A93C]/40 shadow-[0_0_50px_rgba(229, 169, 60,0.35)] flex flex-col md:flex-row max-h-[85vh] overflow-hidden"
+        className="w-full max-w-3xl bg-[#36372F] rounded-2xl relative border border-[#535448] shadow-2xl flex flex-col md:flex-row max-h-[85vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left Column: Authentic 3D Floppy Disk Model */}
-        <div className="hidden md:flex flex-col items-center justify-between p-6 bg-gradient-to-b from-[#131d30] to-[#0a0f18] border-r border-white/10 w-72 flex-shrink-0">
+        <div className="hidden md:flex flex-col items-center justify-between p-6 bg-[#2D2E28] border-r border-[#535448] w-72 flex-shrink-0">
           <div className="w-full text-left">
-            <span className="text-[9px] font-mono uppercase tracking-widest text-[#E5A93C] bg-[#08090C] px-2.5 py-1 rounded-full border border-[#E5A93C]/40 font-bold">
-              // ARCHIVE MEDIA
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#DDAF8D] bg-[#242521] px-2.5 py-1 rounded-full border border-[#B97858]/40 font-bold">
+              Archive Index
             </span>
-            <h3 className="text-sm font-extrabold text-[#EAF1FF] font-sans mt-3 uppercase tracking-tight">
-              AAC 3.5&quot; Floppy Disk
+            <h3 className="text-sm font-extrabold text-[#F0EDE3] font-sans mt-3 uppercase tracking-tight">
+              AAC Archive Disk
             </h3>
-            <p className="text-[10.5px] font-mono text-[#9E988A] mt-1 leading-snug">
-              Autonomous Systems &amp; R&amp;D Repository 2026
+            <p className="text-[11px] font-mono text-[#C0BBAE] mt-1 leading-snug">
+              Autonomous Systems &amp; R&amp;D Repository
             </p>
           </div>
 
@@ -122,26 +122,26 @@ export default function GarcyCommandPalette({ isOpen, onClose }) {
             </div>
           </div>
 
-          <div className="w-full text-center text-[9px] font-mono uppercase text-[#9E988A]">
-            Press &uarr; &darr; to navigate &bull; ENTER to select
+          <div className="w-full text-center text-[10px] font-mono uppercase text-[#C0BBAE]">
+            &uarr; &darr; to navigate &bull; ENTER to open
           </div>
         </div>
 
         {/* Right Column: Search & Results Directory */}
         <div className="flex-1 flex flex-col p-4 sm:p-6 overflow-hidden">
           {/* Top Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
+          <div className="flex items-center justify-between pb-3 border-b border-[#535448]">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#E5A93C] animate-pulse" />
-              <span className="text-xs font-mono uppercase tracking-widest text-[#EAF1FF] font-bold">
-                AAC Archive &bull; Command Search
+              <span className="w-2 h-2 rounded-full bg-[#B97858]" />
+              <span className="text-xs font-mono uppercase tracking-widest text-[#F0EDE3] font-bold">
+                AAC Archive &bull; Quick Search
               </span>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-[#9E988A] hover:text-white flex items-center justify-center text-xs transition-colors"
+              className="w-7 h-7 rounded-lg bg-[#414238] hover:bg-[#535448] text-[#C0BBAE] hover:text-[#F0EDE3] flex items-center justify-center text-xs transition-colors cursor-pointer"
               aria-label="Close"
             >
               <FaTimes />
@@ -149,8 +149,8 @@ export default function GarcyCommandPalette({ isOpen, onClose }) {
           </div>
 
           {/* Search Input Bar */}
-          <div className="flex items-center gap-3 py-3 border-b border-white/10">
-            <FaSearch className="text-[#9E988A] text-sm flex-shrink-0" />
+          <div className="flex items-center gap-3 py-3 border-b border-[#535448]">
+            <FaSearch className="text-[#C0BBAE] text-sm flex-shrink-0" />
             <input
               ref={inputRef}
               type="text"
@@ -159,14 +159,14 @@ export default function GarcyCommandPalette({ isOpen, onClose }) {
                 setQuery(e.target.value);
                 setSelectedIndex(0);
               }}
-              placeholder="Search 12 AAC modules (e.g., Drones, Gprime, Patents)..."
-              className="w-full bg-transparent border-0 text-[#EAF1FF] placeholder-[#9E988A]/60 focus:outline-none text-sm font-sans"
+              placeholder="Search AAC modules (e.g., Drones, Gprime, Patents)..."
+              className="w-full bg-transparent border-0 text-[#F0EDE3] placeholder-[#C0BBAE]/65 focus:outline-none text-sm font-sans"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="text-[10px] font-mono uppercase text-[#9E988A] hover:text-white"
+                className="text-[10px] font-mono uppercase text-[#C0BBAE] hover:text-[#F0EDE3] cursor-pointer"
               >
                 CLEAR
               </button>
@@ -174,7 +174,7 @@ export default function GarcyCommandPalette({ isOpen, onClose }) {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-1.5 py-3 overflow-x-auto border-b border-white/5 scrollbar-none">
+          <div className="flex items-center gap-1.5 py-3 overflow-x-auto border-b border-[#535448] scrollbar-none">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -183,10 +183,10 @@ export default function GarcyCommandPalette({ isOpen, onClose }) {
                   setSelectedFilter(cat);
                   setSelectedIndex(0);
                 }}
-                className={`px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider transition-all flex-shrink-0 ${
+                className={`px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider transition-all flex-shrink-0 cursor-pointer ${
                   selectedFilter === cat
-                    ? "bg-[#E5A93C] text-white font-bold"
-                    : "bg-white/5 text-[#9E988A] hover:text-white hover:bg-white/10"
+                    ? "bg-[#B97858] text-[#F0EDE3] font-bold"
+                    : "bg-[#414238] text-[#C0BBAE] hover:text-[#F0EDE3]"
                 }`}
               >
                 {cat}
@@ -204,32 +204,32 @@ export default function GarcyCommandPalette({ isOpen, onClose }) {
                   onClick={onClose}
                   className={`group flex items-center justify-between p-3 rounded-xl border transition-all ${
                     selectedIndex === idx
-                      ? "bg-[#E5A93C]/20 border-[#E5A93C] translate-x-1"
-                      : "bg-white/[0.02] border-white/5 hover:bg-white/[0.05]"
+                      ? "bg-[#B97858]/20 border-[#B97858] translate-x-1"
+                      : "bg-[#2D2E28]/70 border-[#535448]/70 hover:border-[#B97858]/60"
                   }`}
                 >
                   <div className="min-w-0 pr-4">
                     <div className="flex items-center gap-2 mb-0.5">
-                      <span className="text-[8.5px] font-mono uppercase px-2 py-0.5 rounded bg-[#08090C] text-[#E5A93C] border border-[#E5A93C]/30 font-bold">
+                      <span className="text-[9px] font-mono uppercase px-2 py-0.5 rounded bg-[#242521] text-[#DDAF8D] border border-[#B97858]/35 font-bold">
                         {item.category}
                       </span>
-                      <h4 className="text-xs sm:text-sm font-bold text-[#EAF1FF] group-hover:text-[#E5A93C] transition-colors truncate">
+                      <h4 className="text-xs sm:text-sm font-bold text-[#F0EDE3] group-hover:text-[#DDAF8D] transition-colors truncate">
                         {item.title}
                       </h4>
                     </div>
-                    <p className="text-[11px] text-[#9E988A] font-sans truncate">
+                    <p className="text-[11px] text-[#C0BBAE] font-sans truncate">
                       {item.desc}
                     </p>
                   </div>
 
-                  <div className="text-xs font-mono text-[#9E988A] group-hover:text-[#E5A93C] flex items-center gap-1.5 flex-shrink-0">
-                    <span className="text-[9px] uppercase hidden sm:inline">SELECT</span>
+                  <div className="text-xs font-mono text-[#C0BBAE] group-hover:text-[#DDAF8D] flex items-center gap-1.5 flex-shrink-0">
+                    <span className="text-[10px] uppercase hidden sm:inline">OPEN</span>
                     <FaExternalLinkAlt className="text-[9px]" />
                   </div>
                 </Link>
               ))
             ) : (
-              <div className="text-center py-12 text-[#9E988A] font-mono text-xs">
+              <div className="text-center py-12 text-[#C0BBAE] font-mono text-xs">
                 No matching records found for &ldquo;{query}&rdquo;
               </div>
             )}

@@ -34,7 +34,7 @@ export default function EventsPage() {
       date: "JUNE 2024",
       category: "symposium",
       status: "ANNUAL FLAGSHIP",
-      badgeColor: "#E5A93C",
+      badgeColor: "#C4A878",
       mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1730825381/AAC-web/news_events/opulence2023/s1gv2z0j7nzctxmyyrxh.jpg",
       galleryImages: [
         "https://res.cloudinary.com/aacgriet/image/upload/v1730825381/AAC-web/news_events/opulence2023/s1gv2z0j7nzctxmyyrxh.jpg",
@@ -54,7 +54,7 @@ export default function EventsPage() {
       date: "ANNUAL EDITION",
       category: "hackathon",
       status: "RESULTS LIVE",
-      badgeColor: "#E5A93C",
+      badgeColor: "#C4A878",
       mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100162/AAC-web/news_events/Juniorshackathon2_opwpyj.jpg",
       galleryImages: [
         "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100162/AAC-web/news_events/Juniorshackathon2_opwpyj.jpg",
@@ -71,7 +71,7 @@ export default function EventsPage() {
       date: "DECEMBER 2023",
       category: "symposium",
       status: "COMPLETED",
-      badgeColor: "#E5A93C",
+      badgeColor: "#C4A878",
       mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1730537988/AAC-web/news_events/expo2023/x8cavlem9zanuaoqvbbs.jpg",
       galleryImages: [
         "https://res.cloudinary.com/aacgriet/image/upload/v1730537988/AAC-web/news_events/expo2023/x8cavlem9zanuaoqvbbs.jpg",
@@ -91,7 +91,7 @@ export default function EventsPage() {
       date: "GUEST KEYNOTE",
       category: "symposium",
       status: "KEYNOTE SESSIONS",
-      badgeColor: "#E5A93C",
+      badgeColor: "#C4A878",
       mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/conclave%20data%20analytics/dataconclave2_z2ywmk.jpg",
       galleryImages: [
         "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/conclave%20data%20analytics/dataconclave2_z2ywmk.jpg",
@@ -111,7 +111,7 @@ export default function EventsPage() {
       date: "ANNUAL AWARDS",
       category: "hackathon",
       status: "PROJECT CERTIFICATION",
-      badgeColor: "#E5A93C",
+      badgeColor: "#C4A878",
       mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1666085804/AAC-web/news_events/aac%20award/award4_sdipga.jpg",
       galleryImages: [
         "https://res.cloudinary.com/aacgriet/image/upload/v1666085804/AAC-web/news_events/aac%20award/award4_sdipga.jpg",
@@ -130,7 +130,7 @@ export default function EventsPage() {
       date: "WORKSHOP",
       category: "symposium",
       status: "EDUCATIONAL",
-      badgeColor: "#E5A93C",
+      badgeColor: "#C4A878",
       mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/Cyber/seminar5_dqqcl6.jpg",
       galleryImages: [
         "https://res.cloudinary.com/aacgriet/image/upload/v1666085800/AAC-web/news_events/Cyber/seminar5_dqqcl6.jpg",
@@ -150,7 +150,7 @@ export default function EventsPage() {
       date: "FACILITY LAUNCH",
       category: "bootcamp",
       status: "ACTIVE 24/7 LAB",
-      badgeColor: "#E5A93C",
+      badgeColor: "#C4A878",
       mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1666085802/AAC-web/news_events/aac%20lab%20inaugural/inauguration7_gw5x8k.jpg",
       galleryImages: [
         "https://res.cloudinary.com/aacgriet/image/upload/v1666085802/AAC-web/news_events/aac%20lab%20inaugural/inauguration7_gw5x8k.jpg",
@@ -170,7 +170,7 @@ export default function EventsPage() {
       date: "DECEMBER 2022",
       category: "symposium",
       status: "COMPLETED",
-      badgeColor: "#E5A93C",
+      badgeColor: "#C4A878",
       mainImageUrl: "https://res.cloudinary.com/aacgriet/image/upload/v1667145729/AAC-web/news_events/expo2022/DSC_0020_r9zqem.jpg",
       galleryImages: [
         "https://res.cloudinary.com/aacgriet/image/upload/v1667145729/AAC-web/news_events/expo2022/DSC_0020_r9zqem.jpg",
@@ -247,7 +247,7 @@ export default function EventsPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage relative overflow-hidden bg-[#08090C]/92 text-[#EAF1FF] min-h-screen pb-20">
+      <main className="stage events-page relative overflow-hidden bg-[var(--bg)] text-[var(--cloud-white)] min-h-screen pb-20">
 
         {/* Floating Header */}
         <GarcyNavbar
@@ -258,38 +258,38 @@ export default function EventsPage() {
         {/* Hero Section */}
         <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#E5A93C]/15 border-[#E5A93C]/40 text-[#E5A93C]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#C4A878]/15 border-[#C4A878]/40 text-[#C4A878]">
               <FaCalendarAlt className="text-[10px]" />
               <span>Events &bull; Conclaves &bull; Hackathons</span>
             </div>
 
-            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#EAF1FF] uppercase font-sans">
+            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#F0EDE3] uppercase font-sans">
               Events &amp; Technical <br />
-              <span className="italic font-serif font-normal text-[#E5A93C] lowercase tracking-normal text-3xl sm:text-5xl">
+              <span className="italic font-serif font-normal text-[#C4A878] lowercase tracking-normal text-3xl sm:text-5xl">
                 gathering
               </span>{" "}
               Chronicle.
             </h1>
 
-            <p className="text-sm sm:text-base text-[#9E988A] leading-relaxed font-sans font-normal mb-8">
+            <p className="text-sm sm:text-base text-[#C0BBAE] leading-relaxed font-sans font-normal mb-8">
               Flagship competitive programming championships, annual hardware expos, and technical training bootcamps hosted at AAC GRIET.
             </p>
 
             {/* Interactive Search Bar */}
             <div className="relative max-w-lg mx-auto mb-6">
-              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9E988A] text-xs pointer-events-none" />
+              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#C0BBAE] text-xs pointer-events-none" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search events by title, keyword, or venue..."
-                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#111318] border border-[#2A261F] text-white placeholder-[#9E988A]/60 text-xs font-sans focus:outline-none focus:border-[#E5A93C] transition-colors shadow-lg"
+                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#36372F] border border-[#535448] text-[#F0EDE3] placeholder-[#C0BBAE]/60 text-xs font-sans focus:outline-none focus:border-[#C4A878] transition-colors shadow-lg"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9E988A] hover:text-white transition-colors p-1"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#C0BBAE] hover:text-[#F0EDE3] transition-colors p-1"
                   aria-label="Clear search"
                 >
                   <FaTimes className="text-xs" />
@@ -306,11 +306,10 @@ export default function EventsPage() {
                     key={cat.id}
                     type="button"
                     onClick={() => setCategoryFilter(cat.id)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-sans font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                      categoryFilter === cat.id
-                        ? "bg-[#E5A93C] text-[#08090C] font-bold shadow-md"
-                        : "bg-[#111318] text-[#9E988A] hover:text-white border border-[#2A261F]"
-                    }`}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-sans font-semibold uppercase tracking-wider transition-all cursor-pointer ${categoryFilter === cat.id
+                      ? "bg-[#C4A878] text-[#242521] font-bold shadow-md"
+                      : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
+                      }`}
                   >
                     {cat.label}
                   </button>
@@ -320,8 +319,8 @@ export default function EventsPage() {
               {/* Year-Wise / Date Filter Pills */}
               {availableYears.length > 2 && (
                 <div className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none pb-1 flex-wrap font-mono text-[11px]">
-                  <span className="text-[#9E988A] text-[10px] uppercase font-bold mr-1 flex items-center gap-1">
-                    <FaFilter className="text-[9px] text-[#E5A93C]" />
+                  <span className="text-[#C0BBAE] text-[10px] uppercase font-bold mr-1 flex items-center gap-1">
+                    <FaFilter className="text-[9px] text-[#C4A878]" />
                     YEAR:
                   </span>
                   {availableYears.map((yr) => (
@@ -329,11 +328,10 @@ export default function EventsPage() {
                       key={yr}
                       type="button"
                       onClick={() => setSelectedYear(yr)}
-                      className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                        selectedYear === yr
-                          ? "bg-[#E5A93C]/20 border border-[#E5A93C] text-[#E5A93C] font-bold"
-                          : "bg-[#111318] text-[#9E988A] hover:text-white border border-[#2A261F]"
-                      }`}
+                      className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${selectedYear === yr
+                        ? "bg-[#C4A878]/20 border border-[#C4A878] text-[#C4A878] font-bold"
+                        : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
+                        }`}
                     >
                       {yr === "all" ? "All Years" : yr}
                     </button>
@@ -343,8 +341,8 @@ export default function EventsPage() {
 
               {/* Results count & Small View Toggle (3D Magazine vs Option C Timeline) */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div className="text-[11px] font-mono text-[#9E988A]">
-                  Showing <span className="text-[#E5A93C] font-bold">{filteredEvents.length}</span> of {displayEvents.length} events
+                <div className="text-[11px] font-mono text-[#C0BBAE]">
+                  Showing <span className="text-[#C4A878] font-bold">{filteredEvents.length}</span> of {displayEvents.length} events
                 </div>
 
                 <div
@@ -364,7 +362,7 @@ export default function EventsPage() {
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer"
                     style={
                       viewMode === "magazine"
-                        ? { background: "var(--garcy-accent)", color: "#08090C" }
+                        ? { background: "var(--page-accent, #C4A878)", color: "#242521" }
                         : { color: "var(--garcy-hud)" }
                     }
                   >
@@ -379,7 +377,7 @@ export default function EventsPage() {
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer"
                     style={
                       viewMode === "timeline"
-                        ? { background: "var(--garcy-accent)", color: "#08090C" }
+                        ? { background: "var(--page-accent, #C4A878)", color: "#242521" }
                         : { color: "var(--garcy-hud)" }
                     }
                   >

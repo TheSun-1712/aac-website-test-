@@ -126,21 +126,21 @@ export default function ProjectDetailPage() {
 
   const project = rawProject
     ? {
-        id: rawProject.id || rawProject._id || rawProject.slug || id,
-        title: rawProject.title || "Engineering Project",
-        subtitle: rawProject.subtitle || rawProject.tagline || `${(rawProject.categories || "Autonomous Systems").toUpperCase()} Research Prototype`,
-        client: rawProject.client || rawProject.lab || "AAC RESEARCH LAB // GRIET",
-        field: rawProject.field || (rawProject.categories || "ENGINEERING").toUpperCase(),
-        services: rawProject.techStack || rawProject.services || (rawProject.categories || "HARDWARE, EMBEDDED C++, EDGE AI").toUpperCase(),
-        image: rawProject.mainImageUrl || rawProject.image || "/images/pic.webp",
-        link: rawProject.website || rawProject.demoLink || rawProject.link || `/projects/${id}`,
-        githubRepo: rawProject.githubRepo || rawProject.github || "https://github.com/AAC-GRIET",
-        paperLink: rawProject.paperLink || rawProject.docLink || "",
-        year: rawProject.publishedAt ? new Date(rawProject.publishedAt).getFullYear().toString() : (rawProject.year || "2025"),
-        desc: rawProject.description || rawProject.content || "Autonomous engineering prototype engineered at the Advanced Academic Center.",
-        content: rawProject.content || rawProject.description || "",
-        team: Array.isArray(rawProject.names) ? rawProject.names.join(", ") : (rawProject.names || rawProject.author || rawProject.team || "AAC Research Cohort"),
-      }
+      id: rawProject.id || rawProject._id || rawProject.slug || id,
+      title: rawProject.title || "Engineering Project",
+      subtitle: rawProject.subtitle || rawProject.tagline || `${(rawProject.categories || "Autonomous Systems").toUpperCase()} Research Prototype`,
+      client: rawProject.client || rawProject.lab || "AAC RESEARCH LAB // GRIET",
+      field: rawProject.field || (rawProject.categories || "ENGINEERING").toUpperCase(),
+      services: rawProject.techStack || rawProject.services || (rawProject.categories || "HARDWARE, EMBEDDED C++, EDGE AI").toUpperCase(),
+      image: rawProject.mainImageUrl || rawProject.image || "/images/pic.webp",
+      link: rawProject.website || rawProject.demoLink || rawProject.link || `/projects/${id}`,
+      githubRepo: rawProject.githubRepo || rawProject.github || "https://github.com/AAC-GRIET",
+      paperLink: rawProject.paperLink || rawProject.docLink || "",
+      year: rawProject.publishedAt ? new Date(rawProject.publishedAt).getFullYear().toString() : (rawProject.year || "2025"),
+      desc: rawProject.description || rawProject.content || "Autonomous engineering prototype engineered at the Advanced Academic Center.",
+      content: rawProject.content || rawProject.description || "",
+      team: Array.isArray(rawProject.names) ? rawProject.names.join(", ") : (rawProject.names || rawProject.author || rawProject.team || "AAC Research Cohort"),
+    }
     : (fallbackProject || FALLBACK_PROJECTS.uav);
 
   const handleCopyRef = () => {
@@ -159,7 +159,7 @@ export default function ProjectDetailPage() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <main className="min-h-screen bg-[#08090C] text-[#EAF1FF] flex flex-col justify-between">
+      <main className="stage projects-page min-h-screen flex flex-col justify-between" style={{ background: "var(--aac-bg, #242521)", color: "var(--aac-text-primary, #F0EDE3)" }}>
         {/* Floating Header */}
         <GarcyNavbar
           onOpenSearch={() => setSearchOpen(true)}
@@ -167,13 +167,23 @@ export default function ProjectDetailPage() {
         />
 
         {/* Stage Viewport */}
-        <div className="pt-24 pb-12 px-3 sm:px-6 lg:px-8 max-w-[1720px] mx-auto w-full flex-1 flex flex-col">
+        <div className="pt-28 pb-12 px-3 sm:px-6 lg:px-8 max-w-[1720px] mx-auto w-full flex-1 flex flex-col">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs font-mono text-[#C0BBAE]">
+            <Link href="/projects" className="hover:text-[#DDAF8D] transition-colors">
+              Projects
+            </Link>
+            <span>/</span>
+            <span className="text-[#C58A65] font-semibold">{project.field || "Prototype"}</span>
+            <span>/</span>
+            <span className="text-[#F0EDE3] font-semibold truncate">{project.title}</span>
+          </nav>
           <div className="w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch min-h-[600px] lg:min-h-[720px]">
-            
+
             {/* ====================================================================
                 LEFT COLUMN: BIG PANEL WITH UPLOADED IMAGE
                 ==================================================================== */}
-            <div className="lg:col-span-6 h-[440px] sm:h-[520px] lg:h-auto relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#2A261F] bg-[#111318] shadow-[0_25px_60px_rgba(0,0,0,0.9)] group flex flex-col justify-between">
+            <div className="lg:col-span-6 h-[440px] sm:h-[520px] lg:h-auto relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#535448] bg-[#36372F] shadow-xl group flex flex-col justify-between">
               {/* Uploaded Image */}
               <img
                 src={project.image}
@@ -182,35 +192,32 @@ export default function ProjectDetailPage() {
               />
 
               {/* Ambient Vignette Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#08090C]/90 via-transparent to-[#08090C]/70 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/55 pointer-events-none" />
 
               {/* Top-Left Bar over image: Brand + Back Button */}
               <div className="relative z-10 p-5 sm:p-7 flex items-center justify-between pointer-events-auto">
                 <div className="flex flex-col gap-2.5">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/80 font-bold drop-shadow">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/90 font-bold drop-shadow">
                     aac // griet
                   </span>
                   <Link
                     href="/projects"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md border border-white/20 text-white font-sans text-xs font-semibold hover:border-[#E5A93C] transition-all cursor-pointer shadow-lg active:scale-95 group/back"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2D2E28]/90 hover:bg-[#36372F] backdrop-blur-md border border-[#535448] text-[#F0EDE3] font-sans text-xs font-semibold hover:border-[#C58A65] transition-all cursor-pointer shadow-lg active:scale-95 group/back"
                   >
-                    <FaArrowLeft className="text-[10px] text-[#E5A93C] group-hover/back:-translate-x-0.5 transition-transform" />
+                    <FaArrowLeft className="text-[10px] text-[#DDAF8D] group-hover/back:-translate-x-0.5 transition-transform" />
                     <span>Back to Projects</span>
                   </Link>
                 </div>
 
-                <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#E5A93C] uppercase tracking-wider font-bold">
-                  {project.services?.split(",")[0] || "AUTONOMOUS PROTOTYPE"}
+                <span className="px-3 py-1 rounded-full bg-[#2D2E28]/90 backdrop-blur-md border border-[#535448] text-[10px] font-mono text-[#DDAF8D] uppercase tracking-wider font-bold">
+                  {project.services?.split(",")[0] || "PROJECT"}
                 </span>
               </div>
 
               {/* Bottom Over Image */}
               <div className="relative z-10 p-5 sm:p-7">
-                <span className="font-mono text-[9.5px] text-[#9E988A] uppercase tracking-widest block mb-0.5">
-                  // SPECIMEN ARCHIVE
-                </span>
                 <p className="font-mono text-xs text-white/90 font-bold truncate">
-                  REF: {String(project.id).toUpperCase()} // RESOLUTION: HIGH-DEF
+                  {project.client}
                 </p>
               </div>
             </div>
@@ -219,176 +226,156 @@ export default function ProjectDetailPage() {
                 RIGHT COLUMN: TWO STACKED PANELS
                 ==================================================================== */}
             <div className="lg:col-span-6 flex flex-col gap-4 lg:gap-6 min-h-0">
-              
+
               {/* TOP-RIGHT PANEL: BRIEF, SPECS TABLE, AND PROJECT TITLE */}
-              <div className="flex-1 bg-[#111318] border border-[#2A261F] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
-                <div className="flex items-center justify-between border-b border-[#2A261F] pb-3 mb-4">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5A93C] font-bold">
-                    // SPECIFICATION DOSSIER
+              <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg relative overflow-y-auto">
+                <div className="flex items-center justify-between border-b border-[#535448] pb-3 mb-4">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#C58A65] font-bold">
+                    Project Overview
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-emerald-400 font-bold uppercase flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      ACTIVE SPECIMEN
+                    <span className="font-mono text-[10px] text-[#719889] font-bold uppercase flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#719889]" />
+                      AAC GRIET
                     </span>
                   </div>
                 </div>
 
                 {/* Overview paragraph */}
                 <div className="space-y-3 mb-4">
-                  <p className="font-sans text-xs sm:text-sm text-[#FAF6ED]/85 leading-relaxed font-normal">
+                  <p className="font-sans text-xs sm:text-sm text-[#F0EDE3]/85 leading-relaxed font-normal">
                     {project.desc}
                   </p>
                 </div>
 
                 {/* Technical Specifications Grid */}
-                <div className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 border-y border-[#2A261F] font-mono text-[10.5px] sm:text-[11.5px]">
+                <div className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 border-y border-[#535448] font-mono text-[10.5px] sm:text-[11.5px]">
                   <div>
-                    <span className="text-[#9E988A] uppercase tracking-wider block text-[10px] mb-0.5">CLIENT</span>
-                    <span className="text-white font-semibold uppercase">{project.client}</span>
+                    <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">CLIENT</span>
+                    <span className="text-[#F0EDE3] font-semibold uppercase">{project.client}</span>
                   </div>
                   <div>
-                    <span className="text-[#9E988A] uppercase tracking-wider block text-[10px] mb-0.5">FIELD</span>
-                    <span className="text-white font-semibold uppercase">{project.field}</span>
+                    <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">FIELD</span>
+                    <span className="text-[#F0EDE3] font-semibold uppercase">{project.field}</span>
                   </div>
                   <div>
-                    <span className="text-[#9E988A] uppercase tracking-wider block text-[10px] mb-0.5">SERVICES</span>
-                    <span className="text-white font-semibold uppercase truncate block" title={project.services}>
+                    <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">SERVICES</span>
+                    <span className="text-[#F0EDE3] font-semibold uppercase truncate block" title={project.services}>
                       {project.services}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#9E988A] uppercase tracking-wider block text-[10px] mb-0.5">YEAR</span>
-                    <span className="text-[#E5A93C] font-bold uppercase">{project.year}</span>
+                    <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">YEAR</span>
+                    <span className="text-[#DDAF8D] font-bold uppercase">{project.year}</span>
                   </div>
                 </div>
 
                 {/* Project Title and Subtitle */}
                 <div className="pt-3">
-                  <h1 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-tight">
+                  <h1 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#F0EDE3] tracking-tight leading-tight">
                     {project.title}
                   </h1>
-                  <p className="font-sans text-xs sm:text-sm text-[#9E988A] mt-1.5 font-normal">
+                  <p className="font-sans text-xs sm:text-sm text-[#C0BBAE] mt-1.5 font-normal">
                     {project.subtitle}
                   </p>
                 </div>
               </div>
 
               {/* BOTTOM-RIGHT PANEL: CONTENT & ICON BUTTONS */}
-              <div className="flex-1 bg-[#111318] border border-[#2A261F] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
+              <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg relative overflow-y-auto">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#2A261F] pb-3 font-mono text-[10px] text-[#9E988A] uppercase tracking-wider">
-                    <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      ENGINEERING TELEMETRY &amp; ACCESS
+                  <div className="flex items-center justify-between border-b border-[#535448] pb-3 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-wider">
+                    <span className="flex items-center gap-1.5 text-[#719889] font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#719889]" />
+                      Implementation Details
                     </span>
-                    <span className="text-[#9E988A]">AAC REPOSITORY // VERIFIED</span>
+                    <span className="text-[#C0BBAE]">AAC REPOSITORY</span>
                   </div>
 
                   {/* Detailed Body Paragraphs / Team */}
-                  <div className="font-sans text-xs sm:text-sm text-[#9E988A] leading-relaxed max-h-36 overflow-y-auto pr-2 custom-scroll">
-                    <p className="text-white/80">
+                  <div className="font-sans text-xs sm:text-sm text-[#C0BBAE] leading-relaxed max-h-36 overflow-y-auto pr-2 custom-scroll">
+                    <p className="text-[#F0EDE3]/85">
                       {project.content && project.content !== project.desc
                         ? project.content
-                        : "Full project source code, schematic blueprints, and benchmark logs are maintained within the AAC central repository. Research fellows may clone the test environment or review published patents."}
+                        : project.desc}
                     </p>
 
                     {project.team && (
-                      <div className="mt-3 pt-3 border-t border-[#2A261F]/60 flex items-center gap-2 font-mono text-[10.5px]">
-                        <span className="text-[#E5A93C] uppercase font-bold">Contributors:</span>
-                        <span className="text-white/90">{project.team}</span>
+                      <div className="mt-3 pt-3 border-t border-[#535448] flex items-center gap-2 font-mono text-[11px]">
+                        <span className="text-[#DDAF8D] uppercase font-bold">Contributors:</span>
+                        <span className="text-[#F0EDE3]">{project.team}</span>
                       </div>
                     )}
                   </div>
                 </div>
 
                 {/* Tactile Icon Buttons for Opening Project Links */}
-                <div className="pt-4 border-t border-[#2A261F] flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 font-mono text-[10px] text-[#9E988A] uppercase tracking-widest">
-                    <span>PROJECT LINKS // ACTION PROTOCOLS:</span>
+                <div className="pt-4 border-t border-[#535448] flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-2 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-widest">
+                    <span>Project Links</span>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    {/* 1. GitHub Icon Button */}
                     {project.githubRepo && (
                       <a
                         href={project.githubRepo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] hover:bg-[#181A20] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(229,169,60,0.35)] active:scale-95 cursor-pointer"
+                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                         aria-label="GitHub Repository"
                         title="Open GitHub Repository"
                       >
                         <FaGithub className="text-lg sm:text-xl" />
-                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#08090C] border border-[#2A261F] text-[9.5px] font-mono text-[#E5A93C] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-20">
-                          GitHub
-                        </span>
                       </a>
                     )}
 
-                    {/* 2. Live Project / Demo Icon Button */}
                     {project.link && (
                       <a
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] hover:bg-[#181A20] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(229,169,60,0.35)] active:scale-95 cursor-pointer"
+                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                         aria-label="Live Project Page"
                         title="Open Live Project Page"
                       >
                         <FaGlobe className="text-lg sm:text-xl" />
-                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#08090C] border border-[#2A261F] text-[9.5px] font-mono text-[#E5A93C] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-20">
-                          Live Demo
-                        </span>
                       </a>
                     )}
 
-                    {/* 3. Paper / Patent Documentation Icon Button */}
                     {(project.paperLink || project.services?.includes("PATENT")) && (
                       <a
                         href={project.paperLink || "/Patents"}
                         target={project.paperLink ? "_blank" : "_self"}
                         rel="noopener noreferrer"
-                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] hover:bg-[#181A20] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(229,169,60,0.35)] active:scale-95 cursor-pointer"
+                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                         aria-label="Documentation / Patent"
                         title="View Patent / Research Docs"
                       >
                         <FaBookOpen className="text-base sm:text-lg" />
-                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#08090C] border border-[#2A261F] text-[9.5px] font-mono text-[#E5A93C] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-20">
-                          Patent Docs
-                        </span>
                       </a>
                     )}
 
-                    {/* 4. Direct External Link Icon Button */}
                     <a
                       href={project.link || "/projects"}
-                      className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] hover:bg-[#181A20] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(229,169,60,0.35)] active:scale-95 cursor-pointer"
+                      className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#C58A65] border border-[#C58A65] text-[#F0EDE3] hover:bg-[#B97858] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                       aria-label="Direct Link"
                       title="Open Project Direct Link"
                     >
                       <FaExternalLinkAlt className="text-base" />
-                      <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#08090C] border border-[#2A261F] text-[9.5px] font-mono text-[#E5A93C] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-20">
-                        Direct Link
-                      </span>
                     </a>
 
-                    {/* 5. Share / Copy Link Icon Button */}
                     <button
                       type="button"
                       onClick={handleCopyRef}
-                      className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] hover:bg-[#181A20] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-[0_0_20px_rgba(229,169,60,0.35)] active:scale-95 cursor-pointer"
+                      className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                       aria-label="Share Link"
                       title="Share Project"
                     >
                       {copiedRef ? (
-                        <FaCheck className="text-emerald-400 text-sm" />
+                        <FaCheck className="text-[#719889] text-sm" />
                       ) : (
                         <FaShareAlt className="text-base" />
                       )}
-                      <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#08090C] border border-[#2A261F] text-[9.5px] font-mono text-[#E5A93C] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg z-20">
-                        {copiedRef ? "Copied!" : "Share Link"}
-                      </span>
                     </button>
                   </div>
                 </div>

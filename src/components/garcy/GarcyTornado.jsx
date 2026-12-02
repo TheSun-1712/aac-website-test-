@@ -293,7 +293,7 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
     if (sceneRef.current && !e.target.closest(".tornado-card-item")) {
       try {
         sceneRef.current.setPointerCapture(e.pointerId);
-      } catch (err) {}
+      } catch (err) { }
     }
   };
 
@@ -356,7 +356,7 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
     if (dragDistanceRef.current > 15) return; // Ignore drag clicks
     try {
       sessionStorage.setItem("aac_last_section", "moment");
-    } catch (err) {}
+    } catch (err) { }
     router.push(link);
   };
 
@@ -368,9 +368,8 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className={`tornado-scene relative w-full h-full flex items-center justify-center overflow-hidden select-none bg-black ${
-        isDragging ? "cursor-grabbing" : "cursor-grab"
-      }`}
+      className={`tornado-scene relative w-full h-full flex items-center justify-center overflow-hidden select-none bg-black ${isDragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
       style={{
         position: "absolute",
         inset: 0,
@@ -413,10 +412,10 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
           <h2 className="font-black text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-none uppercase drop-shadow-md font-sans">
             CURIOSITY
           </h2>
-          <h2 className="font-serif italic font-semibold text-2xl sm:text-3xl md:text-4xl text-[#E5A93C] tracking-tight leading-none mt-1">
+          <h2 className="font-serif italic font-semibold text-2xl sm:text-3xl md:text-4xl text-[#DDAF8D] tracking-tight leading-none mt-1">
             begins here.
           </h2>
-          <p className="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.24em] text-[#9E988A] mt-3 font-medium">
+          <p className="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.24em] text-[#C0BBAE] mt-3 font-medium">
             Advanced Academic Center // GRIET
           </p>
         </div>
@@ -537,7 +536,7 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
         className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center cursor-pointer group pointer-events-auto"
         aria-label={onScrollDown ? "Scroll to events" : "Continue to projects"}
       >
-        <div className="w-10 h-10 rounded-full border border-[#2A261F] bg-[#111318]/70 backdrop-blur-md flex items-center justify-center text-[#9E988A] group-hover:border-[#E5A93C] group-hover:text-[#E5A93C] transition-all shadow-lg">
+        <div className="w-10 h-10 rounded-full border border-[#535448] bg-[#242521]/85 backdrop-blur-md flex items-center justify-center text-[#C0BBAE] group-hover:border-[#B97858] group-hover:text-[#DDAF8D] transition-all shadow-lg">
           <svg width="12" height="12" viewBox="0 0 10 10" fill="none">
             <path
               d="M5 1v8M1 5.5l4 3.5 4-3.5"

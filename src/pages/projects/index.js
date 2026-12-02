@@ -64,16 +64,17 @@ export default function ProjectsPage({ initialProjects = [] }) {
 
       {/* Full-viewport stage — no footer, fixed to viewport, no scroll leakage */}
       <main
+        className="stage projects-page"
         style={{
           position: "fixed",
           inset: "4px",
           borderRadius: "20px",
-          background: "var(--bg)",
+          background: "var(--aac-bg)",
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
           isolation: "isolate",
-          border: "1px solid var(--garcy-border)",
+          border: "1px solid var(--aac-border)",
         }}
       >
         {/* Floating Header */}

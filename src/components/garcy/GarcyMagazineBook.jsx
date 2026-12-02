@@ -113,8 +113,8 @@ export default function GarcyMagazineBook({
       Array.isArray(activeItem.galleryImages) && activeItem.galleryImages.length > 0
         ? activeItem.galleryImages
         : Array.isArray(activeItem.images) && activeItem.images.length > 0
-        ? activeItem.images
-        : [resolveItemImage(activeItem.mainImageUrl || activeItem.image || activeItem.img, category, activeIdx)];
+          ? activeItem.images
+          : [resolveItemImage(activeItem.mainImageUrl || activeItem.image || activeItem.img, category, activeIdx)];
     return rawList.filter(Boolean);
   }, [activeItem, category, activeIdx]);
 
@@ -170,30 +170,30 @@ export default function GarcyMagazineBook({
                 aria-hidden="true"
                 className="absolute left-0 top-0 bottom-0 w-4 z-10 pointer-events-none"
                 style={{
-                  background: "linear-gradient(90deg, #8A6914 0%, #C59B27 45%, rgba(0,0,0,0.22) 100%)",
+                  background: "linear-gradient(90deg, #8D343B 0%, #A17A37 55%, rgba(0,0,0,0.22) 100%)",
                 }}
               />
 
               {/* Contents Header */}
-              <div className="pl-7 pr-4 pt-5 pb-3 border-b" style={{ borderColor: "#E2D5B8" }}>
+              <div className="pl-7 pr-4 pt-5 pb-3 border-b" style={{ borderColor: "var(--aac-paper-border, #C5B79E)" }}>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.22em] font-bold" style={{ color: "#9A7414" }}>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold" style={{ color: "var(--aac-burgundy, #8D343B)" }}>
                     AAC // CHRONICLE
                   </span>
-                  <FaBookmark className="text-[10px]" style={{ color: "#9A7414" }} />
+                  <FaBookmark className="text-xs" style={{ color: "var(--aac-burgundy, #8D343B)" }} />
                 </div>
-                <h3 className="font-serif italic font-bold text-xl mt-1" style={{ color: "#16161A" }}>
+                <h3 className="font-serif italic font-bold text-xl mt-1" style={{ color: "var(--aac-paper-text, #29251F)" }}>
                   Contents
                 </h3>
                 <div className="flex items-center gap-2 mt-2">
                   <button
                     type="button"
                     onClick={() => setBookState("cover")}
-                    className="px-2 py-0.5 rounded text-[9px] font-mono uppercase border cursor-pointer font-bold"
+                    className="px-2.5 py-1 rounded text-[10px] font-mono uppercase border cursor-pointer font-bold"
                     style={
                       bookState === "cover"
-                        ? { background: "#C59B27", color: "#08090C", borderColor: "#C59B27" }
-                        : { color: "#4A4338", borderColor: "#D8C7A4" }
+                        ? { background: "var(--aac-burgundy, #8D343B)", color: "#FAF7F1", borderColor: "var(--aac-burgundy, #8D343B)" }
+                        : { color: "var(--aac-paper-muted, #756B5C)", borderColor: "var(--aac-paper-border, #C5B79E)" }
                     }
                   >
                     Cover
@@ -205,11 +205,11 @@ export default function GarcyMagazineBook({
                       setFlipTrigger((t) => t + 1);
                       setBookState("contents");
                     }}
-                    className="px-2 py-0.5 rounded text-[9px] font-mono uppercase border cursor-pointer font-bold"
+                    className="px-2.5 py-1 rounded text-[10px] font-mono uppercase border cursor-pointer font-bold"
                     style={
                       bookState === "contents"
-                        ? { background: "#C59B27", color: "#08090C", borderColor: "#C59B27" }
-                        : { color: "#4A4338", borderColor: "#D8C7A4" }
+                        ? { background: "var(--aac-burgundy, #8D343B)", color: "#FAF7F1", borderColor: "var(--aac-burgundy, #8D343B)" }
+                        : { color: "var(--aac-paper-muted, #756B5C)", borderColor: "var(--aac-paper-border, #C5B79E)" }
                     }
                   >
                     Index
@@ -229,24 +229,24 @@ export default function GarcyMagazineBook({
                       onClick={() => goToEvent(idx, idx >= activeIdx ? "next" : "prev")}
                       className="w-full text-left px-2.5 py-2 rounded-lg transition-all cursor-pointer flex items-start gap-2.5 group"
                       style={{
-                        background: isCurrent ? "rgba(197, 155, 39, 0.18)" : "transparent",
-                        borderLeft: isCurrent ? "2px solid #9A7414" : "2px solid transparent",
+                        background: isCurrent ? "rgba(141, 52, 59, 0.12)" : "transparent",
+                        borderLeft: isCurrent ? "2px solid #8D343B" : "2px solid transparent",
                       }}
                     >
                       <span
                         className="font-mono text-[10px] font-bold mt-0.5 flex-shrink-0"
-                        style={{ color: isCurrent ? "#9A7414" : "#5A554C" }}
+                        style={{ color: isCurrent ? "#8D343B" : "#5C5449" }}
                       >
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div
-                          className="font-sans text-xs font-bold leading-snug line-clamp-2 group-hover:text-[#9A7414]"
-                          style={{ color: isCurrent ? "#9A7414" : "#16161A" }}
+                          className="font-sans text-xs font-bold leading-snug line-clamp-2 group-hover:text-[#8D343B]"
+                          style={{ color: isCurrent ? "#8D343B" : "#29251F" }}
                         >
                           {title}
                         </div>
-                        <div className="font-mono text-[9px] uppercase tracking-wider mt-0.5 font-semibold" style={{ color: "#5A554C" }}>
+                        <div className="font-mono text-[9px] uppercase tracking-wider mt-0.5 font-semibold" style={{ color: "#756B5C" }}>
                           {ev.date || "AAC EVENT"}
                         </div>
                       </div>
@@ -290,7 +290,7 @@ export default function GarcyMagazineBook({
                 type="button"
                 disabled={bookState === "cover"}
                 onClick={handlePrev}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border font-mono text-[10.5px] uppercase tracking-wider font-bold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed hover:border-[#C59B27]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border font-mono text-[10.5px] uppercase tracking-wider font-bold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed hover:border-[#C4A878]"
                 style={{
                   background: "var(--bg)",
                   borderColor: "var(--garcy-border)",
@@ -307,8 +307,8 @@ export default function GarcyMagazineBook({
                 onClick={handleNext}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-mono text-[10.5px] uppercase tracking-wider font-bold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                 style={{
-                  background: "var(--garcy-accent)",
-                  color: "#08090C",
+                  background: "var(--aac-brass, #C4A878)",
+                  color: "#242521",
                 }}
               >
                 {bookState === "cover" ? (
@@ -333,7 +333,7 @@ export default function GarcyMagazineBook({
                     <button
                       type="button"
                       onClick={() => setPhotoIdx((p) => (p - 1 + eventGallery.length) % eventGallery.length)}
-                      className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:border-[#C59B27]"
+                      className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:border-[#C4A878]"
                       style={{ borderColor: "var(--garcy-border)", color: "var(--cloud-white)" }}
                       aria-label="Previous photo"
                     >
@@ -345,7 +345,7 @@ export default function GarcyMagazineBook({
                     <button
                       type="button"
                       onClick={() => setPhotoIdx((p) => (p + 1) % eventGallery.length)}
-                      className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:border-[#C59B27]"
+                      className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:border-[#C4A878]"
                       style={{ borderColor: "var(--garcy-border)", color: "var(--cloud-white)" }}
                       aria-label="Next photo"
                     >
@@ -356,8 +356,8 @@ export default function GarcyMagazineBook({
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:border-[#C59B27]"
-                  style={{ borderColor: "var(--garcy-border)", color: "var(--garcy-accent)" }}
+                  className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:border-[#C4A878]"
+                  style={{ borderColor: "var(--garcy-border)", color: "var(--aac-brass, #C4A878)" }}
                   title="Expand current photo"
                   aria-label="Expand current photo"
                 >
@@ -366,8 +366,8 @@ export default function GarcyMagazineBook({
                 {eventHref && (
                   <Link
                     href={eventHref}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-[10px] uppercase tracking-wider font-bold hover:border-[#C59B27]"
-                    style={{ borderColor: "var(--garcy-border)", color: "var(--garcy-accent)" }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-[10px] uppercase tracking-wider font-bold hover:border-[#C4A878]"
+                    style={{ borderColor: "var(--garcy-border)", color: "var(--aac-brass, #C4A878)" }}
                   >
                     <span>Full Story</span>
                     <FaExternalLinkAlt className="text-[9px]" />

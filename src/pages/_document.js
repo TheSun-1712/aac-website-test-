@@ -11,7 +11,7 @@ export default function Document() {
           rel="stylesheet"
         />
       </Head>
-      <body className="antialiased bg-[#08090C] text-[#EAF1FF]">
+      <body className="antialiased" style={{ background: "#242521", color: "#F0EDE3" }}>
         <Main />
         <NextScript />
       </body>

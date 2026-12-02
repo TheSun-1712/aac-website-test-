@@ -64,9 +64,9 @@ const AAC_DOMAINS = [
     tagline: "Neural Architectures, Transformers & Cognitive AI",
     hubCity: "SAN FRANCISCO",
     coordinates: "37.77° N, -122.41° E",
-    accent: "#E5A93C", // Amber Gold
-    accentBg: "rgba(229, 169, 60, 0.15)",
-    accentBorder: "rgba(229, 169, 60, 0.4)",
+    accent: "#B97858", // Oxidised Copper
+    accentBg: "rgba(185, 120, 88, 0.16)",
+    accentBorder: "rgba(185, 120, 88, 0.45)",
     heroMetric: "1.2B TENSORS",
     heroMetricLabel: "<15MS EDGE INFERENCE // COGNITIVE LAB",
     subMetric1: "VISION CORE",
@@ -168,7 +168,7 @@ export default function GarcyDomainsGlobeShowcase() {
             -------------------------------------------------------------------- */}
         <div className="lg:col-span-3 flex flex-col justify-between space-y-8 text-left">
           <div>
-            <h2 className="font-sans font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-none mb-3">
+            <h2 className="font-sans font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#F0EDE3] tracking-tight leading-none mb-3">
               Every domain <br />
               <span
                 className="transition-colors duration-500 font-serif italic font-normal"
@@ -179,29 +179,26 @@ export default function GarcyDomainsGlobeShowcase() {
               excellence.
             </h2>
 
-            <p className="font-sans text-xs sm:text-sm text-[#9E988A] leading-relaxed font-normal">
+            <p className="font-sans text-xs sm:text-sm text-[#C0BBAE] leading-relaxed font-normal">
               Conceived in 2004, AAC operates five specialized technical labs preparing student fellows across computational, embedded, and cognitive disciplines.
             </p>
           </div>
         </div>
 
-        {/* --------------------------------------------------------------------
-            CENTER STAGE: TILTED 3D PEDESTAL + CENTERED 3D HARDWARE MODEL + BLUEPRINT
-            -------------------------------------------------------------------- */}
+        {/* CENTER STAGE: TILTED 3D PEDESTAL + CENTERED 3D HARDWARE MODEL */}
         <div className="lg:col-span-5 relative flex flex-col items-center justify-center min-h-[480px] sm:min-h-[540px]">
           
-          {/* Tilted Dark Pedestal Table Base (Matching Fold Line) */}
           <div
-            className="relative w-full aspect-square max-w-[480px] rounded-full border border-[#2A261F] bg-gradient-to-b from-[#141822] via-[#0E1118] to-[#08090C] shadow-[0_30px_90px_rgba(0,0,0,0.95)] flex flex-col items-center justify-center overflow-visible"
+            className="relative w-full aspect-square max-w-[480px] rounded-full border border-[#535448] bg-gradient-to-b from-[#36372F] via-[#2D2E28] to-[#20211D] shadow-[0_28px_70px_rgba(12,12,10,0.65)] flex flex-col items-center justify-center overflow-visible"
             style={{
               transform: "perspective(1200px) rotateX(18deg)",
             }}
           >
             {/* Subtle Pedestal Concentric Ring Insets */}
-            <div className="absolute inset-4 rounded-full border border-white/5 pointer-events-none" />
-            <div className="absolute inset-12 rounded-full border border-white/5 pointer-events-none" />
+            <div className="absolute inset-4 rounded-full border border-[#F0EDE3]/10 pointer-events-none" />
+            <div className="absolute inset-12 rounded-full border border-[#F0EDE3]/10 pointer-events-none" />
 
-            {/* Central Stage: Hero 3D Domain Model (Centered) */}
+            {/* Central Stage: Hero 3D Domain Model */}
             <div className="relative w-full h-[300px] sm:h-[350px] flex items-center justify-center z-10">
               <GarcyDomainModel3D
                 domainIndex={activeDomain}
@@ -209,17 +206,16 @@ export default function GarcyDomainsGlobeShowcase() {
               />
             </div>
 
-            {/* Lower Stage: 3D Blueprint Plate Resting on Table Surface */}
+            {/* Lower Stage: Spec Plate */}
             <div className="relative z-20 w-[92%] -mt-4 mb-2">
               <div
-                className="relative rounded-2xl p-5 border shadow-2xl transition-all duration-500 backdrop-blur-md"
+                className="relative rounded-2xl p-5 border shadow-xl transition-all duration-500 backdrop-blur-md"
                 style={{
-                  backgroundColor: "rgba(17, 19, 24, 0.95)",
+                  backgroundColor: "rgba(54, 55, 47, 0.96)",
                   borderColor: current.accentBorder,
-                  boxShadow: `0 15px 40px -10px ${current.accent}33`,
+                  boxShadow: `0 14px 34px -10px ${current.accent}33`,
                 }}
               >
-                {/* Blueprint Topographic Lines Overlay */}
                 <div
                   className="absolute inset-0 rounded-2xl opacity-15 pointer-events-none"
                   style={{
@@ -228,7 +224,6 @@ export default function GarcyDomainsGlobeShowcase() {
                   }}
                 />
 
-                {/* Top Badge & Domain Code */}
                 <div className="relative flex items-center justify-between font-mono text-[9.5px] uppercase tracking-wider mb-2">
                   <span
                     className="font-bold px-2 py-0.5 rounded-full"
@@ -240,37 +235,34 @@ export default function GarcyDomainsGlobeShowcase() {
                   >
                     DOMAIN NO. {current.code}
                   </span>
-                  <span className="text-[#9E988A]">{current.modelName}</span>
+                  <span className="text-[#C0BBAE]">{current.modelName}</span>
                 </div>
 
-                {/* Plate Title */}
-                <h3 className="relative font-sans font-extrabold text-xl sm:text-2xl text-white tracking-tight">
+                <h3 className="relative font-sans font-extrabold text-xl sm:text-2xl text-[#F0EDE3] tracking-tight">
                   {current.title}
                 </h3>
-                <p className="relative font-sans text-[11px] text-[#9E988A] truncate mt-0.5">
+                <p className="relative font-sans text-[11px] text-[#C0BBAE] truncate mt-0.5">
                   {current.tagline}
                 </p>
 
-                {/* Symmetrical Left / Right Stepper Buttons directly on Card */}
-                <div className="relative mt-4 pt-3 border-t border-[#2A261F] flex items-center justify-between">
+                <div className="relative mt-4 pt-3 border-t border-[#535448] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => handleStep(-1)}
-                    className="w-8 h-8 rounded-full bg-[#08090C] border border-[#2A261F] hover:border-white/50 text-white flex items-center justify-center transition-all cursor-pointer shadow-md active:scale-95"
+                    className="w-8 h-8 rounded-full bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#F0EDE3] flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
                     aria-label="Previous Domain"
                   >
                     <FaChevronLeft className="text-[10px]" />
                   </button>
 
-                  {/* Active 3D Model Spec indicator */}
-                  <span className="font-mono text-[9.5px] text-[#E5A93C] font-semibold uppercase tracking-wider">
+                  <span className="font-mono text-[9.5px] text-[#DDAF8D] font-semibold uppercase tracking-wider">
                     SPECIMEN: {current.shortName}
                   </span>
 
                   <button
                     type="button"
                     onClick={() => handleStep(1)}
-                    className="w-8 h-8 rounded-full bg-[#08090C] border border-[#2A261F] hover:border-white/50 text-white flex items-center justify-center transition-all cursor-pointer shadow-md active:scale-95"
+                    className="w-8 h-8 rounded-full bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#F0EDE3] flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
                     aria-label="Next Domain"
                   >
                     <FaChevronRight className="text-[10px]" />
@@ -281,12 +273,9 @@ export default function GarcyDomainsGlobeShowcase() {
           </div>
         </div>
 
-        {/* --------------------------------------------------------------------
-            RIGHT COLUMN: TELEMETRY DOSSIER PANEL (Everest / 4800m Style)
-            -------------------------------------------------------------------- */}
+        {/* RIGHT COLUMN: TELEMETRY DOSSIER PANEL */}
         <div className="lg:col-span-4 flex flex-col justify-between space-y-6 text-left">
           <div className="space-y-4">
-            {/* Category Badge Pill */}
             <div className="flex items-center gap-2">
               <span
                 className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border"
@@ -300,21 +289,18 @@ export default function GarcyDomainsGlobeShowcase() {
               </span>
             </div>
 
-            {/* Monospaced Metadata Row */}
-            <div className="font-mono text-[10.5px] text-[#9E988A] uppercase tracking-wider">
+            <div className="font-mono text-[10.5px] text-[#C0BBAE] uppercase tracking-wider">
               <span>{current.shortName}</span> &bull; <span>DOMAIN {current.code}</span> &bull; <span>{current.technologies.length} TECHNOLOGIES</span>
             </div>
 
-            {/* Main Domain Title */}
             <div>
-              <h3 className="font-sans font-extrabold text-3xl sm:text-4xl text-white tracking-tight leading-tight">
+              <h3 className="font-sans font-extrabold text-3xl sm:text-4xl text-[#F0EDE3] tracking-tight leading-tight">
                 {current.title}
               </h3>
             </div>
 
-            {/* Core Technologies Pills */}
-            <div className="space-y-1.5 pt-2 border-t border-[#2A261F]">
-              <span className="font-mono text-[9.5px] text-[#9E988A] uppercase tracking-wider block">
+            <div className="space-y-1.5 pt-2 border-t border-[#535448]">
+              <span className="font-mono text-[9.5px] text-[#C0BBAE] uppercase tracking-wider block">
                 LANGUAGES &amp; CORE STACK:
               </span>
               <motion.div
@@ -335,7 +321,7 @@ export default function GarcyDomainsGlobeShowcase() {
                       show: { opacity: 1, y: 0, scale: 1 },
                     }}
                     transition={{ duration: 0.25 }}
-                    className="px-2.5 py-1 rounded-lg bg-[#111318] border border-[#2A261F] text-[10.5px] font-mono text-white/90"
+                    className="px-2.5 py-1 rounded-lg bg-[#36372F] border border-[#535448] text-[10.5px] font-mono text-[#F0EDE3]"
                   >
                     {tech}
                   </motion.span>
@@ -344,41 +330,48 @@ export default function GarcyDomainsGlobeShowcase() {
             </div>
           </div>
 
-          {/* Action Link Button */}
-          <div className="pt-2">
+          {/* Direct Navigation to Projects & Research */}
+          <div className="pt-2 flex flex-wrap items-center gap-3">
             <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider text-[#08090C] transition-all shadow-md active:scale-95 cursor-pointer"
+              href={`/projects?domain=${encodeURIComponent(current.shortName === "APP" ? "App Dev" : current.shortName === "IOT" ? "Embedded" : current.shortName)}`}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider text-[#F0EDE3] transition-all shadow-md active:scale-95 cursor-pointer hover:brightness-110"
               style={{
-                backgroundColor: current.accent,
+                backgroundColor: "var(--aac-primary, #B97858)",
               }}
             >
               <span>Explore {current.shortName} Projects</span>
               <FaExternalLinkAlt className="text-[10px]" />
+            </Link>
+
+            <Link
+              href="/Research"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-semibold uppercase tracking-wider border transition-all cursor-pointer hover:border-[#B97858]"
+              style={{
+                borderColor: "var(--aac-border, #535448)",
+                color: "var(--aac-text-primary, #F0EDE3)",
+                backgroundColor: "var(--aac-surface, #36372F)",
+              }}
+            >
+              <span>View Research</span>
             </Link>
           </div>
         </div>
 
       </div>
 
-      {/* ======================================================================
-          BOTTOM RIGHT 5-CASSETTE SPINE SELECTOR (Matching Fold Line Spine 01-05)
-          ====================================================================== */}
-      <div className="relative mt-12 pt-6 border-t border-[#2A261F] flex flex-wrap items-center justify-between gap-6">
+      {/* BOTTOM CASSETTE SELECTOR */}
+      <div className="relative mt-12 pt-6 border-t border-[#535448] flex flex-wrap items-center justify-between gap-6">
         
-        {/* Left: Active 3D Specimen Hardware Info */}
-        <div className="font-mono text-xs text-[#9E988A] flex items-center gap-2">
+        <div className="font-mono text-xs text-[#C0BBAE] flex items-center gap-2">
           <span
             className="w-2 h-2 rounded-full animate-ping"
             style={{ backgroundColor: current.accent }}
           />
-          <span className="text-white font-semibold">3D SPECIMEN:</span>
+          <span className="text-[#F0EDE3] font-semibold">3D SPECIMEN:</span>
           <span>{current.modelName}</span>
         </div>
 
-        {/* Right: 5 Vertical Cassette Spines & Step Counter */}
         <div className="flex items-center gap-4 ml-auto">
-          {/* Cassette Spines */}
           <div className="flex items-end gap-1.5 h-10">
             {AAC_DOMAINS.map((dom, idx) => {
               const isSelected = activeDomain === idx;
@@ -389,8 +382,8 @@ export default function GarcyDomainsGlobeShowcase() {
                   onClick={() => setActiveDomain(idx)}
                   className={`w-4 sm:w-5 rounded-t-md transition-all duration-300 cursor-pointer flex flex-col items-center justify-end pb-1 ${
                     isSelected
-                      ? "h-10 shadow-lg"
-                      : "h-6 bg-[#161922] hover:bg-[#202534] opacity-70 hover:opacity-100"
+                      ? "h-10 shadow-md"
+                      : "h-6 bg-[#2D2E28] hover:bg-[#414238] border border-[#535448]"
                   }`}
                   style={{
                     backgroundColor: isSelected ? dom.accent : undefined,
@@ -400,7 +393,7 @@ export default function GarcyDomainsGlobeShowcase() {
                 >
                   <span
                     className={`font-mono text-[8.5px] font-bold ${
-                      isSelected ? "text-[#08090C]" : "text-[#9E988A]"
+                      isSelected ? "text-[#242521]" : "text-[#C0BBAE]"
                     }`}
                   >
                     {dom.code}
@@ -410,31 +403,27 @@ export default function GarcyDomainsGlobeShowcase() {
             })}
           </div>
 
-          {/* Monospaced Step Counter: 01 / 05 */}
-          <div className="font-mono text-xs font-bold text-[#FAF6ED] tracking-wider pl-2 border-l border-[#2A261F]">
+          <div className="font-mono text-xs font-bold text-[#F0EDE3] tracking-wider pl-2 border-l border-[#535448]">
             <span style={{ color: current.accent }}>{current.code}</span>
-            <span className="text-[#9E988A]"> / 05</span>
+            <span className="text-[#C0BBAE]"> / 05</span>
           </div>
         </div>
 
       </div>
 
-      {/* ======================================================================
-          DEEP-DIVE MODAL: CURRICULUM, DELIVERABLES & HARDWARE BREAKDOWN
-          ====================================================================== */}
+      {/* DEEP-DIVE MODAL */}
       {modalOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="relative w-full max-w-2xl rounded-3xl bg-[#111318] border border-[#2A261F] p-6 sm:p-8 shadow-2xl text-left overflow-y-auto max-h-[90vh]"
+            className="relative w-full max-w-2xl rounded-3xl bg-[#36372F] border border-[#535448] p-6 sm:p-8 shadow-2xl text-left overflow-y-auto max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[#2A261F] pb-4 mb-6">
+            <div className="flex items-center justify-between border-b border-[#535448] pb-4 mb-6">
               <div className="flex items-center gap-2">
                 <span
                   className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider"
@@ -449,23 +438,21 @@ export default function GarcyDomainsGlobeShowcase() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="w-8 h-8 rounded-lg bg-[#08090C] border border-[#2A261F] text-[#9E988A] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-[#2D2E28] border border-[#535448] text-[#C0BBAE] hover:text-[#F0EDE3] flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
                 <FaTimes className="text-xs" />
               </button>
             </div>
 
-            {/* Title & Tagline */}
-            <h3 className="font-sans font-extrabold text-2xl sm:text-3xl text-white mb-1">
+            <h3 className="font-sans font-extrabold text-2xl sm:text-3xl text-[#F0EDE3] mb-1">
               {current.title}
             </h3>
-            <p className="font-sans text-xs sm:text-sm text-[#9E988A] mb-6">
+            <p className="font-sans text-xs sm:text-sm text-[#C0BBAE] mb-6">
               {current.tagline}
             </p>
 
-            {/* 3D Model Spec Box */}
-            <div className="p-4 rounded-2xl bg-[#08090C] border border-[#2A261F] mb-6 flex items-center gap-4">
+            <div className="p-4 rounded-2xl bg-[#2D2E28] border border-[#535448] mb-6 flex items-center gap-4">
               <div
                 className="w-12 h-12 rounded-xl flex items-center justify-center text-lg flex-shrink-0"
                 style={{ backgroundColor: current.accentBg, color: current.accent }}
@@ -473,43 +460,41 @@ export default function GarcyDomainsGlobeShowcase() {
                 <FaLayerGroup />
               </div>
               <div>
-                <span className="font-mono text-[9.5px] text-[#9E988A] uppercase tracking-wider block">
-                  3D HARDWARE SPECIMEN:
+                <span className="font-mono text-[9.5px] text-[#C0BBAE] uppercase tracking-wider block">
+                  3D HARDWARE SPECIMEN
                 </span>
-                <span className="font-sans text-sm text-white font-bold block">
+                <span className="font-sans text-sm text-[#F0EDE3] font-bold block">
                   {current.modelName}
                 </span>
               </div>
             </div>
 
-            {/* Deliverables List */}
             <div className="space-y-3 mb-6">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#FAF6ED] font-bold block">
-                FLAGSHIP LAB DELIVERABLES &amp; PROTOTYPES:
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE3] font-bold block">
+                FLAGSHIP LAB DELIVERABLES &amp; PROTOTYPES
               </span>
               <div className="space-y-2">
                 {current.deliverables.map((del) => (
                   <div
                     key={del}
-                    className="p-3 rounded-xl bg-[#08090C] border border-[#2A261F] flex items-center gap-3 text-xs text-white/90"
+                    className="p-3 rounded-xl bg-[#2D2E28] border border-[#535448] flex items-center gap-3 text-xs text-[#F0EDE3]"
                   >
-                    <FaCheckCircle className="text-emerald-400 flex-shrink-0" />
+                    <FaCheckCircle className="text-[#82977A] flex-shrink-0" />
                     <span>{del}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Technologies */}
             <div className="space-y-2 mb-6">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#FAF6ED] font-bold block">
-                CURRICULAR TECHNOLOGIES:
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE3] font-bold block">
+                CURRICULAR TECHNOLOGIES
               </span>
               <div className="flex flex-wrap gap-2">
                 {current.technologies.map((t) => (
                   <span
                     key={t}
-                    className="px-3 py-1 rounded-lg bg-[#08090C] border border-[#2A261F] text-xs font-mono text-white/90"
+                    className="px-3 py-1 rounded-lg bg-[#2D2E28] border border-[#535448] text-xs font-mono text-[#F0EDE3]"
                   >
                     {t}
                   </span>
@@ -517,12 +502,11 @@ export default function GarcyDomainsGlobeShowcase() {
               </div>
             </div>
 
-            {/* Close Button */}
-            <div className="pt-4 border-t border-[#2A261F] flex justify-end">
+            <div className="pt-4 border-t border-[#535448] flex justify-end">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-6 py-2 rounded-xl bg-[#08090C] border border-[#2A261F] hover:border-white/50 text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                className="px-6 py-2 rounded-xl bg-[#B97858] hover:bg-[#D0926F] text-[#F0EDE3] font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Close Spec
               </button>

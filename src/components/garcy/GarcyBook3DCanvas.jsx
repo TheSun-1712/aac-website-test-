@@ -44,24 +44,24 @@ function createCoverTexture() {
   const ctx = canvas.getContext("2d");
 
   const grad = ctx.createLinearGradient(0, 0, 768, 1024);
-  grad.addColorStop(0, "#1C1712");
-  grad.addColorStop(0.5, "#120F0B");
-  grad.addColorStop(1, "#0B0907");
+  grad.addColorStop(0, "#2C2823");
+  grad.addColorStop(0.5, "#24211D");
+  grad.addColorStop(1, "#181613");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 768, 1024);
 
   // Subtle leather grain
-  ctx.fillStyle = "rgba(255,255,255,0.02)";
+  ctx.fillStyle = "rgba(232,223,204,0.025)";
   for (let i = 0; i < 1600; i++) {
     ctx.fillRect(Math.random() * 768, Math.random() * 1024, 2, 2);
   }
 
-  // Gold foil double border
-  ctx.strokeStyle = "#C59B27";
+  // Gold foil double border (#A17A37 / #C6A15B)
+  ctx.strokeStyle = "#C6A15B";
   ctx.lineWidth = 4;
   ctx.strokeRect(42, 42, 684, 940);
   ctx.lineWidth = 1.5;
-  ctx.strokeStyle = "rgba(197,155,39,0.55)";
+  ctx.strokeStyle = "rgba(161,122,55,0.6)";
   ctx.strokeRect(56, 56, 656, 912);
 
   // Corner studs
@@ -71,52 +71,52 @@ function createCoverTexture() {
     [42, 982],
     [726, 982],
   ].forEach(([cx, cy]) => {
-    ctx.fillStyle = "#D4AF37";
+    ctx.fillStyle = "#C6A15B";
     ctx.beginPath();
     ctx.arc(cx, cy, 8, 0, Math.PI * 2);
     ctx.fill();
   });
 
-  ctx.fillStyle = "#C59B27";
+  ctx.fillStyle = "#A17A37";
   ctx.font = "bold 20px monospace";
   ctx.textAlign = "center";
   ctx.fillText("ADVANCED ACADEMIC CENTER // GRIET", 384, 150);
 
-  ctx.strokeStyle = "rgba(197,155,39,0.5)";
+  ctx.strokeStyle = "rgba(161,122,55,0.55)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(384, 380, 110, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.strokeStyle = "#C59B27";
+  ctx.strokeStyle = "#C6A15B";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.arc(384, 380, 92, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = "#E5A93C";
+  ctx.fillStyle = "#C6A15B";
   ctx.font = "italic bold 64px Georgia, serif";
   ctx.fillText("AAC", 384, 400);
 
-  ctx.fillStyle = "#FAF6ED";
+  ctx.fillStyle = "#F2EDE2";
   ctx.font = "bold 56px sans-serif";
   ctx.fillText("EVENTS", 384, 595);
-  ctx.fillStyle = "#C59B27";
+  ctx.fillStyle = "#C6A15B";
   ctx.font = "italic 48px Georgia, serif";
   ctx.fillText("Chronicle", 384, 658);
 
-  ctx.strokeStyle = "rgba(197,155,39,0.55)";
+  ctx.strokeStyle = "rgba(161,122,55,0.55)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(220, 712);
   ctx.lineTo(548, 712);
   ctx.stroke();
 
-  ctx.fillStyle = "#9E988A";
+  ctx.fillStyle = "#A7A39A";
   ctx.font = "20px monospace";
   ctx.fillText("EDITION VOL. I  •  EST. 2004", 384, 765);
 
-  ctx.fillStyle = "#C59B27";
+  ctx.fillStyle = "#C6A15B";
   ctx.font = "bold 18px monospace";
   ctx.fillText("CLICK BOOK OR PRESS OPEN", 384, 900);
 
@@ -388,11 +388,40 @@ function createRightPageTexture({ mode, items, eventItem, eventIdx }) {
  * - Forward (next): rotation.z sweeps smoothly from 0 (right page) -> +PI (left page)
  * - Backward (prev): rotation.z sweeps smoothly from +PI (left page) -> 0 (right page)
  */
+function createTurningPageTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 680;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#E8DFCC";
+  ctx.fillRect(0, 0, 512, 680);
+
+  ctx.strokeStyle = "#C5B79E";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(28, 28, 456, 624);
+
+  ctx.fillStyle = "#756B5C";
+  ctx.font = "bold 14px monospace";
+  ctx.fillText("AAC EVENTS CHRONICLE", 46, 62);
+
+  ctx.fillStyle = "rgba(41, 37, 31, 0.14)";
+  for (let y = 100; y < 580; y += 26) {
+    const lineW = 360 + ((y * 17) % 60);
+    ctx.fillRect(46, y, lineW, 4);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function TurningPageMesh({ flipDir, flipTrigger, isDarkTheme }) {
   const pivotRef = useRef();
   const meshRef = useRef();
   const progressRef = useRef(0);
   const activeRef = useRef(false);
+  const pageTex = useMemo(() => createTurningPageTexture(), []);
 
   const geometry = useMemo(() => {
     const geo = new THREE.PlaneGeometry(2.54, 3.38, 28, 1);
@@ -446,8 +475,9 @@ function TurningPageMesh({ flipDir, flipTrigger, isDarkTheme }) {
     <group ref={pivotRef} position={[0, 0.13, 0]}>
       <mesh ref={meshRef} geometry={geometry} castShadow>
         <meshStandardMaterial
-          color="#FAF3E3"
-          roughness={0.78}
+          map={pageTex}
+          color="#E8DFCC"
+          roughness={0.82}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -519,9 +549,9 @@ function PhysicalBookModel({
     }
   });
 
-  const pageStackColor = "#F5ECDA";
-  const coverColor = "#16120D";
-  const goldTrim = "#C59B27";
+  const pageStackColor = "#E8DFCC";
+  const coverColor = "#24211D";
+  const goldTrim = "#8D343B";
 
   return (
     <group ref={bookGroupRef} rotation={[0.04, 0, 0]}>

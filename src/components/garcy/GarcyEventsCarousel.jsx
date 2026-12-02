@@ -213,8 +213,8 @@ export default function GarcyEventsCarousel() {
                   : "scale(1)",
                 opacity: anyHovered && !isHovered ? 0.84 : 1,
                 boxShadow: isHovered
-                  ? "0 22px 44px rgba(197, 155, 39, 0.28), 0 12px 24px rgba(0,0,0,0.35)"
-                  : "0 8px 20px rgba(0,0,0,0.12)",
+                  ? "0 20px 42px rgba(49, 95, 155, 0.22), 0 12px 24px rgba(31, 29, 26, 0.14)"
+                  : "0 8px 20px rgba(31, 29, 26, 0.08)",
                 transition: "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, box-shadow 0.35s ease, border-color 0.25s ease",
               }}
             >
@@ -241,7 +241,7 @@ export default function GarcyEventsCarousel() {
                   <div style={{ color: "#FAF6ED", fontSize: 12.5, fontWeight: 700, fontFamily: "Space Grotesk, sans-serif" }}>
                     {img.event}
                   </div>
-                  <div style={{ color: "#E5A93C", fontSize: 10, fontFamily: "IBM Plex Mono, monospace", letterSpacing: "0.1em" }}>
+                  <div style={{ color: "#C4A878", fontSize: 10, fontFamily: "IBM Plex Mono, monospace", letterSpacing: "0.1em" }}>
                     {img.year}
                   </div>
                 </div>
@@ -297,7 +297,7 @@ export default function GarcyEventsCarousel() {
             />
             <div style={{ textAlign: "center", marginTop: 12, color: "#FAF6ED", fontFamily: "Space Grotesk, sans-serif", fontWeight: 700 }}>
               {EVENT_IMAGES[lightbox].event}{" "}
-              <span style={{ color: "#E5A93C", fontFamily: "IBM Plex Mono, monospace", fontSize: 12 }}>
+              <span style={{ color: "#C4A878", fontFamily: "IBM Plex Mono, monospace", fontSize: 12 }}>
                 // {EVENT_IMAGES[lightbox].year}
               </span>
             </div>

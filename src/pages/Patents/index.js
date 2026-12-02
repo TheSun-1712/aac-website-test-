@@ -196,7 +196,7 @@ export default function PatentsPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage relative overflow-hidden bg-[#08090C]/92 text-[#EAF1FF] min-h-screen pb-20">
+      <main className="stage home-page relative overflow-hidden bg-[#242521] text-[#F0EDE3] min-h-screen pb-20">
         {/* Floating Header */}
         <GarcyNavbar
           onOpenSearch={() => setSearchOpen(true)}
@@ -206,38 +206,38 @@ export default function PatentsPage() {
         {/* Hero Section */}
         <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#E5A93C]/15 border-[#E5A93C]/40 text-[#E5A93C]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#B97858]/15 border-[#B97858]/40 text-[#DDAF8D]">
               <FaLightbulb className="text-[10px]" />
               <span>Intellectual Property Cell &bull; Published Patents</span>
             </div>
 
-            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#EAF1FF] uppercase font-sans">
+            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#F0EDE3] uppercase font-sans">
               Patents &amp; Intellectual <br />
-              <span className="italic font-serif font-normal text-[#E5A93C] lowercase tracking-normal text-3xl sm:text-5xl">
+              <span className="italic font-serif font-normal text-[#DDAF8D] lowercase tracking-normal text-3xl sm:text-5xl">
                 property
               </span>{" "}
               Portfolio.
             </h1>
 
-            <p className="text-sm sm:text-base text-[#9E988A] leading-relaxed font-sans font-normal mb-8">
+            <p className="text-sm sm:text-base text-[#C0BBAE] leading-relaxed font-sans font-normal mb-8">
               Official Indian Patent Office filings spanning automated pharmaceutical dispensers, sign language translating wearables, autonomous drone arrays, and optical scanners.
             </p>
 
             {/* Interactive Search Bar */}
             <div className="relative max-w-lg mx-auto mb-6">
-              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9E988A] text-xs pointer-events-none" />
+              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#C0BBAE] text-xs pointer-events-none" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by patent title, application number, or keyword..."
-                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#111318] border border-[#2A261F] text-white placeholder-[#9E988A]/60 text-xs font-sans focus:outline-none focus:border-[#E5A93C] transition-colors shadow-lg"
+                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#36372F] border border-[#535448] text-[#F0EDE3] placeholder-[#C0BBAE]/60 text-xs font-sans focus:outline-none focus:border-[#B97858] transition-colors shadow-lg"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9E988A] hover:text-white text-xs p-1"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#C0BBAE] hover:text-[#F0EDE3] text-xs p-1"
                 >
                   <FaTimes />
                 </button>
@@ -253,8 +253,8 @@ export default function PatentsPage() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-4 py-2 rounded-xl text-xs font-sans font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                     selectedCategory === cat.id
-                      ? "bg-[#E5A93C] text-[#08090C] font-bold shadow-md"
-                      : "bg-[#111318] text-[#9E988A] hover:text-white border border-[#2A261F]"
+                      ? "bg-[#B97858] text-[#F0EDE3] font-bold shadow-md"
+                      : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
                   }`}
                 >
                   {cat.label}
@@ -265,8 +265,8 @@ export default function PatentsPage() {
             {/* Dynamic Year Filter Pills */}
             {availableYears.length > 2 && (
               <div className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none pb-2 mb-3">
-                <span className="text-[10px] font-mono text-[#9E988A] uppercase tracking-wider mr-1 flex items-center gap-1">
-                  <FaCalendarAlt className="text-[9px] text-[#E5A93C]" />
+                <span className="text-[10px] font-mono text-[#C0BBAE] uppercase tracking-wider mr-1 flex items-center gap-1">
+                  <FaCalendarAlt className="text-[9px] text-[#DDAF8D]" />
                   Year:
                 </span>
                 {availableYears.map((yr) => (
@@ -276,8 +276,8 @@ export default function PatentsPage() {
                     onClick={() => setSelectedYear(yr)}
                     className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                       selectedYear === yr
-                        ? "bg-[#E5A93C]/20 border border-[#E5A93C] text-[#E5A93C] font-bold"
-                        : "bg-[#111318]/60 text-[#9E988A] hover:text-white border border-white/5"
+                        ? "bg-[#B97858]/20 border border-[#B97858] text-[#DDAF8D] font-bold"
+                        : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
                     }`}
                   >
                     {yr === "all" ? "All Years" : yr}
@@ -287,8 +287,8 @@ export default function PatentsPage() {
             )}
 
             {/* Result Counter & Active Filter Badge */}
-            <div className="text-[11px] font-mono text-[#9E988A] mt-2">
-              Showing <span className="text-[#E5A93C] font-bold">{filtered.length}</span> of {displayPatents.length} patents
+            <div className="text-[11px] font-mono text-[#C0BBAE] mt-2">
+              Showing <span className="text-[#DDAF8D] font-bold">{filtered.length}</span> of {displayPatents.length} patents
               {(searchTerm || selectedCategory !== "all" || selectedYear !== "all") && (
                 <button
                   type="button"
@@ -297,7 +297,7 @@ export default function PatentsPage() {
                     setSelectedCategory("all");
                     setSelectedYear("all");
                   }}
-                  className="ml-3 text-[10px] text-[#E5A93C] hover:underline cursor-pointer"
+                  className="ml-3 text-[10px] text-[#DDAF8D] hover:underline cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -311,8 +311,8 @@ export default function PatentsPage() {
           </div>
 
           {/* Detailed Patent Cards Grid */}
-          <div className="pt-8 border-t border-white/10">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white uppercase font-sans tracking-tight mb-6 text-center sm:text-left">
+          <div className="pt-8 border-t border-[#535448]">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#F0EDE3] uppercase font-sans tracking-tight mb-6 text-center sm:text-left">
               Patent Registry Dossiers
             </h2>
 
@@ -321,38 +321,38 @@ export default function PatentsPage() {
                 <div
                   key={patent.id}
                   onClick={() => setSelectedPatent(patent)}
-                  className="garcy-glass-card garcy-gold-sheen p-6 flex flex-col justify-between hover:border-[#E5A93C]/70 transition-all duration-300 group hover:-translate-y-1 cursor-pointer border border-white/15 shadow-xl bg-gradient-to-br from-[#111318] to-[#08090C]"
+                  className="garcy-glass-card garcy-gold-sheen p-6 flex flex-col justify-between hover:border-[#B97858]/70 transition-all duration-300 group hover:-translate-y-1 cursor-pointer border border-[#535448] shadow-xl bg-[#36372F]"
                 >
                   <div>
                     <div className="flex items-center justify-between text-[10px] font-mono uppercase mb-4">
-                      <span className="text-[#9E988A] font-bold truncate max-w-[170px]">
+                      <span className="text-[#C0BBAE] font-bold truncate max-w-[170px]">
                         {patent.category}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#08090C] text-[#E5A93C] border border-[#E5A93C]/40 text-[8.5px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#2D2E28] text-[#DDAF8D] border border-[#B97858]/40 text-[8.5px] font-bold">
                         {patent.status}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-[#EAF1FF] mb-2 font-sans group-hover:text-[#E5A93C] transition-colors leading-snug">
+                    <h3 className="text-base font-bold text-[#F0EDE3] mb-2 font-sans group-hover:text-[#DDAF8D] transition-colors leading-snug">
                       {patent.shortTitle || patent.title}
                     </h3>
 
-                    <div className="p-2.5 rounded-lg bg-[#08090C]/80 border border-white/10 text-[10px] font-mono text-[#9E988A] mb-4 space-y-0.5">
-                      <div className="text-white font-bold">App No. {patent.applicationNumber}</div>
-                      <div className="text-[#E5A93C]">{patent.patentOffice} &bull; {patent.date}</div>
+                    <div className="p-2.5 rounded-lg bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#C0BBAE] mb-4 space-y-0.5">
+                      <div className="text-[#F0EDE3] font-bold">App No. {patent.applicationNumber}</div>
+                      <div className="text-[#DDAF8D]">{patent.patentOffice} &bull; {patent.date}</div>
                     </div>
 
-                    <p className="text-xs text-[#9E988A] leading-relaxed font-sans font-normal line-clamp-3 mb-6">
+                    <p className="text-xs text-[#C0BBAE] leading-relaxed font-sans font-normal line-clamp-3 mb-6">
                       {patent.description}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#9E988A]">
-                    <span className="group-hover:text-[#E5A93C] transition-colors flex items-center gap-1.5 uppercase font-bold text-[10px]">
+                  <div className="pt-3 border-t border-[#535448] flex items-center justify-between text-xs font-mono text-[#C0BBAE]">
+                    <span className="group-hover:text-[#DDAF8D] transition-colors flex items-center gap-1.5 uppercase font-bold text-[10px]">
                       <span>Inspect Claims</span>
                       <span>&rarr;</span>
                     </span>
-                    <span className="text-[9px] font-mono text-[#10b981]">VERIFIED IP</span>
+                    <span className="text-[9px] font-mono text-[#688A7B]">VERIFIED IP</span>
                   </div>
                 </div>
               ))}
@@ -363,52 +363,52 @@ export default function PatentsPage() {
         {/* Patent Modal Dossier */}
         {selectedPatent && (
           <div
-            className="fixed inset-0 z-50 bg-[#08090C]/90 backdrop-blur-xl flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#171815]/85 backdrop-blur-xl flex items-center justify-center p-4"
             onClick={() => setSelectedPatent(null)}
           >
             <div
-              className="garcy-glass-card max-w-2xl w-full p-6 sm:p-8 text-left relative border border-[#E5A93C]/50 shadow-[0_0_50px_rgba(229,169,60,0.35)]"
+              className="garcy-glass-card max-w-2xl w-full p-6 sm:p-8 text-left relative border border-[#B97858]/50 shadow-[0_0_50px_rgba(185,120,88,0.28)] bg-[#36372F]"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center gap-2 mb-4">
-                <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-[#E5A93C]/20 border border-[#E5A93C]/40 text-[#E5A93C] font-bold">
+                <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-[#B97858]/20 border border-[#B97858]/40 text-[#DDAF8D] font-bold">
                   {selectedPatent.category}
                 </span>
-                <span className="text-[10px] font-mono text-[#9E988A]">
+                <span className="text-[10px] font-mono text-[#C0BBAE]">
                   {selectedPatent.patentOffice} &bull; {selectedPatent.date}
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-extrabold text-white mb-4 font-sans leading-snug">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#F0EDE3] mb-4 font-sans leading-snug">
                 {selectedPatent.title}
               </h2>
 
-              <div className="p-3 rounded-xl bg-[#08090C] border border-white/10 font-mono text-xs text-[#9E988A] mb-5">
-                <span className="text-white font-bold block mb-1">
+              <div className="p-3 rounded-xl bg-[#2D2E28] border border-[#535448] font-mono text-xs text-[#C0BBAE] mb-5">
+                <span className="text-[#F0EDE3] font-bold block mb-1">
                   Application Number: {selectedPatent.applicationNumber}
                 </span>
-                <span>Status: <strong className="text-[#10b981]">{selectedPatent.status}</strong></span>
+                <span>Status: <strong className="text-[#688A7B]">{selectedPatent.status}</strong></span>
               </div>
 
               <div className="mb-5">
-                <h4 className="text-xs font-mono text-[#E5A93C] uppercase tracking-wider font-bold mb-2">
+                <h4 className="text-xs font-mono text-[#DDAF8D] uppercase tracking-wider font-bold mb-2">
                   Technical Abstract &amp; Specifications
                 </h4>
-                <p className="text-xs sm:text-sm text-[#9E988A] leading-relaxed font-sans">
+                <p className="text-xs sm:text-sm text-[#C0BBAE] leading-relaxed font-sans">
                   {selectedPatent.description}
                 </p>
               </div>
 
               {selectedPatent.inventors && (
                 <div className="mb-6">
-                  <h4 className="text-xs font-mono text-[#E5A93C] uppercase tracking-wider font-bold mb-2">
+                  <h4 className="text-xs font-mono text-[#DDAF8D] uppercase tracking-wider font-bold mb-2">
                     Inventor Registry
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedPatent.inventors.map((inv) => (
                       <span
                         key={inv}
-                        className="px-2.5 py-1 rounded-lg bg-[#111318] border border-white/10 text-white font-mono text-[10px]"
+                        className="px-2.5 py-1 rounded-lg bg-[#2D2E28] border border-[#535448] text-[#F0EDE3] font-mono text-[10px]"
                       >
                         {inv}
                       </span>

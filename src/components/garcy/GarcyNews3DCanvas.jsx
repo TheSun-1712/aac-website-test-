@@ -39,52 +39,52 @@ function createFoldedMastheadTexture() {
   canvas.height = 620;
   const ctx = canvas.getContext("2d");
 
-  ctx.fillStyle = "#FAF3E3";
+  ctx.fillStyle = "#E8DFCC";
   ctx.fillRect(0, 0, 1400, 620);
 
-  ctx.fillStyle = "rgba(120,90,40,0.03)";
+  ctx.fillStyle = "rgba(41,37,31,0.03)";
   for (let i = 0; i < 900; i++) {
     ctx.fillRect(Math.random() * 1400, Math.random() * 620, 2, 1);
   }
 
-  // Editorial Masthead Rules
-  ctx.strokeStyle = "#16161A";
+  // Editorial Masthead Rules (Paper Ink #29251F & Burgundy #8D343B)
+  ctx.strokeStyle = "#29251F";
   ctx.lineWidth = 5;
   ctx.strokeRect(36, 36, 1328, 548);
-  ctx.strokeStyle = "#9A7414";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#8D343B";
+  ctx.lineWidth = 2.5;
   ctx.strokeRect(48, 48, 1304, 524);
 
-  ctx.fillStyle = "#9A7414";
+  ctx.fillStyle = "#A17A37";
   ctx.font = "bold 22px monospace";
   ctx.textAlign = "center";
   ctx.fillText("GRIET HYDERABAD  •  ADVANCED ACADEMIC CENTER  •  PRESS ARCHIVE", 700, 110);
 
-  ctx.strokeStyle = "#16161A";
+  ctx.strokeStyle = "#8D343B";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(90, 136);
   ctx.lineTo(1310, 136);
   ctx.stroke();
 
-  ctx.fillStyle = "#16161A";
+  ctx.fillStyle = "#29251F";
   ctx.font = "italic bold 86px Georgia, serif";
   ctx.fillText("THE AAC GAZETTE", 700, 245);
 
-  ctx.strokeStyle = "#9A7414";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#8D343B";
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.moveTo(90, 280);
   ctx.lineTo(1310, 280);
   ctx.stroke();
 
-  ctx.fillStyle = "#4A4338";
+  ctx.fillStyle = "#756B5C";
   ctx.font = "bold 26px monospace";
   ctx.fillText("RESEARCH DISPATCHES  •  HACKATHON VICTORIES  •  STRATEGIC MOUS", 700, 345);
 
-  ctx.fillStyle = "#9A7414";
+  ctx.fillStyle = "#8D343B";
   ctx.font = "bold 24px monospace";
-  ctx.fillText("CLICK GAZETTE OR PRESS UNFOLD EDITION TO READ", 700, 495);
+  ctx.fillText("SELECT ANY DISPATCH FROM THE INDEX TO READ", 700, 495);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -103,10 +103,10 @@ function createBroadsheetHalfTextures({ item, index, total }) {
 
   const dateStr = item?.publishedAt
     ? new Date(item.publishedAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      })
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    })
     : item?.date || "2024";
 
   // TOP HALF (1400 x 620): Masthead Bar + Category + Big Bold Headline

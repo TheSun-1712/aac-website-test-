@@ -1,151 +1,282 @@
 /* ==========================================================================
-   ADVANCED ACADEMIC CENTER (AAC) — TECHNICAL INNOVATION LAB DESIGN SYSTEM
-   Futuristic / Experimental aesthetic inspired by Garcy Studio architecture
+   ADVANCED ACADEMIC CENTER (AAC) — CENTRAL DESIGN SYSTEM
+   Midnight Graphite & Oxidised Copper (Option A: Warm Architectural Graphite)
+   (Initial Splash .entry and 3D Helix .tornado-scene keep pure black canvas)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
 
 :root {
-  color-scheme: light;
-  --void-black: #FAF8F5;
-  --deep-navy: #FFFFFF;
-  --electric-blue: #C59B27;
-  --ice-blue: #D4AF37;
-  --cloud-white: #1A1A1E;
-  --steel-grey: #5A554C;
+  color-scheme: dark;
 
-  --bg: #FAF8F5;
-  --surface: #FFFFFF;
-  --border: #E8E0CC;
-  --accent: #C59B27;
-  --accent-hover: #D4AF37;
-  --hud-text: #5A554C;
+  /* ================================================================
+     Central AAC Midnight Graphite & Oxidised Copper Tokens
+     ================================================================ */
+  --aac-bg: #242521;
+  --aac-bg-elevated: #2D2E28;
+  --aac-surface: #36372F;
+  --aac-surface-raised: #414238;
+  --aac-border: #535448;
 
-  --garcy-bg: #FAF8F5;
-  --garcy-surface: #FFFFFF;
-  --garcy-surface-elevated: #F5F0E8;
-  --garcy-glass: rgba(197, 155, 39, 0.08);
-  --garcy-border: #E8E0CC;
-  --garcy-border-subtle: #F0EBE0;
-  --garcy-accent: #C59B27;
-  --garcy-accent-hover: #D4AF37;
-  --garcy-hud: #5A554C;
-  
-  --garcy-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --garcy-body: 'Inter', system-ui, sans-serif;
-  --garcy-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
-  --garcy-serif: 'Playfair Display', Georgia, serif;
-  
+  --aac-text-primary: #F0EDE3;
+  --aac-text-secondary: #C0BBAE;
+  --aac-text-disabled: #969487;
+  --aac-text-inactive: #77776D;
+
+  /* Primary Brand: Oxidised Copper & Supporting Mineral Accents */
+  --aac-primary: #B97858;
+  --aac-primary-hover: #D0926F;
+  --aac-copper-light: #DDAF8D;
+  --aac-copper-deep: #88543F;
+  --aac-patina: #688A7B;
+
+  --aac-burgundy: #A75B65;
+  --aac-teal: #719889;
+  --aac-sage: #82977A;
+  --aac-stone: #B9B4A3;
+  --aac-brass: #C4A878;
+  --aac-antique-gold: #C2A36B;
+  --aac-terracotta: #C58A65;
+
+  /* Compatibility Aliases -> Map uniformly to Oxidised Copper / Warm Bronze */
+  --aac-cobalt: var(--aac-primary);
+  --aac-cobalt-deep: var(--aac-copper-deep);
+  --aac-ice-blue: var(--aac-copper-light);
+  --aac-gold: var(--aac-antique-gold);
+  --aac-gold-deep: #886B49;
+
+  /* Authentic Paper Surfaces for News Gazette & Book Pages */
+  --aac-paper: #E9E0CF;
+  --aac-paper-alt: #F1E9DA;
+  --aac-paper-text: #302D27;
+  --aac-paper-muted: #786F60;
+  --aac-paper-border: #C9B99C;
+
+  /* Global interaction & navigation */
+  --aac-focus-ring: rgba(185, 120, 88, 0.65);
+  --aac-overlay: rgba(23, 24, 21, 0.78);
+  --aac-nav-bg: rgba(45, 46, 40, 0.94);
+  --aac-nav-border: rgba(185, 120, 88, 0.24);
+  --page-accent: var(--aac-primary);
+
+  /* Typography */
+  --aac-font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --aac-font-body: 'Inter', system-ui, sans-serif;
+  --aac-font-editorial: 'Playfair Display', Georgia, serif;
+  --aac-font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+
+  --aac-radius-sm: 8px;
+  --aac-radius-md: 14px;
+  --aac-radius-lg: 20px;
+  --aac-content-width: 1440px;
+  --aac-nav-height: 72px;
+
+  --aac-transition-fast: 160ms ease;
+  --aac-transition-normal: 280ms ease;
+
+  /* Semantic Component Aliases */
+  --void-black: var(--aac-bg);
+  --deep-navy: var(--aac-surface);
+  --electric-blue: var(--aac-primary);
+  --ice-blue: var(--aac-copper-light);
+  --cloud-white: var(--aac-text-primary);
+  --steel-grey: var(--aac-text-secondary);
+
+  --bg: var(--aac-bg);
+  --surface: var(--aac-surface);
+  --border: var(--aac-border);
+  --accent: var(--aac-primary);
+  --accent-hover: var(--aac-primary-hover);
+  --hud-text: var(--aac-text-secondary);
+
+  --garcy-bg: var(--aac-bg);
+  --garcy-surface: var(--aac-surface);
+  --garcy-surface-elevated: var(--aac-surface-raised);
+  --garcy-glass: rgba(185, 120, 88, 0.12);
+  --garcy-border: var(--aac-border);
+  --garcy-border-subtle: var(--aac-bg-elevated);
+  --garcy-accent: var(--aac-primary);
+  --garcy-accent-hover: var(--aac-primary-hover);
+  --garcy-hud: var(--aac-text-secondary);
+
+  --garcy-sans: var(--aac-font-display);
+  --garcy-body: var(--aac-font-body);
+  --garcy-mono: var(--aac-font-mono);
+  --garcy-serif: var(--aac-font-editorial);
+
   --card-width: 420px;
   --card-height: 104px;
   --card-gap: 12px;
   --light-x: 50%;
   --light-y: 45%;
+
+  --project-width: 460px;
+  --project-height: 290px;
+  --project-scale: 1;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  --void-black: #08090C;
-  --deep-navy: #111318;
-  --electric-blue: #E5A93C;
-  --ice-blue: #F6C463;
-  --cloud-white: #FAF6ED;
-  --steel-grey: #9E988A;
-
-  --bg: #08090C;
-  --surface: #111318;
-  --border: #2A261F;
-  --accent: #E5A93C;
-  --accent-hover: #F6C463;
-  --hud-text: #9E988A;
-
-  --garcy-bg: #08090C;
-  --garcy-surface: #111318;
-  --garcy-surface-elevated: #161920;
-  --garcy-glass: rgba(229, 169, 60, 0.08);
-  --garcy-border: #2A261F;
-  --garcy-border-subtle: #2A261F;
-  --garcy-accent: #E5A93C;
-  --garcy-accent-hover: #F6C463;
-  --garcy-hud: #9E988A;
+@media (max-width: 768px) {
+  :root {
+    --project-width: 320px;
+    --project-height: 210px;
+    --project-scale: 0.75;
+  }
 }
 
+/* Section-Specific Supporting Accents */
+.home-page { --page-accent: #B97858; }
+.research-page { --page-accent: #719889; }
+.projects-page { --page-accent: #C58A65; }
+.events-page { --page-accent: #C4A878; }
+.news-page { --page-accent: #A75B65; }
+.achievements-page { --page-accent: #C2A36B; }
+.admin-page { --page-accent: #B9B4A3; }
+.about-page { --page-accent: #82977A; }
+
+/* ==========================================================================
+   UNIFORM FOUNDATION & LEGACY CLASS OVERRIDES ON ALL INNER PAGES
+   (Keeps .entry splash and .tornado-scene pure black)
+   ========================================================================== */
+.stage:not(.tornado-scene) {
+  background-color: var(--aac-bg) !important;
+  color: var(--aac-text-primary) !important;
+}
+
+.stage:not(.tornado-scene) .bg-\[\#08090C\],
+.stage:not(.tornado-scene) .bg-\[\#08090C\]\/92,
+.stage:not(.tornado-scene) .bg-\[\#08090C\]\/80,
+.stage:not(.tornado-scene) .bg-\[\#0e1421\] {
+  background-color: var(--aac-bg-elevated) !important;
+}
+
+.stage:not(.tornado-scene) .bg-\[\#111318\],
+.stage:not(.tornado-scene) .bg-\[\#111318\]\/60,
+.stage:not(.tornado-scene) .bg-\[\#111318\]\/50,
+.stage:not(.tornado-scene) .garcy-glass-card {
+  background-color: var(--aac-surface) !important;
+  background-image: none !important;
+  border-color: var(--aac-border) !important;
+  color: var(--aac-text-primary) !important;
+  box-shadow: 0 12px 32px rgba(14, 14, 12, 0.34) !important;
+}
+
+.stage:not(.tornado-scene) .border-\[\#2A261F\],
+.stage:not(.tornado-scene) .border-white\/10,
+.stage:not(.tornado-scene) .border-white\/15,
+.stage:not(.tornado-scene) .border-white\/5 {
+  border-color: var(--aac-border) !important;
+}
+
+.stage:not(.tornado-scene) .text-\[\#EAF1FF\],
+.stage:not(.tornado-scene) .text-\[\#FAF6ED\],
+.stage:not(.tornado-scene) .text-white\/90,
+.stage:not(.tornado-scene) .text-white\/85,
+.stage:not(.tornado-scene) .text-white\/80 {
+  color: var(--aac-text-primary) !important;
+}
+
+.stage:not(.tornado-scene) .text-\[\#9E988A\] {
+  color: var(--aac-text-secondary) !important;
+}
+
+.stage:not(.tornado-scene) .text-\[\#E5A93C\],
+.stage:not(.tornado-scene) .text-\[\#C59B27\] {
+  color: var(--page-accent, var(--aac-primary)) !important;
+}
+
+.stage:not(.tornado-scene) .bg-\[\#E5A93C\],
+.stage:not(.tornado-scene) .bg-\[\#C59B27\] {
+  background-color: var(--page-accent, var(--aac-primary)) !important;
+  color: #F0EDE3 !important;
+}
+
+.stage:not(.tornado-scene) .bg-\[\#E5A93C\]\/15,
+.stage:not(.tornado-scene) .bg-\[\#E5A93C\]\/20,
+.stage:not(.tornado-scene) .bg-\[\#C59B27\]\/20 {
+  background-color: color-mix(in srgb, var(--page-accent, var(--aac-primary)) 16%, transparent) !important;
+}
+
+.stage:not(.tornado-scene) .border-\[\#E5A93C\]\/40,
+.stage:not(.tornado-scene) .border-\[\#E5A93C\]\/50,
+.stage:not(.tornado-scene) .border-\[\#C59B27\]\/45,
+.stage:not(.tornado-scene) .border-\[\#C59B27\]\/60 {
+  border-color: color-mix(in srgb, var(--page-accent, var(--aac-primary)) 45%, transparent) !important;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Glassmorphism Navigation & Card Surfaces */
 .garcy-glass-header {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--garcy-border);
-  border-radius: 12px;
-  color: var(--cloud-white);
+  background: linear-gradient(
+    180deg,
+    rgba(50, 51, 43, 0.96) 0%,
+    rgba(35, 36, 31, 0.96) 100%
+  );
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(185, 120, 88, 0.36);
+  border-radius: 14px;
+  color: var(--aac-text-primary);
+  box-shadow:
+    0 12px 34px rgba(10, 10, 8, 0.58),
+    inset 0 1px 0 rgba(240, 237, 227, 0.12);
 }
 
-[data-theme="dark"] .garcy-glass-header {
-  background: rgba(17, 19, 24, 0.85);
+.garcy-glass-header.navbar-hero-dark {
+  background: rgba(24, 24, 21, 0.82);
+  border-color: rgba(185, 120, 88, 0.24);
+  color: #F0EDE3;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
+}
+
+.garcy-glass-card {
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  background: var(--aac-surface);
+  box-shadow: 0 12px 32px rgba(14, 14, 12, 0.34);
+  border-radius: 16px;
+  border: 1px solid var(--aac-border);
 }
 
 /* Base Document Setup */
-html, body {
-  background: var(--bg);
-  color: var(--cloud-white);
+html,
+body {
+  background: var(--aac-bg);
+  color: var(--aac-text-primary);
   font-family: var(--garcy-body);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Light Mode Global Surface & Typography Overrides (when data-theme !== "dark") */
-:root:not([data-theme="dark"]) .stage {
-  background: var(--bg) !important;
-  border-color: var(--garcy-border) !important;
-  box-shadow: 0 0 0 1px rgba(197, 155, 39, 0.12), 0 16px 48px rgba(26, 26, 30, 0.08) !important;
-  color: var(--cloud-white) !important;
-}
-
-:root:not([data-theme="dark"]) .garcy-glass-card {
-  background: var(--surface) !important;
-  border-color: var(--garcy-border) !important;
-  color: var(--cloud-white) !important;
-  box-shadow: 0 8px 30px rgba(26, 26, 30, 0.06) !important;
-}
-
-:root:not([data-theme="dark"]) .stage .text-white,
-:root:not([data-theme="dark"]) .stage .text-\[\#EAF1FF\],
-:root:not([data-theme="dark"]) .stage .text-\[\#FAF6ED\] {
-  color: var(--cloud-white) !important;
-}
-
-:root:not([data-theme="dark"]) .stage .bg-\[\#111318\],
-:root:not([data-theme="dark"]) .stage .bg-\[\#111318\]\/60,
-:root:not([data-theme="dark"]) .stage .bg-\[\#111318\]\/50,
-:root:not([data-theme="dark"]) .stage .bg-\[\#08090C\] {
-  background-color: var(--surface) !important;
-  border-color: var(--garcy-border) !important;
-}
-
-:root:not([data-theme="dark"]) .stage .border-\[\#2A261F\],
-:root:not([data-theme="dark"]) .stage .border-white\/10,
-:root:not([data-theme="dark"]) .stage .border-white\/15 {
-  border-color: var(--garcy-border) !important;
-}
-
-/* Home Helix (.tornado-scene) stays pure-black with distinct card palettes regardless of light/dark toggle */
-
-/* Site-Wide Repository Micro-Interactions */
+/* Subtle Copper Sheen Micro-Interaction */
 .garcy-gold-sheen {
   position: relative;
   overflow: hidden;
 }
+
 .garcy-gold-sheen::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 30%, rgba(229, 169, 60, 0.16) 50%, transparent 70%);
+  background: linear-gradient(115deg, transparent 30%, rgba(185, 120, 88, 0.14) 50%, transparent 70%);
   transform: translateX(-120%);
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
+
 .garcy-gold-sheen:hover::after {
   transform: translateX(120%);
 }
@@ -154,6 +285,7 @@ html, body {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
   transform-style: preserve-3d;
 }
+
 .garcy-book-tilt:hover {
   transform: perspective(900px) rotateY(-6deg) translateY(-4px);
 }
@@ -161,7 +293,7 @@ html, body {
 @keyframes garcyFadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -170,25 +302,30 @@ html, body {
 }
 
 .stage section {
-  animation: garcyFadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: garcyFadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-h1, h2, h3, h4, .font-heading {
+h1,
+h2,
+h3,
+h4,
+.font-heading {
   font-family: var(--garcy-sans);
 }
 
 /* ==========================================================================
-   THE STAGE: Iconic 4px border canvas from garcy.studio
+   THE STAGE: Clean Framed Warm Graphite Canvas
    ========================================================================== */
 .stage {
   position: relative;
   margin: 4px;
   min-height: calc(100vh - 8px);
   border-radius: 20px;
-  background: var(--void-black);
+  background: var(--aac-bg);
+  color: var(--aac-text-primary);
   isolation: isolate;
-  border: 1px solid rgba(229, 169, 60, 0.14);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 24px 64px rgba(0, 0, 0, 0.85);
+  border: 1px solid var(--aac-border);
+  box-shadow: 0 18px 50px rgba(10, 10, 8, 0.50);
 }
 
 @media (max-width: 640px) {
@@ -199,39 +336,49 @@ h1, h2, h3, h4, .font-heading {
   }
 }
 
-/* Ambient Grain & Dither Overlay */
-.reel-dither, .garcy-dither-bg {
+/* Ambient Subtle Film Grain */
+.reel-dither,
+.garcy-dither-bg {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.04;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath fill='white' d='M0 0h1v1H0zM2 2h1v1H2z'/%3E%3Cpath fill='black' d='M2 0h1v1H2zM0 2h1v1H0z'/%3E%3C/svg%3E");
   z-index: 99;
 }
 
-/* Cursor-Tracked Electric Blue Spotlight */
-.spotlight, .garcy-spotlight {
+/* Cursor-Tracked Warm Copper Spotlight */
+.spotlight,
+.garcy-spotlight {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle 460px at var(--light-x, 50%) var(--light-y, 45%), rgba(229, 169, 60, 0.08) 0%, transparent 65%);
+  background: radial-gradient(circle 480px at var(--light-x, 50%) var(--light-y, 45%), rgba(185, 120, 88, 0.09) 0%, transparent 65%);
   z-index: 5;
   transition: opacity 400ms ease;
 }
 
-button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid var(--electric-blue);
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--aac-focus-ring);
   outline-offset: 4px;
 }
 
 /* ==========================================================================
-   BOOT / ENTRY SCENE (.entry) — 100% SILENT & DIRECT
+   BOOT / ENTRY SCENE (.entry) — PURE BLACK INITIAL SCREEN (COPPER ACCENTS)
    ========================================================================== */
 .entry {
   position: fixed;
   inset: 0;
   z-index: 100;
   background: #08090C;
+  color: #F0EDE3;
+  --void-black: #08090C;
+  --cloud-white: #F0EDE3;
+  --steel-grey: #C0BBAE;
+  --electric-blue: #B97858;
+  --ice-blue: #DDAF8D;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -254,7 +401,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   margin: 0;
   font: 500 14px/1.4 var(--garcy-sans);
   letter-spacing: -0.02em;
-  color: var(--steel-grey);
+  color: #C0BBAE;
 }
 
 .entry-since {
@@ -266,7 +413,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   align-items: center;
   font: 500 9.5px/1 var(--garcy-mono);
   text-transform: uppercase;
-  color: var(--steel-grey);
+  color: #C0BBAE;
   letter-spacing: 0.08em;
 }
 
@@ -297,7 +444,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .entry-logo .entry-logo-fill {
   position: absolute;
   inset: 0;
-  color: var(--cloud-white);
+  color: #F0EDE3;
   clip-path: inset(0 calc(100% - var(--load-progress, 0%)) 0 0);
   transition: clip-path 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -306,7 +453,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   margin-top: 18px;
   font-family: var(--garcy-mono);
   font-size: 10px;
-  color: var(--steel-grey);
+  color: #C0BBAE;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -319,7 +466,6 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   gap: 12px;
 }
 
-/* Clean Direct Enter Trigger (No sound options) */
 .enter-direct {
   min-height: 52px;
   padding: 14px 32px;
@@ -331,19 +477,19 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   font: 600 14px/1 var(--garcy-sans);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #fff;
-  background: var(--electric-blue);
-  box-shadow: 0 8px 32px rgba(229, 169, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  border: 1px solid rgba(229, 169, 60, 0.6);
+  color: #F0EDE3;
+  background: #88543F;
+  box-shadow: 0 8px 32px rgba(185, 120, 88, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(185, 120, 88, 0.65);
   cursor: pointer;
   transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .enter-direct:hover {
-  background: var(--ice-blue);
-  color: #000;
+  background: #B97858;
+  color: #F0EDE3;
   transform: translateY(-2px);
-  box-shadow: 0 14px 40px rgba(229, 169, 60, 0.55);
+  box-shadow: 0 14px 40px rgba(185, 120, 88, 0.45);
 }
 
 /* ==========================================================================
@@ -355,12 +501,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   gap: 8px;
   padding: 4px;
   border-radius: 12px;
-  background: rgba(17, 19, 24, 0.7);
-  backdrop-filter: blur(30px) saturate(135%);
-  -webkit-backdrop-filter: blur(30px) saturate(135%);
-  box-shadow: inset 0 0 0 0.6px rgba(229, 169, 60, 0.22), 0 6px 20px rgba(0, 0, 0, 0.45);
+  background: var(--aac-nav-bg);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow: 0 6px 20px rgba(14, 14, 12, 0.4);
   pointer-events: auto;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--aac-border);
 }
 
 .profile-button {
@@ -368,8 +514,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   width: 44px;
   height: 45px;
   border-radius: 8px;
-  background: var(--electric-blue);
-  color: #fff;
+  background: var(--aac-primary);
+  color: #F0EDE3;
   display: grid;
   place-items: center;
   font-weight: 700;
@@ -377,13 +523,13 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   transition: transform 200ms ease, background 200ms ease;
   cursor: pointer;
   border: 0;
-  box-shadow: 0 4px 16px rgba(229, 169, 60, 0.35);
+  box-shadow: 0 4px 16px rgba(185, 120, 88, 0.28);
 }
 
 .profile-button:hover {
   transform: scale(1.05);
-  background: var(--ice-blue);
-  color: #000;
+  background: var(--aac-primary-hover);
+  color: #F0EDE3;
 }
 
 .search-shortcut {
@@ -393,19 +539,19 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   width: 46px;
   height: 45px;
   border-radius: 8px;
-  background: #090d15;
-  color: var(--steel-grey);
+  background: var(--aac-surface);
+  color: var(--aac-text-secondary);
   font-family: var(--garcy-mono);
   font-size: 11px;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--aac-border);
   transition: all 200ms ease;
 }
 
 .search-shortcut:hover {
-  color: var(--cloud-white);
-  border-color: rgba(229, 169, 60, 0.4);
-  background: #111318;
+  color: var(--aac-text-primary);
+  border-color: var(--aac-primary);
+  background: var(--aac-surface-raised);
 }
 
 /* ==========================================================================
@@ -427,21 +573,19 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   border-radius: 17.2px;
   backdrop-filter: blur(24px) saturate(135%);
   -webkit-backdrop-filter: blur(24px) saturate(135%);
-  background: rgba(17, 19, 24, 0.78);
-  box-shadow: inset 0 0 0 0.75px rgba(229, 169, 60, 0.22),
-              inset 0 1px 0 rgba(255, 255, 255, 0.12),
-              0 10px 30px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(229, 169, 60, 0.16);
+  background: rgba(45, 46, 40, 0.90);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(185, 120, 88, 0.28);
   transform-origin: center center;
   will-change: transform;
   transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 300ms ease,
-              border-color 300ms ease;
+    background-color 300ms ease,
+    border-color 300ms ease;
 }
 
 .notification:hover {
-  border-color: var(--ice-blue);
-  background: rgba(24, 26, 32, 0.92);
+  border-color: rgba(185, 120, 88, 0.72);
+  background: rgba(54, 55, 47, 0.95);
 }
 
 .portrait {
@@ -453,11 +597,11 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   height: var(--portrait-size);
   border-radius: 12px;
   overflow: hidden;
-  background: #090e18;
+  background: #1C1D1A;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(229, 169, 60, 0.25);
+  border: 1px solid rgba(185, 120, 88, 0.28);
 }
 
 .notification-copy {
@@ -480,25 +624,25 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   font-size: 9.5px;
   font-weight: 600;
   line-height: 1;
-  color: var(--steel-grey);
+  color: #C0BBAE;
   text-transform: uppercase;
 }
 
 .sender {
   min-width: 0;
   letter-spacing: -0.2px;
-  color: var(--cloud-white);
+  color: #F0EDE3;
 }
 
 .timestamp {
   flex-shrink: 0;
   font-size: 9px;
-  color: var(--ice-blue);
+  color: #B97858;
 }
 
 .message {
   margin: 0;
-  color: var(--cloud-white);
+  color: #F0EDE3;
   font-family: var(--garcy-sans);
   font-size: 15px;
   line-height: 1.25;
@@ -508,8 +652,17 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 }
 
 /* ==========================================================================
-   SCENE 02: THE 3D TORNADO HELIX AROUND AAC EMBLEM
+   SCENE 02: THE 3D TORNADO HELIX AROUND AAC EMBLEM (ISOLATED BLACK HERO)
    ========================================================================== */
+.tornado-scene {
+  background: #000000 !important;
+  color: #F0EDE3 !important;
+  --void-black: #000000;
+  --cloud-white: #F0EDE3;
+  --steel-grey: #C0BBAE;
+  --ice-blue: #DDAF8D;
+}
+
 .moment-title {
   position: absolute;
   z-index: 10;
@@ -518,7 +671,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   transform: translate(-50%, -50%);
   width: min(380px, 92vw);
   margin: 0;
-  color: var(--cloud-white);
+  color: #F0EDE3;
   font: 800 32px/0.95 var(--garcy-sans);
   letter-spacing: -0.04em;
   text-transform: uppercase;
@@ -535,12 +688,13 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   gap: 8px;
 }
 
-.moment-line em, .story-title em {
+.moment-line em,
+.story-title em {
   font-family: var(--garcy-serif);
   font-weight: 600;
   font-style: italic;
   text-transform: none;
-  color: var(--ice-blue);
+  color: #DDAF8D;
   display: inline-block;
 }
 
@@ -549,19 +703,18 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--steel-grey);
+  color: #C0BBAE;
   font: 9px var(--garcy-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   pointer-events: none;
-  background: rgba(8, 11, 18, 0.75);
+  background: rgba(36, 37, 33, 0.85);
   padding: 6px 16px;
   border-radius: 20px;
-  border: 1px solid rgba(229, 169, 60, 0.18);
+  border: 1px solid rgba(185, 120, 88, 0.30);
   backdrop-filter: blur(12px);
 }
 
-/* 3D Tornado Viewport & Stage */
 .garcy-tornado-viewport {
   position: relative;
   width: 100%;
@@ -599,27 +752,27 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 
 .garcy-tornado-card:hover {
   filter: blur(0px) brightness(1.15) !important;
-  border-color: var(--ice-blue) !important;
+  border-color: rgba(221, 175, 141, 0.7) !important;
 }
 
 /* ==========================================================================
-   SCENE 04: PINNED HORIZONTAL GALLERY & CASE STUDIES
+   SCENE 04: CASE STUDIES MODAL
    ========================================================================== */
 .case-studies {
-  background: var(--deep-navy);
-  color: var(--cloud-white);
+  background: var(--aac-surface);
+  color: var(--aac-text-primary);
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(229, 169, 60, 0.25);
+  border: 1px solid var(--aac-border);
 }
 
 .case-hero {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 4px;
+  gap: 8px;
   min-height: 75vh;
-  background: var(--void-black);
+  background: var(--aac-bg);
 }
 
 @media (max-width: 820px) {
@@ -635,24 +788,25 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   margin: 0;
   overflow: hidden;
   border-radius: 12px;
-  background: #0d121c;
+  background: var(--aac-surface-raised);
 }
 
 .case-description {
   position: relative;
   padding: 28px;
-  background: #0f1422;
+  background: var(--aac-surface);
   border-radius: 12px;
+  border: 1px solid var(--aac-border);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #fff;
+  color: var(--aac-text-primary);
 }
 
 .case-intro {
-  font: 500 14px/1.4 var(--garcy-body);
+  font: 500 14px/1.45 var(--garcy-body);
   letter-spacing: -0.01em;
-  color: #c4d0e5;
+  color: var(--aac-text-secondary);
   margin: 0;
 }
 
@@ -662,25 +816,25 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   column-gap: 32px;
   row-gap: 4px;
   margin: 16px 0;
-  color: var(--steel-grey);
-  font: 9.5px/1.4 var(--garcy-mono);
+  color: var(--aac-text-secondary);
+  font: 10px/1.4 var(--garcy-mono);
   text-transform: uppercase;
 }
 
 .case-meta dt {
-  color: #64748b;
+  color: var(--aac-text-secondary);
 }
 
 .case-meta dd {
   margin: 0;
-  color: var(--cloud-white);
+  color: var(--aac-text-primary);
 }
 
 .case-description h1 {
   margin: 0;
   font: 700 clamp(26px, 3vw, 36px)/1 var(--garcy-sans);
   letter-spacing: -0.03em;
-  color: white;
+  color: var(--aac-text-primary);
 }
 
 .case-description h1 span {
@@ -688,26 +842,26 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   margin-top: 6px;
   font-size: 15px;
   font-weight: 400;
-  color: var(--steel-grey);
+  color: var(--aac-text-secondary);
 }
 
 .case-logo {
-  background: #141c2c;
+  background: var(--aac-surface-raised);
   border-radius: 12px;
   display: grid;
   place-items: center;
   padding: 24px;
-  color: #fff;
+  color: var(--aac-text-primary);
   font: 700 28px/1 var(--garcy-sans);
   letter-spacing: -0.04em;
-  border: 1px solid rgba(229, 169, 60, 0.15);
+  border: 1px solid var(--aac-border);
 }
 
 .case-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 @media (max-width: 768px) {
@@ -717,19 +871,19 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 }
 
 .case-panel {
-  background: #121927;
+  background: var(--aac-surface);
   padding: 36px 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border-radius: 12px;
-  color: #fff;
-  border: 1px solid rgba(229, 169, 60, 0.12);
+  color: var(--aac-text-primary);
+  border: 1px solid var(--aac-border);
 }
 
 .case-panel h2 {
   margin: 0;
-  color: var(--cloud-white);
+  color: var(--aac-text-primary);
   font: 700 24px/1.1 var(--garcy-sans);
   letter-spacing: -0.04em;
   text-transform: uppercase;
@@ -738,14 +892,14 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .case-panel p {
   margin: 0;
   font: 500 14px/1.5 var(--garcy-body);
-  color: #a3b3cc;
+  color: var(--aac-text-secondary);
 }
 
 .case-paragraph {
-  color: #9E988A;
+  color: var(--aac-text-secondary);
   padding: 80px 48px;
-  background: #111318;
-  border-top: 1px solid rgba(229, 169, 60, 0.12);
+  background: var(--aac-bg-elevated);
+  border-top: 1px solid var(--aac-border);
 }
 
 .case-paragraph p {
@@ -753,48 +907,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   margin: 0;
   font: 500 clamp(22px, 3vw, 30px)/1.2 var(--garcy-sans);
   letter-spacing: -0.03em;
-  color: var(--cloud-white);
-}
-
-/* Glassmorphism helpers */
-.garcy-glass-header {
-  backdrop-filter: blur(30px) saturate(135%);
-  -webkit-backdrop-filter: blur(30px) saturate(135%);
-  background: rgba(17, 19, 24, 0.75);
-  box-shadow: inset 0 0 0 0.6px rgba(229, 169, 60, 0.25), 0 8px 32px rgba(0, 0, 0, 0.5);
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.garcy-glass-card {
-  backdrop-filter: blur(24px) saturate(135%);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
-  background: rgba(17, 19, 24, 0.72);
-  box-shadow: inset 0 0 0 0.75px rgba(229, 169, 60, 0.18),
-              inset 0 1px 0 rgba(255, 255, 255, 0.1),
-              0 12px 32px rgba(0, 0, 0, 0.5);
-  border-radius: 17px;
-  border: 1px solid rgba(229, 169, 60, 0.14);
+  color: var(--aac-text-primary);
 }
 
 /* ==========================================================================
    SCENE 03: 3D CYLINDRICAL DOME PROJECTS SURFACE (.dome-surface & .dome-tile)
-   Matches Desktop 06 from garcy.studio: Curved wrapping cards with 3D projection
    ========================================================================== */
-:root {
-  --project-width: 460px;
-  --project-height: 290px;
-  --project-scale: 1;
-}
-
-@media (max-width: 768px) {
-  :root {
-    --project-width: 320px;
-    --project-height: 210px;
-    --project-scale: 0.75;
-  }
-}
-
 .projects-viewport {
   position: relative;
   width: 100%;
@@ -803,6 +921,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   overflow: clip;
   perspective: 1600px;
   -webkit-perspective: 1600px;
+  background: var(--aac-bg);
 }
 
 .dome-surface {
@@ -815,7 +934,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   -webkit-transform-style: preserve-3d;
 }
 
-.dome-dragging, .dome-dragging .dome-surface {
+.dome-dragging,
+.dome-dragging .dome-surface {
   cursor: grabbing !important;
 }
 
@@ -830,16 +950,16 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background: #111318;
-  border: 1px solid rgba(229, 169, 60, 0.22);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: var(--aac-surface);
+  border: 1px solid var(--aac-border);
+  box-shadow: 0 20px 45px rgba(10, 10, 8, 0.50), inset 0 1px 0 rgba(240, 237, 227, 0.08);
   will-change: transform;
   transition: border-color 250ms ease, box-shadow 250ms ease;
 }
 
 .dome-tile:hover {
-  border-color: rgba(229, 169, 60, 0.7);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 25px rgba(229, 169, 60, 0.35);
+  border-color: var(--aac-primary);
+  box-shadow: 0 24px 60px rgba(10, 10, 8, 0.65), 0 0 24px rgba(185, 120, 88, 0.30);
 }
 
 .dome-tile > img {
@@ -861,7 +981,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, rgba(8, 11, 18, 0.95) 0%, rgba(8, 11, 18, 0.35) 50%, rgba(8, 11, 18, 0.05) 100%);
+  background: linear-gradient(to top, rgba(24, 24, 20, 0.92) 0%, rgba(24, 24, 20, 0.32) 50%, rgba(24, 24, 20, 0.05) 100%);
 }
 
 .project-caption {
@@ -880,15 +1000,15 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .project-caption h3 {
   margin: 0;
   font: 700 calc(20px * var(--project-scale))/1.1 var(--garcy-sans);
-  color: #fff;
+  color: #F0EDE3;
   letter-spacing: -0.03em;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
 
 .project-services {
   margin: 0;
   flex-shrink: 0;
-  color: var(--ice-blue);
+  color: #DDAF8D;
   font: 600 calc(9.5px * var(--project-scale))/1 var(--garcy-mono);
   text-align: right;
   text-transform: uppercase;
@@ -915,30 +1035,32 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   font: 600 11px/1 var(--garcy-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #fff;
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  box-shadow: inset 0 0 0 1px rgba(229, 169, 60, 0.25), 0 8px 24px rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
   cursor: pointer;
   transition: all 200ms ease;
 }
 
 .projects-back {
-  background: rgba(17, 19, 24, 0.75);
+  background: rgba(54, 55, 47, 0.90);
+  color: var(--aac-text-primary);
+  border: 1px solid var(--aac-border);
+  box-shadow: 0 8px 20px rgba(10, 10, 8, 0.42);
 }
 
 .projects-next {
-  background: rgba(229, 169, 60, 0.35);
+  background: var(--aac-copper-deep);
+  color: #F0EDE3;
+  border: 1px solid var(--aac-primary);
+  box-shadow: 0 8px 24px rgba(185, 120, 88, 0.28);
 }
 
 .projects-back:hover {
-  background: rgba(24, 26, 32, 0.95);
-  box-shadow: inset 0 0 0 1px rgba(229, 169, 60, 0.5), 0 10px 30px rgba(0, 0, 0, 0.8);
+  background: var(--aac-surface-raised);
+  border-color: var(--aac-primary);
 }
 
 .projects-next:hover {
-  background: rgba(229, 169, 60, 0.6);
-  box-shadow: inset 0 0 0 1px rgba(229, 169, 60, 0.8), 0 10px 30px rgba(229, 169, 60, 0.4);
+  background: var(--aac-primary);
+  box-shadow: 0 10px 28px rgba(185, 120, 88, 0.42);
 }
-

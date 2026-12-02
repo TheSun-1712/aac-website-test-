@@ -182,11 +182,11 @@ function PortraitTile({ person, index, totalCount, onClick }) {
         borderRadius: 12,
         overflow: "hidden",
         cursor: "pointer",
-        background: "linear-gradient(145deg, #C59B27 0%, #8A6914 100%)",
-        border: `2px solid ${hovered ? "var(--garcy-accent)" : "rgba(197,155,39,0.45)"}`,
+        background: "var(--aac-surface, #36372F)",
+        border: `2px solid ${hovered ? "var(--page-accent, #B9B4A3)" : "var(--aac-border, #535448)"}`,
         boxShadow: hovered
-          ? "0 24px 48px rgba(197,155,39,0.32)"
-          : "0 14px 32px rgba(0,0,0,0.28)",
+          ? "0 24px 48px rgba(185, 180, 163, 0.22)"
+          : "0 14px 32px rgba(14, 14, 12, 0.34)",
         transform: hovered ? "scale(1.1) translateY(-6px)" : "scale(1)",
         zIndex: hovered ? 30 : 10,
         transition: "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.25s ease",
@@ -241,7 +241,7 @@ function PortraitTile({ person, index, totalCount, onClick }) {
           style={{
             fontFamily: "IBM Plex Mono, monospace",
             fontSize: 9,
-            color: "#E5A93C",
+            color: "#A9C8F5",
             letterSpacing: "0.08em",
             textTransform: "uppercase",
             lineHeight: 1.3,
@@ -554,7 +554,7 @@ export default function AdministrationPage() {
                     padding: "10px 12px",
                     borderRadius: 10,
                     border: "none",
-                    background: activeCategory === cat.id ? "rgba(197,155,39,0.14)" : "transparent",
+                    background: activeCategory === cat.id ? "rgba(49, 95, 155, 0.14)" : "transparent",
                     color: activeCategory === cat.id ? "var(--garcy-accent)" : "var(--garcy-hud)",
                     fontFamily: "IBM Plex Mono, monospace",
                     fontSize: 11,
@@ -582,7 +582,7 @@ export default function AdministrationPage() {
                           padding: "6px 10px",
                           borderRadius: 7,
                           border: "none",
-                          background: selectedYear === year ? "rgba(197,155,39,0.12)" : "transparent",
+                          background: selectedYear === year ? "rgba(49, 95, 155, 0.12)" : "transparent",
                           color: selectedYear === year ? "var(--garcy-accent)" : "var(--garcy-hud)",
                           fontFamily: "IBM Plex Mono, monospace",
                           fontSize: 10,
@@ -696,7 +696,7 @@ export default function AdministrationPage() {
                       letterSpacing: isLit ? "0.01em" : "-0.025em",
                       color: isLit ? "var(--garcy-accent)" : "var(--cloud-white)",
                       opacity: isLit ? 0.92 : 0.14,
-                      textShadow: isLit ? "0 0 42px rgba(197, 155, 39, 0.45)" : "none",
+                      textShadow: isLit ? "0 0 42px rgba(49, 95, 155, 0.3)" : "none",
                       transform: isLit ? "scale(1.03)" : "scale(1)",
                       transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
                     }}
@@ -917,7 +917,7 @@ export default function AdministrationPage() {
             onClick={(e) => e.stopPropagation()}
             style={{
               background: "var(--surface)",
-              border: "1px solid rgba(197,155,39,0.4)",
+              border: "1px solid var(--garcy-accent)",
               borderRadius: 20,
               width: "100%",
               maxWidth: 480,
@@ -950,7 +950,7 @@ export default function AdministrationPage() {
             </button>
 
             <div style={{ display: "flex", gap: 16, alignItems: "flex-start", marginBottom: 20 }}>
-              <div style={{ width: 72, height: 72, borderRadius: 12, overflow: "hidden", border: "2px solid #C59B27", flexShrink: 0 }}>
+              <div style={{ width: 72, height: 72, borderRadius: 12, overflow: "hidden", border: "2px solid var(--garcy-accent)", flexShrink: 0 }}>
                 <img
                   src={getMemberImage(selectedPerson.image)}
                   alt={selectedPerson.name}
@@ -993,8 +993,8 @@ export default function AdministrationPage() {
                       style={{
                         padding: "3px 10px",
                         borderRadius: 6,
-                        background: "rgba(197,155,39,0.1)",
-                        border: "1px solid rgba(197,155,39,0.28)",
+                        background: "rgba(49, 95, 155, 0.12)",
+                        border: "1px solid rgba(49, 95, 155, 0.32)",
                         color: "var(--garcy-accent)",
                         fontFamily: "IBM Plex Mono, monospace",
                         fontSize: 10,

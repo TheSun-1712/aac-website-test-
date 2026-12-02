@@ -104,8 +104,8 @@ export default function AboutPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage relative overflow-hidden bg-[#08090C]/92 text-[#EAF1FF] min-h-screen pb-20">
-        
+      <main className="stage about-page relative overflow-hidden bg-[var(--bg)] text-[var(--cloud-white)] min-h-screen pb-20">
+
         {/* Floating Header */}
         <GarcyNavbar
           onOpenSearch={() => setSearchOpen(true)}
@@ -113,72 +113,61 @@ export default function AboutPage() {
         />
 
         {/* Hero Section */}
-        <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-white/10">
+        <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-[#535448]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
+
             {/* Left Column: Mission Narrative */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#E5A93C]/15 border-[#E5A93C]/40 text-[#E5A93C]">
-                <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse" />
-                <span>EST. 2004 // 20+ YEARS HERITAGE</span>
-              </div>
-
-              <h1 className="font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tighter leading-none mb-6 text-[#EAF1FF] uppercase font-sans">
+              <h1 className="font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tighter leading-none mb-6 text-[#F0EDE3] font-sans">
                 About <br />
-                <span className="italic font-serif font-normal text-[#E5A93C] lowercase tracking-normal text-3xl sm:text-5xl">
+                <span className="italic font-serif font-normal text-[#82977A] lowercase tracking-normal text-3xl sm:text-5xl">
                   the center.
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#9E988A] leading-relaxed font-sans mb-6 font-normal">
-                The <strong className="text-white font-bold">Advanced Academic Center (AAC)</strong> of GRIET, Hyderabad is an inter-disciplinary research center and technology incubator. Conceived in 2004 by Dr. S.N.N. Pandit, AAC empowers ambitious student researchers to engineer production systems, file patents, publish peer-reviewed papers, and launch commercial ventures.
+              <p className="text-base sm:text-lg text-[#C0BBAE] leading-relaxed font-sans mb-6 font-normal">
+                The <strong className="text-[#F0EDE3] font-bold">Advanced Academic Center (AAC)</strong> of GRIET, Hyderabad is an inter-disciplinary research center and technology incubator. Conceived in 2004 by Dr. S.N.N. Pandit, AAC empowers ambitious student researchers to engineer production systems, file patents, publish peer-reviewed papers, and launch commercial ventures.
               </p>
 
-              <div className="flex flex-wrap gap-2 text-xs font-mono text-[#9E988A]">
-                <span className="px-3 py-1.5 rounded-lg bg-[#111318] border border-white/10 text-[#E5A93C] font-bold">
-                  COORD: 17.52° N, 78.36° E
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-[#111318] border border-white/10 text-white">
-                  ROOM 3614, BLOCK 3, GRIET
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-[#111318] border border-white/10 text-[#10b981] font-bold">
-                  24/7 R&amp;D ACCESS
+              <div className="flex flex-wrap gap-2 text-xs font-mono text-[#C0BBAE]">
+                <span className="px-3 py-1.5 rounded-lg bg-[#36372F] border border-[#535448] text-[#F0EDE3]">
+                  Room 3614, Block 3, GRIET
                 </span>
               </div>
             </div>
 
             {/* Right Column: Key Metric Tiles */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              <div className="garcy-glass-card p-6 border border-white/15 bg-gradient-to-br from-[#111318] to-[#08090C]">
-                <span className="font-mono text-[10px] text-[#9E988A] uppercase">FOUNDING</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#E5A93C] my-1 font-sans">
+              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
+                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">FOUNDING</span>
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#DDAF8D] my-1 font-sans">
                   2004
                 </div>
-                <span className="font-mono text-[10px] text-[#9E988A]">20+ YRS HERITAGE</span>
+                <span className="font-mono text-[10px] text-[#C0BBAE]">20+ YRS HERITAGE</span>
               </div>
 
-              <div className="garcy-glass-card p-6 border border-white/15 bg-gradient-to-br from-[#111318] to-[#08090C]">
-                <span className="font-mono text-[10px] text-[#9E988A] uppercase">PROJECTS</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#EAF1FF] my-1 font-sans">
+              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
+                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">PROJECTS</span>
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#F0EDE3] my-1 font-sans">
                   50+
                 </div>
-                <span className="font-mono text-[10px] text-[#10b981]">PROTOTYPES</span>
+                <span className="font-mono text-[10px] text-[#82977A] font-semibold">PROTOTYPES</span>
               </div>
 
-              <div className="garcy-glass-card p-6 border border-white/15 bg-gradient-to-br from-[#111318] to-[#08090C]">
-                <span className="font-mono text-[10px] text-[#9E988A] uppercase">PATENTS</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#E5A93C] my-1 font-sans">
+              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
+                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">PATENTS</span>
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#A75B65] my-1 font-sans">
                   2
                 </div>
-                <span className="font-mono text-[10px] text-[#9E988A]">PUBLISHED IP</span>
+                <span className="font-mono text-[10px] text-[#C0BBAE]">PUBLISHED IP</span>
               </div>
 
-              <div className="garcy-glass-card p-6 border border-white/15 bg-gradient-to-br from-[#111318] to-[#08090C]">
-                <span className="font-mono text-[10px] text-[#9E988A] uppercase">COHORT</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#EAF1FF] my-1 font-sans">
+              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
+                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">COHORT</span>
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#F0EDE3] my-1 font-sans">
                   400+
                 </div>
-                <span className="font-mono text-[10px] text-[#10b981]">RESEARCH FELLOWS</span>
+                <span className="font-mono text-[10px] text-[#82977A] font-semibold">RESEARCH FELLOWS</span>
               </div>
             </div>
           </div>
@@ -188,17 +177,17 @@ export default function AboutPage() {
         <GarcyDomainsGlobeShowcase />
 
         {/* 5-Stage Selection & Induction Protocol */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-white/10">
+        <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-[#535448]">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-3 border backdrop-blur-md bg-[#E5A93C]/15 border-[#E5A93C]/40 text-[#E5A93C]">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-3 border bg-[#82977A]/15 border-[#82977A]/40 text-[#82977A]">
                 <span>02 // Recruitment &amp; Onboarding</span>
               </div>
-              <h2 className="font-extrabold text-3xl sm:text-5xl tracking-tighter text-[#EAF1FF] uppercase font-sans">
+              <h2 className="font-extrabold text-3xl sm:text-5xl tracking-tighter text-[#F0EDE3] uppercase font-sans">
                 5-Stage Induction.
               </h2>
             </div>
-            <p className="mt-4 md:mt-0 text-xs sm:text-sm text-[#9E988A] max-w-sm font-sans font-normal leading-relaxed">
+            <p className="mt-4 md:mt-0 text-xs sm:text-sm text-[#C0BBAE] max-w-sm font-sans font-normal leading-relaxed">
               Every student cohort undergoes a rigorous merit-driven selection process evaluating aptitude, literature synthesis, and oral defense.
             </p>
           </div>
@@ -212,16 +201,15 @@ export default function AboutPage() {
                   key={s.step}
                   type="button"
                   onClick={() => setActiveStep(idx)}
-                  className={`p-4 rounded-xl border text-left transition-all ${
-                    isSelected
-                      ? "bg-[#111318] border-[#E5A93C] shadow-[0_4px_20px_rgba(229, 169, 60,0.35)]"
-                      : "bg-[#111318]/50 border-white/10 hover:border-white/20"
-                  }`}
+                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${isSelected
+                    ? "bg-[#36372F] border-[#82977A] shadow-md"
+                    : "bg-[#2D2E28] border-[#535448] hover:border-[#82977A]/60"
+                    }`}
                 >
-                  <div className="text-[10px] font-mono text-[#E5A93C] font-bold mb-1">
+                  <div className="text-[10px] font-mono text-[#82977A] font-bold mb-1">
                     {s.phase}
                   </div>
-                  <div className="text-xs font-bold text-white font-sans truncate">
+                  <div className="text-xs font-bold text-[#F0EDE3] font-sans truncate">
                     {s.title}
                   </div>
                 </button>
@@ -230,32 +218,32 @@ export default function AboutPage() {
           </div>
 
           {/* Active Step Card */}
-          <div className="garcy-glass-card p-6 sm:p-8 border border-[#E5A93C]/50 bg-gradient-to-br from-[#111318] to-[#08090C]">
+          <div className="garcy-glass-card p-6 sm:p-8 border border-[#535448] bg-[#36372F]">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
               <div>
-                <span className="text-[10px] font-mono text-[#E5A93C] font-bold uppercase tracking-wider">
+                <span className="text-[10px] font-mono text-[#82977A] font-bold uppercase tracking-wider">
                   {currentStep.phase} &bull; {currentStep.subtitle}
                 </span>
-                <h3 className="text-2xl font-extrabold text-white font-sans mt-1">
+                <h3 className="text-2xl font-extrabold text-[#F0EDE3] font-sans mt-1">
                   {currentStep.title}
                 </h3>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#08090C] border border-[#E5A93C]/30 text-[10px] font-mono text-[#E5A93C] font-bold">
+              <span className="px-3 py-1 rounded-full bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#DDAF8D] font-bold">
                 {currentStep.tag}
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#9E988A] leading-relaxed font-sans mb-6">
+            <p className="text-xs sm:text-sm text-[#C0BBAE] leading-relaxed font-sans mb-6">
               {currentStep.description}
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-white/10 text-xs font-mono text-[#9E988A]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#535448] text-xs font-mono text-[#C0BBAE]">
               <div>
-                <span className="text-white font-bold uppercase block mb-1">Eligibility:</span>
+                <span className="text-[#F0EDE3] font-bold uppercase block mb-1">Eligibility:</span>
                 <span>{currentStep.criteria}</span>
               </div>
               <div>
-                <span className="text-[#E5A93C] font-bold uppercase block mb-1">Deliverable:</span>
+                <span className="text-[#82977A] font-bold uppercase block mb-1">Deliverable:</span>
                 <span>{currentStep.deliverable}</span>
               </div>
             </div>
