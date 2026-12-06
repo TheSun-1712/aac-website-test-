@@ -1,343 +1,371 @@
-// src/pages/Research/index.js - MODERNIZED UI VERSION
-import React from 'react';
-import Head from 'next/head';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import Layout from '@/components/Layout';
-import SectionParticles from '@/components/SectionParticles';
+import { useState, useMemo } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import BackgroundVideo from "@/components/BackgroundVideo";
+import GarcyNavbar from "@/components/garcy/GarcyNavbar";
+import GarcyFooter from "@/components/garcy/GarcyFooter";
+import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
+import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
+import GarcyResearchObservatory from "@/components/garcy/GarcyResearchObservatory";
+import { useDatabase } from "@/hooks/useDatabase";
+import {
+  FaLightbulb,
+  FaFileAlt,
+  FaRocket,
+  FaBook,
+  FaEnvelope,
+  FaArrowRight,
+} from "react-icons/fa";
 
-const QuickLinks = [
-  { 
-    name: "Publications", 
-    path: "/Publications",
-    icon: "📄",
-    description: "Academic papers and research findings",
-    gradient: "from-purple-500 to-purple-600"
+const defaultResearch = [
+  {
+    id: "uav-swarm-nav",
+    title: "Autonomous Aerial Drone Swarm Navigation",
+    category: "Autonomous Systems",
+    date: "2024",
+    image: "/images/pic.webp",
+    venue: "AAC Autonomous Systems Lab",
+    description:
+      "Distributed collision-avoidance algorithms and multi-agent coordination for autonomous quadcopter fleets operating reliably in GPS-denied environments.",
+    path: "/projects",
+    ctaText: "Inspect Lab Builds",
+    participants: "8 Fellows & Dr. J. Praveen",
   },
-  { 
-    name: "Patents", 
+  {
+    id: "smart-glove-translation",
+    title: "Smart Assistive Glove for Real-Time Sign Language Synthesis",
+    category: "Assistive Tech",
+    date: "2023",
+    image: "/images/AAC3.png",
+    venue: "Indian Patent Office & AAC IP Cell",
+    description:
+      "Wearable flex sensor glove translating continuous Indian Sign Language gestures into synthesized speech and text with sub-25ms response latency.",
     path: "/Patents",
-    icon: "⚖️",
-    description: "Intellectual property and innovations",
-    gradient: "from-amber-500 to-amber-600"
+    ctaText: "View Patent Filing",
+    participants: "Inventors Jashwanth Kranthi & Team",
   },
-  { 
-    name: "Startups", 
-    path: "/Startups",
-    icon: "🏢",
-    description: "Entrepreneurial ventures and ideas",
-    gradient: "from-emerald-500 to-emerald-600"
+  {
+    id: "neuromorphic-edge-ai",
+    title: "Edge-AI Neuromorphic Computing for Biomedical Monitoring",
+    category: "Biomedical IoT",
+    date: "2024",
+    image: "/images/AAC1.png",
+    venue: "Advanced Computing Lab",
+    description:
+      "Ultra-low power on-chip spiking neural network architecture executing real-time arrhythmia detection on micro-watt battery budgets.",
+    path: "/Publications",
+    ctaText: "Read IEEE Abstract",
+    participants: "Edge Compute Group",
   },
-  { 
-    name: "Books & Blogs", 
-    path: "/Books",
-    icon: "📚",
-    description: "Publications and knowledge sharing",
-    gradient: "from-indigo-500 to-indigo-600"
+  {
+    id: "nrsc-satellite-sensing",
+    title: "Dual-Band Satellite Remote Sensing with NRSC ISRO",
+    category: "Aerospace Sensing",
+    date: "2023",
+    image: "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100167/AAC-web/news_events/nrsc5_e8it62.jpg",
+    venue: "NRSC (ISRO) Hyderabad",
+    description:
+      "Institutional collaborative R&D pipeline analyzing multi-spectral geospatial satellite data for precision agricultural yield classification and canopy density modeling.",
+    path: "/Achievements",
+    ctaText: "Explore MoU Scope",
+    participants: "NRSC Senior Scientists & AAC",
   },
-  { 
-    name: "Hackathon", 
-    path: "#",
-    icon: "🏆",
-    description: "Join exciting hackathon events and challenges",
-    gradient: "from-red-500 to-red-600",
-    isExternal: true
+  {
+    id: "electronic-pill-reminder",
+    title: "Automated Electronic Pill Reminder Device (Patent 201941002559)",
+    category: "Biomedical IoT",
+    date: "2020",
+    image: "/images/AAC2.png",
+    venue: "National IP Registry & AAC Lab",
+    description:
+      "Two-way verified pharmaceutical dispenser with customizable modular compartments ensuring geriatric patient compliance and remote caregiver notification.",
+    path: "/Patents",
+    ctaText: "Inspect Patent Claims",
+    participants: "Yelma Chethan Reddy & Co-Inventors",
+  },
+  {
+    id: "ensemble-wine-quality",
+    title: "Ensemble Machine Learning for Predictive Material Analysis",
+    category: "Cognitive AI",
+    date: "2024",
+    image: "/images/8.webp",
+    venue: "IJERT Scopus Journal",
+    description:
+      "Hybrid ensemble classification framework combining gradient boosting and deep random forest models to predict chemical composition quality with 98.4% accuracy.",
+    path: "/Publications",
+    ctaText: "Read Journal Paper",
+    participants: "Dodda Abhiram & AAC Researchers",
+  },
+  {
+    id: "soil-moisture-radar",
+    title: "Sub-surface Precision Agricultural Soil Moisture Radar Array",
+    category: "Aerospace Sensing",
+    date: "2022",
+    image: "/images/pic.webp",
+    venue: "AAC Embedded Sensing Lab",
+    description:
+      "FMCW high-frequency radar ground-penetrating array calibrated for real-time root-zone moisture telemetry without physical soil disruption.",
+    path: "/projects",
+    ctaText: "Review Hardware Setup",
+    participants: "IoT & Sensor Lab",
+  },
+  {
+    id: "decentralized-microgrid",
+    title: "Decentralized Microgrid Peer-to-Peer Energy Routing Protocol",
+    category: "Autonomous Systems",
+    date: "2023",
+    image: "/images/AAC1.png",
+    venue: "GRIET Campus Microgrid",
+    description:
+      "Consensus-driven smart inverter load-balancing network optimizing rooftop solar storage and distribution across university campus blocks.",
+    path: "/projects",
+    ctaText: "Inspect Microgrid Topology",
+    participants: "Smart Grid Fellows",
   },
 ];
 
-const LinkBox = ({ children, path, icon, description, gradient, isExternal, onClick }) => {
-  const handleClick = (e) => {
-    if (isExternal && onClick) {
-      e.preventDefault();
-      onClick();
+const subpagePortals = [
+  {
+    title: "Patents & Intellectual Property",
+    tag: "OFFICIALLY PUBLISHED",
+    path: "/Patents",
+    icon: FaLightbulb,
+    description: "Automated pill reminder device, smart glove for sign language translation, and new utility patents.",
+  },
+  {
+    title: "Peer-Reviewed Publications",
+    tag: "SCOPUS / IEEE",
+    path: "/Publications",
+    icon: FaFileAlt,
+    description: "Scholarly journal papers, machine learning treatises, and conference proceedings authored by AAC fellows.",
+  },
+  {
+    title: "Startups & Commercial Spinoffs",
+    tag: "INCUBATED VENTURES",
+    path: "/Startups",
+    icon: FaRocket,
+    description: "Commercial student enterprises, deep-tech hardware spinouts, and seed-funded initiatives originating from AAC.",
+  },
+  {
+    title: "Authored Books & Manuals",
+    tag: "ENGINEERING TEXTS",
+    path: "/Books",
+    icon: FaBook,
+    description: "Technical volumes, game engineering handbooks, and open-source computing guides written by AAC faculty.",
+  },
+];
+
+export default function ResearchPage() {
+  const { data: dbPublications, loading: loadingPublications } = useDatabase("publications");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
+
+  const displayResearch = useMemo(() => {
+    if (Array.isArray(dbPublications) && dbPublications.length > 0) {
+      return dbPublications.map((pub, idx) => ({
+        ...pub,
+        id: pub.id || `pub-${idx}`,
+        title: pub.title || "Untitled Publication",
+        venue: pub.publication || pub.journal || pub.category || "AAC Research",
+        description: pub.abstract || pub.description || "",
+        date: pub.year
+          ? String(pub.year)
+          : pub.publishedAt
+            ? new Date(pub.publishedAt).getFullYear().toString()
+            : pub.date || "",
+        participants: Array.isArray(pub.authors)
+          ? pub.authors.join(", ")
+          : pub.authors || "",
+        category: pub.category || pub.type || "PUBLICATION",
+        image: pub.image || "",
+        pdfUrl: pub.downloadUrl || "",
+        paperLink: pub.paperLink || "",
+      }));
     }
-  };
+    return loadingPublications ? [] : defaultResearch;
+  }, [dbPublications, loadingPublications]);
 
   return (
-    <Link href={path}>
-      <motion.div
-        className="group relative backdrop-blur-sm bg-white/5 rounded-2xl p-8 shadow-xl cursor-pointer border border-white/10 hover:border-white/20 transition-all duration-300 h-full flex flex-col items-center text-center overflow-hidden"
-        whileHover={{ 
-          scale: 1.03,
-          y: -8
-        }}
-        transition={{ type: "spring", stiffness: 400, damping: 20 }}
-        onClick={handleClick}
-      >
-        {/* Gradient overlay on hover */}
-        <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-2xl`}></div>
-        
-        {/* Icon with gradient background */}
-        <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-          <span className="text-2xl">{icon}</span>
-        </div>
-        
-        <h3 className="text-white text-xl font-bold mb-3 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
-          {children}
-        </h3>
-        
-        <p className="text-gray-400 text-sm leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
-          {description}
-        </p>
-        
-        {/* Subtle arrow indicator */}
-        <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
-            <span className="text-white text-sm">→</span>
-          </div>
-        </div>
-      </motion.div>
-    </Link>
-  );
-};
-
-const ResearchPage = () => {
-  // Handle hackathon link click
-  const handleHackathonClick = () => {
-    window.open('https://docs.google.com/forms/d/1R9ANe21fM1yI1mhzR29ArysdJmNFARASlrfBE0gdVKQ/preview', '_blank');
-  };
-
-  const parentVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { 
-        staggerChildren: 0.1,
-        delayChildren: 0.3
-      }
-    }
-  };
-  
-  const childVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: { 
-      y: 0, 
-      opacity: 1,
-      transition: { duration: 0.6 }
-    }
-  };
-
-  return (
-    <Layout>
+    <>
       <Head>
-        <title>Research | AAC - Advanced Academic Center</title>
-        <meta name="description" content="Explore our research initiatives, projects, publications, patents, and innovations at the Advanced Academic Center." />
+        <title>RESEARCH & INNOVATION // AAC GRIET</title>
+        <meta
+          name="description"
+          content="Explore student research initiatives, patents, peer-reviewed publications, and deep-tech prototypes at the Advanced Academic Center, GRIET."
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      {/* Hero Section - Enhanced with modern gradients */}
-      <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-24 pb-20 mb-12 overflow-hidden">
-        {/* Enhanced background patterns */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute top-[10%] -right-[10%] w-[50%] h-[50%] bg-gradient-to-br from-indigo-400/20 to-pink-600/20 rounded-full blur-3xl animate-pulse animation-delay-1000"></div>
-          <div className="absolute bottom-[10%] left-[20%] w-[40%] h-[40%] bg-gradient-to-br from-emerald-400/20 to-teal-600/20 rounded-full blur-3xl animate-pulse animation-delay-2000"></div>
+      <BackgroundVideo />
+
+      {/* Ambient Dither & Dynamic Spotlight */}
+      <div className="reel-dither" aria-hidden="true" />
+      <div className="spotlight" aria-hidden="true" />
+
+      {/* Main Stage Canvas */}
+      <main
+        className="stage research-page relative overflow-x-clip min-h-screen"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
+        {/* Floating Header */}
+        <GarcyNavbar
+          onOpenSearch={() => setSearchOpen(true)}
+          onOpenCaseStudies={() => setCaseStudiesOpen(true)}
+        />
+
+        {/* Full-Viewport Edge-to-Edge 2.5D Monograph Road */}
+        <div className="pt-[104px] w-full">
+          <GarcyResearchObservatory items={displayResearch} />
         </div>
 
-        {/* Animated grid pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-y-12 animate-pulse"></div>
-        </div>
-        
-        <div className="container mx-auto mt-7 px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
+        {/* Subpage Exploration Portals (below the 100vh observatory fold) */}
+        <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
+          <div
+            className="pt-10"
+            style={{ borderTop: "1px solid var(--aac-border)" }}
           >
-            {/* Enhanced badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-white/20 to-white/10 backdrop-blur-md text-white rounded-full mb-6 border border-white/20 shadow-lg"
-            >
-              <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
-              <span className="text-sm font-medium">Advanced Academic Center</span>
-            </motion.div>
-            
-            {/* Enhanced title with gradient text */}
-            <motion.h1 
-              className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              <span className="bg-gradient-to-r from-white via-blue-100 to-indigo-200 bg-clip-text text-transparent">
-                Research
-              </span>{" "}
-              <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
-                Hub
-              </span>
-            </motion.h1>
-            
-            <motion.p 
-              className="text-xl md:text-2xl text-blue-100/90 max-w-4xl mx-auto leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Discover our comprehensive research ecosystem featuring innovative projects, 
-              groundbreaking publications, and transformative solutions.
-            </motion.p>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Quick Links Section - Enhanced */}
-      <div className="container mx-auto px-4 py-20">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          {/* Enhanced Title Section */}
-          <div className="lg:w-1/3">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-center lg:text-left"
-            >
-              {/* Animated gradient line */}
-              <motion.div
-                className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-500 h-1.5 w-24 mx-auto lg:mx-0 mb-8 rounded-full shadow-lg"
-                initial={{ width: 0 }}
-                animate={{ width: 96 }}
-                transition={{ duration: 1, delay: 0.5 }}
-              ></motion.div>
-              
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                  Quick Links
-                </span>
+            <div className="text-center max-w-xl mx-auto mb-10">
+              <h2
+                className="text-2xl sm:text-3xl font-extrabold uppercase font-sans tracking-tight"
+                style={{ color: "var(--aac-text-primary)" }}
+              >
+                Explore Research Portals
               </h2>
-              
-              <p className="text-gray-400 text-lg md:text-xl leading-relaxed">
-                Access our research domains and explore the various facets of innovation at AAC.
+              <p
+                className="text-xs sm:text-sm mt-2 font-sans"
+                style={{ color: "var(--aac-text-secondary)" }}
+              >
+                Access official patent registrations, IEEE proceedings, incubated ventures, and published books.
               </p>
-              
-              {/* Added decorative element */}
-              <div className="hidden lg:block mt-8">
-                <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-                  <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse animation-delay-500"></div>
-                  <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-pulse animation-delay-1000"></div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-          
-          {/* Enhanced Links Grid */}
-          <div className="lg:w-2/3">
-            <motion.div 
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-              variants={parentVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              {QuickLinks.map((link, index) => (
-                <motion.div 
-                  key={link.name} 
-                  variants={childVariants}
-                  custom={index}
-                >
-                  <LinkBox 
-                    path={link.path} 
-                    icon={link.icon}
-                    description={link.description}
-                    gradient={link.gradient}
-                    isExternal={link.isExternal}
-                    onClick={link.name === "Hackathon" ? handleHackathonClick : undefined}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {subpagePortals.map((portal) => {
+                const Icon = portal.icon;
+                return (
+                  <Link
+                    key={portal.path}
+                    href={portal.path}
+                    className="garcy-glass-card p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1"
+                    style={{
+                      border: "1px solid var(--aac-border)",
+                      background: "var(--aac-surface)",
+                      borderRadius: "var(--aac-radius-md)",
+                    }}
                   >
-                    {link.name}
-                  </LinkBox>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <span
+                          className="w-10 h-10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform"
+                          style={{
+                            background: "var(--aac-bg-elevated)",
+                            border: "1px solid var(--aac-border)",
+                            color: "var(--aac-cobalt)",
+                          }}
+                        >
+                          <Icon size={16} />
+                        </span>
+                        <span
+                          className="text-[9px] font-mono px-2 py-0.5 rounded-full font-semibold"
+                          style={{
+                            color: "var(--aac-teal)",
+                            background: "rgba(71, 125, 118, 0.12)",
+                            border: "1px solid rgba(71, 125, 118, 0.35)",
+                          }}
+                        >
+                          {portal.tag}
+                        </span>
+                      </div>
 
-        {/* Enhanced Stats Section */}
-        <motion.div 
-          className="mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-        >
-          {[
-            { number: "50+", label: "Active Projects", icon: "🚀", gradient: "from-blue-500 to-blue-600" },
-            { number: "10+", label: "Publications", icon: "📄", gradient: "from-purple-500 to-purple-600" },
-            { number: "10+", label: "Patents Filed", icon: "⚖️", gradient: "from-amber-500 to-amber-600" },
-            { number: "100+", label: "Research Hours", icon: "⏱️", gradient: "from-emerald-500 to-emerald-600" }
-          ].map((stat, index) => (
-            <motion.div
-              key={index}
-              className="group relative backdrop-blur-sm bg-white/5 rounded-2xl p-8 border border-white/10 hover:border-white/20 transition-all duration-300 text-center overflow-hidden"
-              whileHover={{ y: -8, scale: 1.02 }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.7 + index * 0.1 }}
+                      <h3
+                        className="text-base font-bold uppercase tracking-tight group-hover:opacity-80 transition-colors mb-2 font-sans"
+                        style={{ color: "var(--aac-text-primary)" }}
+                      >
+                        {portal.title}
+                      </h3>
+
+                      <p
+                        className="text-xs leading-relaxed font-sans line-clamp-3"
+                        style={{ color: "var(--aac-text-secondary)" }}
+                      >
+                        {portal.description}
+                      </p>
+                    </div>
+
+                    <div
+                      className="mt-5 pt-3 flex items-center justify-between text-xs font-mono font-semibold"
+                      style={{
+                        borderTop: "1px solid var(--aac-border)",
+                        color: "var(--aac-cobalt)",
+                      }}
+                    >
+                      <span>Open Section</span>
+                      <FaArrowRight className="text-[10px] group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Proposal Submission Callout */}
+            <div
+              className="mt-8 p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md"
+              style={{
+                border: "1px solid var(--aac-border)",
+                background: "var(--aac-surface)",
+              }}
             >
-              {/* Gradient overlay */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${stat.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-2xl`}></div>
-              
-              {/* Icon */}
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                <span className="text-xl">{stat.icon}</span>
+              <div className="space-y-1 text-center sm:text-left">
+                <span
+                  className="text-[10px] font-mono font-bold uppercase tracking-wider block"
+                  style={{ color: "var(--aac-teal)" }}
+                >
+                  Collaborative R&D Pipeline
+                </span>
+                <h3
+                  className="text-xl sm:text-2xl font-extrabold font-sans uppercase"
+                  style={{ color: "var(--aac-text-primary)" }}
+                >
+                  Have an R&D Proposal or Innovation?
+                </h3>
+                <p
+                  className="text-xs max-w-xl font-sans"
+                  style={{ color: "var(--aac-text-secondary)" }}
+                >
+                  AAC welcomes student and faculty project proposals in autonomous robotics, biomedical wearables, and embedded AI.
+                </p>
               </div>
-              
-              {/* Number with gradient */}
-              <div className={`text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent`}>
-                {stat.number}
-              </div>
-              
-              {/* Label */}
-              <div className="text-gray-300 font-medium text-lg group-hover:text-white transition-colors duration-300">
-                {stat.label}
-              </div>
-              
-              {/* Subtle glow effect */}
-              <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${stat.gradient} opacity-0 group-hover:opacity-5 blur-xl transition-opacity duration-300 -z-10`}></div>
-            </motion.div>
-          ))}
-        </motion.div>
 
-        {/* Added call-to-action section */}
-        <motion.div
-          className="mt-20 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-        >
-          <div className="backdrop-blur-sm bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-2xl p-8 border border-white/10">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Ready to Explore?
-            </h3>
-            <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Dive deeper into our research initiatives and discover how we're shaping the future through innovation and academic excellence.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/projects">
-                <motion.button
-                  className="px-8 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl font-medium hover:from-blue-600 hover:to-blue-700 transition-all duration-200 shadow-lg hover:shadow-blue-500/25"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  View Projects
-                </motion.button>
-              </Link>
-              <Link href="/Publications">
-                <motion.button
-                  className="px-8 py-3 bg-white/5 text-white rounded-xl font-medium hover:bg-white/10 transition-all duration-200 border border-white/20 hover:border-white/30"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Read Publications
-                </motion.button>
-              </Link>
+              <a
+                href="mailto:aacgriet.org@gmail.com"
+                className="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-md flex-shrink-0"
+                style={{
+                  background: "var(--aac-cobalt)",
+                  color: "#FAF7F1",
+                }}
+              >
+                <FaEnvelope className="text-xs" />
+                <span>Submit R&D Proposal</span>
+              </a>
             </div>
           </div>
-        </motion.div>
-      </div>
-    </Layout>
-  );
-};
+        </section>
 
-export default ResearchPage;
+        {/* Global Footer */}
+        <GarcyFooter />
+
+        {/* Command Palette */}
+        <GarcyCommandPalette
+          isOpen={searchOpen}
+          onClose={() => setSearchOpen(false)}
+        />
+
+        {/* Case Studies Drawer */}
+        <GarcyCaseStudies
+          isOpen={caseStudiesOpen}
+          onClose={() => setCaseStudiesOpen(false)}
+        />
+      </main>
+    </>
+  );
+}

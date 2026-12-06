@@ -206,7 +206,7 @@ const DynamicEventPage = () => {
             </h1>
             
             <p className="text-xl md:text-2xl text-blue-100/90 max-w-4xl mx-auto leading-relaxed">
-              The event you're looking for doesn't exist or has been removed
+              The event you&apos;re looking for doesn&apos;t exist or has been removed
             </p>
 
             {/* Decorative dots */}
@@ -226,10 +226,10 @@ const DynamicEventPage = () => {
             className="text-center py-20"
           >
             <div className="w-24 h-24 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center mx-auto mb-8 shadow-lg">
-              <span className="text-4xl">🔍</span>
+              <span className="text-xl font-mono font-bold text-white">404</span>
             </div>
             <h3 className="text-3xl font-bold text-white mb-4">Event Not Found</h3>
-            <p className="text-gray-400 text-lg mb-8">The event you're looking for doesn't exist or has been removed.</p>
+            <p className="text-gray-400 text-lg mb-8">The event you&apos;re looking for doesn&apos;t exist or has been removed.</p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button

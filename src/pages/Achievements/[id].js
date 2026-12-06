@@ -80,7 +80,7 @@ const AchievementDetail = () => {
               <span className="text-4xl">❌</span>
             </div>
             <h2 className="text-3xl font-bold text-white mb-4">Achievement Not Found</h2>
-            <p className="text-gray-400 mb-8 text-lg">The achievement you're looking for doesn't exist or has been removed.</p>
+            <p className="text-gray-400 mb-8 text-lg">The achievement you&apos;re looking for doesn&apos;t exist or has been removed.</p>
             <Link
               href="/Achievements"
               className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg transition-all duration-300 hover:scale-105"

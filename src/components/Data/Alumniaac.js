@@ -1,4 +1,4 @@
-export default [
+const alumniData = [
   {
     Id: "1",
     Name: "G Suhas",
@@ -111,3 +111,5 @@ export default [
       "https://res.cloudinary.com/aacgriet/image/upload/c_scale,w_400/v1666089388/AAC-web/corecommitee/jashwanth_alumni_pfl2p0.jpg",
   },
 ];
+
+export default alumniData;

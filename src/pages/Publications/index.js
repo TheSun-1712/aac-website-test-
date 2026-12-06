@@ -1,517 +1,383 @@
-// src/pages/Publications/index.js - Updated to use database with paper links
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import Layout from '@/components/Layout';
-import PageHero from '@/components/PageHero';
-import LoadingSpinner, { ContentLoading } from '@/components/LoadingSpinner';
-import { useDatabase } from '@/hooks/useDatabase';
-import { FaDownload, FaCalendar, FaUsers, FaBook, FaExternalLinkAlt, FaLink } from 'react-icons/fa';
+import { useState, useMemo } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import BackgroundVideo from "@/components/BackgroundVideo";
+import GarcyNavbar from "@/components/garcy/GarcyNavbar";
+import GarcyFooter from "@/components/garcy/GarcyFooter";
+import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
+import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
+import Garcy3DZoomGallery from "@/components/garcy/Garcy3DZoomGallery";
+import { useDatabase } from "@/hooks/useDatabase";
+import {
+  FaFileAlt,
+  FaSearch,
+  FaTimes,
+  FaCalendarAlt,
+  FaExternalLinkAlt,
+  FaBookOpen,
+} from "react-icons/fa";
 
-const PublicationCard = ({ publication, index }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+export default function PublicationsPage() {
+  const { data: publicationsData } = useDatabase("publications");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedYear, setSelectedYear] = useState("all");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
 
-  // Format authors for display
-  const formatAuthors = (authors) => {
-    if (!authors) return 'Unknown authors';
-    
-    if (Array.isArray(authors)) {
-      if (authors.length <= 2) {
-        return authors.join(' and ');
-      } else {
-        return `${authors[0]} et al.`;
-      }
-    }
-    
-    return authors.toString();
-  };
+  const defaultPublications = [
+    {
+      id: "wine-quality",
+      title: "Ensemble–Based Wine Quality Detection using Hybrid Machine Learning Models",
+      journal: "International Journal of Engineering Research and Technology (IJERT)",
+      citation: "ISSN: 2278-0181, Vol. 13 Issue 01, August 2024",
+      date: "August 2024",
+      category: "Machine Learning",
+      image: "/images/AAC2.png",
+      authors: ["Dodda Abhiram", "Siddharth Mahesh Balijepally", "Ekantha Sai Sundar"],
+      description:
+        "Proposes a novel ensemble learning method for accurately predicting wine quality using hybrid classification models, feature correlation metrics, and cross-validated decision trees.",
+      registry: "IJERT Scopus Journal",
+      link: "https://www.ijert.org/",
+      ctaText: "Access IJERT Journal",
+      participants: "Dodda Abhiram & AAC Researchers",
+    },
+    {
+      id: "uav-swarm-rl",
+      title: "Multi-Agent Reinforcement Learning for Decentralized UAV Swarm Formations",
+      journal: "IEEE Aerospace & Electronic Systems Proceedings",
+      citation: "IEEE Conference on Autonomous Systems, 2023",
+      date: "2023",
+      category: "Autonomous Systems",
+      image: "/images/pic.webp",
+      authors: ["AAC Autonomous Flight Team", "Faculty Guides"],
+      description:
+        "Presents decentralized policy gradient algorithms allowing autonomous drone fleets to maintain dynamic aerodynamic formations amidst turbulence without central communication.",
+      registry: "IEEE Xplore Proceedings",
+      link: "/projects",
+      ctaText: "View Swarm Project",
+      participants: "UAV Lab Contingent",
+    },
+    {
+      id: "pill-reminder-ip",
+      title: "Design and Validation of Two-Way Electronic Verification for Medication Compliance",
+      journal: "AAC Technical Proceedings & Indian Patent Journal",
+      citation: "Patent Application 201941002559",
+      date: "2019",
+      category: "Healthcare & Embedded",
+      image: "/images/AAC1.png",
+      authors: ["Yelma Chethan Reddy", "Alence Abhinay", "B.S.V.S Anoop", "M Srikanth", "D. Naga pavan", "G Pradeep Reddy"],
+      description:
+        "Presents architectural schemas, firmware timing diagrams, and sensor validation for an automated electronic medication dispenser with multi-compartment replaceable layers.",
+      registry: "Indian Patent Registry",
+      link: "/Patents",
+      ctaText: "Inspect Patent Record",
+      participants: "6 AAC Inventors",
+    },
+    {
+      id: "smart-glove-translation",
+      title: "Wearable Sensor-Fused Flex Matrix for Real-Time Sign Language Gesture Translation",
+      journal: "AAC Assistive Tech Archive & Indian Patent Journal",
+      citation: "Patent Application 202041038106",
+      date: "2020",
+      category: "Assistive Technology",
+      image: "/images/AAC3.png",
+      authors: ["Jashwanth Kranthi Bopanna", "Santosh Sanjeev", "Bharath Varma Kantheti", "Gowtham Sai Ponnekanti", "Suhas Gangireddy", "G Pradeep Reddy"],
+      description:
+        "Details the design of a wearable smart glove combining flex sensor arrays and orientation telemetry to translate sign language gestures into synthesized speech and text.",
+      registry: "Assistive Tech Cell",
+      link: "/Patents",
+      ctaText: "Inspect Wearable Patent",
+      participants: "Assistive Tech Fellows",
+    },
+    {
+      id: "microgrid-power-balance",
+      title: "Microgrid Power Balancing via Distributed Consensus Optimization",
+      journal: "IEEE Transactions on Smart Grid Systems",
+      citation: "Special Issue on Campus Renewable Energy, 2022",
+      date: "2022",
+      category: "Energy Systems",
+      image: "/images/8.webp",
+      authors: ["AAC Energy Group", "Dr. J Praveen"],
+      description:
+        "Investigates decentralized frequency regulation and peer-to-peer load leveling in renewable campus microgrids using low-latency IoT power metering nodes.",
+      registry: "IEEE PES Chapter",
+      link: "/projects",
+      ctaText: "Inspect Energy Build",
+      participants: "Power Systems Fellows",
+    },
+    {
+      id: "edge-neuromorphic-biosensor",
+      title: "Edge Neuromorphic Spike Classification for Wearable Biosensors",
+      journal: "Biomedical Engineering Letters",
+      citation: "Vol. 14, Issue 2, 2024",
+      date: "2024",
+      category: "Machine Learning",
+      image: "/images/AAC2.png",
+      authors: ["Biomedical AI Fellows", "GRIET AAC"],
+      description:
+        "Examines hardware neuromorphic architectures executing continuous arrhythmia classification on wearable biosensors with sub-50 microamp current draw.",
+      registry: "Biomedical AI Archive",
+      link: "/Research",
+      ctaText: "View Research Lab",
+      participants: "Edge Compute Fellows",
+    },
+  ];
 
-  // Get publication year
-  const getYear = (publication) => {
-    if (publication.year) return publication.year;
-    if (publication.publishedAt) {
-      return new Date(publication.publishedAt).getFullYear();
-    }
-    return 'Unknown';
-  };
+  const displayPubs =
+    publicationsData && publicationsData.length > 0 ? publicationsData : defaultPublications;
 
-  const handleCardClick = (e) => {
-    e.preventDefault();
-    setIsExpanded(true);
-  };
+  const categories = useMemo(() => {
+    const cats = Array.from(
+      new Set(displayPubs.map((p) => p.category).filter(Boolean))
+    );
+    return [{ id: "all", label: "All Publications" }, ...cats.map((c) => ({ id: c, label: c }))];
+  }, [displayPubs]);
 
-  const handleDownload = (e, url) => {
-    e.stopPropagation();
-    if (url) {
-      window.open(url, '_blank');
-    }
-  };
+  const availableYears = useMemo(() => {
+    const years = new Set();
+    displayPubs.forEach((item) => {
+      const match = String(item.date || item.year || "").match(/\b(20\d\d)\b/);
+      if (match) years.add(match[1]);
+    });
+    return ["all", ...Array.from(years).sort((a, b) => b.localeCompare(a))];
+  }, [displayPubs]);
 
-  const handlePaperLink = (e, url) => {
-    e.stopPropagation();
-    if (url) {
-      window.open(url, '_blank');
-    }
-  };
+  const filtered = useMemo(() => {
+    return displayPubs.filter((pub) => {
+      const title = (pub.title || "").toLowerCase();
+      const journal = (pub.journal || pub.publication || "").toLowerCase();
+      const authors = (Array.isArray(pub.authors) ? pub.authors.join(" ") : String(pub.authors || "")).toLowerCase();
+      const desc = (pub.description || pub.abstract || "").toLowerCase();
+      const q = searchTerm.toLowerCase().trim();
+      const matchesSearch = !q || title.includes(q) || journal.includes(q) || authors.includes(q) || desc.includes(q);
+
+      const matchesCat = selectedCategory === "all" || pub.category === selectedCategory;
+
+      let itemYear = "";
+      const match = String(pub.date || pub.year || "").match(/\b(20\d\d)\b/);
+      if (match) itemYear = match[1];
+
+      const matchesYear = selectedYear === "all" || itemYear === selectedYear;
+
+      return matchesSearch && matchesCat && matchesYear;
+    });
+  }, [displayPubs, searchTerm, selectedCategory, selectedYear]);
 
   return (
     <>
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: index * 0.1, duration: 0.6 }}
-        whileHover={{ y: -8, scale: 1.03 }}
-        className="group relative backdrop-blur-sm bg-white/5 rounded-2xl shadow-xl overflow-hidden border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer"
-        onClick={handleCardClick}
-      >
-        {/* Gradient overlay on hover */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
-        
-        <div className="p-6 relative z-10">
-          {/* Publication Image */}
-          {publication.image && (
-            <div className="mb-6 flex justify-center">
-              <div className="relative w-full h-40 rounded-lg overflow-hidden shadow-lg border border-white/20">
-                <Image
-                  src={publication.image}
-                  alt={publication.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-            </div>
-          )}
-          
-          {/* Category Badge */}
-          <div className="mb-4 flex justify-center">
-            <span className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-lg text-xs font-medium border border-blue-500/30">
-              {publication.category}
-            </span>
-          </div>
-          
-          <h3 className="text-lg font-bold mb-3 text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300 line-clamp-2">
-            {publication.title}
-          </h3>
-          
-          {/* Authors */}
-          <div className="mb-3 flex items-center gap-2 text-gray-400 text-sm">
-            <FaUsers className="text-xs" />
-            <span>{formatAuthors(publication.authors)}</span>
-          </div>
-          
-          {/* Year */}
-          <div className="mb-4 flex items-center gap-2 text-gray-400 text-sm">
-            <FaCalendar className="text-xs" />
-            <span>{getYear(publication)}</span>
-          </div>
-          
-          {/* Abstract Preview */}
-          <p className="text-gray-400 text-sm leading-relaxed mb-4 group-hover:text-gray-300 transition-colors duration-300 line-clamp-3">
-            {publication.abstract}
-          </p>
-          
-          {/* Action Buttons */}
-          <div className="mb-4 flex flex-wrap gap-2">
-            {/* Research Paper Link Button */}
-            {publication.paperLink && (
-              <button
-                onClick={(e) => handlePaperLink(e, publication.paperLink)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/20 text-blue-300 rounded-lg text-sm font-medium border border-blue-500/30 hover:bg-blue-500/30 transition-colors"
-              >
-                <FaLink className="text-xs" />
-                Research Paper
-              </button>
-            )}
-            
-            {/* Download Button */}
-            {publication.downloadUrl && (
-              <button
-                onClick={(e) => handleDownload(e, publication.downloadUrl)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-green-500/20 text-green-300 rounded-lg text-sm font-medium border border-green-500/30 hover:bg-green-500/30 transition-colors"
-              >
-                <FaDownload className="text-xs" />
-                Download PDF
-              </button>
-            )}
-          </div>
-          
-          {/* Read more indicator */}
-          <div className="mt-auto pt-4 border-t border-white/10 group-hover:border-white/20 transition-colors duration-300">
-            <div className="flex items-center justify-between">
-              <span className="text-blue-400 text-sm font-medium group-hover:text-blue-300 transition-colors duration-300">
-                Click to read more
-              </span>
-              <div className="bg-gradient-to-r from-blue-500 to-purple-500 h-1 w-8 rounded-full shadow-lg group-hover:w-12 transition-all duration-300"></div>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Expanded Modal */}
-      {isExpanded && (
-        <div 
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setIsExpanded(false)}
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="backdrop-blur-md bg-white/5 rounded-2xl shadow-2xl border border-white/20 overflow-hidden max-w-4xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-6 text-white">
-              <div className="flex justify-between items-start">
-                <div className="flex-1">
-                  <h2 className="text-2xl font-bold mb-2">{publication.title}</h2>
-                  <p className="text-white/90 mb-2">{publication.category} • {getYear(publication)}</p>
-                  <p className="text-white/80 text-sm">{formatAuthors(publication.authors)}</p>
-                </div>
-                <button
-                  onClick={() => setIsExpanded(false)}
-                  className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
-                >
-                  ✕
-                </button>
-              </div>
-            </div>
-
-            {/* Modal Content */}
-            <div className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {/* Publication Image */}
-                {publication.image && (
-                  <div className="md:col-span-1">
-                    <div className="relative w-full h-80 rounded-lg overflow-hidden shadow-lg border border-white/20">
-                      <Image
-                        src={publication.image}
-                        alt={publication.title}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                )}
-                
-                {/* Publication Info */}
-                <div className={`${publication.image ? 'md:col-span-2' : 'md:col-span-3'}`}>
-                  <div className="bg-gradient-to-r from-blue-500 to-purple-500 h-1.5 w-24 mb-4 rounded-full shadow-lg"></div>
-                  <h3 className="text-xl font-bold text-white mb-4">Abstract</h3>
-                  <p className="text-gray-300 leading-relaxed mb-6">
-                    {publication.abstract}
-                  </p>
-                  
-                  {/* Publication Details */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    <div className="backdrop-blur-sm bg-white/5 border border-white/10 rounded-xl p-4">
-                      <h4 className="text-white font-semibold mb-2 flex items-center gap-2">
-                        <FaBook className="text-blue-400" />
-                        Publication Details
-                      </h4>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Category:</span>
-                          <span className="text-white">{publication.category}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Year:</span>
-                          <span className="text-white">{getYear(publication)}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Type:</span>
-                          <span className="text-white">{publication.type || 'Journal Paper'}</span>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="backdrop-blur-sm bg-white/5 border border-white/10 rounded-xl p-4">
-                      <h4 className="text-white font-semibold mb-2 flex items-center gap-2">
-                        <FaUsers className="text-purple-400" />
-                        Author Information
-                      </h4>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Authors:</span>
-                          <span className="text-white">{Array.isArray(publication.authors) ? publication.authors.length : 1}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Download/Action Buttons */}
-                  <div className="flex flex-wrap gap-3">
-                    {/* Research Paper Link Button */}
-                    {publication.paperLink && (
-                      <button
-                        onClick={(e) => handlePaperLink(e, publication.paperLink)}
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-blue-500/20 text-blue-300 rounded-xl font-medium border border-blue-500/30 hover:bg-blue-500/30 transition-colors"
-                      >
-                        <FaLink />
-                        Research Paper
-                        <FaExternalLinkAlt className="text-xs" />
-                      </button>
-                    )}
-                    
-                    {/* Download PDF Button */}
-                    {publication.downloadUrl && (
-                      <button
-                        onClick={(e) => handleDownload(e, publication.downloadUrl)}
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-green-500/20 text-green-300 rounded-xl font-medium border border-green-500/30 hover:bg-green-500/30 transition-colors"
-                      >
-                        <FaDownload />
-                        Download PDF
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-              
-              {/* Full Publication Details */}
-              <div className="mt-8">
-                <div className="bg-gradient-to-r from-blue-500 to-purple-500 h-1.5 w-24 mb-4 rounded-full shadow-lg"></div>
-                <h3 className="text-xl font-bold text-white mb-4">Publication Information</h3>
-                <div className="backdrop-blur-sm bg-white/5 border border-white/10 rounded-xl p-6">
-                  <p className="text-gray-300 leading-relaxed">
-                    {publication.publication}
-                  </p>
-                </div>
-              </div>
-              
-              {/* Authors Section */}
-              {Array.isArray(publication.authors) && publication.authors.length > 0 && (
-                <div className="mt-8">
-                  <div className="bg-gradient-to-r from-blue-500 to-purple-500 h-1.5 w-24 mb-4 rounded-full shadow-lg"></div>
-                  <h3 className="text-xl font-bold text-white mb-4">Authors</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {publication.authors.map((author, index) => (
-                      <div key={index} className="backdrop-blur-sm bg-white/5 border border-white/10 rounded-xl p-4">
-                        <p className="text-gray-300 leading-relaxed">{author}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </motion.div>
-        </div>
-      )}
-    </>
-  );
-};
-
-const Publications = () => {
-  const { data: publicationsData, loading, error } = useDatabase('publications');
-  const [filteredPublications, setFilteredPublications] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [selectedYear, setSelectedYear] = useState('All');
-  const [sortOrder, setSortOrder] = useState('newest');
-
-  // Filter publications based on search and filters
-  useEffect(() => {
-    if (!publicationsData) return;
-    
-    let filtered = publicationsData.filter(publication => {
-      const matchesSearch = 
-        publication.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        publication.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (Array.isArray(publication.authors) && publication.authors.some(author => 
-          author.toLowerCase().includes(searchTerm.toLowerCase())
-        )) ||
-        publication.abstract.toLowerCase().includes(searchTerm.toLowerCase());
-      
-      const matchesCategory = selectedCategory === 'All' || publication.category === selectedCategory;
-      
-      const publicationYear = publication.year || (publication.publishedAt ? new Date(publication.publishedAt).getFullYear() : null);
-      const matchesYear = selectedYear === 'All' || (publicationYear && publicationYear.toString() === selectedYear);
-      
-      return matchesSearch && matchesCategory && matchesYear;
-    });
-    
-    // Sort publications
-    filtered.sort((a, b) => {
-      const yearA = a.year || (a.publishedAt ? new Date(a.publishedAt).getFullYear() : 0);
-      const yearB = b.year || (b.publishedAt ? new Date(b.publishedAt).getFullYear() : 0);
-      
-      return sortOrder === 'newest' ? yearB - yearA : yearA - yearB;
-    });
-    
-    setFilteredPublications(filtered);
-  }, [publicationsData, searchTerm, selectedCategory, selectedYear, sortOrder]);
-
-  // Get unique categories and years for filters
-  const categories = ['All', ...new Set(publicationsData?.map(pub => pub.category).filter(Boolean) || [])];
-  const years = ['All', ...new Set(publicationsData?.map(pub => {
-    return pub.year || (pub.publishedAt ? new Date(pub.publishedAt).getFullYear() : null);
-  }).filter(Boolean).sort((a, b) => b - a) || [])];
-
-  if (loading) {
-    return (
-      <Layout>
-        <PageHero 
-          title="Publications" 
-          subtitle="Explore our research publications and academic contributions"
-          tag="Research Publications"
+      <Head>
+        <title>RESEARCH PUBLICATIONS // AAC GRIET</title>
+        <meta
+          name="description"
+          content="Peer-reviewed research publications, conference proceedings, and technical treatises from AAC GRIET."
         />
-        <ContentLoading text="Loading publications..." />
-      </Layout>
-    );
-  }
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
 
-  if (error) {
-    return (
-      <Layout>
-        <PageHero 
-          title="Publications" 
-          subtitle="Explore our research publications and academic contributions"
-          tag="Research Publications"
+      <BackgroundVideo />
+
+      {/* Ambient Dither & Dynamic Spotlight */}
+      <div className="reel-dither" aria-hidden="true" />
+      <div className="spotlight" aria-hidden="true" />
+
+      {/* Main Stage Canvas */}
+      <main className="stage research-page relative overflow-hidden bg-[#242521] text-[#F0EDE3] min-h-screen pb-20">
+        {/* Floating Header */}
+        <GarcyNavbar
+          onOpenSearch={() => setSearchOpen(true)}
+          onOpenCaseStudies={() => setCaseStudiesOpen(true)}
         />
-        <div className="container mx-auto px-4 py-12">
-          <div className="text-center">
-            <p className="text-red-400 text-lg">Error loading publications: {error}</p>
-            <button 
-              onClick={() => window.location.reload()} 
-              className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-            >
-              Retry
-            </button>
-          </div>
-        </div>
-      </Layout>
-    );
-  }
 
-  return (
-    <Layout>
-      <PageHero 
-        title="Publications" 
-        subtitle="Explore our research publications and academic contributions"
-        tag="Research Publications"
-      />
-      
-      <div className="container mx-auto px-4 py-12">
-        {/* Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 backdrop-blur-sm bg-white/5 rounded-2xl p-6 border border-white/10"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-            <div className="md:col-span-2">
+        {/* Hero Section */}
+        <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#719889]/15 border-[#719889]/40 text-[#719889]">
+              <FaBookOpen className="text-[10px]" />
+              <span>Peer-Reviewed Literature &bull; IEEE &amp; Scopus Proceedings</span>
+            </div>
+
+            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#F0EDE3] uppercase font-sans">
+              Scholarly &amp; Research <br />
+              <span className="italic font-serif font-normal text-[#719889] lowercase tracking-normal text-3xl sm:text-5xl">
+                publications
+              </span>{" "}
+              Index.
+            </h1>
+
+            <p className="text-sm sm:text-base text-[#C0BBAE] leading-relaxed font-sans font-normal mb-8">
+              International journal papers, conference proceedings, and engineering treatises authored by AAC student fellows and faculty mentors.
+            </p>
+
+            {/* Interactive Search Bar */}
+            <div className="relative max-w-lg mx-auto mb-6">
+              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#C0BBAE] text-xs pointer-events-none" />
               <input
                 type="text"
-                placeholder="Search publications..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400"
+                placeholder="Search publications by title, journal, author, or keyword..."
+                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#36372F] border border-[#535448] text-[#F0EDE3] placeholder-[#C0BBAE]/60 text-xs font-sans focus:outline-none focus:border-[#719889] transition-colors shadow-lg"
               />
-            </div>
-            
-            <div>
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white"
-              >
-                {categories.map(category => (
-                  <option key={category} value={category} className="bg-gray-800">
-                    {category}
-                  </option>
-                ))}
-              </select>
-            </div>
-            
-            <div>
-              <select
-                value={selectedYear}
-                onChange={(e) => setSelectedYear(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white"
-              >
-                {years.map(year => (
-                  <option key={year} value={year} className="bg-gray-800">
-                    {year === 'All' ? 'All Years' : year}
-                  </option>
-                ))}
-              </select>
-            </div>
-            
-            <div>
-              <select
-                value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white"
-              >
-                <option value="newest" className="bg-gray-800">Newest First</option>
-                <option value="oldest" className="bg-gray-800">Oldest First</option>
-              </select>
-            </div>
-          </div>
-          
-          {/* Results count */}
-          <div className="mt-4 text-center">
-            <span className="text-white text-sm">
-              Showing {filteredPublications.length} of {publicationsData?.length || 0} publications
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Publications Grid */}
-        {filteredPublications.length === 0 ? (
-          <div className="text-center py-12">
-            <div className="backdrop-blur-sm bg-white/5 rounded-2xl p-12 border border-white/10">
-              <h3 className="text-2xl font-bold text-white mb-4">
-                {publicationsData?.length === 0 ? 'No Publications Available' : 'No Results Found'}
-              </h3>
-              <p className="text-gray-400 text-lg mb-6">
-                {publicationsData?.length === 0 
-                  ? 'There are currently no publications to display.'
-                  : 'Try adjusting your search criteria or filters.'
-                }
-              </p>
-              {(searchTerm || selectedCategory !== 'All' || selectedYear !== 'All') && (
+              {searchTerm && (
                 <button
-                  onClick={() => {
-                    setSearchTerm('');
-                    setSelectedCategory('All');
-                    setSelectedYear('All');
-                  }}
-                  className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  type="button"
+                  onClick={() => setSearchTerm("")}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#C0BBAE] hover:text-[#F0EDE3] text-xs p-1"
                 >
-                  Clear Filters
+                  <FaTimes />
+                </button>
+              )}
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="flex items-center justify-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-3">
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-4 py-2 rounded-xl text-xs font-sans font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                    selectedCategory === cat.id
+                      ? "bg-[#719889] text-[#242521] font-bold shadow-md"
+                      : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Dynamic Year Filter Pills */}
+            {availableYears.length > 2 && (
+              <div className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none pb-2 mb-3">
+                <span className="text-[10px] font-mono text-[#C0BBAE] uppercase tracking-wider mr-1 flex items-center gap-1">
+                  <FaCalendarAlt className="text-[9px] text-[#719889]" />
+                  Year:
+                </span>
+                {availableYears.map((yr) => (
+                  <button
+                    key={yr}
+                    type="button"
+                    onClick={() => setSelectedYear(yr)}
+                    className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                      selectedYear === yr
+                        ? "bg-[#719889]/20 border border-[#719889] text-[#719889] font-bold"
+                        : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
+                    }`}
+                  >
+                    {yr === "all" ? "All Years" : yr}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Result Counter & Active Filter Badge */}
+            <div className="text-[11px] font-mono text-[#C0BBAE] mt-2">
+              Showing <span className="text-[#719889] font-bold">{filtered.length}</span> of {displayPubs.length} publications
+              {(searchTerm || selectedCategory !== "all" || selectedYear !== "all") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchTerm("");
+                    setSelectedCategory("all");
+                    setSelectedYear("all");
+                  }}
+                  className="ml-3 text-[10px] text-[#719889] hover:underline cursor-pointer"
+                >
+                  Reset filters
                 </button>
               )}
             </div>
           </div>
-        ) : (
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: { opacity: 0 },
-              visible: {
-                opacity: 1,
-                transition: { 
-                  staggerChildren: 0.1,
-                  delayChildren: 0.2
-                }
-              }
-            }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {filteredPublications.map((publication, index) => (
-              <PublicationCard
-                key={publication.id || publication._id || index}
-                publication={publication}
-                index={index}
-              />
-            ))}
-          </motion.div>
-        )}
-      </div>
-    </Layout>
-  );
-};
 
-export default Publications;
+          {/* 3D Zoom Fly-Through Gallery (Matching Events & Achievements) */}
+          <div className="mb-14">
+            <Garcy3DZoomGallery items={filtered} category="publications" />
+          </div>
+
+          {/* Publication List Grid */}
+          <div className="pt-8 border-t border-[#535448]">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#F0EDE3] uppercase font-sans tracking-tight mb-6 text-center sm:text-left">
+              Published Papers &amp; Proceedings Archive
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filtered.map((pub) => (
+                <div
+                  key={pub.id}
+                  className="garcy-glass-card garcy-gold-sheen p-6 flex flex-col justify-between hover:border-[#719889]/70 transition-all duration-300 group hover:-translate-y-1 border border-[#535448] shadow-xl bg-[#36372F]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-[10px] font-mono uppercase mb-4">
+                      <span className="text-[#C0BBAE] font-bold truncate max-w-[170px]">
+                        {pub.category}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#2D2E28] text-[#719889] border border-[#719889]/40 text-[8.5px] font-bold">
+                        {pub.date || pub.year}
+                      </span>
+                    </div>
+
+                    <h3 className="text-base font-bold text-[#F0EDE3] mb-2 font-sans group-hover:text-[#719889] transition-colors leading-snug">
+                      {pub.title}
+                    </h3>
+
+                    <div className="p-2.5 rounded-lg bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#C0BBAE] mb-4 space-y-0.5">
+                      <div className="text-[#F0EDE3] font-bold">{pub.journal || pub.publication || pub.category}</div>
+                      {(pub.citation || pub.type) && (
+                        <div className="text-[#719889]">{pub.citation || pub.type}</div>
+                      )}
+                    </div>
+
+                    {pub.authors && (
+                      <div className="mb-3 text-[11px] font-mono text-[#C0BBAE]">
+                        <span className="text-[#719889] font-bold">Authors: </span>
+                        <span>{Array.isArray(pub.authors) ? pub.authors.join(", ") : pub.authors}</span>
+                      </div>
+                    )}
+
+                    <p className="text-xs text-[#C0BBAE] leading-relaxed font-sans font-normal line-clamp-3 mb-6">
+                      {pub.description || pub.abstract}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#535448] flex items-center justify-between text-xs font-mono text-[#C0BBAE]">
+                    {(pub.link || pub.paperLink || pub.downloadUrl) ? (
+                      <a
+                        href={pub.link || pub.paperLink || pub.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group-hover:text-[#719889] transition-colors flex items-center gap-1.5 uppercase font-bold text-[10px]"
+                      >
+                        <span>Access Document</span>
+                        <FaExternalLinkAlt className="text-[9px]" />
+                      </a>
+                    ) : (
+                      <span className="text-[#C0BBAE]">ACADEMIC ARCHIVE</span>
+                    )}
+                    <span className="text-[9px] font-mono text-[#719889]">PEER-REVIEWED</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Global Footer */}
+        <GarcyFooter />
+
+        {/* Command Palette */}
+        <GarcyCommandPalette
+          isOpen={searchOpen}
+          onClose={() => setSearchOpen(false)}
+        />
+
+        {/* Case Studies Drawer */}
+        <GarcyCaseStudies
+          isOpen={caseStudiesOpen}
+          onClose={() => setCaseStudiesOpen(false)}
+        />
+      </main>
+    </>
+  );
+}

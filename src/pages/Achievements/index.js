@@ -1,187 +1,210 @@
-// src/pages/Achievements/index.js - Final clean version
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Layout from '@/components/Layout';
-import PageHero from '@/components/PageHero';
-import AchievementsCard from '@/components/Achievements/AchievementsCard';
-import AchievementsFilter from '@/components/Achievements/AchievementsFilter';
-import LoadingSpinner from '@/components/LoadingSpinner';
-import { useDatabase } from '@/hooks/useDatabase';
+import { useState, useMemo } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import BackgroundVideo from "@/components/BackgroundVideo";
+import GarcyNavbar from "@/components/garcy/GarcyNavbar";
+import GarcyFooter from "@/components/garcy/GarcyFooter";
+import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
+import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
+import GarcyAchievementsGallery from "@/components/garcy/GarcyAchievementsGallery";
+import { useDatabase } from "@/hooks/useDatabase";
+import {
+  FaTrophy,
+  FaSearch,
+  FaTimes,
+  FaFilter,
+  FaCalendarAlt,
+  FaAward,
+  FaListUl,
+} from "react-icons/fa";
 
-const AchievementsPage = () => {
-  const { data: achievementsData, loading: isLoading, error } = useDatabase('achievements');
-  
-  const [searchTerm, setSearchTerm] = useState('');
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [sortOrder, setSortOrder] = useState('newest');
+export default function AchievementsPage() {
+  const { data: dbAchievements } = useDatabase("achievements");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedFilter, setSelectedFilter] = useState("all");
+  const [selectedYear, setSelectedYear] = useState("all");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
+  const [viewMode, setViewMode] = useState("honors"); // "honors" | "index"
 
-  // Get all unique categories
-  const categories = useMemo(() => {
-    if (!achievementsData || !Array.isArray(achievementsData)) {
-      return ['All'];
-    }
-    
-    const uniqueCategories = [...new Set(
-      achievementsData
-        .filter(item => item && item.category)
-        .map(item => item.category)
-    )];
-    
-    return ['All', ...uniqueCategories.sort()];
-  }, [achievementsData]);
+  const defaultAchievements = [
+    {
+      id: "vishwakarma-award",
+      title: "AICTE Vishwakarma Award 2018",
+      category: "National Honor",
+      type: "award",
+      date: "2018",
+      tag: "GOVT OF INDIA",
+      image: "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100184/AAC-web/news_events/vishwakarma_zzzwlh.jpg",
+      registry: "All India Council for Technical Education (AICTE)",
+      desc: "Prestigious national recognition honoring AAC student engineering innovation, practical problem-solving ethics, and community-driven technology solutions.",
+    },
+    {
+      id: "nrsc-mou",
+      title: "Signing of Official R&D MOU with NRSC (ISRO)",
+      category: "Strategic Alliance",
+      type: "mou",
+      date: "MOU Signed",
+      tag: "SPACE & SENSING",
+      image: "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100167/AAC-web/news_events/nrsc5_e8it62.jpg",
+      registry: "National Remote Sensing Centre (NRSC) / ISRO",
+      desc: "Institutional memorandum of understanding signed between GRIET AAC and NRSC, fostering collaborative student research, remote sensing data analytics, and aerospace workshops.",
+    },
+    {
+      id: "hackathons-champions",
+      title: "Several Hackathons Champions & Road Show",
+      category: "Competitive Rigs",
+      type: "hackathon",
+      date: "Continuous",
+      tag: "MULTIPLE PODIUMS",
+      image: "https://res.cloudinary.com/aacgriet/image/upload/c_scale,h_400,w_500/v1664100162/AAC-web/news_events/Juniorshackathon2_opwpyj.jpg",
+      registry: "National & Regional Competitions",
+      desc: "AAC contingent teams consistently claim 1st place victories across national hackathons, culminating in the annual AAC Road Show witnessed by NRSC senior scientists.",
+    },
+    {
+      id: "patent-pill-reminder",
+      title: "Automated Electronic Pill Reminder Device (Patent 201941002559)",
+      category: "Intellectual Property",
+      type: "patent",
+      date: "Published 2019",
+      tag: "INDIAN PATENT",
+      registry: "Indian Patent Office",
+      image: "/images/AAC1.png",
+      desc: "Official patent publication for a medication reminder device with two-way confirmation and customizable replaceable compartments. Invented by 6 AAC fellows.",
+      link: "/Patents",
+    },
+    {
+      id: "patent-smart-glove",
+      title: "Smart Glove for Sign Language Translation (Patent 202041038106)",
+      category: "Intellectual Property",
+      type: "patent",
+      date: "Published 2020",
+      tag: "INDIAN PATENT",
+      registry: "Indian Patent Office",
+      image: "/images/AAC3.png",
+      desc: "Official patent publication for a wearable flex sensor glove translating sign language gestures into instant synthesized speech and text in real-time.",
+      link: "/Patents",
+    },
+    {
+      id: "pub-wine-quality",
+      title: "Peer-Reviewed Scopus Publication in IJERT Journal",
+      category: "Research Scholarship",
+      type: "publication",
+      date: "August 2024",
+      tag: "SCOPUS / IJERT",
+      registry: "IJERT (ISSN: 2278-0181, Vol. 13)",
+      image: "/images/AAC2.png",
+      desc: "Scholarly research paper on ensemble-based machine learning for predictive quality classification authored by Dodda Abhiram and fellow AAC researchers.",
+      link: "/Publications",
+    },
+  ];
 
-  // Filter and sort achievements
-  const filteredAchievements = useMemo(() => {
-    if (!achievementsData || !Array.isArray(achievementsData)) {
-      return [];
-    }
-    
-    let filtered = achievementsData.filter(achievement => {
-      if (!achievement) return false;
-      if (!achievement.title && !achievement.description) return false;
-      
-      const title = achievement.title || '';
-      const description = achievement.description || '';
-      
-      const matchesSearch = title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           description.toLowerCase().includes(searchTerm.toLowerCase());
-      
-      const matchesCategory = activeCategory === 'All' || achievement.category === activeCategory;
-      
-      const isPublished = !achievement.status || achievement.status === 'published' || achievement.status === 'Published';
-      
-      return matchesSearch && matchesCategory && isPublished;
-    });
+  const displayAchievements =
+    dbAchievements && dbAchievements.length > 0 ? dbAchievements : defaultAchievements;
 
-    // Sort by date
-    filtered.sort((a, b) => {
-      if (!a.date || !b.date) return 0;
-      
-      const dateA = new Date(a.date);
-      const dateB = new Date(b.date);
-      
-      if (sortOrder === 'newest') {
-        return dateB - dateA;
-      } else {
-        return dateA - dateB;
+  const filters = [
+    { id: "all", label: "All Milestones" },
+    { id: "award", label: "National Honors" },
+    { id: "mou", label: "Strategic MOUs" },
+    { id: "hackathon", label: "Hackathons" },
+    { id: "patent", label: "Patents" },
+  ];
+
+  // Dynamically extract distinct years from achievements
+  const availableYears = useMemo(() => {
+    const years = new Set();
+    displayAchievements.forEach((item) => {
+      const match = (item.date || "").match(/\b(20\d\d)\b/);
+      if (match) {
+        years.add(match[1]);
+      } else if (item.year) {
+        years.add(String(item.year));
+      } else if (item.publishedAt) {
+        years.add(new Date(item.publishedAt).getFullYear().toString());
+      } else if (item.createdAt) {
+        years.add(new Date(item.createdAt).getFullYear().toString());
       }
     });
+    return ["all", ...Array.from(years).sort((a, b) => b.localeCompare(a))];
+  }, [displayAchievements]);
 
-    return filtered;
-  }, [achievementsData, searchTerm, activeCategory, sortOrder]);
+  const filtered = useMemo(() => {
+    return displayAchievements.filter((item) => {
+      const title = (item.title || "").toLowerCase();
+      const desc = (item.desc || item.description || "").toLowerCase();
+      const category = (item.category || "").toLowerCase();
+      const registry = (item.registry || "").toLowerCase();
+      const q = searchTerm.toLowerCase().trim();
+      const matchesSearch =
+        !q ||
+        title.includes(q) ||
+        desc.includes(q) ||
+        category.includes(q) ||
+        registry.includes(q);
 
-  if (error) {
-    return (
-      <Layout>
-        <div className="min-h-screen bg-[#0e1421] flex items-center justify-center">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-white mb-4">Error Loading Achievements</h2>
-            <p className="text-gray-400">{error}</p>
-          </div>
-        </div>
-      </Layout>
-    );
-  }
+      const matchesFilter = selectedFilter === "all" || item.type === selectedFilter;
+
+      let itemYear = "";
+      const match = (item.date || "").match(/\b(20\d\d)\b/);
+      if (match) itemYear = match[1];
+      else if (item.year) itemYear = String(item.year);
+      else if (item.publishedAt) itemYear = new Date(item.publishedAt).getFullYear().toString();
+      else if (item.createdAt) itemYear = new Date(item.createdAt).getFullYear().toString();
+
+      const matchesYear = selectedYear === "all" || itemYear === selectedYear;
+
+      return matchesSearch && matchesFilter && matchesYear;
+    });
+  }, [displayAchievements, searchTerm, selectedFilter, selectedYear]);
 
   return (
-    <Layout>
-      <div className="min-h-screen bg-[#0e1421]">
-        <PageHero
-          title="Our Achievements"
-          subtitle="Celebrating excellence, innovation, and outstanding accomplishments by our students and faculty members"
-          tag="Achievements & Recognition"
-          highlightTitle={true}
+    <>
+      <Head>
+        <title>ACHIEVEMENTS &amp; AWARDS // AAC GRIET</title>
+        <meta
+          name="description"
+          content="National awards, AICTE Vishwakarma honors, NRSC MOU partnerships, and hackathon championships achieved by AAC GRIET."
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+
+      <BackgroundVideo />
+
+      {/* Ambient Dither & Dynamic Spotlight */}
+      <div className="reel-dither" aria-hidden="true" />
+      <div className="spotlight" aria-hidden="true" />
+
+      {/* Main Stage Canvas */}
+      <main
+        className="stage achievements-page relative overflow-x-clip min-h-screen"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
+        {/* Floating Header */}
+        <GarcyNavbar
+          onOpenSearch={() => setSearchOpen(true)}
+          onOpenCaseStudies={() => setCaseStudiesOpen(true)}
         />
 
-        <div className="container mx-auto px-4 pb-24">
-          {/* Filter Section */}
-          <div className="mb-12">
-            <AchievementsFilter
-              categories={categories}
-              activeCategory={activeCategory}
-              setActiveCategory={setActiveCategory}
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              sortOrder={sortOrder}
-              setSortOrder={setSortOrder}
-            />
-          </div>
-
-          {/* Loading State */}
-          {isLoading && (
-            <div className="flex justify-center items-center min-h-[400px]">
-              <LoadingSpinner size="lg" text="Loading achievements..." />
-            </div>
-          )}
-
-          {/* Achievements Grid - FIXED: Removed problematic motion and AnimatePresence */}
-          {!isLoading && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredAchievements.length > 0 ? (
-                filteredAchievements.map((achievement, index) => (
-                  <motion.div
-                    key={achievement.id || index}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1, duration: 0.6 }}
-                    className="h-full"
-                  >
-                    <AchievementsCard
-                      achievements={achievement}
-                      index={index}
-                    />
-                  </motion.div>
-                ))
-              ) : (
-                <div className="col-span-full flex flex-col items-center justify-center py-16">
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center">
-                      <span className="text-4xl">🏆</span>
-                    </div>
-                    <h3 className="text-2xl font-bold text-white mb-4">
-                      No achievements found
-                    </h3>
-                    <p className="text-gray-400 max-w-md mx-auto">
-                      {searchTerm || activeCategory !== 'All'
-                        ? 'Try adjusting your search criteria or browse all categories.'
-                        : 'No achievements have been published yet.'}
-                    </p>
-                    {(searchTerm || activeCategory !== 'All') && (
-                      <button
-                        onClick={() => {
-                          setSearchTerm('');
-                          setActiveCategory('All');
-                        }}
-                        className="mt-6 px-6 py-3 bg-blue-900 text-blue-300 rounded-lg hover:bg-blue-800 transition-colors border border-blue-700"
-                      >
-                        Clear Filters
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Results Count */}
-          {!isLoading && filteredAchievements.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="text-center mt-12"
-            >
-              <p className="text-gray-400">
-                Showing {filteredAchievements.length} achievement{filteredAchievements.length !== 1 ? 's' : ''}
-                {activeCategory !== 'All' && ` in ${activeCategory}`}
-                {searchTerm && ` matching "${searchTerm}"`}
-              </p>
-            </motion.div>
-          )}
+        {/* Edge-to-Edge Full-Viewport 2.5D Trophy Promenade */}
+        <div className="pt-[104px] w-full">
+          <GarcyAchievementsGallery items={displayAchievements} />
         </div>
-      </div>
-    </Layout>
-  );
-};
 
-export default AchievementsPage;
+        {/* Global Footer */}
+        <GarcyFooter />
+
+        {/* Command Palette */}
+        <GarcyCommandPalette
+          isOpen={searchOpen}
+          onClose={() => setSearchOpen(false)}
+        />
+
+        {/* Case Studies Drawer */}
+        <GarcyCaseStudies
+          isOpen={caseStudiesOpen}
+          onClose={() => setCaseStudiesOpen(false)}
+        />
+      </main>
+    </>
+  );
+}

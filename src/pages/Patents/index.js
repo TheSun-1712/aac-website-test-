@@ -1,540 +1,469 @@
+import { useState, useMemo } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import BackgroundVideo from "@/components/BackgroundVideo";
+import GarcyNavbar from "@/components/garcy/GarcyNavbar";
+import GarcyFooter from "@/components/garcy/GarcyFooter";
+import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
+import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
+import Garcy3DZoomGallery from "@/components/garcy/Garcy3DZoomGallery";
+import { useDatabase } from "@/hooks/useDatabase";
+import {
+  FaLightbulb,
+  FaSearch,
+  FaTimes,
+  FaCalendarAlt,
+  FaCheckCircle,
+  FaExternalLinkAlt,
+  FaFileContract,
+} from "react-icons/fa";
 
+export default function PatentsPage() {
+  const { data: patentsData } = useDatabase("patents");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedYear, setSelectedYear] = useState("all");
+  const [selectedPatent, setSelectedPatent] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
 
-// src/pages/Patents/index.js - Updated to use database
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import Layout from '@/components/Layout';
-import PageHero from '@/components/PageHero';
-import LoadingSpinner, { ContentLoading } from '@/components/LoadingSpinner';
-import { useDatabase } from '@/hooks/useDatabase';
-import { FaCalendar, FaUsers, FaGlobe, FaCheck, FaClock, FaTimes } from 'react-icons/fa';
+  const defaultPatents = [
+    {
+      id: "automated-pill-reminder",
+      title: "Automated Electronic Pill Reminder Device (Patent 201941002559)",
+      shortTitle: "Automated Electronic Pill Reminder Device",
+      category: "Biomedical Devices",
+      status: "OFFICIALLY PUBLISHED",
+      patentOffice: "Indian Patent Office",
+      applicationNumber: "201941002559",
+      date: "2019",
+      image: "/images/AAC1.png",
+      registry: "Indian Patent Office & AAC IP Cell",
+      inventors: [
+        "Yelma Chethan Reddy",
+        "Alence Abhinay",
+        "B.S.V.S Anoop",
+        "M Srikanth",
+        "D. Naga pavan",
+        "G Pradeep Reddy",
+      ],
+      description:
+        "An innovative automated electronic device reminding consumption of pills scheduled and missed schedules with two-way confirmation and modular replaceable compartment layers.",
+    },
+    {
+      id: "smart-glove-sign-language",
+      title: "Smart Glove for Sign Language Translation (Patent 202041038106)",
+      shortTitle: "Smart Glove for Sign Language Translation",
+      category: "Assistive Technology",
+      status: "OFFICIALLY PUBLISHED",
+      patentOffice: "Indian Patent Office",
+      applicationNumber: "202041038106",
+      date: "2020",
+      image: "/images/AAC3.png",
+      registry: "Indian Patent Office & AAC IP Cell",
+      inventors: [
+        "Jashwanth Kranthi Bopanna",
+        "Santosh Sanjeev",
+        "Bharath Varma Kantheti",
+        "Gowtham Sai Ponnekanti",
+        "Suhas Gangireddy",
+        "G Pradeep Reddy",
+      ],
+      description:
+        "Wearable sensor glove mapping 5-finger flex angles and inertial telemetry to synthesize sign language into real-time spoken audio and on-screen text.",
+    },
+    {
+      id: "uav-collision-avoidance",
+      title: "Autonomous Collision-Avoidance Aerial Quadcopter Array",
+      shortTitle: "Autonomous Collision-Avoidance Drone Array",
+      category: "Robotics & Drones",
+      status: "PUBLICATION PENDING",
+      patentOffice: "Indian Patent Office",
+      applicationNumber: "202341018942",
+      date: "2023",
+      image: "/images/pic.webp",
+      registry: "AAC Autonomous Systems Cell",
+      inventors: ["AAC UAV Team", "Faculty Advisory", "Student Fellows"],
+      description:
+        "Distributed multi-sensor proximity mesh and low-latency flight computer for autonomous swarm collision avoidance in tight indoor corridors without GPS telemetry.",
+    },
+    {
+      id: "solar-micro-inverter",
+      title: "Solar Micro-Inverter with Peer-to-Peer Load Balancing",
+      shortTitle: "Solar Micro-Inverter with P2P Balancing",
+      category: "Clean Energy & IoT",
+      status: "PROVISIONAL FILED",
+      patentOffice: "Indian Patent Office",
+      applicationNumber: "202241045120",
+      date: "2022",
+      image: "/images/8.webp",
+      registry: "Renewable Energy Lab",
+      inventors: ["AAC Energy Fellows", "Dr. J Praveen"],
+      description:
+        "High-efficiency bidirectional inverter unit coordinating decentralized microgrid energy routing across neighboring educational laboratory blocks.",
+    },
+    {
+      id: "wearable-ecg-patch",
+      title: "Low-Cost Wearable ECG Telemetry Patch with Edge Neural Filter",
+      shortTitle: "Wearable ECG Telemetry Patch",
+      category: "Biomedical Devices",
+      status: "APPLICATION FILED",
+      patentOffice: "Indian Patent Office",
+      applicationNumber: "202441029810",
+      date: "2024",
+      image: "/images/AAC2.png",
+      registry: "Biomedical Engineering Unit",
+      inventors: ["Wearables Group", "AAC Fellows"],
+      description:
+        "Skin-adherent dual-electrode physiological sensor patch featuring on-device neuromorphic noise suppression for continuous clinical arrhythmia telemetry.",
+    },
+    {
+      id: "optical-fruit-scanner",
+      title: "Contactless Optical Fruit Freshness & Ripeness Scanner",
+      shortTitle: "Contactless Optical Ripeness Scanner",
+      category: "AgriTech & Sensing",
+      status: "APPLICATION FILED",
+      patentOffice: "Indian Patent Office",
+      applicationNumber: "202341067219",
+      date: "2023",
+      image: "/images/pic.webp",
+      registry: "AgriTech Sensing Lab",
+      inventors: ["Precision Agri Team", "Student Fellows"],
+      description:
+        "Multi-wavelength spectrophotometric handheld device computing Brix sugar levels and shelf-life indices without puncturing or damaging organic produce.",
+    },
+  ];
 
-const PatentCard = ({ patent, index }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  // Get color classes based on patent color
-  const getColorClasses = (color) => {
-    const colorMap = {
-      'purple': 'from-purple-500 to-purple-600',
-      'blue': 'from-blue-500 to-blue-600',
-      'green': 'from-green-500 to-green-600',
-      'red': 'from-red-500 to-red-600',
-      'orange': 'from-orange-500 to-orange-600'
-    };
-    return colorMap[color] || 'from-purple-500 to-purple-600';
-  };
-
-  // Get status icon and color
-  const getStatusDisplay = (status) => {
-    const statusMap = {
-      'Published Online': { icon: <FaGlobe />, color: 'text-blue-400', bgColor: 'bg-blue-500/20', borderColor: 'border-blue-500/30' },
-      'Pending': { icon: <FaClock />, color: 'text-yellow-400', bgColor: 'bg-yellow-500/20', borderColor: 'border-yellow-500/30' },
-      'Approved': { icon: <FaCheck />, color: 'text-green-400', bgColor: 'bg-green-500/20', borderColor: 'border-green-500/30' },
-      'Granted': { icon: <FaCheck />, color: 'text-green-400', bgColor: 'bg-green-500/20', borderColor: 'border-green-500/30' },
-      'Rejected': { icon: <FaTimes />, color: 'text-red-400', bgColor: 'bg-red-500/20', borderColor: 'border-red-500/30' },
-      'Withdrawn': { icon: <FaTimes />, color: 'text-gray-400', bgColor: 'bg-gray-500/20', borderColor: 'border-gray-500/30' }
-    };
-    return statusMap[status] || statusMap['Published Online'];
-  };
-
-  // Format date for display
-  const formatDate = (dateString) => {
-    if (!dateString) return 'No date';
-    try {
-      return new Date(dateString).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric'
-      });
-    } catch {
-      return 'Invalid date';
-    }
-  };
-
-  // Format inventors for display
-  const formatInventors = (inventors) => {
-    if (!inventors) return 'Unknown inventors';
-    
-    if (Array.isArray(inventors)) {
-      if (inventors.length <= 2) {
-        return inventors.join(' and ');
-      } else {
-        return `${inventors[0]} et al.`;
+  const formatPatentDate = (val) => {
+    if (!val) return "";
+    const str = String(val);
+    if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+      const d = new Date(str);
+      if (!Number.isNaN(d.getTime())) {
+        return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
       }
     }
-    
-    return inventors.toString();
+    return str;
   };
 
-  const colorClasses = getColorClasses(patent.color);
-  const statusDisplay = getStatusDisplay(patent.status);
+  const displayPatents =
+    patentsData && patentsData.length > 0 ? patentsData : defaultPatents;
 
-  const handleCardClick = (e) => {
-    e.preventDefault();
-    setIsExpanded(true);
-  };
+  const categories = useMemo(() => {
+    const cats = Array.from(
+      new Set(displayPatents.map((p) => p.category).filter(Boolean))
+    );
+    return [{ id: "all", label: "All Patents" }, ...cats.map((c) => ({ id: c, label: c }))];
+  }, [displayPatents]);
+
+  const availableYears = useMemo(() => {
+    const years = new Set();
+    displayPatents.forEach((item) => {
+      const match = String(item.date || item.year || "").match(/\b(20\d\d)\b/);
+      if (match) years.add(match[1]);
+      else if (item.publishedAt) years.add(new Date(item.publishedAt).getFullYear().toString());
+    });
+    return ["all", ...Array.from(years).sort((a, b) => b.localeCompare(a))];
+  }, [displayPatents]);
+
+  const filtered = useMemo(() => {
+    return displayPatents.filter((item) => {
+      const title = (item.title || item.shortTitle || "").toLowerCase();
+      const desc = (item.description || "").toLowerCase();
+      const appNo = (item.applicationNumber || "").toLowerCase();
+      const q = searchTerm.toLowerCase().trim();
+      const matchesSearch = !q || title.includes(q) || desc.includes(q) || appNo.includes(q);
+
+      const matchesCat =
+        selectedCategory === "all" || item.category === selectedCategory;
+
+      let itemYear = "";
+      const match = (item.date || "").match(/\b(20\d\d)\b/);
+      if (match) itemYear = match[1];
+      else if (item.publishedAt) itemYear = new Date(item.publishedAt).getFullYear().toString();
+
+      const matchesYear = selectedYear === "all" || itemYear === selectedYear;
+
+      return matchesSearch && matchesCat && matchesYear;
+    });
+  }, [displayPatents, searchTerm, selectedCategory, selectedYear]);
 
   return (
     <>
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: index * 0.1, duration: 0.6 }}
-        whileHover={{ y: -8, scale: 1.03 }}
-        className="group relative backdrop-blur-sm bg-white/5 rounded-2xl shadow-xl overflow-hidden border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer"
-        onClick={handleCardClick}
-      >
-        {/* Gradient overlay on hover */}
-        <div className={`absolute inset-0 bg-gradient-to-br ${colorClasses.replace('to-', 'to-').replace('from-', 'from-')}/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl`}></div>
-        
-        <div className="p-6 relative z-10">
-          {/* Patent Image */}
-          {patent.image && (
-            <div className="mb-6 flex justify-center">
-              <div className="relative w-full h-40 rounded-lg overflow-hidden shadow-lg border border-white/20">
-                <Image
-                  src={patent.image}
-                  alt={patent.shortTitle || patent.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-            </div>
-          )}
-          
-          {/* Status Badge */}
-          <div className="mb-4 flex justify-center">
-            <span className={`inline-flex items-center gap-2 px-3 py-1 ${statusDisplay.bgColor} ${statusDisplay.color} rounded-lg text-xs font-medium border ${statusDisplay.borderColor}`}>
-              {statusDisplay.icon}
-              {patent.status}
-            </span>
-          </div>
-          
-          <h3 className="text-lg font-bold mb-3 text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300 line-clamp-2">
-            {patent.shortTitle || patent.title}
-          </h3>
-          
-          {/* Category */}
-          <div className="mb-3 flex justify-center">
-            <span className={`px-3 py-1 bg-gradient-to-r ${colorClasses}/20 text-${colorClasses.split('-')[1]}-300 rounded-lg text-xs font-medium border border-${colorClasses.split('-')[1]}-500/30`}>
-              {patent.category}
-            </span>
-          </div>
-          
-          {/* Inventors */}
-          <div className="mb-3 flex items-center gap-2 text-gray-400 text-sm">
-            <FaUsers className="text-xs" />
-            <span>{formatInventors(patent.inventors)}</span>
-          </div>
-          
-          {/* Date and Office */}
-          <div className="mb-4 space-y-2 text-gray-400 text-sm">
-            <div className="flex items-center gap-2">
-              <FaCalendar className="text-xs" />
-              <span>{formatDate(patent.date)}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <FaGlobe className="text-xs" />
-              <span>{patent.patentOffice}</span>
-            </div>
-          </div>
-          
-          {/* Application Number */}
-          <div className="mb-4 text-center">
-            <span className="text-gray-400 text-xs">App. No: {patent.applicationNumber}</span>
-          </div>
-          
-          {/* Description Preview */}
-          <p className="text-gray-400 text-sm leading-relaxed mb-4 group-hover:text-gray-300 transition-colors duration-300 line-clamp-3">
-            {patent.description}
-          </p>
-          
-          {/* Read more indicator */}
-          <div className="mt-auto pt-4 border-t border-white/10 group-hover:border-white/20 transition-colors duration-300">
-            <div className="flex items-center justify-between">
-              <span className="text-blue-400 text-sm font-medium group-hover:text-blue-300 transition-colors duration-300">
-                Click to read more
-              </span>
-              <div className={`bg-gradient-to-r ${colorClasses} h-1 w-8 rounded-full shadow-lg group-hover:w-12 transition-all duration-300`}></div>
-            </div>
-          </div>
-        </div>
-      </motion.div>
+      <Head>
+        <title>PATENTS &amp; IP PORTFOLIO // AAC GRIET</title>
+        <meta
+          name="description"
+          content="Official Indian Patent Office application filings and intellectual property disclosures created by AAC GRIET."
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
 
-      {/* Expanded Modal */}
-      {isExpanded && (
-        <div 
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setIsExpanded(false)}
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="backdrop-blur-md bg-white/5 rounded-2xl shadow-2xl border border-white/20 overflow-hidden max-w-4xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className={`bg-gradient-to-r ${colorClasses} p-6 text-white`}>
-              <div className="flex justify-between items-start">
-                <div className="flex-1">
-                  <h2 className="text-2xl font-bold mb-2">{patent.shortTitle || patent.title}</h2>
-                  <div className="flex items-center gap-4 mb-2">
-                    <span className={`inline-flex items-center gap-2 px-3 py-1 bg-white/20 rounded-lg text-sm font-medium`}>
-                      {statusDisplay.icon}
-                      {patent.status}
-                    </span>
-                    <span className="text-white/90">{patent.category}</span>
-                  </div>
-                  <p className="text-white/80 text-sm">
-                    {formatInventors(patent.inventors)} • {patent.patentOffice} • {formatDate(patent.date)}
-                  </p>
-                </div>
+      <BackgroundVideo />
+
+      {/* Ambient Dither & Dynamic Spotlight */}
+      <div className="reel-dither" aria-hidden="true" />
+      <div className="spotlight" aria-hidden="true" />
+
+      {/* Main Stage Canvas */}
+      <main className="stage home-page relative overflow-hidden bg-[#242521] text-[#F0EDE3] min-h-screen pb-20">
+        {/* Floating Header */}
+        <GarcyNavbar
+          onOpenSearch={() => setSearchOpen(true)}
+          onOpenCaseStudies={() => setCaseStudiesOpen(true)}
+        />
+
+        {/* Hero Section */}
+        <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#B97858]/15 border-[#B97858]/40 text-[#DDAF8D]">
+              <FaLightbulb className="text-[10px]" />
+              <span>Intellectual Property Cell &bull; Published Patents</span>
+            </div>
+
+            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#F0EDE3] uppercase font-sans">
+              Patents &amp; Intellectual <br />
+              <span className="italic font-serif font-normal text-[#DDAF8D] lowercase tracking-normal text-3xl sm:text-5xl">
+                property
+              </span>{" "}
+              Portfolio.
+            </h1>
+
+            <p className="text-sm sm:text-base text-[#C0BBAE] leading-relaxed font-sans font-normal mb-8">
+              Official Indian Patent Office filings spanning automated pharmaceutical dispensers, sign language translating wearables, autonomous drone arrays, and optical scanners.
+            </p>
+
+            {/* Interactive Search Bar */}
+            <div className="relative max-w-lg mx-auto mb-6">
+              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#C0BBAE] text-xs pointer-events-none" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search by patent title, application number, or keyword..."
+                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#36372F] border border-[#535448] text-[#F0EDE3] placeholder-[#C0BBAE]/60 text-xs font-sans focus:outline-none focus:border-[#B97858] transition-colors shadow-lg"
+              />
+              {searchTerm && (
                 <button
-                  onClick={() => setIsExpanded(false)}
-                  className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+                  type="button"
+                  onClick={() => setSearchTerm("")}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#C0BBAE] hover:text-[#F0EDE3] text-xs p-1"
                 >
-                  ✕
+                  <FaTimes />
                 </button>
-              </div>
+              )}
             </div>
 
-            {/* Modal Content */}
-            <div className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {/* Patent Image */}
-                {patent.image && (
-                  <div className="md:col-span-1">
-                    <div className="relative w-full h-80 rounded-lg overflow-hidden shadow-lg border border-white/20">
-                      <Image
-                        src={patent.image}
-                        alt={patent.shortTitle || patent.title}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                )}
-                
-                {/* Patent Info */}
-                <div className={`${patent.image ? 'md:col-span-2' : 'md:col-span-3'}`}>
-                  <div className={`bg-gradient-to-r ${colorClasses} h-1.5 w-24 mb-4 rounded-full shadow-lg`}></div>
-                  <h3 className="text-xl font-bold text-white mb-4">Patent Description</h3>
-                  <p className="text-gray-300 leading-relaxed mb-6">
-                    {patent.description}
-                  </p>
-                  
-                  {/* Patent Details */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    <div className="backdrop-blur-sm bg-white/5 border border-white/10 rounded-xl p-4">
-                      <h4 className="text-white font-semibold mb-2">Patent Information</h4>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Application No:</span>
-                          <span className="text-white">{patent.applicationNumber}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Office:</span>
-                          <span className="text-white">{patent.patentOffice}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Date:</span>
-                          <span className="text-white">{formatDate(patent.date)}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Status:</span>
-                          <span className={statusDisplay.color}>{patent.status}</span>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="backdrop-blur-sm bg-white/5 border border-white/10 rounded-xl p-4">
-                      <h4 className="text-white font-semibold mb-2">Classification</h4>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Category:</span>
-                          <span className="text-white">{patent.category}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-400">Inventors:</span>
-                          <span className="text-white">{Array.isArray(patent.inventors) ? patent.inventors.length : 1}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            {/* Category Filter Pills */}
+            <div className="flex items-center justify-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-3">
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-4 py-2 rounded-xl text-xs font-sans font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                    selectedCategory === cat.id
+                      ? "bg-[#B97858] text-[#F0EDE3] font-bold shadow-md"
+                      : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Dynamic Year Filter Pills */}
+            {availableYears.length > 2 && (
+              <div className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none pb-2 mb-3">
+                <span className="text-[10px] font-mono text-[#C0BBAE] uppercase tracking-wider mr-1 flex items-center gap-1">
+                  <FaCalendarAlt className="text-[9px] text-[#DDAF8D]" />
+                  Year:
+                </span>
+                {availableYears.map((yr) => (
+                  <button
+                    key={yr}
+                    type="button"
+                    onClick={() => setSelectedYear(yr)}
+                    className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                      selectedYear === yr
+                        ? "bg-[#B97858]/20 border border-[#B97858] text-[#DDAF8D] font-bold"
+                        : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
+                    }`}
+                  >
+                    {yr === "all" ? "All Years" : yr}
+                  </button>
+                ))}
               </div>
-              
-              {/* Full Title Section */}
-              {patent.title && patent.title !== patent.shortTitle && (
-                <div className="mt-8">
-                  <div className={`bg-gradient-to-r ${colorClasses} h-1.5 w-24 mb-4 rounded-full shadow-lg`}></div>
-                  <h3 className="text-xl font-bold text-white mb-4">Full Patent Title</h3>
-                  <div className="backdrop-blur-sm bg-white/5 border border-white/10 rounded-xl p-6">
-                    <p className="text-gray-300 leading-relaxed">
-                      {patent.title}
+            )}
+
+            {/* Result Counter & Active Filter Badge */}
+            <div className="text-[11px] font-mono text-[#C0BBAE] mt-2">
+              Showing <span className="text-[#DDAF8D] font-bold">{filtered.length}</span> of {displayPatents.length} patents
+              {(searchTerm || selectedCategory !== "all" || selectedYear !== "all") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchTerm("");
+                    setSelectedCategory("all");
+                    setSelectedYear("all");
+                  }}
+                  className="ml-3 text-[10px] text-[#DDAF8D] hover:underline cursor-pointer"
+                >
+                  Reset filters
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* 3D Zoom Fly-Through Gallery (Matching Events & Achievements) */}
+          <div className="mb-14">
+            <Garcy3DZoomGallery items={filtered} category="patents" />
+          </div>
+
+          {/* Detailed Patent Cards Grid */}
+          <div className="pt-8 border-t border-[#535448]">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#F0EDE3] uppercase font-sans tracking-tight mb-6 text-center sm:text-left">
+              Patent Registry Dossiers
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filtered.map((patent) => (
+                <div
+                  key={patent.id}
+                  onClick={() => setSelectedPatent(patent)}
+                  className="garcy-glass-card garcy-gold-sheen p-6 flex flex-col justify-between hover:border-[#B97858]/70 transition-all duration-300 group hover:-translate-y-1 cursor-pointer border border-[#535448] shadow-xl bg-[#36372F]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-[10px] font-mono uppercase mb-4">
+                      <span className="text-[#C0BBAE] font-bold truncate max-w-[170px]">
+                        {patent.category}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#2D2E28] text-[#DDAF8D] border border-[#B97858]/40 text-[8.5px] font-bold">
+                        {patent.status}
+                      </span>
+                    </div>
+
+                    <h3 className="text-base font-bold text-[#F0EDE3] mb-2 font-sans group-hover:text-[#DDAF8D] transition-colors leading-snug">
+                      {patent.shortTitle || patent.title}
+                    </h3>
+
+                    <div className="p-2.5 rounded-lg bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#C0BBAE] mb-4 space-y-0.5">
+                      <div className="text-[#F0EDE3] font-bold">App No. {patent.applicationNumber}</div>
+                      <div className="text-[#DDAF8D]">{patent.patentOffice} &bull; {formatPatentDate(patent.date)}</div>
+                    </div>
+
+                    <p className="text-xs text-[#C0BBAE] leading-relaxed font-sans font-normal line-clamp-3 mb-6">
+                      {patent.description}
                     </p>
                   </div>
+
+                  <div className="pt-3 border-t border-[#535448] flex items-center justify-between text-xs font-mono text-[#C0BBAE]">
+                    <span className="group-hover:text-[#DDAF8D] transition-colors flex items-center gap-1.5 uppercase font-bold text-[10px]">
+                      <span>Inspect Claims</span>
+                      <span>&rarr;</span>
+                    </span>
+                    <span className="text-[9px] font-mono text-[#688A7B]">VERIFIED IP</span>
+                  </div>
                 </div>
-              )}
-              
-              {/* Inventors Section */}
-              {Array.isArray(patent.inventors) && patent.inventors.length > 0 && (
-                <div className="mt-8">
-                  <div className={`bg-gradient-to-r ${colorClasses} h-1.5 w-24 mb-4 rounded-full shadow-lg`}></div>
-                  <h3 className="text-xl font-bold text-white mb-4">Inventors</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {patent.inventors.map((inventor, index) => (
-                      <div key={index} className="backdrop-blur-sm bg-white/5 border border-white/10 rounded-xl p-4">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${colorClasses} flex items-center justify-center flex-shrink-0`}>
-                            <FaUsers className="text-white text-sm" />
-                          </div>
-                          <span className="text-white font-medium">{inventor}</span>
-                        </div>
-                      </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Patent Modal Dossier */}
+        {selectedPatent && (
+          <div
+            className="fixed inset-0 z-50 bg-[#171815]/85 backdrop-blur-xl flex items-center justify-center p-4"
+            onClick={() => setSelectedPatent(null)}
+          >
+            <div
+              className="garcy-glass-card max-w-2xl w-full p-6 sm:p-8 text-left relative border border-[#B97858]/50 shadow-[0_0_50px_rgba(185,120,88,0.28)] bg-[#36372F]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center gap-2 mb-4">
+                <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-[#B97858]/20 border border-[#B97858]/40 text-[#DDAF8D] font-bold">
+                  {selectedPatent.category}
+                </span>
+                <span className="text-[10px] font-mono text-[#C0BBAE]">
+                  {selectedPatent.patentOffice} &bull; {formatPatentDate(selectedPatent.date)}
+                </span>
+              </div>
+
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#F0EDE3] mb-4 font-sans leading-snug">
+                {selectedPatent.title}
+              </h2>
+
+              <div className="p-3 rounded-xl bg-[#2D2E28] border border-[#535448] font-mono text-xs text-[#C0BBAE] mb-5">
+                <span className="text-[#F0EDE3] font-bold block mb-1">
+                  Application Number: {selectedPatent.applicationNumber}
+                </span>
+                <span>Status: <strong className="text-[#688A7B]">{selectedPatent.status}</strong></span>
+              </div>
+
+              <div className="mb-5">
+                <h4 className="text-xs font-mono text-[#DDAF8D] uppercase tracking-wider font-bold mb-2">
+                  Technical Abstract &amp; Specifications
+                </h4>
+                <p className="text-xs sm:text-sm text-[#C0BBAE] leading-relaxed font-sans">
+                  {selectedPatent.description}
+                </p>
+              </div>
+
+              {selectedPatent.inventors && (
+                <div className="mb-6">
+                  <h4 className="text-xs font-mono text-[#DDAF8D] uppercase tracking-wider font-bold mb-2">
+                    Inventor Registry
+                  </h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedPatent.inventors.map((inv) => (
+                      <span
+                        key={inv}
+                        className="px-2.5 py-1 rounded-lg bg-[#2D2E28] border border-[#535448] text-[#F0EDE3] font-mono text-[10px]"
+                      >
+                        {inv}
+                      </span>
                     ))}
                   </div>
                 </div>
               )}
+
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPatent(null)}
+                  className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-[#9E988A] uppercase transition-colors"
+                >
+                  Close Dossier
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedPatent(null)}
+                className="absolute top-4 right-4 text-[#9E988A] hover:text-white text-base p-1"
+                aria-label="Close"
+              >
+                <FaTimes />
+              </button>
             </div>
-          </motion.div>
-        </div>
-      )}
+          </div>
+        )}
+
+        {/* Global Footer */}
+        <GarcyFooter />
+
+        {/* Command Palette */}
+        <GarcyCommandPalette
+          isOpen={searchOpen}
+          onClose={() => setSearchOpen(false)}
+        />
+
+        {/* Case Studies Drawer */}
+        <GarcyCaseStudies
+          isOpen={caseStudiesOpen}
+          onClose={() => setCaseStudiesOpen(false)}
+        />
+      </main>
     </>
   );
-};
-
-const Patents = () => {
-  const { data: patentsData, loading, error } = useDatabase('patents');
-  const [filteredPatents, setFilteredPatents] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [selectedStatus, setSelectedStatus] = useState('All');
-  const [selectedOffice, setSelectedOffice] = useState('All');
-  const [sortOrder, setSortOrder] = useState('newest');
-
-  // Filter patents based on search and filters
-  useEffect(() => {
-    if (!patentsData) return;
-    
-    let filtered = patentsData.filter(patent => {
-      const matchesSearch = 
-        (patent.title && patent.title.toLowerCase().includes(searchTerm.toLowerCase())) ||
-        (patent.shortTitle && patent.shortTitle.toLowerCase().includes(searchTerm.toLowerCase())) ||
-        (patent.category && patent.category.toLowerCase().includes(searchTerm.toLowerCase())) ||
-        (Array.isArray(patent.inventors) && patent.inventors.some(inventor => 
-          inventor.toLowerCase().includes(searchTerm.toLowerCase())
-        )) ||
-        (patent.description && patent.description.toLowerCase().includes(searchTerm.toLowerCase()));
-      
-      const matchesCategory = selectedCategory === 'All' || patent.category === selectedCategory;
-      const matchesStatus = selectedStatus === 'All' || patent.status === selectedStatus;
-      const matchesOffice = selectedOffice === 'All' || patent.patentOffice === selectedOffice;
-      
-      return matchesSearch && matchesCategory && matchesStatus && matchesOffice;
-    });
-    
-    // Sort patents
-    filtered.sort((a, b) => {
-      const dateA = new Date(a.date || 0);
-      const dateB = new Date(b.date || 0);
-      
-      return sortOrder === 'newest' 
-        ? dateB.getTime() - dateA.getTime()
-        : dateA.getTime() - dateB.getTime();
-    });
-    
-    setFilteredPatents(filtered);
-  }, [patentsData, searchTerm, selectedCategory, selectedStatus, selectedOffice, sortOrder]);
-
-  // Get unique values for filters
-  const categories = ['All', ...new Set(patentsData?.map(patent => patent.category).filter(Boolean) || [])];
-  const statuses = ['All', ...new Set(patentsData?.map(patent => patent.status).filter(Boolean) || [])];
-  const offices = ['All', ...new Set(patentsData?.map(patent => patent.patentOffice).filter(Boolean) || [])];
-
-  if (loading) {
-    return (
-      <Layout>
-        <PageHero 
-          title="Patents" 
-          subtitle="Explore our innovative patents and intellectual property"
-          tag="Patents & IP"
-        />
-        <ContentLoading text="Loading patents..." />
-      </Layout>
-    );
-  }
-
-  if (error) {
-    return (
-      <Layout>
-        <PageHero 
-          title="Patents" 
-          subtitle="Explore our innovative patents and intellectual property"
-          tag="Patents & IP"
-        />
-        <div className="container mx-auto px-4 py-12">
-          <div className="text-center">
-            <p className="text-red-400 text-lg">Error loading patents: {error}</p>
-            <button 
-              onClick={() => window.location.reload()} 
-              className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-            >
-              Retry
-            </button>
-          </div>
-        </div>
-      </Layout>
-    );
-  }
-
-  return (
-    <Layout>
-      <PageHero 
-        title="Patents" 
-        subtitle="Explore our innovative patents and intellectual property"
-        tag="Patents & IP"
-      />
-      
-      <div className="container mx-auto px-4 py-12">
-        {/* Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 backdrop-blur-sm bg-white/5 rounded-2xl p-6 border border-white/10"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
-            <div className="md:col-span-2">
-              <input
-                type="text"
-                placeholder="Search patents..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400"
-              />
-            </div>
-            
-            <div>
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white"
-              >
-                {categories.map(category => (
-                  <option key={category} value={category} className="bg-gray-800">
-                    {category}
-                  </option>
-                ))}
-              </select>
-            </div>
-            
-            <div>
-              <select
-                value={selectedStatus}
-                onChange={(e) => setSelectedStatus(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white"
-              >
-                {statuses.map(status => (
-                  <option key={status} value={status} className="bg-gray-800">
-                    {status}
-                  </option>
-                ))}
-              </select>
-            </div>
-            
-            <div>
-              <select
-                value={selectedOffice}
-                onChange={(e) => setSelectedOffice(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white"
-              >
-                {offices.map(office => (
-                  <option key={office} value={office} className="bg-gray-800">
-                    {office}
-                  </option>
-                ))}
-              </select>
-            </div>
-            
-            <div>
-              <select
-                value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value)}
-                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white"
-              >
-                <option value="newest" className="bg-gray-800">Newest First</option>
-                <option value="oldest" className="bg-gray-800">Oldest First</option>
-              </select>
-            </div>
-          </div>
-          
-          {/* Results count */}
-          <div className="mt-4 text-center">
-            <span className="text-white text-sm">
-              Showing {filteredPatents.length} of {patentsData?.length || 0} patents
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Patents Grid */}
-        {filteredPatents.length === 0 ? (
-          <div className="text-center py-12">
-            <div className="backdrop-blur-sm bg-white/5 rounded-2xl p-12 border border-white/10">
-              <h3 className="text-2xl font-bold text-white mb-4">
-                {patentsData?.length === 0 ? 'No Patents Available' : 'No Results Found'}
-              </h3>
-              <p className="text-gray-400 text-lg mb-6">
-                {patentsData?.length === 0 
-                  ? 'There are currently no patents to display.'
-                  : 'Try adjusting your search criteria or filters.'
-                }
-              </p>
-              {(searchTerm || selectedCategory !== 'All' || selectedStatus !== 'All' || selectedOffice !== 'All') && (
-                <button
-                  onClick={() => {
-                    setSearchTerm('');
-                    setSelectedCategory('All');
-                    setSelectedStatus('All');
-                    setSelectedOffice('All');
-                  }}
-                  className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                >
-                  Clear Filters
-                </button>
-              )}
-            </div>
-          </div>
-        ) : (
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: { opacity: 0 },
-              visible: {
-                opacity: 1,
-                transition: { 
-                  staggerChildren: 0.1,
-                  delayChildren: 0.2
-                }
-              }
-            }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {filteredPatents.map((patent, index) => (
-              <PatentCard
-                key={patent.id || patent._id || index}
-                patent={patent}
-                index={index}
-              />
-            ))}
-          </motion.div>
-        )}
-      </div>
-    </Layout>
-  );
-};
-
-export default Patents;
+}

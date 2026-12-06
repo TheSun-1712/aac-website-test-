@@ -1,25 +1,28 @@
 // src/pages/_app.js
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Head from 'next/head';
 import { ChakraProvider, extendTheme } from '@chakra-ui/react';
 import { Inter, Merriweather, Plus_Jakarta_Sans, Sora, Work_Sans } from 'next/font/google';
 import { AnimatePresence } from 'framer-motion';
+import GarcyHyperspaceLoader, {
+  preloadTunnelPhotos,
+} from '@/components/garcy/GarcyHyperspaceLoader';
+import { RoomNavbarProvider } from '@/components/archive/RoomNavbarContext';
 import '../styles/globals.css';
 import '../styles/gprime2026-results.css';
+import '../styles/garcy.css';
 
 // Import styles for Swiper
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
-// Load Work Sans Variable font
 const workSans = Work_Sans({
   subsets: ['latin'],
   variable: '--font-work-sans',
   display: 'swap',
 });
 
-// Load other modern fonts
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
@@ -45,20 +48,19 @@ const sora = Sora({
   display: 'swap',
 });
 
-// Custom Chakra theme
 const theme = extendTheme({
   colors: {
     brand: {
-      50: '#e6eeff',
-      100: '#b3cdff',
-      200: '#80abff',
-      300: '#4d8aff',
-      400: '#1a68ff',
-      500: '#0052e6',
-      600: '#0041b3',
-      700: '#003180',
-      800: '#00204d',
-      900: '#00101a',
+      50: '#fbf5f1',
+      100: '#f3e3d8',
+      200: '#e6c5b0',
+      300: '#ddaf8d',
+      400: '#d0926f',
+      500: '#b97858',
+      600: '#88543f',
+      700: '#643d2d',
+      800: '#42281e',
+      900: '#242521',
     },
   },
   fonts: {
@@ -75,36 +77,110 @@ const theme = extendTheme({
   },
 });
 
-// Loading component
-const LoadingScreen = () => (
-  <div className="fixed inset-0 flex items-center justify-center bg-blue-900 z-50">
-    <div className="flex flex-col items-center">
-      <div className="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin mb-4"></div>
-      <p className="text-white text-lg">Loading</p>
-    </div>
-  </div>
-);
+const TOP_NAV_ROUTES = [
+  '/Research',
+  '/projects',
+  '/Events',
+  '/News',
+  '/Achievements',
+  '/Administration',
+  '/About',
+];
 
 function MyApp({ Component, pageProps, router }) {
   const [loading, setLoading] = useState(false);
+  const startTimeRef = useRef(0);
+  const hideTimerRef = useRef(null);
+  const safetyTimerRef = useRef(null);
+  const rafRef = useRef(null);
+  const routerRef = useRef(router);
+  routerRef.current = router;
 
   useEffect(() => {
-    // Handle route change events for loading state
-    const handleStart = () => setLoading(true);
-    const handleComplete = () => setLoading(false);
+    preloadTunnelPhotos();
 
-    router.events.on('routeChangeStart', handleStart);
-    router.events.on('routeChangeComplete', handleComplete);
-    router.events.on('routeChangeError', handleComplete);
+    // Clear any stale dark attribute on document root
+    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.classList.remove('dark');
+
+    // Warm up primary navigation routes quietly during idle time
+    const prefetchTopRoutes = () => {
+      TOP_NAV_ROUTES.forEach((route) => {
+        try {
+          routerRef.current.prefetch(route);
+        } catch (e) {}
+      });
+    };
+    let idleCallbackId = null;
+    let idleTimerId = null;
+    if ('requestIdleCallback' in window) {
+      idleCallbackId = window.requestIdleCallback(prefetchTopRoutes, { timeout: 2500 });
+    } else {
+      idleTimerId = setTimeout(prefetchTopRoutes, 1200);
+    }
+
+    const clearTimers = () => {
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+
+    const startLoader = () => {
+      clearTimers();
+      startTimeRef.current = performance.now();
+      setLoading(true);
+      // Generous failsafe (8s) so heavy compilation in dev never drops the loader mid-flight
+      safetyTimerRef.current = setTimeout(() => setLoading(false), 8000);
+    };
+
+    const finishLoader = () => {
+      if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
+      const elapsed = performance.now() - startTimeRef.current;
+      const minDisplayMs = 240;
+      const waitMs = Math.max(0, minDisplayMs - elapsed);
+
+      hideTimerRef.current = setTimeout(() => {
+        // Wait one animation frame after React commits the new page before revealing
+        rafRef.current = requestAnimationFrame(() => {
+          setLoading(false);
+        });
+      }, waitMs);
+    };
+
+    const handleRouteStart = (_url, options) => {
+      if (options?.shallow) return;
+      startLoader();
+    };
+
+    const handleRouteComplete = (_url, options) => {
+      if (options?.shallow) return;
+      finishLoader();
+    };
+
+    const handleImmediateNav = () => {
+      startLoader();
+    };
+
+    window.addEventListener('aac:nav-start', handleImmediateNav);
+    router.events.on('routeChangeStart', handleRouteStart);
+    router.events.on('routeChangeComplete', handleRouteComplete);
+    router.events.on('routeChangeError', handleRouteComplete);
 
     return () => {
-      router.events.off('routeChangeStart', handleStart);
-      router.events.off('routeChangeComplete', handleComplete);
-      router.events.off('routeChangeError', handleComplete);
+      clearTimers();
+      if ('cancelIdleCallback' in window && idleCallbackId !== null) {
+        window.cancelIdleCallback(idleCallbackId);
+      }
+      if (idleTimerId !== null) {
+        clearTimeout(idleTimerId);
+      }
+      window.removeEventListener('aac:nav-start', handleImmediateNav);
+      router.events.off('routeChangeStart', handleRouteStart);
+      router.events.off('routeChangeComplete', handleRouteComplete);
+      router.events.off('routeChangeError', handleRouteComplete);
     };
-  }, [router]);
+  }, [router.events]);
 
-  // Prevent Lottie console warnings in development
   useEffect(() => {
     if (process.env.NODE_ENV === 'development') {
       window.console.warn = () => {};
@@ -115,17 +191,22 @@ function MyApp({ Component, pageProps, router }) {
     <>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Advanced Academic Center (AAC) at GRIET, Hyderabad - An inter-disciplinary research centre focused on innovation and excellence" />
+        <meta
+          name="description"
+          content="Advanced Academic Center (AAC) at GRIET, Hyderabad - An inter-disciplinary research centre focused on innovation and excellence"
+        />
         <link rel="icon" href="/images/logo.png" />
       </Head>
-      
+
       <main className={`${inter.variable} ${merriweather.variable} ${jakarta.variable} ${sora.variable} ${workSans.variable} font-sans`}>
         <ChakraProvider theme={theme}>
-          {loading && <LoadingScreen />}
-          
-          <AnimatePresence mode="wait">
-            <Component {...pageProps} key={router.route} />
-          </AnimatePresence>
+          <RoomNavbarProvider>
+            <AnimatePresence>
+              {loading && <GarcyHyperspaceLoader key="hyperspace-loader" />}
+            </AnimatePresence>
+
+            <Component {...pageProps} />
+          </RoomNavbarProvider>
         </ChakraProvider>
       </main>
     </>
