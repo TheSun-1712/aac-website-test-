@@ -35,6 +35,36 @@ function isRealPhoto(url) {
   return !PLACEHOLDER_LOGOS.some((p) => lower.endsWith(p));
 }
 
+function getAchievementPhoto(item) {
+  if (!item) return "";
+  if (item.image) return item.image;
+  if (item.mainImageUrl) return item.mainImageUrl;
+  if (item.mainImage) return item.mainImage;
+  let imgs = item.images;
+  if (typeof imgs === "string" && imgs.trim().startsWith("[")) {
+    try {
+      imgs = JSON.parse(imgs);
+    } catch (e) {}
+  }
+  if (Array.isArray(imgs)) {
+    const first = imgs.find((u) => typeof u === "string" && u.trim());
+    if (first) return first.trim();
+  }
+  return "";
+}
+
+function formatAchievementDate(rawDate) {
+  if (!rawDate) return "";
+  const str = String(rawDate);
+  if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+    const d = new Date(str);
+    if (!Number.isNaN(d.getTime())) {
+      return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+    }
+  }
+  return str;
+}
+
 function mapAchievementBucket(item) {
   const raw = `${item?.type || ""} ${item?.category || ""} ${item?.title || ""}`.toLowerCase();
   if (raw.includes("hackathon") || raw.includes("competition") || raw.includes("winner") || raw.includes("prize")) {
@@ -512,7 +542,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
         {filteredItems.map((item) => {
           const masterIdx = items.indexOf(item);
           const exId = getExhibitId(item, masterIdx);
-          const rawImg = item.image || item.mainImageUrl;
+          const rawImg = getAchievementPhoto(item);
           const showPhoto = isRealPhoto(rawImg) && !brokenImages[exId];
           const title = cleanTitle(item.title || "Achievement");
           const isSelected = selectedExhibitId === exId;
@@ -639,7 +669,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
       }}
     >
       <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-4">
-        {isRealPhoto(activeExhibit.image || activeExhibit.mainImageUrl) && (
+        {isRealPhoto(getAchievementPhoto(activeExhibit)) && (
           <button
             type="button"
             onClick={() => setModalOpen(true)}
@@ -651,7 +681,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
             title="Enlarge certificate / award photo"
           >
             <img
-              src={activeExhibit.image || activeExhibit.mainImageUrl}
+              src={getAchievementPhoto(activeExhibit)}
               alt={cleanTitle(activeExhibit.title)}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
@@ -672,7 +702,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
             </span>
             {activeExhibit.date && (
               <span className="text-xs font-mono" style={{ color: "var(--aac-text-secondary)" }}>
-                {activeExhibit.date}
+                {formatAchievementDate(activeExhibit.date)}
               </span>
             )}
           </div>
@@ -781,13 +811,13 @@ export default function GarcyAchievementsGallery({ items = [] }) {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Enlarged Certificate / Award Image */}
-              {isRealPhoto(activeExhibit.image || activeExhibit.mainImageUrl) && (
+              {isRealPhoto(getAchievementPhoto(activeExhibit)) && (
                 <div
                   className="relative w-full max-h-[360px] overflow-hidden border-b"
                   style={{ borderColor: "var(--aac-border)", background: "var(--aac-bg-elevated)" }}
                 >
                   <img
-                    src={activeExhibit.image || activeExhibit.mainImageUrl}
+                    src={getAchievementPhoto(activeExhibit)}
                     alt={cleanTitle(activeExhibit.title)}
                     className="w-full max-h-[360px] object-contain mx-auto"
                   />
@@ -813,7 +843,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
                           className="text-xs font-mono"
                           style={{ color: "var(--aac-text-secondary)" }}
                         >
-                          {activeExhibit.date}
+                          {formatAchievementDate(activeExhibit.date)}
                         </span>
                       )}
                     </div>

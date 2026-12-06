@@ -127,19 +127,17 @@ export default function PublicationsPage() {
   const displayPubs =
     publicationsData && publicationsData.length > 0 ? publicationsData : defaultPublications;
 
-  const categories = [
-    { id: "all", label: "All Publications" },
-    { id: "Machine Learning", label: "Machine Learning" },
-    { id: "Autonomous Systems", label: "Autonomous Systems" },
-    { id: "Healthcare & Embedded", label: "Healthcare & Embedded" },
-    { id: "Assistive Technology", label: "Assistive Tech" },
-    { id: "Energy Systems", label: "Energy Systems" },
-  ];
+  const categories = useMemo(() => {
+    const cats = Array.from(
+      new Set(displayPubs.map((p) => p.category).filter(Boolean))
+    );
+    return [{ id: "all", label: "All Publications" }, ...cats.map((c) => ({ id: c, label: c }))];
+  }, [displayPubs]);
 
   const availableYears = useMemo(() => {
     const years = new Set();
     displayPubs.forEach((item) => {
-      const match = (item.date || item.year || "").match(/\b(20\d\d)\b/);
+      const match = String(item.date || item.year || "").match(/\b(20\d\d)\b/);
       if (match) years.add(match[1]);
     });
     return ["all", ...Array.from(years).sort((a, b) => b.localeCompare(a))];
@@ -148,7 +146,7 @@ export default function PublicationsPage() {
   const filtered = useMemo(() => {
     return displayPubs.filter((pub) => {
       const title = (pub.title || "").toLowerCase();
-      const journal = (pub.journal || "").toLowerCase();
+      const journal = (pub.journal || pub.publication || "").toLowerCase();
       const authors = (Array.isArray(pub.authors) ? pub.authors.join(" ") : String(pub.authors || "")).toLowerCase();
       const desc = (pub.description || pub.abstract || "").toLowerCase();
       const q = searchTerm.toLowerCase().trim();
@@ -157,7 +155,7 @@ export default function PublicationsPage() {
       const matchesCat = selectedCategory === "all" || pub.category === selectedCategory;
 
       let itemYear = "";
-      const match = (pub.date || pub.year || "").match(/\b(20\d\d)\b/);
+      const match = String(pub.date || pub.year || "").match(/\b(20\d\d)\b/);
       if (match) itemYear = match[1];
 
       const matchesYear = selectedYear === "all" || itemYear === selectedYear;
@@ -325,8 +323,10 @@ export default function PublicationsPage() {
                     </h3>
 
                     <div className="p-2.5 rounded-lg bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#C0BBAE] mb-4 space-y-0.5">
-                      <div className="text-[#F0EDE3] font-bold">{pub.journal}</div>
-                      <div className="text-[#719889]">{pub.citation}</div>
+                      <div className="text-[#F0EDE3] font-bold">{pub.journal || pub.publication || pub.category}</div>
+                      {(pub.citation || pub.type) && (
+                        <div className="text-[#719889]">{pub.citation || pub.type}</div>
+                      )}
                     </div>
 
                     {pub.authors && (
@@ -342,9 +342,9 @@ export default function PublicationsPage() {
                   </div>
 
                   <div className="pt-3 border-t border-[#535448] flex items-center justify-between text-xs font-mono text-[#C0BBAE]">
-                    {pub.link ? (
+                    {(pub.link || pub.paperLink || pub.downloadUrl) ? (
                       <a
-                        href={pub.link}
+                        href={pub.link || pub.paperLink || pub.downloadUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group-hover:text-[#719889] transition-colors flex items-center gap-1.5 uppercase font-bold text-[10px]"

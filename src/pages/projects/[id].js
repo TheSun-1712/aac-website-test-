@@ -154,7 +154,7 @@ export default function ProjectDetailPage() {
   return (
     <>
       <Head>
-        <title>{project.title} // AAC GRIET</title>
+        <title>{`${project.title} // AAC GRIET`}</title>
         <meta name="description" content={project.desc} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

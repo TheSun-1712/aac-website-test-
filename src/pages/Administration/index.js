@@ -5,8 +5,10 @@ import GarcyFooter from "@/components/garcy/GarcyFooter";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
 import GarcyLogoParticleField from "@/components/garcy/GarcyLogoParticleField";
+import CoreCommitteeTree from "@/components/garcy/CoreCommitteeTree";
 import { useDatabase } from "@/hooks/useDatabase";
 import { coreCommitteeData, getAvailableYears } from "@/components/Data/coreCommitteeData";
+import { mergeYearCommitteeMembers } from "@/components/Data/coreCommitteeTree";
 import { FaLinkedin, FaEnvelope, FaTimes } from "react-icons/fa";
 
 const instigatorData = [
@@ -160,7 +162,7 @@ const CATEGORIES = [
 function getMemberImage(image) {
   if (!image) return "/images/AAC3.png";
   if (image.startsWith("http")) return image;
-  return `https://drive.google.com/uc?export=view&id=${image}`;
+  return `https://lh3.googleusercontent.com/d/${image}=w600`;
 }
 
 /**
@@ -292,14 +294,7 @@ export default function AdministrationPage() {
       const dynamicMembers = (dbCommittee || []).filter(
         (m) => String(m.year) === String(selectedYear)
       );
-      if (dynamicMembers.length > 0) {
-        const names = new Set(dynamicMembers.map((m) => (m.name || "").toLowerCase()));
-        return [
-          ...dynamicMembers,
-          ...staticMembers.filter((m) => !names.has((m.name || "").toLowerCase())),
-        ];
-      }
-      return staticMembers;
+      return mergeYearCommitteeMembers(dynamicMembers, staticMembers);
     }
     return [];
   }, [activeCategory, selectedYear, dbCommittee]);
@@ -309,7 +304,7 @@ export default function AdministrationPage() {
   // Compute individual border-to-border curved SVG segments connecting portraits in sequence
   const computeConnectorPath = useCallback(() => {
     const stageEl = stageRef.current;
-    if (!stageEl || currentMembers.length < 2) {
+    if (activeCategory === "core" || !stageEl || currentMembers.length < 2) {
       setConnectorData({ segments: [], width: 0, height: 0 });
       setSegLengths([]);
       return;
@@ -365,7 +360,7 @@ export default function AdministrationPage() {
       width: stageRect.width,
       height: stageRect.height,
     });
-  }, [currentMembers]);
+  }, [activeCategory, currentMembers]);
 
   // Measure each segment's path length individually
   useEffect(() => {
@@ -653,15 +648,15 @@ export default function AdministrationPage() {
             </span>
           </div>
 
-          {/* CENTER STAGE: Giant 2-Line Interactive Serif Text + Overlapping Centered Portraits */}
+          {/* CENTER STAGE: Giant 2-Line Interactive Serif Text + Portraits / Core Org Tree */}
           <div
             style={{
               position: "relative",
               width: "100%",
-              maxWidth: 1060,
+              maxWidth: activeCategory === "core" ? 1240 : 1060,
               minHeight: currentMembers.length <= 3 ? 460 : 540,
               display: "flex",
-              alignItems: "center",
+              alignItems: activeCategory === "core" ? "flex-start" : "center",
               justifyContent: "center",
             }}
           >
@@ -673,7 +668,8 @@ export default function AdministrationPage() {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                justifyContent: "center",
+                justifyContent: activeCategory === "core" ? "flex-start" : "center",
+                paddingTop: activeCategory === "core" ? 42 : 0,
                 textAlign: "center",
                 zIndex: 1,
                 userSelect: "none",
@@ -707,98 +703,109 @@ export default function AdministrationPage() {
               })}
             </div>
 
-            {/* Centered Scattered / Staggered Portraits Floating Over Giant Text */}
-            <div
-              ref={stageRef}
-              key={`${activeCategory}-${selectedYear}`}
-              className={`admin-scatter-stage ${
-                currentMembers.length === 2
-                  ? "admin-scatter-two"
-                  : currentMembers.length === 3
-                  ? "admin-scatter-three"
-                  : "admin-scatter-many"
-              }`}
-              style={{
-                position: "relative",
-                zIndex: 10,
-                width: "100%",
-                maxWidth: 960,
-                pointerEvents: "none",
-              }}
-            >
-              {/* Per-Segment Scroll-Driven SVG Connector Path (appears one image at a time) */}
-              {connectorData.segments.length > 0 && connectorData.width > 0 && (
-                <svg
-                  width={connectorData.width}
-                  height={connectorData.height}
-                  viewBox={`0 0 ${connectorData.width} ${connectorData.height}`}
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    pointerEvents: "none",
-                    zIndex: 5,
-                  }}
-                >
-                  {connectorData.segments.map((seg, idx) => {
-                    const segLen = segLengths[idx] || 1;
-                    const prog = segProgresses[idx] || 0;
-                    return (
-                      <path
-                        key={idx}
-                        ref={(el) => {
-                          segPathRefs.current[idx] = el;
-                        }}
-                        d={seg.d}
-                        fill="none"
-                        stroke="var(--garcy-accent)"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeDasharray={segLen}
-                        strokeDashoffset={segLen * (1 - prog)}
-                        style={{
-                          opacity: prog <= 0.01 ? 0 : 1,
-                          filter: "drop-shadow(0 0 6px rgba(197, 155, 39, 0.45))",
-                          transition: "opacity 0.15s ease",
-                        }}
-                      />
-                    );
-                  })}
-                </svg>
-              )}
+            {activeCategory === "core" ? (
+              <div style={{ position: "relative", zIndex: 10, width: "100%" }}>
+                <CoreCommitteeTree
+                  key={`tree-${selectedYear}`}
+                  members={currentMembers}
+                  year={selectedYear}
+                  onSelectPerson={setSelectedPerson}
+                />
+              </div>
+            ) : (
+              /* Centered Scattered / Staggered Portraits Floating Over Giant Text */
+              <div
+                ref={stageRef}
+                key={`${activeCategory}-${selectedYear}`}
+                className={`admin-scatter-stage ${
+                  currentMembers.length === 2
+                    ? "admin-scatter-two"
+                    : currentMembers.length === 3
+                    ? "admin-scatter-three"
+                    : "admin-scatter-many"
+                }`}
+                style={{
+                  position: "relative",
+                  zIndex: 10,
+                  width: "100%",
+                  maxWidth: 960,
+                  pointerEvents: "none",
+                }}
+              >
+                {/* Per-Segment Scroll-Driven SVG Connector Path (appears one image at a time) */}
+                {connectorData.segments.length > 0 && connectorData.width > 0 && (
+                  <svg
+                    width={connectorData.width}
+                    height={connectorData.height}
+                    viewBox={`0 0 ${connectorData.width} ${connectorData.height}`}
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      pointerEvents: "none",
+                      zIndex: 5,
+                    }}
+                  >
+                    {connectorData.segments.map((seg, idx) => {
+                      const segLen = segLengths[idx] || 1;
+                      const prog = segProgresses[idx] || 0;
+                      return (
+                        <path
+                          key={idx}
+                          ref={(el) => {
+                            segPathRefs.current[idx] = el;
+                          }}
+                          d={seg.d}
+                          fill="none"
+                          stroke="var(--garcy-accent)"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeDasharray={segLen}
+                          strokeDashoffset={segLen * (1 - prog)}
+                          style={{
+                            opacity: prog <= 0.01 ? 0 : 1,
+                            filter: "drop-shadow(0 0 6px rgba(197, 155, 39, 0.45))",
+                            transition: "opacity 0.15s ease",
+                          }}
+                        />
+                      );
+                    })}
+                  </svg>
+                )}
 
-              {currentMembers.map((person, idx) => (
-                <div
-                  key={person.id || person.name || idx}
-                  ref={(el) => {
-                    tileRefs.current[idx] = el;
-                  }}
-                  className={getScatterSlotClass(idx, currentMembers.length)}
-                  style={{ pointerEvents: "auto", position: "relative", zIndex: 10 }}
-                >
-                  <PortraitTile
-                    person={person}
-                    index={idx}
-                    totalCount={currentMembers.length}
-                    onClick={setSelectedPerson}
-                  />
-                </div>
-              ))}
-              {currentMembers.length === 0 && (
-                <div
-                  style={{
-                    gridColumn: "1 / -1",
-                    textAlign: "center",
-                    padding: "80px 0",
-                    color: "var(--garcy-hud)",
-                    fontFamily: "IBM Plex Mono, monospace",
-                    fontSize: 12,
-                  }}
-                >
-                  No members found for {selectedYear}.
-                </div>
-              )}
-            </div>
+                {currentMembers.map((person, idx) => (
+                  <div
+                    key={person.id || person.name || idx}
+                    ref={(el) => {
+                      tileRefs.current[idx] = el;
+                    }}
+                    className={getScatterSlotClass(idx, currentMembers.length)}
+                    style={{ pointerEvents: "auto", position: "relative", zIndex: 10 }}
+                  >
+                    <PortraitTile
+                      person={person}
+                      index={idx}
+                      totalCount={currentMembers.length}
+                      onClick={setSelectedPerson}
+                    />
+                  </div>
+                ))}
+                {currentMembers.length === 0 && (
+                  <div
+                    style={{
+                      gridColumn: "1 / -1",
+                      textAlign: "center",
+                      padding: "80px 0",
+                      color: "var(--garcy-hud)",
+                      fontFamily: "IBM Plex Mono, monospace",
+                      fontSize: 12,
+                    }}
+                  >
+                    No members found for {selectedYear}.
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </main>
       </div>
@@ -954,9 +961,20 @@ export default function AdministrationPage() {
                 <img
                   src={getMemberImage(selectedPerson.image)}
                   alt={selectedPerson.name}
+                  referrerPolicy="no-referrer"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   onError={(e) => {
-                    e.target.src = "/images/AAC3.png";
+                    const imgEl = e.currentTarget;
+                    if (
+                      selectedPerson.image &&
+                      !selectedPerson.image.startsWith("http") &&
+                      !imgEl.dataset.triedThumb
+                    ) {
+                      imgEl.dataset.triedThumb = "1";
+                      imgEl.src = `https://drive.google.com/thumbnail?id=${selectedPerson.image}&sz=w600`;
+                      return;
+                    }
+                    imgEl.src = "/images/AAC3.png";
                   }}
                 />
               </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import BackgroundVideo from "@/components/BackgroundVideo";
@@ -84,18 +84,19 @@ export default function StartupsPage() {
 
   const displayStartups = dbStartups && dbStartups.length > 0 ? dbStartups : defaultStartups;
 
-  const categories = [
-    { id: "all", label: "All Ventures" },
-    { id: "Interactive Tech & Gaming", label: "Interactive / Gaming" },
-    { id: "Food & Sustainability", label: "Sustainability" },
-    { id: "HealthTech & Patents", label: "HealthTech IP" },
-    { id: "Assistive Wearables", label: "Assistive Tech" },
-    { id: "AR & Spatial AI", label: "Spatial AI" },
-  ];
+  const categories = useMemo(() => {
+    const cats = Array.from(
+      new Set(displayStartups.map((s) => s.category).filter(Boolean))
+    );
+    return [{ id: "all", label: "All Ventures" }, ...cats.map((c) => ({ id: c, label: c }))];
+  }, [displayStartups]);
 
   const filteredStartups = displayStartups.filter((item) => {
+    const foundersStr = Array.isArray(item.founders)
+      ? item.founders.join(", ")
+      : item.founder || item.founders || "";
     const nameMatch = (item.name || item.title || "").toLowerCase().includes(searchTerm.toLowerCase());
-    const founderMatch = (item.founder || "").toLowerCase().includes(searchTerm.toLowerCase());
+    const founderMatch = foundersStr.toLowerCase().includes(searchTerm.toLowerCase());
     const categoryMatch = selectedCategory === "all" || item.category === selectedCategory;
     return (nameMatch || founderMatch) && categoryMatch;
   });
@@ -201,7 +202,13 @@ export default function StartupsPage() {
                   </h2>
 
                   <div className="text-xs font-mono text-[#C0BBAE] mb-4">
-                    Founded by: <strong className="text-[#F0EDE3]">{startup.founder}</strong>
+                    Founded by:{" "}
+                    <strong className="text-[#F0EDE3]">
+                      {startup.founder ||
+                        (Array.isArray(startup.founders)
+                          ? startup.founders.join(", ")
+                          : startup.founders || "AAC Team")}
+                    </strong>
                   </div>
 
                   <p className="text-xs text-[#C0BBAE] leading-relaxed font-sans mb-6 font-normal">
@@ -211,17 +218,22 @@ export default function StartupsPage() {
 
                 <div className="pt-4 border-t border-[#535448] flex items-center justify-between text-xs font-mono text-[#C0BBAE]">
                   <span className="text-[10px] text-[#DDAF8D] font-bold uppercase">
-                    {startup.metric || "AAC INCUBATED"}
+                    {startup.metric ||
+                      (startup.establishedDate
+                        ? `EST. ${new Date(startup.establishedDate).getFullYear()}`
+                        : "AAC INCUBATED")}
                   </span>
 
-                  {startup.link && startup.link !== "#" ? (
-                    <Link
-                      href={startup.link}
+                  {(startup.website || (startup.link && startup.link !== "#")) ? (
+                    <a
+                      href={startup.website || startup.link}
+                      target={startup.website ? "_blank" : undefined}
+                      rel={startup.website ? "noopener noreferrer" : undefined}
                       className="inline-flex items-center gap-1.5 text-xs text-[#DDAF8D] hover:text-[#F0EDE3] uppercase font-bold transition-colors"
                     >
                       <span>Explore</span>
                       <FaExternalLinkAlt className="text-[9px]" />
-                    </Link>
+                    </a>
                   ) : (
                     <span className="text-[9px] font-mono text-[#C0BBAE]">GRIET ECOSYSTEM</span>
                   )}

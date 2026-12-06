@@ -1,15 +1,25 @@
 // src/hooks/useDatabase.js - Database hook to replace localStorage
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 const API_BASE = '/api/data';
 
 export const useDatabase = (tableName, initialData = []) => {
+  const cacheKey = `aac_neon_v1_${tableName}`;
+  const hasDataRef = useRef(false);
   const [data, setData] = useState(() => {
-    if (initialData && initialData.length > 0) return initialData;
+    if (initialData && initialData.length > 0) {
+      hasDataRef.current = true;
+      return initialData;
+    }
     if (typeof window !== "undefined") {
       try {
-        const cached = sessionStorage.getItem(`aac_cache_${tableName}`);
-        if (cached) return JSON.parse(cached);
+        sessionStorage.removeItem(`aac_cache_${tableName}`);
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) hasDataRef.current = true;
+          return parsed;
+        }
       } catch (e) {}
     }
     return [];
@@ -18,9 +28,9 @@ export const useDatabase = (tableName, initialData = []) => {
   const [error, setError] = useState(null);
 
   // Fetch data from database
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
-      if (data.length === 0) setLoading(true);
+      if (!hasDataRef.current) setLoading(true);
       const response = await fetch(`${API_BASE}/${tableName}`);
       
       if (!response.ok) {
@@ -29,10 +39,11 @@ export const useDatabase = (tableName, initialData = []) => {
       
       const result = await response.json();
       const items = result.data || [];
+      hasDataRef.current = items.length > 0;
       setData(items);
       if (typeof window !== "undefined") {
         try {
-          sessionStorage.setItem(`aac_cache_${tableName}`, JSON.stringify(items));
+          sessionStorage.setItem(cacheKey, JSON.stringify(items));
         } catch (e) {}
       }
       setError(null);
@@ -42,12 +53,12 @@ export const useDatabase = (tableName, initialData = []) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [tableName, cacheKey]);
 
   // Load data on mount
   useEffect(() => {
     fetchData();
-  }, [tableName]);
+  }, [fetchData]);
 
   // Add new item
   const addItem = async (item) => {
@@ -128,14 +139,15 @@ export const useDatabase = (tableName, initialData = []) => {
   };
 
   // Get item by ID
-  const getItemById = (id) => {
-    return data.find(item => item.id === id || item._id === id);
-  };
+  const getItemById = useCallback(
+    (id) => data.find((item) => item.id === id || item._id === id),
+    [data]
+  );
 
   // Refresh data
-  const refresh = () => {
+  const refresh = useCallback(() => {
     fetchData();
-  };
+  }, [fetchData]);
 
   return {
     data,

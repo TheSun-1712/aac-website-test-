@@ -71,13 +71,15 @@ export default function NewsStage25D({
         const catLabel = extractNewsCategory(item);
         const dateLabel = formatNewsDate(item);
         const body = item.content || item.rawBody || "";
-        const hasLinks =
-          Boolean(item.links) &&
-          (typeof item.links === "string"
-            ? Boolean(item.links.trim())
-            : Array.isArray(item.links)
-              ? item.links.length > 0
-              : Object.keys(item.links).length > 0);
+        const hasLinks = (() => {
+          if (!item.links) return false;
+          if (Array.isArray(item.links)) return item.links.length > 0;
+          if (typeof item.links === "string") {
+            const t = item.links.trim();
+            return Boolean(t && t !== "[]" && t !== "{}");
+          }
+          return typeof item.links === "object" && Object.keys(item.links).length > 0;
+        })();
         const cardAccent = group?.accent || BURGUNDY;
 
         return (

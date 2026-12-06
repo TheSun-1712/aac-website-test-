@@ -198,6 +198,17 @@ function quadMatrix([p0, p1, p2, p3], width, height) {
   return `matrix3d(${a / width},${d / width},0,${g / width},${b / height},${e / height},0,${h / height},0,0,1,0,${p0.x},${p0.y},0,1)`;
 }
 
+const DOMAIN_MAP = {
+  uav: "Robotics",
+  nav: "App Dev",
+  pill: "Biomedical",
+  glove: "Robotics",
+  energy: "Embedded",
+  satellite: "Embedded",
+};
+
+const DOMAIN_FILTERS = ["All", "Robotics", "App Dev", "Biomedical", "Embedded"];
+
 export default function GarcyProjectsGallery({
   initialProjects = [],
   onSelectCase,
@@ -243,17 +254,6 @@ export default function GarcyProjectsGallery({
     }
   };
 
-  const DOMAIN_MAP = {
-    uav: "Robotics",
-    nav: "App Dev",
-    pill: "Biomedical",
-    glove: "Robotics",
-    energy: "Embedded",
-    satellite: "Embedded",
-  };
-
-  const DOMAIN_FILTERS = ["All", "Robotics", "App Dev", "Biomedical", "Embedded"];
-
   const allProjectsData = useMemo(() => {
     const list =
       dbProjects && dbProjects.length > 0
@@ -263,12 +263,18 @@ export default function GarcyProjectsGallery({
           : DOME_PROJECTS;
 
     return list.map((p) => {
-      const teamStr = Array.isArray(p.names)
-        ? p.names.join(", ")
-        : (Array.isArray(p.authors) ? p.authors.join(", ") : (p.names || p.author || p.team || "AAC Research Cohort"));
+      let parsedNames = p.names;
+      if (typeof parsedNames === "string" && parsedNames.trim().startsWith("[")) {
+        try {
+          parsedNames = JSON.parse(parsedNames);
+        } catch (e) { }
+      }
+      const teamStr = Array.isArray(parsedNames)
+        ? parsedNames.map((n) => String(n).trim()).filter(Boolean).join(", ")
+        : (Array.isArray(p.authors) ? p.authors.join(", ") : (parsedNames || p.author || p.team || "AAC Research Cohort"));
       const categoryStr = (p.categories || p.category || "Autonomous Systems").toUpperCase();
       const id = p.id || p._id || p.slug || `proj-${Math.random()}`;
-      const inferredDomain = DOMAIN_MAP[id] || p.domain || p.category || p.field || "Robotics";
+      const inferredDomain = DOMAIN_MAP[id] || p.domain || p.category || p.categories || p.field || "Robotics";
       return {
         id,
         title: p.title || "Engineering Project",
@@ -289,6 +295,14 @@ export default function GarcyProjectsGallery({
       };
     });
   }, [dbProjects, initialProjects]);
+
+  const dynamicDomainFilters = useMemo(() => {
+    const set = new Set();
+    allProjectsData.forEach((p) => {
+      if (p.domainCategory) set.add(String(p.domainCategory).trim());
+    });
+    return set.size > 0 ? ["All", ...Array.from(set).sort()] : DOMAIN_FILTERS;
+  }, [allProjectsData]);
 
   const yearOptions = useMemo(() => {
     const years = Array.from(
@@ -875,7 +889,7 @@ export default function GarcyProjectsGallery({
 
           {/* Domain Filters */}
           <div className="flex items-center gap-1 flex-wrap">
-            {DOMAIN_FILTERS.map((dom) => (
+            {dynamicDomainFilters.map((dom) => (
               <button
                 key={dom}
                 type="button"

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import BackgroundVideo from "@/components/BackgroundVideo";
@@ -27,14 +27,12 @@ export default function BooksPage() {
 
   const displayBooks = dbBooks && dbBooks.length > 0 ? dbBooks : booksData;
 
-  const categories = [
-    { id: "all", label: "All Treatises" },
-    { id: "Game Development", label: "Game Dev" },
-    { id: "Programming", label: "Python & Programming" },
-    { id: "Machine Learning", label: "Machine Learning" },
-    { id: "IoT", label: "IoT" },
-    { id: "Java Programming", label: "Java" },
-  ];
+  const categories = useMemo(() => {
+    const cats = Array.from(
+      new Set(displayBooks.map((b) => b.category).filter(Boolean))
+    );
+    return [{ id: "all", label: "All Treatises" }, ...cats.map((c) => ({ id: c, label: c }))];
+  }, [displayBooks]);
 
   const filteredBooks = displayBooks.filter((book) => {
     const titleMatch = (book.title || "").toLowerCase().includes(searchTerm.toLowerCase());
@@ -197,7 +195,7 @@ export default function BooksPage() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between text-xs font-mono uppercase text-[#C4A878] mb-5 font-bold">
-                <span>{selectedBook.category} // BOOK TREATISE</span>
+                <span>{selectedBook.category} {"// BOOK TREATISE"}</span>
                 <button
                   type="button"
                   onClick={() => setSelectedBook(null)}

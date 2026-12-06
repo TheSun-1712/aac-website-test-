@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Head from "next/head";
 import { useRouter } from "next/router";
+import { PrismaClient } from "@prisma/client";
 import { readCollection } from "@/lib/jsonStore";
 
 import GarcyNavbar from "@/components/garcy/GarcyNavbar";
@@ -9,7 +10,28 @@ import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
 
 export async function getServerSideProps() {
-  const initialProjects = readCollection("projects");
+  let initialProjects = [];
+  if (process.env.DATABASE_URL) {
+    const prisma = new PrismaClient();
+    try {
+      const rows = await prisma.project.findMany({ orderBy: { createdAt: "desc" } });
+      initialProjects = rows.map((r) => {
+        let names = r.names;
+        if (typeof names === "string" && names.trim().startsWith("[")) {
+          try {
+            names = JSON.parse(names);
+          } catch (e) {}
+        }
+        return { ...r, names };
+      });
+    } catch (e) {
+      initialProjects = readCollection("projects");
+    } finally {
+      await prisma.$disconnect().catch(() => {});
+    }
+  } else {
+    initialProjects = readCollection("projects");
+  }
   return {
     props: {
       initialProjects: JSON.parse(JSON.stringify(initialProjects || [])),

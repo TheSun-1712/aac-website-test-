@@ -20,9 +20,13 @@ export class StorageManager {
     return typeof window !== 'undefined' && typeof localStorage !== 'undefined';
   }
 
-  // Use database in production/server, localStorage in development
+  // Use database when enabled via env, on server, or in production
   static useDatabase() {
-    return !this.isBrowser() || process.env.NODE_ENV === 'production';
+    return (
+      process.env.NEXT_PUBLIC_USE_DATABASE === 'true' ||
+      !this.isBrowser() ||
+      process.env.NODE_ENV === 'production'
+    );
   }
 
   // Get data with proper error handling

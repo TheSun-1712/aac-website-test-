@@ -205,8 +205,38 @@ const transformDataForDB = (tableName, data) => {
   }
 };
 
+// Normalize fields that may be stored as JSON-encoded strings in Neon Postgres
+const JSON_LIST_FIELDS = [
+  "images",
+  "names",
+  "links",
+  "authors",
+  "inventors",
+  "founders",
+  "keywords",
+  "categories",
+  "achievements",
+  "appScreenshots",
+];
+
+const normalizeRecord = (record) => {
+  if (!record || typeof record !== "object") return record;
+  const out = { ...record };
+  for (const field of JSON_LIST_FIELDS) {
+    if (typeof out[field] === "string") {
+      const trimmed = out[field].trim();
+      if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+        try {
+          out[field] = JSON.parse(trimmed);
+        } catch (e) {}
+      }
+    }
+  }
+  return out;
+};
+
 // Helper to prevent database connection timeouts from stalling responses
-const withTimeout = (promise, ms = 200) => {
+const withTimeout = (promise, ms = 6000) => {
   let timeoutId;
   const timeoutPromise = new Promise((_, reject) => {
     timeoutId = setTimeout(() => reject(new Error("DB Timeout")), ms);
@@ -227,16 +257,16 @@ export default async function handler(req, res) {
 
   switch (req.method) {
     case "GET": {
-      // 1. Try Prisma if available (with fast 200ms timeout fallback)
+      // 1. Try Prisma if available (with 6000ms timeout for remote Neon Postgres)
       if (model) {
         try {
           if (id) {
-            const item = await withTimeout(model.findUnique({ where: { id } }), 200);
-            if (item) return res.status(200).json({ data: item });
+            const item = await withTimeout(model.findUnique({ where: { id } }), 6000);
+            if (item) return res.status(200).json({ data: normalizeRecord(item) });
           } else {
-            const items = await withTimeout(model.findMany({ orderBy: { createdAt: "desc" } }), 200);
+            const items = await withTimeout(model.findMany({ orderBy: { createdAt: "desc" } }), 6000);
             if (items && items.length > 0) {
-              return res.status(200).json({ data: items });
+              return res.status(200).json({ data: items.map(normalizeRecord) });
             }
           }
         } catch (dbErr) {
@@ -258,11 +288,11 @@ export default async function handler(req, res) {
       const body = req.body || {};
       let createdPrisma = null;
 
-      // 1. Attempt Prisma if available (with 400ms timeout)
+      // 1. Attempt Prisma if available (with 6000ms timeout for remote Neon Postgres)
       if (model) {
         try {
           const transformed = transformDataForDB(tableKey, body);
-          createdPrisma = await withTimeout(model.create({ data: transformed }), 400);
+          createdPrisma = await withTimeout(model.create({ data: transformed }), 6000);
         } catch (e) {
           // Continue to JSON store
         }

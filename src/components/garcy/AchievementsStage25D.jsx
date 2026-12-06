@@ -26,6 +26,24 @@ function isRealPhoto(url) {
   return !PLACEHOLDER_LOGOS.some((p) => lower.endsWith(p));
 }
 
+function getAchievementPhoto(item) {
+  if (!item) return "";
+  if (item.image) return item.image;
+  if (item.mainImageUrl) return item.mainImageUrl;
+  if (item.mainImage) return item.mainImage;
+  let imgs = item.images;
+  if (typeof imgs === "string" && imgs.trim().startsWith("[")) {
+    try {
+      imgs = JSON.parse(imgs);
+    } catch (e) {}
+  }
+  if (Array.isArray(imgs)) {
+    const first = imgs.find((u) => typeof u === "string" && u.trim());
+    if (first) return first.trim();
+  }
+  return "";
+}
+
 function classifyWing(item) {
   const raw = `${item?.type || ""} ${item?.category || ""} ${item?.title || ""}`.toLowerCase();
   if (
@@ -122,7 +140,7 @@ export default function AchievementsStage25D({
       selectedId={selectedId}
       defaultAccent={GOLD}
       renderCard={({ item, id, group, isSelected }) => {
-        const rawImg = item.image || item.mainImageUrl;
+        const rawImg = getAchievementPhoto(item);
         const showPhoto = isRealPhoto(rawImg) && !brokenImages[id];
         const title = cleanTitle(item.title || "Achievement");
         const yearLabel = extractYearLabel(item);

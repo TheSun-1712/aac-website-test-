@@ -27,7 +27,8 @@ export default function EventsPage() {
   const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
   const [viewMode, setViewMode] = useState("magazine"); // "magazine" | "timeline"
 
-  const defaultEvents = [
+  const displayEvents = useMemo(() => {
+    const defaultEvents = [
     {
       id: "opulence",
       title: "Opulence — Flagship Technical Symposium",
@@ -186,7 +187,37 @@ export default function EventsPage() {
     },
   ];
 
-  const displayEvents = eventsData && eventsData.length > 0 ? eventsData : defaultEvents;
+    const inferEventCategory = (e) => {
+      if (e.category) return e.category;
+      const raw = `${e.title || e.event || ""} ${e.description || ""}`.toLowerCase();
+      if (raw.includes("hackathon") || raw.includes("aacathon") || raw.includes("competition")) return "hackathon";
+      if (raw.includes("bootcamp") || raw.includes("workshop") || raw.includes("opulence")) return "bootcamp";
+      return "symposium";
+    };
+
+    const rawList = eventsData && eventsData.length > 0 ? eventsData : defaultEvents;
+    return rawList.map((e) => {
+      let imgs = e.galleryImages || e.images || [];
+      if (typeof imgs === "string" && imgs.trim().startsWith("[")) {
+        try {
+          imgs = JSON.parse(imgs);
+        } catch (err) {
+          imgs = [];
+        }
+      }
+      const gallery = Array.isArray(imgs)
+        ? imgs.filter((u) => typeof u === "string" && u.trim())
+        : [];
+      return {
+        ...e,
+        event: e.event || e.title,
+        title: e.title || e.event,
+        category: inferEventCategory(e),
+        venue: e.venue || e.location || "GRIET Campus, Hyderabad",
+        galleryImages: gallery.length > 0 ? gallery : (e.mainImageUrl ? [e.mainImageUrl] : []),
+      };
+    });
+  }, [eventsData]);
 
   const categories = [
     { id: "all", label: "All Events" },

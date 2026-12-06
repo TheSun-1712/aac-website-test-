@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaArrowRight, FaTimes } from "react-icons/fa";
 import AACVideoLoader from "./AACVideoLoader";
@@ -156,12 +156,12 @@ export default function GarcyBootLoader({ onComplete }) {
   const [dismissed, setDismissed] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
-  const handleEnter = () => {
+  const handleEnter = useCallback(() => {
     setDismissed(true);
     setTimeout(() => {
       if (onComplete) onComplete();
     }, 450);
-  };
+  }, [onComplete]);
 
   useEffect(() => {
     const handleKey = (e) => {
@@ -175,7 +175,7 @@ export default function GarcyBootLoader({ onComplete }) {
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [showModal]);
+  }, [showModal, handleEnter]);
 
   if (dismissed) return null;
 
@@ -267,24 +267,24 @@ export default function GarcyBootLoader({ onComplete }) {
             </motion.div>
           </div>
 
-        {/* BOTTOM METADATA */}
-        <div className="w-full border-t border-white/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 z-10 text-[10.5px] font-mono text-[#C0BBAE] uppercase tracking-wider">
-          <div className="flex items-center gap-2">
-            <span className="text-white/40">DIRECTORATE:</span>
-            <span className="text-[#F0EDE3] font-semibold">GRIET / AUTONOMOUS</span>
+          {/* BOTTOM METADATA */}
+          <div className="w-full border-t border-white/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 z-10 text-[10.5px] font-mono text-[#C0BBAE] uppercase tracking-wider">
+            <div className="flex items-center gap-2">
+              <span className="text-white/40">DIRECTORATE:</span>
+              <span className="text-[#F0EDE3] font-semibold">GRIET / AUTONOMOUS</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#688A7B]" />
+              <span className="text-white/40">R&amp;D STATUS:</span>
+              <span className="text-[#DDAF8D] font-semibold">ACTIVE RESEARCH LAB</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-white/40">LOCATION:</span>
+              <span className="text-[#F0EDE3] font-semibold">ROOM 3614 BLOCK 3</span>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#688A7B]" />
-            <span className="text-white/40">R&amp;D STATUS:</span>
-            <span className="text-[#DDAF8D] font-semibold">ACTIVE RESEARCH LAB</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-white/40">LOCATION:</span>
-            <span className="text-[#F0EDE3] font-semibold">ROOM 3614 BLOCK 3</span>
-          </div>
-        </div>
-      </motion.div>
-    </AnimatePresence >
+        </motion.div>
+      </AnimatePresence >
 
       <AnimatePresence>
         {showModal && <AACAboutModal key="about-modal" onClose={() => setShowModal(false)} />}

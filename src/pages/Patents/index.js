@@ -134,22 +134,32 @@ export default function PatentsPage() {
     },
   ];
 
+  const formatPatentDate = (val) => {
+    if (!val) return "";
+    const str = String(val);
+    if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+      const d = new Date(str);
+      if (!Number.isNaN(d.getTime())) {
+        return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+      }
+    }
+    return str;
+  };
+
   const displayPatents =
     patentsData && patentsData.length > 0 ? patentsData : defaultPatents;
 
-  const categories = [
-    { id: "all", label: "All Patents" },
-    { id: "Biomedical Devices", label: "Biomedical Devices" },
-    { id: "Assistive Technology", label: "Assistive Tech" },
-    { id: "Robotics & Drones", label: "Robotics & Drones" },
-    { id: "Clean Energy & IoT", label: "Clean Energy & IoT" },
-    { id: "AgriTech & Sensing", label: "AgriTech" },
-  ];
+  const categories = useMemo(() => {
+    const cats = Array.from(
+      new Set(displayPatents.map((p) => p.category).filter(Boolean))
+    );
+    return [{ id: "all", label: "All Patents" }, ...cats.map((c) => ({ id: c, label: c }))];
+  }, [displayPatents]);
 
   const availableYears = useMemo(() => {
     const years = new Set();
     displayPatents.forEach((item) => {
-      const match = (item.date || "").match(/\b(20\d\d)\b/);
+      const match = String(item.date || item.year || "").match(/\b(20\d\d)\b/);
       if (match) years.add(match[1]);
       else if (item.publishedAt) years.add(new Date(item.publishedAt).getFullYear().toString());
     });
@@ -339,7 +349,7 @@ export default function PatentsPage() {
 
                     <div className="p-2.5 rounded-lg bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#C0BBAE] mb-4 space-y-0.5">
                       <div className="text-[#F0EDE3] font-bold">App No. {patent.applicationNumber}</div>
-                      <div className="text-[#DDAF8D]">{patent.patentOffice} &bull; {patent.date}</div>
+                      <div className="text-[#DDAF8D]">{patent.patentOffice} &bull; {formatPatentDate(patent.date)}</div>
                     </div>
 
                     <p className="text-xs text-[#C0BBAE] leading-relaxed font-sans font-normal line-clamp-3 mb-6">
@@ -375,7 +385,7 @@ export default function PatentsPage() {
                   {selectedPatent.category}
                 </span>
                 <span className="text-[10px] font-mono text-[#C0BBAE]">
-                  {selectedPatent.patentOffice} &bull; {selectedPatent.date}
+                  {selectedPatent.patentOffice} &bull; {formatPatentDate(selectedPatent.date)}
                 </span>
               </div>
 

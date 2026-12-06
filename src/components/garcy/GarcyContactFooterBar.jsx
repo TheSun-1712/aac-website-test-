@@ -47,7 +47,7 @@ export default function GarcyContactFooterBar() {
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 16 }}>
           <div>
             <div style={{ fontFamily: "Space Grotesk, sans-serif", fontWeight: 800, fontSize: 16, color: "var(--cloud-white)", letterSpacing: "-0.01em" }}>
-              AAC <span style={{ color: "var(--garcy-accent)" }}>// GRIET</span>
+              AAC <span style={{ color: "var(--garcy-accent)" }}>{"// GRIET"}</span>
             </div>
             <div style={{ fontFamily: "IBM Plex Mono, monospace", fontSize: 10, color: "var(--garcy-hud)", letterSpacing: "0.15em", textTransform: "uppercase", marginTop: 2 }}>
               Advanced Academic Center &bull; Hyderabad

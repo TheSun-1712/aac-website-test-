@@ -156,36 +156,34 @@ const subpagePortals = [
 ];
 
 export default function ResearchPage() {
-  const { data: dbResearch } = useDatabase("research");
-  const { data: dbPublications } = useDatabase("publications");
+  const { data: dbPublications, loading: loadingPublications } = useDatabase("publications");
   const [searchOpen, setSearchOpen] = useState(false);
   const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
 
   const displayResearch = useMemo(() => {
-    const base = dbResearch && dbResearch.length > 0 ? dbResearch : defaultResearch;
-    const seenTitles = new Set(
-      base.map((item) => String(item?.title || "").trim().toLowerCase())
-    );
-    const merged = [...base];
-    if (Array.isArray(dbPublications)) {
-      dbPublications.forEach((pub) => {
-        const key = String(pub?.title || "").trim().toLowerCase();
-        if (!key || seenTitles.has(key)) return;
-        seenTitles.add(key);
-        merged.push({
-          ...pub,
-          id: pub.id || `pub-${merged.length}`,
-          venue: pub.publication || pub.journal || "",
-          description: pub.abstract || pub.description || "",
-          date: pub.year ? String(pub.year) : pub.date,
-          participants: Array.isArray(pub.authors)
-            ? pub.authors.join(", ")
-            : pub.authors || "",
-        });
-      });
+    if (Array.isArray(dbPublications) && dbPublications.length > 0) {
+      return dbPublications.map((pub, idx) => ({
+        ...pub,
+        id: pub.id || `pub-${idx}`,
+        title: pub.title || "Untitled Publication",
+        venue: pub.publication || pub.journal || pub.category || "AAC Research",
+        description: pub.abstract || pub.description || "",
+        date: pub.year
+          ? String(pub.year)
+          : pub.publishedAt
+            ? new Date(pub.publishedAt).getFullYear().toString()
+            : pub.date || "",
+        participants: Array.isArray(pub.authors)
+          ? pub.authors.join(", ")
+          : pub.authors || "",
+        category: pub.category || pub.type || "PUBLICATION",
+        image: pub.image || "",
+        pdfUrl: pub.downloadUrl || "",
+        paperLink: pub.paperLink || "",
+      }));
     }
-    return merged;
-  }, [dbResearch, dbPublications]);
+    return loadingPublications ? [] : defaultResearch;
+  }, [dbPublications, loadingPublications]);
 
   return (
     <>

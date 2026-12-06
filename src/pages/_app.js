@@ -111,11 +111,12 @@ function MyApp({ Component, pageProps, router }) {
         } catch (e) {}
       });
     };
-    let idleHandle;
+    let idleCallbackId = null;
+    let idleTimerId = null;
     if ('requestIdleCallback' in window) {
-      idleHandle = window.requestIdleCallback(prefetchTopRoutes, { timeout: 2500 });
+      idleCallbackId = window.requestIdleCallback(prefetchTopRoutes, { timeout: 2500 });
     } else {
-      idleHandle = setTimeout(prefetchTopRoutes, 1200);
+      idleTimerId = setTimeout(prefetchTopRoutes, 1200);
     }
 
     const clearTimers = () => {
@@ -146,13 +147,13 @@ function MyApp({ Component, pageProps, router }) {
       }, waitMs);
     };
 
-    const handleRouteStart = (url, { shallow } = {}) => {
-      if (shallow) return;
+    const handleRouteStart = (_url, options) => {
+      if (options?.shallow) return;
       startLoader();
     };
 
-    const handleRouteComplete = (url, { shallow } = {}) => {
-      if (shallow) return;
+    const handleRouteComplete = (_url, options) => {
+      if (options?.shallow) return;
       finishLoader();
     };
 
@@ -167,10 +168,11 @@ function MyApp({ Component, pageProps, router }) {
 
     return () => {
       clearTimers();
-      if ('cancelIdleCallback' in window && idleHandle) {
-        window.cancelIdleCallback(idleHandle);
-      } else if (idleHandle) {
-        clearTimeout(idleHandle);
+      if ('cancelIdleCallback' in window && idleCallbackId !== null) {
+        window.cancelIdleCallback(idleCallbackId);
+      }
+      if (idleTimerId !== null) {
+        clearTimeout(idleTimerId);
       }
       window.removeEventListener('aac:nav-start', handleImmediateNav);
       router.events.off('routeChangeStart', handleRouteStart);

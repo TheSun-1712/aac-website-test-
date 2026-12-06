@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -132,9 +132,12 @@ export default function GarcyDomainsGlobeShowcase() {
   const total = AAC_DOMAINS.length;
   const current = AAC_DOMAINS[activeDomain];
 
-  const handleStep = (direction) => {
-    setActiveDomain((prev) => (prev + direction + total) % total);
-  };
+  const handleStep = useCallback(
+    (direction) => {
+      setActiveDomain((prev) => (prev + direction + total) % total);
+    },
+    [total]
+  );
 
   // Keyboard navigation
   useEffect(() => {
@@ -145,7 +148,7 @@ export default function GarcyDomainsGlobeShowcase() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [handleStep]);
 
   return (
     <section className="relative w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">

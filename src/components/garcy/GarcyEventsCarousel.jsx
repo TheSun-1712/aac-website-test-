@@ -298,7 +298,7 @@ export default function GarcyEventsCarousel() {
             <div style={{ textAlign: "center", marginTop: 12, color: "#FAF6ED", fontFamily: "Space Grotesk, sans-serif", fontWeight: 700 }}>
               {EVENT_IMAGES[lightbox].event}{" "}
               <span style={{ color: "#C4A878", fontFamily: "IBM Plex Mono, monospace", fontSize: 12 }}>
-                // {EVENT_IMAGES[lightbox].year}
+                {"//"} {EVENT_IMAGES[lightbox].year}
               </span>
             </div>
             <div style={{ textAlign: "center", color: "#9E988A", fontSize: 11, fontFamily: "IBM Plex Mono, monospace", marginTop: 4 }}>

@@ -297,7 +297,7 @@ export default function GarcyTimelineSpine({
             </div>
             <div className="p-6 overflow-y-auto space-y-3">
               <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--garcy-accent)" }}>
-                {modalItem.item.category || modalItem.item.categories || category} // {getItemDate(modalItem.item)}
+                {modalItem.item.category || modalItem.item.categories || category} {"//"} {getItemDate(modalItem.item)}
               </span>
               <h3 className="font-sans font-extrabold text-2xl">{modalItem.item.title || modalItem.item.event}</h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--garcy-hud)" }}>

@@ -99,11 +99,26 @@ const MONTH_OPTIONS = [
 
 function extractLinksList(rawLinks) {
   if (!rawLinks) return [];
-  if (typeof rawLinks === "string" && rawLinks.trim()) {
-    return [{ label: "Source Link", url: rawLinks.trim() }];
+  let normalized = rawLinks;
+  if (typeof normalized === "string") {
+    const trimmed = normalized.trim();
+    if (!trimmed || trimmed === "[]" || trimmed === "{}") return [];
+    if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+      try {
+        normalized = JSON.parse(trimmed);
+      } catch (e) {
+        return trimmed.startsWith("http") || trimmed.startsWith("/")
+          ? [{ label: "Source Link", url: trimmed }]
+          : [];
+      }
+    } else {
+      return trimmed.startsWith("http") || trimmed.startsWith("/")
+        ? [{ label: "Source Link", url: trimmed }]
+        : [];
+    }
   }
-  if (Array.isArray(rawLinks)) {
-    return rawLinks
+  if (Array.isArray(normalized)) {
+    return normalized
       .map((entry, idx) => {
         if (typeof entry === "string" && entry.trim()) {
           return { label: `External Source ${idx + 1}`, url: entry.trim() };
@@ -118,8 +133,8 @@ function extractLinksList(rawLinks) {
       })
       .filter(Boolean);
   }
-  if (typeof rawLinks === "object") {
-    return Object.entries(rawLinks)
+  if (typeof normalized === "object") {
+    return Object.entries(normalized)
       .filter(([, val]) => typeof val === "string" && val.trim())
       .map(([k, val]) => ({ label: k, url: val.trim() }));
   }

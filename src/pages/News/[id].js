@@ -153,7 +153,7 @@ const NewsDetailPage = () => {
             </h1>
             
             <p className="text-xl md:text-2xl text-blue-100/90 max-w-4xl mx-auto leading-relaxed">
-              The news article you're looking for doesn't exist or has been removed
+              The news article you&apos;re looking for doesn&apos;t exist or has been removed
             </p>
 
             {/* Decorative dots */}
@@ -171,7 +171,7 @@ const NewsDetailPage = () => {
               <span className="text-xl font-mono font-bold text-white">404</span>
             </div>
             <h3 className="text-3xl font-bold text-white mb-4">Article Not Found</h3>
-            <p className="text-gray-400 text-lg mb-8">The news article you're looking for doesn't exist or has been removed.</p>
+            <p className="text-gray-400 text-lg mb-8">The news article you&apos;re looking for doesn&apos;t exist or has been removed.</p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
