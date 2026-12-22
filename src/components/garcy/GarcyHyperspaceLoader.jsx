@@ -1,7 +1,7 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 
-// Lightweight local + pre-sized assets so route transitions never starve bandwidth
+// Pre-sized lightweight assets so the photo tunnel walls stay crisp and pre-decoded
 const TUNNEL_PHOTOS = [
   "/images/pic.webp",
   "/images/8.webp",
@@ -15,7 +15,6 @@ const TUNNEL_PHOTOS = [
   "https://res.cloudinary.com/aacgriet/image/upload/w_320,c_fill,q_auto,f_auto/v1664100162/AAC-web/news_events/Juniorshackathon2_opwpyj.jpg",
 ];
 
-const imageCache = new Map();
 let preloadStarted = false;
 
 export function preloadTunnelPhotos() {
@@ -24,12 +23,9 @@ export function preloadTunnelPhotos() {
 
   const startPreload = () => {
     TUNNEL_PHOTOS.forEach((src) => {
-      if (imageCache.has(src)) return;
-      const img = new Image();
-      img.crossOrigin = "anonymous";
+      const img = new window.Image();
       img.decoding = "async";
       img.src = src;
-      imageCache.set(src, img);
     });
   };
 
@@ -40,196 +36,181 @@ export function preloadTunnelPhotos() {
   }
 }
 
-function drawCoverImage(ctx, img, dx, dy, dw, dh) {
-  const iw = img.naturalWidth || img.width;
-  const ih = img.naturalHeight || img.height;
-  if (!iw || !ih) return;
+// 4 continuous concentric hexagonal rings (24 GPU layers instead of 40) forming a 3D photo-wall corridor
+const RINGS = 4;
+const FACETS = 6;
+const CYCLE_DURATION = 2.4; // seconds per full corridor pass
 
-  const targetRatio = dw / dh;
-  const imgRatio = iw / ih;
-  let sx = 0;
-  let sy = 0;
-  let sw = iw;
-  let sh = ih;
-
-  if (imgRatio > targetRatio) {
-    sw = ih * targetRatio;
-    sx = (iw - sw) * 0.5;
-  } else {
-    sh = iw / targetRatio;
-    sy = (ih - sh) * 0.5;
-  }
-
-  ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
-}
+const TUNNEL_RINGS = Array.from({ length: RINGS }, (_, rIdx) => {
+  const ringDelay = -(rIdx / RINGS) * CYCLE_DURATION;
+  const ringTwistDeg = (rIdx % 2) * (180 / FACETS);
+  const facets = Array.from({ length: FACETS }, (_, fIdx) => {
+    const angleDeg = (fIdx / FACETS) * 360 + ringTwistDeg;
+    const src = TUNNEL_PHOTOS[(rIdx * FACETS + fIdx) % TUNNEL_PHOTOS.length];
+    return { angleDeg, src, id: `r${rIdx}-f${fIdx}` };
+  });
+  return { ringDelay, facets, id: `ring-${rIdx}` };
+});
 
 /**
  * GarcyHyperspaceLoader
- * Instant-mount, low-CPU transition screen that appears on frame 1 of navigation
- * and stays cleanly synchronized until the destination page mounts and paints.
+ * Pure GPU-composited 3D CSS perspective photo-wall tunnel that stays silky 60fps
+ * even while Next.js hydrates the destination page, opening cleanly at the center portal.
  */
 export default function GarcyHyperspaceLoader() {
-  const canvasRef = useRef(null);
-
   useEffect(() => {
     preloadTunnelPhotos();
-
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
-    let animId;
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    const RINGS = 4;
-    const SLOTS_PER_RING = 6;
-    const MAX_Z = 1400;
-    const MIN_Z = 70;
-    const Z_SPAN = MAX_Z - MIN_Z;
-    const FOV = 480;
-    let photoCursor = 0;
-
-    const nextPhotoSrc = () => {
-      const src = TUNNEL_PHOTOS[photoCursor % TUNNEL_PHOTOS.length];
-      photoCursor += 1;
-      return src;
-    };
-
-    const panels = [];
-    for (let r = 0; r < RINGS; r++) {
-      const baseZ = MIN_Z + (r / RINGS) * Z_SPAN;
-      const ringTwist = (r % 2) * (Math.PI / SLOTS_PER_RING);
-      for (let s = 0; s < SLOTS_PER_RING; s++) {
-        const angle = (s / SLOTS_PER_RING) * Math.PI * 2 + ringTwist;
-        panels.push({
-          angle,
-          z: baseZ + (s % 3) * 14,
-          radiusScale: 0.94 + (s % 2) * 0.12,
-          src: nextPhotoSrc(),
-        });
-      }
-    }
-
-    let lastTime = performance.now();
-
-    const render = (now) => {
-      const dt = Math.min(now - lastTime, 48);
-      lastTime = now;
-
-      const w = canvas.width;
-      const h = canvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-      const tunnelRadius = Math.max(w, h) * 0.48;
-
-      // Warm architectural graphite backdrop matching the scheme
-      ctx.fillStyle = "#242521";
-      ctx.fillRect(0, 0, w, h);
-
-      const speed = dt * 0.65;
-      for (let i = 0; i < panels.length; i++) {
-        const p = panels[i];
-        p.z -= speed;
-        if (p.z <= MIN_Z) {
-          p.z += Z_SPAN;
-          p.src = nextPhotoSrc();
-        }
-      }
-
-      panels.sort((a, b) => b.z - a.z);
-
-      for (let i = 0; i < panels.length; i++) {
-        const p = panels[i];
-        const perspective = FOV / p.z;
-        const ringR = tunnelRadius * p.radiusScale * perspective;
-
-        const px = cx + Math.cos(p.angle) * ringR;
-        const py = cy + Math.sin(p.angle) * ringR;
-
-        const cardW = 320 * perspective;
-        const cardH = 210 * perspective;
-
-        if (
-          px + cardW < 0 ||
-          px - cardW > w ||
-          py + cardH < 0 ||
-          py - cardH > h
-        ) {
-          continue;
-        }
-
-        const depthNorm = 1 - (p.z - MIN_Z) / Z_SPAN;
-        const alpha = Math.min(0.85, Math.max(0.08, depthNorm * 1.1));
-
-        ctx.globalAlpha = alpha;
-        const x0 = px - cardW / 2;
-        const y0 = py - cardH / 2;
-
-        const img = imageCache.get(p.src);
-        if (img && img.complete && img.naturalWidth > 0) {
-          drawCoverImage(ctx, img, x0, y0, cardW, cardH);
-        } else {
-          ctx.fillStyle = "#36372F";
-          ctx.fillRect(x0, y0, cardW, cardH);
-        }
-
-        ctx.strokeStyle = "rgba(233, 224, 207, 0.25)";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x0, y0, cardW, cardH);
-      }
-
-      ctx.globalAlpha = 1;
-      animId = requestAnimationFrame(render);
-    };
-
-    animId = requestAnimationFrame(render);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener("resize", resize);
-    };
   }, []);
 
   return (
     <motion.div
-      initial={{ opacity: 1 }}
+      initial={{ opacity: 0.92 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
-      className="fixed inset-0 z-[999] flex items-center justify-center select-none pointer-events-auto overflow-hidden"
-      style={{ background: "#242521" }}
+      exit={{ opacity: 0, scale: 1.12 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-[999] overflow-hidden select-none pointer-events-auto flex items-center justify-center"
+      style={{
+        background: "radial-gradient(circle at center, #2D2E28 0%, #1C1D19 42%, #11120F 100%)",
+        perspective: "920px",
+        perspectiveOrigin: "50% 50%",
+      }}
       aria-live="polite"
       aria-busy="true"
     >
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+      {/* Subtle receding corridor speed rails */}
       <div
-        className="relative z-10 flex flex-col items-center gap-3 px-6 py-4 rounded-2xl shadow-2xl border"
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          background: "rgba(45, 46, 40, 0.94)",
-          borderColor: "#535448",
-          color: "#F0EDE3",
+          backgroundImage:
+            "repeating-radial-gradient(circle at center, rgba(185, 120, 88, 0.14) 0px, rgba(185, 120, 88, 0.14) 1px, transparent 1px, transparent 78px)",
+          maskImage: "radial-gradient(circle at center, transparent 6%, black 65%, transparent 98%)",
+          WebkitMaskImage: "radial-gradient(circle at center, transparent 6%, black 65%, transparent 98%)",
         }}
+      />
+
+      {/* Concentric 3D Photo-Wall Tunnel Rings running purely on GPU transform3d */}
+      <div
+        className="relative w-full h-full flex items-center justify-center"
+        style={{ transformStyle: "preserve-3d" }}
       >
-        <div className="flex items-center gap-2.5">
-          <span
-            className="w-2.5 h-2.5 rounded-full animate-pulse"
-            style={{ background: "#B97858" }}
-          />
-          <p className="text-[11px] font-mono font-bold tracking-[0.22em] uppercase">
-            LOADING // AAC
-          </p>
-        </div>
-        <div className="w-40 h-1 rounded-full overflow-hidden" style={{ background: "#36372F" }}>
+        {TUNNEL_RINGS.map((ring) => (
           <div
-            className="h-full rounded-full animate-pulse"
-            style={{ width: "68%", background: "linear-gradient(90deg, #B97858, #719889, #DDAF8D)" }}
-          />
-        </div>
+            key={ring.id}
+            className="aac-tunnel-ring"
+            style={{
+              animationDelay: `${ring.ringDelay}s`,
+            }}
+          >
+            {ring.facets.map((facet) => (
+              <div
+                key={facet.id}
+                className="aac-tunnel-facet"
+                style={{
+                  transform: `rotate(${facet.angleDeg}deg) translateY(calc(-1 * var(--tunnel-r, 270px))) rotateX(-72deg)`,
+                }}
+              >
+                <img
+                  src={facet.src}
+                  alt=""
+                  draggable={false}
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(17,18,15,0.12) 0%, rgba(17,18,15,0.52) 100%)",
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
+
+      {/* Central Destination Portal Glow (no center progress card or text clutter) */}
+      <div
+        aria-hidden="true"
+        className="aac-tunnel-portal pointer-events-none"
+      />
+
+      <style jsx>{`
+        .aac-tunnel-ring {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 0;
+          height: 0;
+          --tunnel-r: clamp(190px, 28vw, 340px);
+          transform-style: preserve-3d;
+          will-change: transform, opacity;
+          animation: aacTunnelFly ${CYCLE_DURATION}s linear infinite;
+        }
+
+        .aac-tunnel-facet {
+          position: absolute;
+          left: calc(-0.5 * clamp(150px, 21vw, 250px));
+          top: calc(-0.5 * clamp(110px, 15vw, 175px));
+          width: clamp(150px, 21vw, 250px);
+          height: clamp(110px, 15vw, 175px);
+          border-radius: 10px;
+          overflow: hidden;
+          border: 1px solid rgba(221, 175, 141, 0.34);
+          box-shadow: 0 0 24px rgba(0, 0, 0, 0.55);
+          background: #242521;
+          backface-visibility: hidden;
+          transform-origin: center center;
+        }
+
+        .aac-tunnel-portal {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: clamp(110px, 16vw, 180px);
+          height: clamp(110px, 16vw, 180px);
+          transform: translate(-50%, -50%);
+          border-radius: 9999px;
+          background: radial-gradient(
+            circle at center,
+            rgba(240, 237, 227, 0.42) 0%,
+            rgba(221, 175, 141, 0.24) 36%,
+            rgba(185, 120, 88, 0.08) 65%,
+            transparent 100%
+          );
+          box-shadow: 0 0 70px 18px rgba(185, 120, 88, 0.24);
+          animation: aacPortalPulse 1.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes aacTunnelFly {
+          0% {
+            transform: translate3d(0, 0, -1450px) rotateZ(-14deg) scale(0.28);
+            opacity: 0;
+          }
+          18% {
+            opacity: 0.72;
+          }
+          72% {
+            opacity: 0.96;
+          }
+          100% {
+            transform: translate3d(0, 0, 760px) rotateZ(8deg) scale(1.65);
+            opacity: 0;
+          }
+        }
+
+        @keyframes aacPortalPulse {
+          from {
+            transform: translate(-50%, -50%) scale(0.92);
+            opacity: 0.75;
+          }
+          to {
+            transform: translate(-50%, -50%) scale(1.08);
+            opacity: 1;
+          }
+        }
+      `}</style>
     </motion.div>
   );
 }

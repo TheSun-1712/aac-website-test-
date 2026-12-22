@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { FaTimes, FaChevronLeft, FaChevronRight, FaExpand } from "react-icons/fa";
+import { optimizeImageUrl } from "@/lib/placeholders";
 
 const EVENT_IMAGES = [
   { src: "https://res.cloudinary.com/aacgriet/image/upload/v1667145729/AAC-web/news_events/expo2022/DSC_0020_r9zqem.jpg", event: "AAC Expo 2022", year: "2022" },
@@ -219,8 +220,10 @@ export default function GarcyEventsCarousel() {
               }}
             >
               <img
-                src={img.src}
+                src={optimizeImageUrl(img.src, 600)}
                 alt={img.event}
+                loading={idx < 4 ? "eager" : "lazy"}
+                decoding="async"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", pointerEvents: "none" }}
                 draggable={false}
               />

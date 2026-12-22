@@ -103,20 +103,27 @@ function MyApp({ Component, pageProps, router }) {
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.classList.remove('dark');
 
-    // Warm up primary navigation routes quietly during idle time
-    const prefetchTopRoutes = () => {
-      TOP_NAV_ROUTES.forEach((route) => {
-        try {
-          routerRef.current.prefetch(route);
-        } catch (e) {}
-      });
-    };
+    // Warm up primary navigation routes quietly in production (skip in dev so JIT compilation stays responsive)
     let idleCallbackId = null;
     let idleTimerId = null;
-    if ('requestIdleCallback' in window) {
-      idleCallbackId = window.requestIdleCallback(prefetchTopRoutes, { timeout: 2500 });
-    } else {
-      idleTimerId = setTimeout(prefetchTopRoutes, 1200);
+    const staggerTimers = [];
+    const prefetchTopRoutes = () => {
+      if (process.env.NODE_ENV !== 'production') return;
+      TOP_NAV_ROUTES.forEach((route, idx) => {
+        const t = setTimeout(() => {
+          try {
+            routerRef.current.prefetch(route);
+          } catch (e) {}
+        }, idx * 140);
+        staggerTimers.push(t);
+      });
+    };
+    if (process.env.NODE_ENV === 'production') {
+      if ('requestIdleCallback' in window) {
+        idleCallbackId = window.requestIdleCallback(prefetchTopRoutes, { timeout: 2500 });
+      } else {
+        idleTimerId = setTimeout(prefetchTopRoutes, 1200);
+      }
     }
 
     const clearTimers = () => {
@@ -129,8 +136,8 @@ function MyApp({ Component, pageProps, router }) {
       clearTimers();
       startTimeRef.current = performance.now();
       setLoading(true);
-      // Generous failsafe (8s) so heavy compilation in dev never drops the loader mid-flight
-      safetyTimerRef.current = setTimeout(() => setLoading(false), 8000);
+      // Long safety timeout (20s) so slow dev compiles stay covered until destination mounts
+      safetyTimerRef.current = setTimeout(() => setLoading(false), 20000);
     };
 
     const finishLoader = () => {
@@ -140,9 +147,11 @@ function MyApp({ Component, pageProps, router }) {
       const waitMs = Math.max(0, minDisplayMs - elapsed);
 
       hideTimerRef.current = setTimeout(() => {
-        // Wait one animation frame after React commits the new page before revealing
+        // Wait for React commit + browser paint frame of the new route before revealing
         rafRef.current = requestAnimationFrame(() => {
-          setLoading(false);
+          rafRef.current = requestAnimationFrame(() => {
+            setLoading(false);
+          });
         });
       }, waitMs);
     };
@@ -157,6 +166,11 @@ function MyApp({ Component, pageProps, router }) {
       finishLoader();
     };
 
+    const handleRouteError = (err, _url, options) => {
+      if (options?.shallow || err?.cancelled) return;
+      finishLoader();
+    };
+
     const handleImmediateNav = () => {
       startLoader();
     };
@@ -164,7 +178,7 @@ function MyApp({ Component, pageProps, router }) {
     window.addEventListener('aac:nav-start', handleImmediateNav);
     router.events.on('routeChangeStart', handleRouteStart);
     router.events.on('routeChangeComplete', handleRouteComplete);
-    router.events.on('routeChangeError', handleRouteComplete);
+    router.events.on('routeChangeError', handleRouteError);
 
     return () => {
       clearTimers();
@@ -174,10 +188,11 @@ function MyApp({ Component, pageProps, router }) {
       if (idleTimerId !== null) {
         clearTimeout(idleTimerId);
       }
+      staggerTimers.forEach(clearTimeout);
       window.removeEventListener('aac:nav-start', handleImmediateNav);
       router.events.off('routeChangeStart', handleRouteStart);
       router.events.off('routeChangeComplete', handleRouteComplete);
-      router.events.off('routeChangeError', handleRouteComplete);
+      router.events.off('routeChangeError', handleRouteError);
     };
   }, [router.events]);
 
@@ -205,7 +220,7 @@ function MyApp({ Component, pageProps, router }) {
               {loading && <GarcyHyperspaceLoader key="hyperspace-loader" />}
             </AnimatePresence>
 
-            <Component {...pageProps} />
+            <Component {...pageProps} key={router.route} />
           </RoomNavbarProvider>
         </ChakraProvider>
       </main>

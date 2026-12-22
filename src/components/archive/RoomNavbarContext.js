@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState, useCallback } from "react";
 
 const RoomNavbarContext = createContext({
   controls: null,
@@ -13,9 +13,10 @@ const RoomNavbarContext = createContext({
 export function RoomNavbarProvider({ children }) {
   const [controls, setControls] = useState(null);
   const actionsRef = useRef({});
+  const value = useMemo(() => ({ controls, actionsRef, setControls }), [controls]);
 
   return (
-    <RoomNavbarContext.Provider value={{ controls, actionsRef, setControls }}>
+    <RoomNavbarContext.Provider value={value}>
       {children}
     </RoomNavbarContext.Provider>
   );
@@ -33,20 +34,24 @@ export function useRegisterRoomControls(config, actions) {
   const { actionsRef, setControls } = useRoomNavbarControls();
   actionsRef.current = actions || {};
 
+  const configRef = useRef(config);
+  configRef.current = config;
   const serialized = config ? JSON.stringify(config) : "";
   const prevSerializedRef = useRef("");
 
   useEffect(() => {
-    if (!config) {
-      prevSerializedRef.current = "";
-      setControls(null);
+    if (!serialized) {
+      if (prevSerializedRef.current !== "") {
+        prevSerializedRef.current = "";
+        setControls(null);
+      }
       return;
     }
     if (serialized !== prevSerializedRef.current) {
       prevSerializedRef.current = serialized;
-      setControls(config);
+      setControls(configRef.current);
     }
-  }, [serialized, config, setControls]);
+  }, [serialized, setControls]);
 
   const clear = useCallback(() => {
     prevSerializedRef.current = "";

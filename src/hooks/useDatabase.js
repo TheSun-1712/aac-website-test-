@@ -2,46 +2,66 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 const API_BASE = '/api/data';
+const EMPTY_INITIAL_DATA = [];
 
-export const useDatabase = (tableName, initialData = []) => {
+export const useDatabase = (tableName, initialData = EMPTY_INITIAL_DATA) => {
   const cacheKey = `aac_neon_v1_${tableName}`;
-  const hasDataRef = useRef(false);
-  const [data, setData] = useState(() => {
-    if (initialData && initialData.length > 0) {
-      hasDataRef.current = true;
-      return initialData;
-    }
-    if (typeof window !== "undefined") {
-      try {
-        sessionStorage.removeItem(`aac_cache_${tableName}`);
-        const cached = sessionStorage.getItem(cacheKey);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) hasDataRef.current = true;
-          return parsed;
-        }
-      } catch (e) {}
-    }
-    return [];
-  });
-  const [loading, setLoading] = useState(() => (initialData && initialData.length > 0 ? false : true));
+  const initialDataRef = useRef(initialData);
+  initialDataRef.current = initialData;
+  const hasInitial = Boolean(initialData && initialData.length > 0);
+  const hasDataRef = useRef(hasInitial);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  // Always initialize identically on SSR and first client pass to prevent React hydration mismatches
+  const [data, setData] = useState(() =>
+    hasInitial ? initialData : EMPTY_INITIAL_DATA
+  );
+  const [loading, setLoading] = useState(() => !hasInitial);
   const [error, setError] = useState(null);
+
+  // Hydrate from sessionStorage once per tableName/cacheKey (never re-run on unstable default [])
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (hasDataRef.current && initialDataRef.current && initialDataRef.current.length > 0) {
+      return;
+    }
+    try {
+      sessionStorage.removeItem(`aac_cache_${tableName}`);
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          hasDataRef.current = true;
+          setData(parsed);
+          setLoading(false);
+        }
+      }
+    } catch (e) {}
+  }, [tableName, cacheKey]);
 
   // Fetch data from database
   const fetchData = useCallback(async () => {
     try {
-      if (!hasDataRef.current) setLoading(true);
+      if (!hasDataRef.current && mountedRef.current) setLoading(true);
       const response = await fetch(`${API_BASE}/${tableName}`);
-      
+
       if (!response.ok) {
         throw new Error(`Failed to fetch ${tableName}: ${response.statusText}`);
       }
-      
+
       const result = await response.json();
       const items = result.data || [];
+      if (!mountedRef.current) return;
       hasDataRef.current = items.length > 0;
       setData(items);
-      if (typeof window !== "undefined") {
+      if (typeof window !== 'undefined') {
         try {
           sessionStorage.setItem(cacheKey, JSON.stringify(items));
         } catch (e) {}
@@ -49,9 +69,9 @@ export const useDatabase = (tableName, initialData = []) => {
       setError(null);
     } catch (err) {
       console.error(`Error fetching ${tableName}:`, err);
-      setError(err.message);
+      if (mountedRef.current) setError(err.message);
     } finally {
-      setLoading(false);
+      if (mountedRef.current) setLoading(false);
     }
   }, [tableName, cacheKey]);
 

@@ -21,7 +21,9 @@ export default function GarcyLogoParticleField({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    let animId;
+    let animId = null;
+    let isVisible = true;
+    let settled = false;
     let particles = [];
     const mouse = { x: -9999, y: -9999, active: false };
     let burstEnergy = 0;
@@ -34,7 +36,7 @@ export default function GarcyLogoParticleField({
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = parent.clientWidth || 180;
       const h = parent.clientHeight || 180;
       canvas.width = w * dpr;
@@ -43,6 +45,7 @@ export default function GarcyLogoParticleField({
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       layoutTargets(w, h);
+      wake();
     };
 
     let rawSamples = [];
@@ -164,15 +167,18 @@ export default function GarcyLogoParticleField({
         mouse.x <= rect.width &&
         mouse.y >= 0 &&
         mouse.y <= rect.height;
+      if (mouse.active) wake();
     };
 
     const onPointerLeave = () => {
       mouse.active = false;
+      wake();
     };
 
     const onClick = (e) => {
       e.stopPropagation();
       burstEnergy = 24;
+      wake();
     };
 
     const onScroll = () => {
@@ -180,7 +186,10 @@ export default function GarcyLogoParticleField({
       const y = window.scrollY || 0;
       const dy = Math.abs(y - lastScrollY);
       lastScrollY = y;
-      burstEnergy = Math.min(20, burstEnergy + dy * 0.16);
+      if (dy > 0) {
+        burstEnergy = Math.min(20, burstEnergy + dy * 0.16);
+        wake();
+      }
     };
 
     canvas.addEventListener("pointermove", onPointerMove);
@@ -192,9 +201,33 @@ export default function GarcyLogoParticleField({
     let t = 0;
     const FOV = 380;
 
+    function wake() {
+      settled = false;
+      if (!animId && isVisible && !document.hidden) {
+        animId = requestAnimationFrame(render);
+      }
+    }
+
+    const io = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver((entries) => {
+          isVisible = entries[0]?.isIntersecting !== false;
+          if (isVisible && !settled) wake();
+          else if (!isVisible && animId) {
+            cancelAnimationFrame(animId);
+            animId = null;
+          }
+        })
+      : null;
+    if (io) io.observe(canvas);
+
     const render = () => {
+      if (!isVisible || document.hidden) {
+        animId = null;
+        return;
+      }
       t += 0.022;
       burstEnergy *= 0.9;
+      if (burstEnergy < 0.02) burstEnergy = 0;
       const parent = canvas.parentElement;
       const w = parent ? parent.clientWidth : 180;
       const h = parent ? parent.clientHeight : 180;
@@ -267,17 +300,26 @@ export default function GarcyLogoParticleField({
         ctx.restore();
       }
 
-      // Draw 3D particles (fades slightly into the crisp layer when settled, full intensity on scatter)
+      // Draw 3D particles only while dispersed or scattered (skip crisp duplicate draw overhead once settled)
       const particleAlphaScale = 1 - crispAlpha * 0.65;
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        const depthScale = Math.max(0.25, FOV / (FOV + p.z));
-        const px = cx + (p.x - cx) * depthScale;
-        const py = cy + (p.y - cy) * depthScale;
-        const radius = Math.max(0.65, p.size * depthScale);
+      if (particleAlphaScale > 0.36) {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const depthScale = Math.max(0.25, FOV / (FOV + p.z));
+          const px = cx + (p.x - cx) * depthScale;
+          const py = cy + (p.y - cy) * depthScale;
+          const radius = Math.max(0.65, p.size * depthScale);
 
-        ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${p.a * particleAlphaScale})`;
-        ctx.fillRect(px - radius * 0.5, py - radius * 0.5, radius * 1.35, radius * 1.35);
+          ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${p.a * particleAlphaScale})`;
+          ctx.fillRect(px - radius * 0.5, py - radius * 0.5, radius * 1.35, radius * 1.35);
+        }
+      }
+
+      // Stop RAF loop completely once settled cleanly onto the crisp canvas
+      if (isCalm && burstEnergy < 0.05 && avgDisp < 0.12 && crispCanvas) {
+        settled = true;
+        animId = null;
+        return;
       }
 
       animId = requestAnimationFrame(render);
@@ -286,7 +328,8 @@ export default function GarcyLogoParticleField({
     animId = requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
+      if (io) io.disconnect();
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerleave", onPointerLeave);
       canvas.removeEventListener("click", onClick);

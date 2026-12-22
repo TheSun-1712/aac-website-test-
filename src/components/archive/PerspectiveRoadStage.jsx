@@ -137,19 +137,25 @@ export default function PerspectiveRoadStage({
     return () => ro.disconnect();
   }, [measureTravelBounds, rows.length]);
 
-  // Smooth spring animation loop driving internal travel, specimen spin, and pointer tilt
+  const wakeRef = useRef(null);
+
+  // On-demand spring animation loop: runs only while scrolling/tilting and sleeps cleanly once settled
   useEffect(() => {
     if (isCompactMobile) return;
     const st = physicsRef.current;
 
     const tick = () => {
       const ease = reducedMotion ? 1 : 0.14;
-      st.currentProgress += (st.targetProgress - st.currentProgress) * ease;
+      const targetP = st.targetProgress;
+      const targetNx = st.pointerNx;
+      const targetNy = st.pointerNy;
+
+      st.currentProgress += (targetP - st.currentProgress) * ease;
       const velocity = (st.currentProgress - st.prevProgress) * 240;
       st.prevProgress = st.currentProgress;
 
-      st.smoothNx += (st.pointerNx - st.smoothNx) * 0.12;
-      st.smoothNy += (st.pointerNy - st.smoothNy) * 0.12;
+      st.smoothNx += (targetNx - st.smoothNx) * 0.12;
+      st.smoothNy += (targetNy - st.smoothNy) * 0.12;
 
       const p = st.currentProgress;
       const travelPx = p * st.maxTravelPx;
@@ -184,12 +190,31 @@ export default function PerspectiveRoadStage({
         };
       });
 
-      st.rafId = requestAnimationFrame(tick);
+      const settled =
+        Math.abs(targetP - st.currentProgress) < 0.0003 &&
+        Math.abs(velocity) < 0.03 &&
+        Math.abs(targetNx - st.smoothNx) < 0.001 &&
+        Math.abs(targetNy - st.smoothNy) < 0.001;
+
+      if (settled) {
+        st.rafId = null;
+      } else {
+        st.rafId = requestAnimationFrame(tick);
+      }
     };
 
-    st.rafId = requestAnimationFrame(tick);
+    const wake = () => {
+      if (!st.rafId) {
+        st.rafId = requestAnimationFrame(tick);
+      }
+    };
+    wakeRef.current = wake;
+    wake();
+
     return () => {
       if (st.rafId) cancelAnimationFrame(st.rafId);
+      st.rafId = null;
+      wakeRef.current = null;
     };
   }, [isCompactMobile, reducedMotion, milestones, totalRows]);
 
@@ -217,6 +242,7 @@ export default function PerspectiveRoadStage({
       e.preventDefault();
       const step = delta / Math.max(680, st.maxTravelPx * 1.15);
       st.targetProgress = Math.max(0, Math.min(1, st.targetProgress + step));
+      wakeRef.current?.();
     };
 
     el.addEventListener("wheel", onWheel, { passive: false });
@@ -230,10 +256,12 @@ export default function PerspectiveRoadStage({
       const st = physicsRef.current;
       if (totalRows <= 1 || st.maxTravelPx <= 4) {
         st.targetProgress = 0;
+        wakeRef.current?.();
         return;
       }
       const ratio = Math.min(1, Math.max(0, rowIdx / (totalRows - 1)));
       st.targetProgress = ratio;
+      wakeRef.current?.();
     },
     [totalRows]
   );
@@ -254,11 +282,13 @@ export default function PerspectiveRoadStage({
     const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
     physicsRef.current.pointerNx = Math.max(-1, Math.min(1, nx));
     physicsRef.current.pointerNy = Math.max(-1, Math.min(1, ny));
+    wakeRef.current?.();
   };
 
   const handleStageMouseLeave = () => {
     physicsRef.current.pointerNx = 0;
     physicsRef.current.pointerNy = 0;
+    wakeRef.current?.();
   };
 
   const activeMilestone = milestones[renderState.activeMilestoneIdx] || milestones[0];
@@ -365,6 +395,7 @@ export default function PerspectiveRoadStage({
               value={Math.round(renderState.progress * 100)}
               onChange={(e) => {
                 physicsRef.current.targetProgress = Number(e.target.value) / 100;
+                wakeRef.current?.();
               }}
               className="w-24 h-1.5 cursor-pointer accent-current -rotate-90 my-12"
               style={{ color: activeAccent }}

@@ -34,136 +34,137 @@ function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 12) {
   return y;
 }
 
+let cachedCoverTexture = null;
+const cachedPaperTemplates = { left: null, right: null };
+
 /**
- * Create a high-res CanvasTexture for the Front Cover
+ * Create (and cache) crisp CanvasTexture for the Front Cover
  */
 function createCoverTexture() {
+  if (cachedCoverTexture) return cachedCoverTexture;
   const canvas = document.createElement("canvas");
-  canvas.width = 768;
-  canvas.height = 1024;
+  canvas.width = 512;
+  canvas.height = 680;
   const ctx = canvas.getContext("2d");
 
-  const grad = ctx.createLinearGradient(0, 0, 768, 1024);
+  const grad = ctx.createLinearGradient(0, 0, 512, 680);
   grad.addColorStop(0, "#2C2823");
   grad.addColorStop(0.5, "#24211D");
   grad.addColorStop(1, "#181613");
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 768, 1024);
-
-  // Subtle leather grain
-  ctx.fillStyle = "rgba(232,223,204,0.025)";
-  for (let i = 0; i < 1600; i++) {
-    ctx.fillRect(Math.random() * 768, Math.random() * 1024, 2, 2);
-  }
+  ctx.fillRect(0, 0, 512, 680);
 
   // Gold foil double border (#A17A37 / #C6A15B)
   ctx.strokeStyle = "#C6A15B";
-  ctx.lineWidth = 4;
-  ctx.strokeRect(42, 42, 684, 940);
-  ctx.lineWidth = 1.5;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(28, 28, 456, 624);
+  ctx.lineWidth = 1.2;
   ctx.strokeStyle = "rgba(161,122,55,0.6)";
-  ctx.strokeRect(56, 56, 656, 912);
+  ctx.strokeRect(38, 38, 436, 604);
 
   // Corner studs
   [
-    [42, 42],
-    [726, 42],
-    [42, 982],
-    [726, 982],
+    [28, 28],
+    [484, 28],
+    [28, 652],
+    [484, 652],
   ].forEach(([cx, cy]) => {
     ctx.fillStyle = "#C6A15B";
     ctx.beginPath();
-    ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
     ctx.fill();
   });
 
   ctx.fillStyle = "#A17A37";
-  ctx.font = "bold 20px monospace";
+  ctx.font = "bold 14px monospace";
   ctx.textAlign = "center";
-  ctx.fillText("ADVANCED ACADEMIC CENTER // GRIET", 384, 150);
+  ctx.fillText("ADVANCED ACADEMIC CENTER // GRIET", 256, 102);
 
   ctx.strokeStyle = "rgba(161,122,55,0.55)";
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.arc(384, 380, 110, 0, Math.PI * 2);
+  ctx.arc(256, 252, 74, 0, Math.PI * 2);
   ctx.stroke();
 
   ctx.strokeStyle = "#C6A15B";
-  ctx.lineWidth = 1.5;
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.arc(384, 380, 92, 0, Math.PI * 2);
+  ctx.arc(256, 252, 62, 0, Math.PI * 2);
   ctx.stroke();
 
   ctx.fillStyle = "#C6A15B";
-  ctx.font = "italic bold 64px Georgia, serif";
-  ctx.fillText("AAC", 384, 400);
+  ctx.font = "italic bold 44px Georgia, serif";
+  ctx.fillText("AAC", 256, 266);
 
   ctx.fillStyle = "#F2EDE2";
-  ctx.font = "bold 56px sans-serif";
-  ctx.fillText("EVENTS", 384, 595);
+  ctx.font = "bold 38px sans-serif";
+  ctx.fillText("EVENTS", 256, 396);
   ctx.fillStyle = "#C6A15B";
-  ctx.font = "italic 48px Georgia, serif";
-  ctx.fillText("Chronicle", 384, 658);
+  ctx.font = "italic 32px Georgia, serif";
+  ctx.fillText("Chronicle", 256, 438);
 
   ctx.strokeStyle = "rgba(161,122,55,0.55)";
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(220, 712);
-  ctx.lineTo(548, 712);
+  ctx.moveTo(148, 474);
+  ctx.lineTo(364, 474);
   ctx.stroke();
 
   ctx.fillStyle = "#A7A39A";
-  ctx.font = "20px monospace";
-  ctx.fillText("EDITION VOL. I  •  EST. 2004", 384, 765);
+  ctx.font = "14px monospace";
+  ctx.fillText("EDITION VOL. I  •  EST. 2004", 256, 510);
 
   ctx.fillStyle = "#C6A15B";
-  ctx.font = "bold 18px monospace";
-  ctx.fillText("CLICK BOOK OR PRESS OPEN", 384, 900);
+  ctx.font = "bold 12px monospace";
+  ctx.fillText("CLICK BOOK OR PRESS OPEN", 256, 598);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = 4;
+  cachedCoverTexture = tex;
   return tex;
 }
 
 /**
- * Create paper base canvas with constant warm ivory paper & inner spine crease shadow
- * (Independent of Light/Dark site theme so stacked page depth is always crisp!)
+ * Reuse cached paper base template canvas so page turns avoid redundant gradient/noise loops
  */
 function makePaperBase(isLeft) {
+  const key = isLeft ? "left" : "right";
+  if (!cachedPaperTemplates[key]) {
+    const tpl = document.createElement("canvas");
+    tpl.width = 900;
+    tpl.height = 1200;
+    const tCtx = tpl.getContext("2d");
+
+    tCtx.fillStyle = "#FAF3E3";
+    tCtx.fillRect(0, 0, 900, 1200);
+
+    const spineGrad = isLeft
+      ? tCtx.createLinearGradient(800, 0, 900, 0)
+      : tCtx.createLinearGradient(0, 0, 100, 0);
+    if (isLeft) {
+      spineGrad.addColorStop(0, "rgba(0,0,0,0)");
+      spineGrad.addColorStop(1, "rgba(40,28,10,0.3)");
+      tCtx.fillStyle = spineGrad;
+      tCtx.fillRect(800, 0, 100, 1200);
+    } else {
+      spineGrad.addColorStop(0, "rgba(40,28,10,0.3)");
+      spineGrad.addColorStop(1, "rgba(0,0,0,0)");
+      tCtx.fillStyle = spineGrad;
+      tCtx.fillRect(0, 0, 100, 1200);
+    }
+
+    tCtx.strokeStyle = "rgba(154,116,20,0.42)";
+    tCtx.lineWidth = 2.5;
+    tCtx.strokeRect(40, 40, 820, 1120);
+    cachedPaperTemplates[key] = tpl;
+  }
+
   const canvas = document.createElement("canvas");
   canvas.width = 900;
   canvas.height = 1200;
   const ctx = canvas.getContext("2d");
-
-  ctx.fillStyle = "#FAF3E3";
-  ctx.fillRect(0, 0, 900, 1200);
-
-  ctx.fillStyle = "rgba(120,90,40,0.03)";
-  for (let i = 0; i < 1000; i++) {
-    ctx.fillRect(Math.random() * 900, Math.random() * 1200, 2, 1);
-  }
-
-  // Spine crease shadow
-  const spineGrad = isLeft
-    ? ctx.createLinearGradient(800, 0, 900, 0)
-    : ctx.createLinearGradient(0, 0, 100, 0);
-  if (isLeft) {
-    spineGrad.addColorStop(0, "rgba(0,0,0,0)");
-    spineGrad.addColorStop(1, "rgba(40,28,10,0.3)");
-    ctx.fillStyle = spineGrad;
-    ctx.fillRect(800, 0, 100, 1200);
-  } else {
-    spineGrad.addColorStop(0, "rgba(40,28,10,0.3)");
-    spineGrad.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = spineGrad;
-    ctx.fillRect(0, 0, 100, 1200);
-  }
-
-  ctx.strokeStyle = "rgba(154,116,20,0.42)";
-  ctx.lineWidth = 2.5;
-  ctx.strokeRect(40, 40, 820, 1120);
-
+  ctx.drawImage(cachedPaperTemplates[key], 0, 0);
   return { canvas, ctx };
 }
 
@@ -708,6 +709,27 @@ function CameraRig({ bookState, controlsRef }) {
   return null;
 }
 
+class BookWebGLErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="w-full h-full flex flex-col items-center justify-center text-center p-6 border rounded-2xl" style={{ borderColor: "rgba(198, 161, 91, 0.35)", background: "rgba(36, 37, 33, 0.85)", color: "#F2EDE2" }}>
+          <span className="font-serif italic text-xl mb-1" style={{ color: "#C6A15B" }}>AAC Events Chronicle</span>
+          <span className="font-mono text-xs opacity-75">Use the Controls below to browse event records.</span>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function GarcyBook3DCanvas({
   bookState,
   items,
@@ -720,6 +742,8 @@ export default function GarcyBook3DCanvas({
   onOpenFromCover,
 }) {
   const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const [inView, setInView] = useState(true);
+  const containerRef = useRef(null);
   const controlsRef = useRef(null);
 
   useEffect(() => {
@@ -732,20 +756,34 @@ export default function GarcyBook3DCanvas({
     return () => obs.disconnect();
   }, []);
 
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries[0]?.isIntersecting !== false),
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className="w-full h-[480px] sm:h-[560px] lg:h-[620px] rounded-2xl overflow-hidden relative">
-      <Canvas
-        shadows
-        dpr={[1, 2]}
-        camera={{ position: [0.35, 4.0, 4.2], fov: 38 }}
-      >
+    <div ref={containerRef} className="w-full h-[480px] sm:h-[560px] lg:h-[620px] rounded-2xl overflow-hidden relative">
+      <BookWebGLErrorBoundary>
+        <Canvas
+          shadows
+          dpr={[1, 1.5]}
+          frameloop={inView ? "always" : "never"}
+          gl={{ powerPreference: "low-power", antialias: true }}
+          camera={{ position: [0.35, 4.0, 4.2], fov: 38 }}
+        >
         <ambientLight intensity={isDarkTheme ? 0.72 : 0.9} />
         <directionalLight
           position={[4, 8, 5]}
           intensity={isDarkTheme ? 1.4 : 1.65}
           castShadow
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
+          shadow-mapSize-width={512}
+          shadow-mapSize-height={512}
         />
         <pointLight position={[-4, 4, -2]} intensity={0.55} color="#E5A93C" />
 
@@ -763,6 +801,7 @@ export default function GarcyBook3DCanvas({
         />
 
         <ContactShadows
+          frames={1}
           position={[0, -0.32, 0]}
           opacity={isDarkTheme ? 0.65 : 0.35}
           scale={11}
@@ -780,7 +819,8 @@ export default function GarcyBook3DCanvas({
           maxAzimuthAngle={Math.PI / 6}
         />
         <CameraRig bookState={bookState} controlsRef={controlsRef} />
-      </Canvas>
+        </Canvas>
+      </BookWebGLErrorBoundary>
     </div>
   );
 }
