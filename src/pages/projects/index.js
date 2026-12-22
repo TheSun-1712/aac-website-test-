@@ -12,7 +12,10 @@ import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
 export async function getServerSideProps() {
   let initialProjects = [];
   if (process.env.DATABASE_URL) {
-    const prisma = new PrismaClient();
+    if (!globalThis.__aacPrisma) {
+      globalThis.__aacPrisma = new PrismaClient();
+    }
+    const prisma = globalThis.__aacPrisma;
     try {
       const rows = await prisma.project.findMany({ orderBy: { createdAt: "desc" } });
       initialProjects = rows.map((r) => {
@@ -26,8 +29,6 @@ export async function getServerSideProps() {
       });
     } catch (e) {
       initialProjects = readCollection("projects");
-    } finally {
-      await prisma.$disconnect().catch(() => {});
     }
   } else {
     initialProjects = readCollection("projects");

@@ -12,11 +12,43 @@ import {
 } from "react-icons/fa";
 import { resolveItemImage } from "@/lib/placeholders";
 
+if (typeof window !== "undefined") {
+  // Eagerly fetch the Three.js book chunk when Events enters the client instead of waiting for post-mount
+  void import("./GarcyBook3DCanvas");
+}
+
 const GarcyBook3DCanvas = dynamic(() => import("./GarcyBook3DCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[460px] sm:h-[540px] lg:h-[600px] flex items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: "var(--garcy-hud)" }}>
-      Loading 3D Book Model...
+    <div className="w-full h-[480px] sm:h-[560px] lg:h-[620px] rounded-2xl flex items-center justify-center relative" style={{ perspective: "1400px" }}>
+      <div
+        className="w-[270px] sm:w-[300px] h-[360px] sm:h-[400px] rounded-r-xl rounded-l-sm border flex flex-col items-center justify-center p-6 text-center shadow-2xl"
+        style={{
+          background: "linear-gradient(155deg, #2C2823 0%, #24211D 52%, #181613 100%)",
+          borderColor: "rgba(198, 161, 91, 0.55)",
+          transform: "rotateX(16deg) rotateY(-12deg)",
+          boxShadow: "-12px 24px 48px rgba(0,0,0,0.55), 8px 0 0 #E8DFCC",
+        }}
+      >
+        <span className="text-[10px] font-mono uppercase tracking-[0.2em] mb-4" style={{ color: "#A17A37" }}>
+          ADVANCED ACADEMIC CENTER
+        </span>
+        <div
+          className="w-20 h-20 rounded-full border-2 flex items-center justify-center mb-4 font-serif italic font-bold text-2xl"
+          style={{ borderColor: "#C6A15B", color: "#C6A15B" }}
+        >
+          AAC
+        </div>
+        <div className="text-2xl font-sans font-extrabold tracking-tight" style={{ color: "#F2EDE2" }}>
+          EVENTS
+        </div>
+        <div className="text-xl font-serif italic mb-5" style={{ color: "#C6A15B" }}>
+          Chronicle
+        </div>
+        <span className="text-[9.5px] font-mono uppercase tracking-widest animate-pulse" style={{ color: "#C6A15B" }}>
+          Initializing 3D Canvas...
+        </span>
+      </div>
     </div>
   ),
 });

@@ -13,6 +13,7 @@ import {
   FaSearch,
 } from "react-icons/fa";
 import { useDatabase } from "@/hooks/useDatabase";
+import { optimizeImageUrl } from "@/lib/placeholders";
 
 // AAC Core Engineering Projects & Prototypes
 const DOME_PROJECTS = [
@@ -153,7 +154,7 @@ const DOME_PROJECTS = [
   },
 ];
 
-// Decode GitHub camo proxy URLs to direct Cloudinary/source URLs and provide clean fallback
+// Decode GitHub camo proxy URLs to direct Cloudinary/source URLs and optimize dimensions for RAM/GPU
 function resolveProjectImage(url) {
   if (!url || typeof url !== "string" || !url.trim()) return "/images/pic.webp";
   const camoMatch = url.match(/camo\.githubusercontent\.com\/[^/]+\/([0-9a-fA-F]+)/);
@@ -164,10 +165,10 @@ function resolveProjectImage(url) {
       for (let i = 0; i < hex.length; i += 2) {
         decoded += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
       }
-      if (decoded.startsWith("http")) return decoded;
+      if (decoded.startsWith("http")) return optimizeImageUrl(decoded, 640);
     } catch (e) { }
   }
-  return url;
+  return optimizeImageUrl(url, 640);
 }
 
 // Helper functions from the authentic Garcy dome.js
@@ -178,12 +179,8 @@ function wrapPosition(value, period) {
   return mod(value + period / 2, period) - period / 2;
 }
 
-function gridPeriods(count) {
-  return { columns: count, rows: Math.max(1, Math.floor(count / 3)) };
-}
-
 function gridCell(column, row, count = 9) {
-  return mod(column + 1 + mod(row + 1, gridPeriods(count).rows) * 3, count);
+  return mod(column + 1 + mod(row + 1, Math.max(1, Math.floor(count / 3))) * 3, count);
 }
 
 // Convert 4 quadrilateral warped corners to CSS matrix3d
@@ -368,6 +365,9 @@ export default function GarcyProjectsGallery({
 
   const animFrameRef = useRef(null);
   const lastTimeRef = useRef(0);
+  const wakeRef = useRef(null);
+  const projectsRef = useRef(projectsData);
+  projectsRef.current = projectsData;
 
   // Restore saved dome position if user returns from another page
   useEffect(() => {
@@ -399,7 +399,7 @@ export default function GarcyProjectsGallery({
 
     const s = stateRef.current;
     const count = projectsData.length;
-    const filterKey = `${searchQuery}::${domainFilter}::${yearFilter}::${count}`;
+    const filterKey = `${searchQuery}::${domainFilter}::${yearFilter}::${sortOrder}::${count}`;
 
     if (count === 0) {
       s.lastFilterKey = filterKey;
@@ -409,10 +409,9 @@ export default function GarcyProjectsGallery({
       return;
     }
 
-    const periods = gridPeriods(count);
-    const cols = Math.ceil((Math.ceil(s.width / s.stepX) + 2) / periods.columns) * periods.columns;
-    const period = periods.rows;
-    const nextRows = Math.ceil((Math.ceil(s.height / s.stepY) + 2) / period) * period;
+    // Keep a compact viewport-sized reusable tile pool (~20-30 tiles max instead of 1,200+ eager DOM nodes)
+    const cols = Math.max(4, Math.ceil(s.width / s.stepX) + 2);
+    const nextRows = Math.max(3, Math.ceil(s.height / s.stepY) + 2);
 
     if (cols === s.columns && nextRows === s.rows && s.pool.length > 0 && s.lastCount === count && s.lastFilterKey === filterKey) return;
 
@@ -453,6 +452,7 @@ export default function GarcyProjectsGallery({
         img.alt = project.title;
         img.draggable = false;
         img.loading = "eager";
+        img.decoding = "async";
         img.style.position = "absolute";
         img.style.inset = "0";
         img.style.width = "100%";
@@ -526,12 +526,24 @@ export default function GarcyProjectsGallery({
         card.appendChild(caption);
 
         fragment.appendChild(card);
-        s.pool.push({ card, img, column, line, project, visible: null });
+        s.pool.push({
+          card,
+          img,
+          skel,
+          h3,
+          domainSpan,
+          yearSpan,
+          column,
+          line,
+          project,
+          assignedIdx: projectIndex,
+          visible: null,
+        });
       }
     }
 
     surface.appendChild(fragment);
-  }, [projectsData, searchQuery, domainFilter, yearFilter]);
+  }, [projectsData, searchQuery, domainFilter, yearFilter, sortOrder]);
 
   const measure = useCallback(() => {
     const root = rootRef.current;
@@ -576,9 +588,16 @@ export default function GarcyProjectsGallery({
       return { x: wx + dx * push, y: wy + dy * push };
     }
 
+    const list = projectsRef.current;
+    const count = list.length;
+    const periodX = s.columns * s.stepX;
+    const periodY = s.rows * s.stepY;
+
     s.pool.forEach((tile) => {
-      const px = wrapPosition(tile.column * s.stepX + s.x, s.columns * s.stepX);
-      const py = wrapPosition(tile.line * s.stepY + s.y, s.rows * s.stepY);
+      const rawX = tile.column * s.stepX + s.x;
+      const rawY = tile.line * s.stepY + s.y;
+      const px = wrapPosition(rawX, periodX);
+      const py = wrapPosition(rawY, periodY);
 
       const visible = Math.abs(px) < s.width / 2 + s.stepX && Math.abs(py) < s.height / 2 + s.stepY;
 
@@ -590,6 +609,33 @@ export default function GarcyProjectsGallery({
       }
 
       if (!visible) return;
+
+      // Dynamically map virtual grid coordinate -> project record so all 62+ projects cycle through ~24 DOM tiles
+      if (count > 0 && periodX > 0 && periodY > 0) {
+        const wrapShiftX = Math.round((rawX - px) / periodX);
+        const wrapShiftY = Math.round((rawY - py) / periodY);
+        const virtualCol = tile.column - wrapShiftX * s.columns;
+        const virtualRow = tile.line - wrapShiftY * s.rows;
+        const nextIndex = gridCell(virtualCol, virtualRow, count);
+        if (tile.assignedIdx !== nextIndex) {
+          const nextProj = list[nextIndex];
+          if (nextProj) {
+            tile.assignedIdx = nextIndex;
+            tile.project = nextProj;
+            tile.card.dataset.id = nextProj.id;
+            tile.card.dataset.index = String(nextIndex);
+            tile.card.setAttribute("aria-label", nextProj.title);
+            tile.h3.textContent = nextProj.title;
+            tile.domainSpan.textContent = nextProj.domainCategory || "Project";
+            tile.yearSpan.textContent = nextProj.year || "2025";
+            const nextSrc = nextProj.image || "/images/pic.webp";
+            if (tile.img.getAttribute("src") !== nextSrc) {
+              tile.skel.style.display = "block";
+              tile.img.src = nextSrc;
+            }
+          }
+        }
+      }
 
       const q = [
         warp(px - s.stepX / 2, py - s.stepY / 2),
@@ -623,7 +669,7 @@ export default function GarcyProjectsGallery({
     });
   }, []);
 
-  // Tick loop with momentum decay & smooth easing
+  // On-demand spring loop with momentum decay (sleeps cleanly when settled for 0% idle GPU/CPU)
   useEffect(() => {
     measure();
     lastTimeRef.current = performance.now();
@@ -660,14 +706,43 @@ export default function GarcyProjectsGallery({
       s.lens += (desiredLens - s.lens) * (1 - Math.pow(0.92, dt / 16.67));
 
       paint();
-      animFrameRef.current = requestAnimationFrame(tick);
+
+      const settled =
+        s.pointer === null &&
+        s.vx === 0 &&
+        s.vy === 0 &&
+        Math.abs(s.targetX - s.x) < 0.08 &&
+        Math.abs(s.targetY - s.y) < 0.08 &&
+        Math.abs(s.cursorTargetX - s.cursorX) < 0.25 &&
+        Math.abs(s.cursorTargetY - s.cursorY) < 0.25 &&
+        Math.abs(desiredLens - s.lens) < 0.004;
+
+      if (settled) {
+        s.x = s.targetX;
+        s.y = s.targetY;
+        s.cursorX = s.cursorTargetX;
+        s.cursorY = s.cursorTargetY;
+        s.lens = desiredLens;
+        paint();
+        animFrameRef.current = null;
+      } else {
+        animFrameRef.current = requestAnimationFrame(tick);
+      }
     };
 
-    animFrameRef.current = requestAnimationFrame(tick);
+    const wake = () => {
+      if (!animFrameRef.current) {
+        lastTimeRef.current = performance.now();
+        animFrameRef.current = requestAnimationFrame(tick);
+      }
+    };
+    wakeRef.current = wake;
+    wake();
 
     const handleResize = () => {
       measure();
       paint();
+      wake();
     };
     window.addEventListener("resize", handleResize);
 
@@ -676,12 +751,15 @@ export default function GarcyProjectsGallery({
       ro = new ResizeObserver(() => {
         measure();
         paint();
+        wake();
       });
       ro.observe(rootRef.current);
     }
 
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
+      wakeRef.current = null;
       window.removeEventListener("resize", handleResize);
       if (ro) ro.disconnect();
     };
@@ -691,6 +769,7 @@ export default function GarcyProjectsGallery({
   useEffect(() => {
     buildPool();
     paint();
+    wakeRef.current?.();
   }, [buildPool, paint]);
 
   // Pointer interactions: Drag anywhere in 2D
@@ -709,6 +788,7 @@ export default function GarcyProjectsGallery({
     s.clickedTileId = tile ? tile.dataset.id : null;
 
     setIsDragging(true);
+    wakeRef.current?.();
     if (surfaceRef.current) {
       surfaceRef.current.setPointerCapture(e.pointerId);
     }
@@ -722,6 +802,7 @@ export default function GarcyProjectsGallery({
       s.cursorTargetX = e.clientX - rect.left - s.width / 2;
       s.cursorTargetY = e.clientY - rect.top - s.height / 2;
       s.lensTarget = 1;
+      wakeRef.current?.();
     }
 
     if (e.pointerId !== s.pointer) return;
@@ -766,6 +847,7 @@ export default function GarcyProjectsGallery({
       }
 
       saveState();
+      wakeRef.current?.();
 
       // If clicked without dragging (dragDistance < 10), open project details!
       if (s.dragDistance < 10 && s.clickedTileId) {
@@ -790,6 +872,7 @@ export default function GarcyProjectsGallery({
     s.targetY -= e.deltaY * 1.2;
     s.vx = 0;
     s.vy = 0;
+    wakeRef.current?.();
   };
 
   // Keyboard navigation
@@ -805,6 +888,7 @@ export default function GarcyProjectsGallery({
         if (e.key === "ArrowUp") s.targetY += s.stepY * 0.8;
         if (e.key === "ArrowDown") s.targetY -= s.stepY * 0.8;
         if (e.key === "Home") s.targetX = s.targetY = 0;
+        wakeRef.current?.();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -814,11 +898,13 @@ export default function GarcyProjectsGallery({
   const handlePrev = (e) => {
     e.stopPropagation();
     stateRef.current.targetX += stateRef.current.stepX * 1.2;
+    wakeRef.current?.();
   };
 
   const handleNext = (e) => {
     e.stopPropagation();
     stateRef.current.targetX -= stateRef.current.stepX * 1.2;
+    wakeRef.current?.();
   };
 
   return (
@@ -831,6 +917,7 @@ export default function GarcyProjectsGallery({
       onPointerCancel={handlePointerUp}
       onPointerLeave={() => {
         stateRef.current.lensTarget = 0;
+        wakeRef.current?.();
       }}
       className={`projects projects-page relative w-full h-full overflow-hidden select-none bg-[var(--bg)] text-[var(--cloud-white)] ${isDragging ? "dome-dragging cursor-grabbing" : "cursor-grab"
         }`}

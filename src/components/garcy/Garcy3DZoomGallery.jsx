@@ -28,31 +28,42 @@ export default function Garcy3DZoomGallery({
   const wheelTimeout = useRef(null);
   const dragStartY = useRef(0);
   const isDragging = useRef(false);
+  const wakeRef = useRef(null);
 
   // Clamp target progress if items change
   useEffect(() => {
     if (targetProgress.current >= items.length) {
       targetProgress.current = Math.max(0, items.length - 1);
+      wakeRef.current?.();
     }
   }, [items.length]);
 
-  // Buttery-smooth 60fps lerp animation loop
+  // On-demand spring loop: sleeps cleanly when scroll/drag settles instead of burning 60fps idle
   useEffect(() => {
-    let animId;
+    let animId = null;
     const update = () => {
       const diff = targetProgress.current - currentProgress.current;
       if (Math.abs(diff) > 0.0005) {
-        // High-precision smooth fluid inertia
-        currentProgress.current += diff * 0.095;
+        currentProgress.current += diff * 0.11;
         setScrollProgress(currentProgress.current);
-      } else if (currentProgress.current !== targetProgress.current) {
-        currentProgress.current = targetProgress.current;
-        setScrollProgress(targetProgress.current);
+        animId = requestAnimationFrame(update);
+      } else {
+        if (currentProgress.current !== targetProgress.current) {
+          currentProgress.current = targetProgress.current;
+          setScrollProgress(targetProgress.current);
+        }
+        animId = null;
       }
-      animId = requestAnimationFrame(update);
     };
-    animId = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(animId);
+    const wake = () => {
+      if (!animId) animId = requestAnimationFrame(update);
+    };
+    wakeRef.current = wake;
+    wake();
+    return () => {
+      if (animId) cancelAnimationFrame(animId);
+      wakeRef.current = null;
+    };
   }, [items.length]);
 
   // Non-passive wheel listener attached to container to prevent page scroll jitter while zooming
@@ -61,18 +72,18 @@ export default function Garcy3DZoomGallery({
     if (!el) return;
 
     const onWheel = (e) => {
-      // Prevent browser default page scroll when actively wheeling over the gallery
       e.preventDefault();
       const delta = e.deltaY * 0.0018;
       targetProgress.current = Math.max(
         0,
         Math.min(items.length - 1, targetProgress.current + delta)
       );
+      wakeRef.current?.();
 
-      // Smoothly settle to nearest focal item when user pauses
       clearTimeout(wheelTimeout.current);
       wheelTimeout.current = setTimeout(() => {
         targetProgress.current = Math.round(targetProgress.current);
+        wakeRef.current?.();
       }, 200);
     };
 
@@ -88,9 +99,11 @@ export default function Garcy3DZoomGallery({
       if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "PageDown") {
         e.preventDefault();
         targetProgress.current = Math.min(items.length - 1, Math.round(targetProgress.current) + 1);
+        wakeRef.current?.();
       } else if (e.key === "ArrowUp" || e.key === "ArrowLeft" || e.key === "PageUp") {
         e.preventDefault();
         targetProgress.current = Math.max(0, Math.round(targetProgress.current) - 1);
+        wakeRef.current?.();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -112,18 +125,20 @@ export default function Garcy3DZoomGallery({
       Math.min(items.length - 1, targetProgress.current + diff)
     );
     dragStartY.current = currentY;
+    wakeRef.current?.();
   };
 
   const handleTouchEnd = () => {
     if (!isDragging.current) return;
     isDragging.current = false;
-    // Settle to nearest card on release
     targetProgress.current = Math.round(targetProgress.current);
+    wakeRef.current?.();
   };
 
   const handleStep = (direction) => {
     const next = Math.round(targetProgress.current) + direction;
     targetProgress.current = Math.max(0, Math.min(items.length - 1, next));
+    wakeRef.current?.();
   };
 
   const activeIndex = Math.max(

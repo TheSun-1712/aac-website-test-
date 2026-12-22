@@ -48,11 +48,24 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
     setMoreDropdownOpen(false);
   }, [router.pathname]);
 
+  const shouldPrefetch = process.env.NODE_ENV === "production";
+
   const triggerNavStart = (href) => {
     if (!href) return;
     const targetPath = href.split("?")[0].split("#")[0];
+    if (targetPath.toLowerCase() === "/events" && typeof window !== "undefined") {
+      void import("@/components/garcy/GarcyBook3DCanvas");
+    }
     if (router.pathname.toLowerCase() !== targetPath.toLowerCase()) {
       window.dispatchEvent(new CustomEvent("aac:nav-start", { detail: href }));
+    }
+  };
+
+  const warmHoverAsset = (href) => {
+    if (!href || typeof window === "undefined") return;
+    const targetPath = href.split("?")[0].split("#")[0];
+    if (targetPath.toLowerCase() === "/events") {
+      void import("@/components/garcy/GarcyBook3DCanvas");
     }
   };
 
@@ -92,17 +105,18 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
       <Link
         key={item.href}
         href={item.href}
+        prefetch={shouldPrefetch ? undefined : false}
+        onMouseEnter={() => warmHoverAsset(item.href)}
         onClick={() => triggerNavStart(item.href)}
-        className="relative px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors duration-200 whitespace-nowrap hover:bg-white/5 hover:text-[#FFFFFF]"
+        className="relative px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors duration-150 whitespace-nowrap hover:bg-white/5 hover:text-[#FFFFFF]"
         style={{
           color: active ? "#F3C7A6" : "#E5E1D6",
           fontWeight: active ? 700 : 600,
         }}
       >
         {active && (
-          <motion.span
-            layoutId="nav-active-pill"
-            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          <span
+            aria-hidden="true"
             className="absolute inset-0 rounded-lg -z-0"
             style={{
               background: "rgba(185, 120, 88, 0.18)",
@@ -138,6 +152,7 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
           {/* CENTER: AAC LOGO (Routes back to /moment) */}
           <Link
             href="/moment"
+            prefetch={shouldPrefetch ? undefined : false}
             onClick={() => triggerNavStart("/moment")}
             className="flex items-center gap-3 px-3 py-1 rounded-xl group hover:bg-[#B97858]/10 transition-all mx-auto lg:mx-0"
           >
@@ -214,6 +229,7 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
                       <Link
                         key={item.href}
                         href={item.href}
+                        prefetch={shouldPrefetch ? undefined : false}
                         onClick={() => {
                           setMoreDropdownOpen(false);
                           triggerNavStart(item.href);
@@ -496,6 +512,8 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={shouldPrefetch ? undefined : false}
+                  onMouseEnter={() => warmHoverAsset(item.href)}
                   onClick={() => {
                     setMobileOpen(false);
                     triggerNavStart(item.href);
@@ -524,6 +542,7 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={shouldPrefetch ? undefined : false}
                 onClick={() => {
                   setMobileOpen(false);
                   triggerNavStart(item.href);

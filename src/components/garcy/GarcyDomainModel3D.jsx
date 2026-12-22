@@ -1,6 +1,20 @@
-import React, { useRef, useMemo, Suspense } from "react";
+import React, { useRef, useMemo, useState, useEffect, Suspense } from "react";
 import dynamic from "next/dynamic";
 import * as THREE from "three";
+
+class WebGLFallbackBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return this.props.fallback || null;
+    return this.props.children;
+  }
+}
 
 // Dynamically import Three.js Canvas and OrbitControls with SSR turned off
 const Canvas = dynamic(
@@ -160,46 +174,75 @@ export default function GarcyDomainModel3D({
 }) {
   const modelSpec = DOMAIN_MODELS[domainIndex % DOMAIN_MODELS.length];
   const { OrbitControls } = require("@react-three/drei");
+  const containerRef = useRef(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries[0]?.isIntersecting !== false),
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const webglFallback = (
+    <div
+      className="w-40 h-40 rounded-full border-2 flex items-center justify-center font-mono text-xs uppercase tracking-widest"
+      style={{ borderColor: accentColor, color: accentColor, background: "rgba(36, 37, 33, 0.7)" }}
+    >
+      AAC 3D Lab
+    </div>
+  );
 
   return (
-    <div className="relative w-full h-full min-h-[340px] sm:min-h-[420px] flex items-center justify-center cursor-grab active:cursor-grabbing">
-      <Canvas
-        camera={{ position: [0, 0.3, 4.6], fov: 44 }}
-        gl={{ antialias: true, alpha: true }}
-        style={{ pointerEvents: "auto" }}
-      >
-        <ambientLight intensity={1.3} />
-        <directionalLight position={[4, 6, 4]} intensity={2.0} color="#FFFFFF" />
-        <directionalLight
-          position={[-5, -2, -4]}
-          intensity={1.4}
-          color={accentColor}
-        />
-        <pointLight position={[0, 3, 3]} intensity={1.1} color="#FFFFFF" />
-
-        <Suspense fallback={<FallbackHologram color={accentColor} />}>
-          {modelSpec.type === "glb" ? (
-            <GLBModel
-              key={modelSpec.path}
-              path={modelSpec.path}
-              targetSize={modelSpec.targetSize}
-              baseRot={modelSpec.baseRot}
-            />
-          ) : (
-            <FBXModel
-              key={modelSpec.path}
-              path={modelSpec.path}
-              targetSize={modelSpec.targetSize}
-              baseRot={modelSpec.baseRot}
-            />
-          )}
-          <OrbitControls
-            enableZoom={false}
-            enablePan={false}
-            rotateSpeed={0.8}
+    <div
+      ref={containerRef}
+      className="relative w-full h-full min-h-[340px] sm:min-h-[420px] flex items-center justify-center cursor-grab active:cursor-grabbing"
+    >
+      <WebGLFallbackBoundary fallback={webglFallback}>
+        <Canvas
+          dpr={[1, 1.5]}
+          frameloop={inView ? "always" : "never"}
+          camera={{ position: [0, 0.3, 4.6], fov: 44 }}
+          gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+          style={{ pointerEvents: "auto" }}
+        >
+          <ambientLight intensity={1.3} />
+          <directionalLight position={[4, 6, 4]} intensity={2.0} color="#FFFFFF" />
+          <directionalLight
+            position={[-5, -2, -4]}
+            intensity={1.4}
+            color={accentColor}
           />
-        </Suspense>
-      </Canvas>
+          <pointLight position={[0, 3, 3]} intensity={1.1} color="#FFFFFF" />
+
+          <Suspense fallback={<FallbackHologram color={accentColor} />}>
+            {modelSpec.type === "glb" ? (
+              <GLBModel
+                key={modelSpec.path}
+                path={modelSpec.path}
+                targetSize={modelSpec.targetSize}
+                baseRot={modelSpec.baseRot}
+              />
+            ) : (
+              <FBXModel
+                key={modelSpec.path}
+                path={modelSpec.path}
+                targetSize={modelSpec.targetSize}
+                baseRot={modelSpec.baseRot}
+              />
+            )}
+            <OrbitControls
+              enableZoom={false}
+              enablePan={false}
+              rotateSpeed={0.8}
+            />
+          </Suspense>
+        </Canvas>
+      </WebGLFallbackBoundary>
     </div>
   );
 }

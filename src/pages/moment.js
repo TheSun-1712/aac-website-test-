@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import Head from "next/head";
-import { useRouter } from "next/router";
 
 import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyTornado from "@/components/garcy/GarcyTornado";
@@ -10,7 +9,6 @@ import GarcyEventsCarousel from "@/components/garcy/GarcyEventsCarousel";
 import GarcyContactFooterBar from "@/components/garcy/GarcyContactFooterBar";
 
 export default function MomentPage() {
-  const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
   const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
   const eventsRef = useRef(null);
@@ -74,7 +72,6 @@ export default function MomentPage() {
         }}
       >
         <GarcyTornado
-          onNavigateHome={() => router.push("/")}
           onScrollDown={scrollToEvents}
         />
       </div>

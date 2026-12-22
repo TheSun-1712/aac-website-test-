@@ -222,8 +222,8 @@
     rgba(50, 51, 43, 0.96) 0%,
     rgba(35, 36, 31, 0.96) 100%
   );
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
   border: 1px solid rgba(185, 120, 88, 0.36);
   border-radius: 14px;
   color: var(--aac-text-primary);
@@ -240,8 +240,8 @@
 }
 
 .garcy-glass-card {
-  backdrop-filter: blur(18px) saturate(125%);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(8px) saturate(115%);
+  -webkit-backdrop-filter: blur(8px) saturate(115%);
   background: var(--aac-surface);
   box-shadow: 0 12px 32px rgba(14, 14, 12, 0.34);
   border-radius: 16px;
@@ -502,8 +502,8 @@ a:focus-visible,
   padding: 4px;
   border-radius: 12px;
   background: var(--aac-nav-bg);
-  backdrop-filter: blur(24px) saturate(135%);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
   box-shadow: 0 6px 20px rgba(14, 14, 12, 0.4);
   pointer-events: auto;
   border: 1px solid var(--aac-border);
@@ -571,8 +571,8 @@ a:focus-visible,
   inset: 0;
   height: var(--card-height);
   border-radius: 17.2px;
-  backdrop-filter: blur(24px) saturate(135%);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
   background: rgba(45, 46, 40, 0.90);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   border: 1px solid rgba(185, 120, 88, 0.28);
@@ -1035,8 +1035,8 @@ a:focus-visible,
   font: 600 11px/1 var(--garcy-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
   cursor: pointer;
   transition: all 200ms ease;
 }

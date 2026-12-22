@@ -26,6 +26,27 @@ export const FALLBACK_POOLS = {
 };
 
 /**
+ * Optimizes Cloudinary image URLs with automatic width, format, and quality sizing
+ * so oversized 4K PNG/JPEG assets do not saturate RAM or GPU texture memory.
+ */
+export function optimizeImageUrl(imgUrl, width = 720) {
+  if (!imgUrl || typeof imgUrl !== "string") return imgUrl;
+  const trimmed = imgUrl.trim();
+  const marker = "/image/upload/";
+  const idx = trimmed.indexOf(marker);
+  if (idx === -1 || !trimmed.includes("res.cloudinary.com")) {
+    return trimmed;
+  }
+  const prefix = trimmed.slice(0, idx + marker.length);
+  const rest = trimmed.slice(idx + marker.length);
+  // Skip if a version or existing transformation is already present cleanly
+  if (/^(v\d+\/)/.test(rest)) {
+    return `${prefix}w_${width},c_limit,q_auto,f_auto/${rest}`;
+  }
+  return trimmed;
+}
+
+/**
  * Returns a guaranteed valid image URL, falling back to thematic pools if missing.
  */
 export function resolveItemImage(imgUrl, category = "events", index = 0) {
@@ -36,7 +57,7 @@ export function resolveItemImage(imgUrl, category = "events", index = 0) {
     !imgUrl.includes("undefined") &&
     !imgUrl.includes("null")
   ) {
-    return imgUrl;
+    return optimizeImageUrl(imgUrl);
   }
 
   const pool = FALLBACK_POOLS[category] || FALLBACK_POOLS.events;

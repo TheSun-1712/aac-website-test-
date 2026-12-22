@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import GarcyLogoParticleField from "./GarcyLogoParticleField";
+import { optimizeImageUrl } from "@/lib/placeholders";
 
 // Primary AAC Section Cards for the Spiral Helix
 // Each card has a distinct, muted anodized-studio color palette and a real event/section photo
@@ -167,15 +168,16 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
   const animFrameRef = useRef(null);
   const lastTimeRef = useRef(0);
   const isNavigatingRef = useRef(false);
+  const isInViewRef = useRef(true);
+  const sizeRef = useRef({ width: 1200, height: 800 });
+  const cardNodesRef = useRef([]);
 
-  // Position function matching authentic Garcy moment.js
+  // Position function matching authentic Garcy moment.js (uses cached dimensions & nodes)
   const updatePositions = () => {
-    const scene = sceneRef.current;
     const gallery = galleryRef.current;
-    if (!scene || !gallery) return;
+    if (!gallery) return;
 
-    const width = scene.clientWidth || 1200;
-    const height = scene.clientHeight || 800;
+    const { width, height } = sizeRef.current;
     const isMobile = width < 768;
 
     // Radius tuned to give majestic space around center emblem
@@ -186,11 +188,13 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
 
     gallery.style.transform = `translate3d(0, ${panRef.current.toFixed(1)}px, 0) rotateX(${tiltRef.current.toFixed(1)}deg)`;
 
-    const cardElements = gallery.querySelectorAll(".tornado-card-item");
+    const cardElements = cardNodesRef.current;
     const count = CARDS.length;
 
-    cardElements.forEach((card, index) => {
+    for (let index = 0; index < cardElements.length; index++) {
+      const card = cardElements[index];
       const cardData = CARDS[index];
+      if (!card || !cardData) continue;
       const a = (index * 360) / count + angleRef.current + yawRef.current;
       const radians = (a * Math.PI) / 180;
       const depth = Math.cos(radians); // -1 (back) to +1 (front)
@@ -211,9 +215,11 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
       const y = mix(height * 0.85 + index * 14, mix(cloudY, targetY, assemble), lift);
       const z = mix(-240, depth * (isMobile ? 240 : 420), assemble);
 
-      card.style.width = `${cardWidth.toFixed(0)}px`;
-      card.style.height = `${cardHeight.toFixed(0)}px`;
-      card.style.opacity = String(clamp(rise * 3, 0, 1));
+      const wPx = `${cardWidth.toFixed(0)}px`;
+      const hPx = `${cardHeight.toFixed(0)}px`;
+      if (card.style.width !== wPx) card.style.width = wPx;
+      if (card.style.height !== hPx) card.style.height = hPx;
+      card.style.opacity = (clamp(rise * 3, 0, 1) * (0.58 + ((depth + 1) / 2) * 0.42)).toFixed(3);
 
       // Perspective tilt & rotation around center
       const rotY = a * assemble;
@@ -221,11 +227,8 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
       const scale = 0.78 + ((depth + 1) / 2) * 0.28;
 
       card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-
-      // Depth z-index and subtle lighting
       card.style.zIndex = Math.round(((depth + 1) / 2) * 25) + 5;
-      card.style.filter = `brightness(${(0.5 + ((depth + 1) / 2) * 0.6).toFixed(2)})`;
-    });
+    }
 
     // Parallax sway on center branding
     if (centerTextRef.current) {
@@ -235,11 +238,30 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
     }
   };
 
-  // 60FPS Animation tick
+  // Visibility-aware Animation tick (pauses automatically when scrolled offscreen or tab hidden)
   useEffect(() => {
+    const scene = sceneRef.current;
+    const gallery = galleryRef.current;
+    if (gallery) {
+      cardNodesRef.current = Array.from(gallery.querySelectorAll(".tornado-card-item"));
+    }
+    const updateSize = () => {
+      if (scene) {
+        sizeRef.current = {
+          width: scene.clientWidth || 1200,
+          height: scene.clientHeight || 800,
+        };
+      }
+      updatePositions();
+    };
+    updateSize();
     lastTimeRef.current = performance.now();
 
     const loop = (now) => {
+      if (!isInViewRef.current || document.hidden) {
+        animFrameRef.current = null;
+        return;
+      }
       const delta = Math.min(now - lastTimeRef.current, 50);
       lastTimeRef.current = now;
 
@@ -267,14 +289,43 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
       animFrameRef.current = requestAnimationFrame(loop);
     };
 
-    animFrameRef.current = requestAnimationFrame(loop);
+    const startLoop = () => {
+      if (!animFrameRef.current && isInViewRef.current && !document.hidden) {
+        lastTimeRef.current = performance.now();
+        animFrameRef.current = requestAnimationFrame(loop);
+      }
+    };
 
-    const handleResize = () => updatePositions();
-    window.addEventListener("resize", handleResize);
+    const io = typeof IntersectionObserver !== "undefined" && scene
+      ? new IntersectionObserver((entries) => {
+          isInViewRef.current = entries[0]?.isIntersecting !== false;
+          if (isInViewRef.current) startLoop();
+          else if (animFrameRef.current) {
+            cancelAnimationFrame(animFrameRef.current);
+            animFrameRef.current = null;
+          }
+        }, { threshold: 0.02 })
+      : null;
+    if (io && scene) io.observe(scene);
+
+    const onVisibility = () => {
+      if (document.hidden && animFrameRef.current) {
+        cancelAnimationFrame(animFrameRef.current);
+        animFrameRef.current = null;
+      } else if (!document.hidden && isInViewRef.current) {
+        startLoop();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    animFrameRef.current = requestAnimationFrame(loop);
+    window.addEventListener("resize", updateSize);
 
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-      window.removeEventListener("resize", handleResize);
+      if (io) io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("resize", updateSize);
     };
   }, [hoveredCardId]);
 
@@ -324,27 +375,35 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
     }
   };
 
-  // Wheel navigation: Smooth down-scroll transitions to Events or Projects
+  // Wheel navigation: only ease from top hero into Events without interrupting page scrolling
   useEffect(() => {
     const handleWheel = (e) => {
       if (pointerRef.current !== null || isNavigatingRef.current) return;
       if (e.deltaY > 55) {
-        isNavigatingRef.current = true;
         if (onScrollDown) {
-          onScrollDown();
-          setTimeout(() => {
-            isNavigatingRef.current = false;
-          }, 600);
-        } else if (onNavigateProjects) {
+          // Only trigger smooth jump when near top of the hero; allow normal scrolling below
+          if (window.scrollY < 40) {
+            isNavigatingRef.current = true;
+            onScrollDown();
+            setTimeout(() => {
+              isNavigatingRef.current = false;
+            }, 650);
+          }
+          return;
+        }
+        isNavigatingRef.current = true;
+        if (onNavigateProjects) {
           onNavigateProjects();
         } else {
           router.push("/projects");
         }
       } else if (e.deltaY < -55) {
-        if (onScrollDown && window.scrollY > 10) return;
-        isNavigatingRef.current = true;
-        if (onNavigateHome) onNavigateHome();
-        else router.push("/");
+        // Never hijack scroll-up on a scrollable home page (/moment)
+        if (onScrollDown || window.scrollY > 10) return;
+        if (onNavigateHome) {
+          isNavigatingRef.current = true;
+          onNavigateHome();
+        }
       }
     };
     window.addEventListener("wheel", handleWheel, { passive: true });
@@ -455,7 +514,7 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
           >
             {/* Full-Bleed Card Image */}
             <Image
-              src={card.image}
+              src={optimizeImageUrl(card.image, 520)}
               alt={card.title}
               fill
               sizes="270px"
