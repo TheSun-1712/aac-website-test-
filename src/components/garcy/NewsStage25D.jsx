@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { FaCalendarAlt, FaExternalLinkAlt, FaNewspaper } from "react-icons/fa";
 import PerspectiveRoadStage from "@/components/archive/PerspectiveRoadStage";
 import Stage25DCard from "@/components/archive/Stage25DCard";
+import { optimizeImageUrl } from "@/lib/placeholders";
 import {
   extractNewsCategory,
   extractNewsId,
@@ -109,8 +110,10 @@ export default function NewsStage25D({
                 }}
               >
                 <img
-                  src={imgUrl}
+                  src={optimizeImageUrl(imgUrl, 640)}
                   alt={item.mainImageAltText || item.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div
@@ -122,9 +125,9 @@ export default function NewsStage25D({
                 />
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span
-                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold backdrop-blur-md"
+                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold"
                     style={{
-                      background: "rgba(27, 28, 24, 0.85)",
+                      background: "rgba(27, 28, 24, 0.9)",
                       border: `1px solid ${cardAccent}77`,
                       color: BURGUNDY_LIGHT,
                     }}
@@ -132,9 +135,9 @@ export default function NewsStage25D({
                     {catLabel}
                   </span>
                   <span
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono backdrop-blur-md"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono"
                     style={{
-                      background: "rgba(27, 28, 24, 0.82)",
+                      background: "rgba(27, 28, 24, 0.88)",
                       color: "#F0EDE3",
                     }}
                   >

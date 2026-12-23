@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/database";
 import {
   readCollection,
   addItem as jsonAddItem,
@@ -6,18 +6,15 @@ import {
   deleteItem as jsonDeleteItem,
 } from "@/lib/jsonStore";
 
-let prismaInstance = null;
 function getPrisma() {
-  if (!prismaInstance) {
-    try {
-      prismaInstance = new PrismaClient({
-        log: ["error"],
-      });
-    } catch (e) {
-      prismaInstance = null;
-    }
-  }
-  return prismaInstance;
+  return prisma;
+}
+
+const SERVER_TABLE_CACHE = globalThis.__aacTableCache || (globalThis.__aacTableCache = new Map());
+const SERVER_CACHE_TTL_MS = 60 * 1000;
+
+function invalidateTableCache(tableKey) {
+  SERVER_TABLE_CACHE.delete(tableKey);
 }
 
 // Table name mapping to Prisma models
@@ -235,14 +232,22 @@ const normalizeRecord = (record) => {
   return out;
 };
 
-// Helper to prevent database connection timeouts from stalling responses
-const withTimeout = (promise, ms = 6000) => {
+// Helper to prevent database connection timeouts from stalling responses indefinitely
+const withTimeout = (promise, ms = 18000) => {
   let timeoutId;
   const timeoutPromise = new Promise((_, reject) => {
     timeoutId = setTimeout(() => reject(new Error("DB Timeout")), ms);
   });
   return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timeoutId));
 };
+
+async function runWithNeonRetry(fn) {
+  try {
+    return await withTimeout(fn(), 18000);
+  } catch (err) {
+    return await withTimeout(fn(), 18000);
+  }
+}
 
 export default async function handler(req, res) {
   const { params } = req.query;
@@ -257,20 +262,31 @@ export default async function handler(req, res) {
 
   switch (req.method) {
     case "GET": {
-      // 1. Try Prisma if available (with 6000ms timeout for remote Neon Postgres)
+      if (!id) {
+        const cached = SERVER_TABLE_CACHE.get(tableKey);
+        if (cached && Date.now() - cached.ts < SERVER_CACHE_TTL_MS) {
+          return res.status(200).json({ data: cached.data });
+        }
+      }
+
+      // 1. Try Prisma if available (with cold-start-safe timeout + retry for Neon Postgres)
       if (model) {
         try {
           if (id) {
-            const item = await withTimeout(model.findUnique({ where: { id } }), 6000);
+            const item = await runWithNeonRetry(() => model.findUnique({ where: { id } }));
             if (item) return res.status(200).json({ data: normalizeRecord(item) });
           } else {
-            const items = await withTimeout(model.findMany({ orderBy: { createdAt: "desc" } }), 6000);
+            const items = await runWithNeonRetry(() =>
+              model.findMany({ orderBy: { createdAt: "desc" } })
+            );
             if (items && items.length > 0) {
-              return res.status(200).json({ data: items.map(normalizeRecord) });
+              const normalized = items.map(normalizeRecord);
+              SERVER_TABLE_CACHE.set(tableKey, { ts: Date.now(), data: normalized });
+              return res.status(200).json({ data: normalized });
             }
           }
         } catch (dbErr) {
-          // Fast fall through to local JSON store
+          // Fall through to local JSON store if DB is genuinely unreachable
         }
       }
 
@@ -288,18 +304,19 @@ export default async function handler(req, res) {
       const body = req.body || {};
       let createdPrisma = null;
 
-      // 1. Attempt Prisma if available (with 6000ms timeout for remote Neon Postgres)
+      // 1. Attempt Prisma if available
       if (model) {
         try {
           const transformed = transformDataForDB(tableKey, body);
-          createdPrisma = await withTimeout(model.create({ data: transformed }), 6000);
+          createdPrisma = await runWithNeonRetry(() => model.create({ data: transformed }));
         } catch (e) {
           // Continue to JSON store
         }
       }
 
-      // 2. Always persist to JSON store
+      // 2. Always persist to JSON store and clear cached collection
       const savedItem = jsonAddItem(tableKey, body);
+      invalidateTableCache(tableKey);
       return res.status(201).json({ data: createdPrisma || savedItem });
     }
 
@@ -311,16 +328,19 @@ export default async function handler(req, res) {
       if (model) {
         try {
           const transformed = transformDataForDB(tableKey, body);
-          updatedPrisma = await model.update({
-            where: { id },
-            data: { ...transformed, updatedAt: new Date() },
-          });
+          updatedPrisma = await runWithNeonRetry(() =>
+            model.update({
+              where: { id },
+              data: { ...transformed, updatedAt: new Date() },
+            })
+          );
         } catch (e) {
           // Continue to JSON store
         }
       }
 
       const updatedItem = jsonUpdateItem(tableKey, id, body);
+      invalidateTableCache(tableKey);
       if (!updatedItem && !updatedPrisma) {
         return res.status(404).json({ error: "Item not found" });
       }
@@ -332,13 +352,14 @@ export default async function handler(req, res) {
 
       if (model) {
         try {
-          await model.delete({ where: { id } });
+          await runWithNeonRetry(() => model.delete({ where: { id } }));
         } catch (e) {
           // Continue to JSON store
         }
       }
 
       jsonDeleteItem(tableKey, id);
+      invalidateTableCache(tableKey);
       return res.status(200).json({ message: "Item deleted successfully" });
     }
 

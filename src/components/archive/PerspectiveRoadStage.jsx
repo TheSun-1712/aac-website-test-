@@ -19,18 +19,13 @@ export default function PerspectiveRoadStage({
   const stageViewportRef = useRef(null);
   const roadStageRef = useRef(null);
   const roadContentRef = useRef(null);
+  const rangeRef = useRef(null);
 
   const [hoveredId, setHoveredId] = useState(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isCompactMobile, setIsCompactMobile] = useState(false);
-
-  const [renderState, setRenderState] = useState({
-    progress: 0,
-    spinDeg: 0,
-    velocityTilt: 0,
-    activeMilestoneIdx: 0,
-    travelPx: 0,
-  });
+  const [activeMilestoneIdx, setActiveMilestoneIdx] = useState(0);
+  const [canScrollRoad, setCanScrollRoad] = useState(false);
 
   const physicsRef = useRef({
     targetProgress: 0,
@@ -125,7 +120,9 @@ export default function PerspectiveRoadStage({
     if (!stageEl || !contentEl) return;
     const viewportH = stageEl.clientHeight;
     const contentH = contentEl.scrollHeight;
-    physicsRef.current.maxTravelPx = Math.max(0, contentH - viewportH + 48);
+    const maxPx = Math.max(0, contentH - viewportH + 48);
+    physicsRef.current.maxTravelPx = maxPx;
+    setCanScrollRoad(maxPx > 8);
   }, []);
 
   useEffect(() => {
@@ -171,24 +168,26 @@ export default function PerspectiveRoadStage({
       }
 
       const nextSpinDeg = p * 360 + nextMsIdx * 48;
+      const clampedTilt = Math.max(-7, Math.min(7, velocity));
+      const gentleYawDeg = reducedMotion ? 0 : Math.sin((nextSpinDeg * Math.PI) / 180) * 16;
 
-      setRenderState((prev) => {
-        if (
-          Math.abs(prev.progress - p) < 0.0004 &&
-          Math.abs(prev.velocityTilt - velocity) < 0.04 &&
-          Math.abs(prev.travelPx - travelPx) < 0.25 &&
-          prev.activeMilestoneIdx === nextMsIdx
-        ) {
-          return prev;
-        }
-        return {
-          progress: p,
-          spinDeg: nextSpinDeg,
-          velocityTilt: velocity,
-          activeMilestoneIdx: nextMsIdx,
-          travelPx,
-        };
-      });
+      // Apply 60fps transforms directly to DOM nodes so React never re-renders cards on scroll
+      if (roadContentRef.current && !reducedMotion) {
+        const cursorSwayX = -st.smoothNx * 12;
+        const roadPitchDeg = 14 - st.smoothNy * 1.8;
+        roadContentRef.current.style.transform = `rotateX(${roadPitchDeg.toFixed(2)}deg) translate3d(${cursorSwayX.toFixed(1)}px, ${(-travelPx).toFixed(1)}px, 0px)`;
+      }
+      if (stageViewportRef.current && !reducedMotion) {
+        stageViewportRef.current.style.setProperty("--specimen-spin", `${nextSpinDeg.toFixed(1)}deg`);
+        stageViewportRef.current.style.setProperty("--specimen-tilt", `${clampedTilt.toFixed(2)}deg`);
+        stageViewportRef.current.style.setProperty("--specimen-yaw", `${gentleYawDeg.toFixed(1)}deg`);
+      }
+      if (rangeRef.current) {
+        const pct = String(Math.round(p * 100));
+        if (rangeRef.current.value !== pct) rangeRef.current.value = pct;
+      }
+
+      setActiveMilestoneIdx((prev) => (prev === nextMsIdx ? prev : nextMsIdx));
 
       const settled =
         Math.abs(targetP - st.currentProgress) < 0.0003 &&
@@ -291,7 +290,7 @@ export default function PerspectiveRoadStage({
     wakeRef.current?.();
   };
 
-  const activeMilestone = milestones[renderState.activeMilestoneIdx] || milestones[0];
+  const activeMilestone = milestones[activeMilestoneIdx] || milestones[0];
   const activeAccent = activeMilestone?.accent || defaultAccent;
 
   // Compact mobile fallback: cleanly scrollable without perspective compression
@@ -301,12 +300,10 @@ export default function PerspectiveRoadStage({
         <HorizonSpecimenSpin
           variant={specimenVariant}
           milestones={milestones}
-          activeIndex={renderState.activeMilestoneIdx}
-          spinDeg={18 + renderState.activeMilestoneIdx * 45}
+          activeIndex={activeMilestoneIdx}
+          spinDeg={18 + activeMilestoneIdx * 45}
           reducedMotion={reducedMotion}
-          onSelectMilestone={(idx) =>
-            setRenderState((s) => ({ ...s, activeMilestoneIdx: idx }))
-          }
+          onSelectMilestone={(idx) => setActiveMilestoneIdx(idx)}
         />
         <div className="grid grid-cols-1 gap-4 pb-10">
           {rows.flatMap((row) =>
@@ -327,11 +324,6 @@ export default function PerspectiveRoadStage({
     );
   }
 
-  const cursorSwayX = -physicsRef.current.smoothNx * 12;
-  const cursorPitchOffset = -physicsRef.current.smoothNy * 1.8;
-  const roadPitchDeg = 14 + cursorPitchOffset;
-  const canScrollRoad = physicsRef.current.maxTravelPx > 8;
-
   return (
     <div
       ref={stageViewportRef}
@@ -341,16 +333,12 @@ export default function PerspectiveRoadStage({
       <HorizonSpecimenSpin
         variant={specimenVariant}
         milestones={milestones}
-        activeIndex={renderState.activeMilestoneIdx}
-        spinDeg={renderState.spinDeg}
-        velocityTiltDeg={renderState.velocityTilt}
+        activeIndex={activeMilestoneIdx}
+        spinDeg={activeMilestoneIdx * 48}
+        velocityTiltDeg={0}
         reducedMotion={reducedMotion}
         onSelectMilestone={(idx, ms) => {
-          setRenderState((prev) => ({
-            ...prev,
-            activeMilestoneIdx: idx,
-            spinDeg: prev.spinDeg + 72,
-          }));
+          setActiveMilestoneIdx(idx);
           if (ms && typeof ms.startRow === "number") {
             scrollToRow(ms.startRow);
           }
@@ -388,11 +376,12 @@ export default function PerspectiveRoadStage({
               Road
             </span>
             <input
+              ref={rangeRef}
               type="range"
               aria-label="Drive along 2.5D road"
               min={0}
               max={100}
-              value={Math.round(renderState.progress * 100)}
+              defaultValue={0}
               onChange={(e) => {
                 physicsRef.current.targetProgress = Number(e.target.value) / 100;
                 wakeRef.current?.();
@@ -412,7 +401,7 @@ export default function PerspectiveRoadStage({
             transformStyle: "preserve-3d",
             transform: reducedMotion
               ? undefined
-              : `rotateX(${roadPitchDeg.toFixed(2)}deg) translate3d(${cursorSwayX.toFixed(1)}px, ${(-renderState.travelPx).toFixed(1)}px, 0px)`,
+              : "rotateX(14deg) translate3d(0px, 0px, 0px)",
           }}
         >
           {/* Road Edges & Dashed Telemetry Center Spine */}
@@ -447,7 +436,7 @@ export default function PerspectiveRoadStage({
                     <button
                       type="button"
                       onClick={() => scrollToRow(row.rowIdx)}
-                      className="px-3.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-[0.2em] border backdrop-blur-md cursor-pointer transition-transform hover:scale-105"
+                      className="px-3.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-[0.2em] border cursor-pointer transition-transform hover:scale-105"
                       style={{
                         background: "rgba(27, 28, 24, 0.9)",
                         borderColor: `${rowAccent}55`,
@@ -522,7 +511,7 @@ export default function PerspectiveRoadStage({
 
         {/* Bottom Subtle Drive Cue */}
         <div
-          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full border backdrop-blur-md text-[10px] font-mono uppercase tracking-widest hidden sm:block"
+          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full border text-[10px] font-mono uppercase tracking-widest hidden sm:block"
           style={{
             background: "rgba(27, 28, 24, 0.84)",
             borderColor: "rgba(240, 237, 227, 0.14)",

@@ -124,14 +124,37 @@
 }
 
 /* Section-Specific Supporting Accents */
-.home-page { --page-accent: #B97858; }
-.research-page { --page-accent: #719889; }
-.projects-page { --page-accent: #C58A65; }
-.events-page { --page-accent: #C4A878; }
-.news-page { --page-accent: #A75B65; }
-.achievements-page { --page-accent: #C2A36B; }
-.admin-page { --page-accent: #B9B4A3; }
-.about-page { --page-accent: #82977A; }
+.home-page {
+  --page-accent: #B97858;
+}
+
+.research-page {
+  --page-accent: #719889;
+}
+
+.projects-page {
+  --page-accent: #C58A65;
+}
+
+.events-page {
+  --page-accent: #C4A878;
+}
+
+.news-page {
+  --page-accent: #A75B65;
+}
+
+.achievements-page {
+  --page-accent: #C2A36B;
+}
+
+.admin-page {
+  --page-accent: #B9B4A3;
+}
+
+.about-page {
+  --page-accent: #82977A;
+}
 
 /* ==========================================================================
    UNIFORM FOUNDATION & LEGACY CLASS OVERRIDES ON ALL INNER PAGES
@@ -205,6 +228,7 @@
 
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -217,11 +241,9 @@
 
 /* Glassmorphism Navigation & Card Surfaces */
 .garcy-glass-header {
-  background: linear-gradient(
-    180deg,
-    rgba(50, 51, 43, 0.96) 0%,
-    rgba(35, 36, 31, 0.96) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(50, 51, 43, 0.96) 0%,
+      rgba(35, 36, 31, 0.96) 100%);
   backdrop-filter: blur(10px) saturate(120%);
   -webkit-backdrop-filter: blur(10px) saturate(120%);
   border: 1px solid rgba(185, 120, 88, 0.36);
@@ -295,6 +317,7 @@ body {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -336,26 +359,20 @@ h4,
   }
 }
 
-/* Ambient Subtle Film Grain */
+/* Ambient Subtle Film Grain (disabled on full-screen overlay to preserve GPU scanout) */
 .reel-dither,
 .garcy-dither-bg {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath fill='white' d='M0 0h1v1H0zM2 2h1v1H2z'/%3E%3Cpath fill='black' d='M2 0h1v1H2zM0 2h1v1H0z'/%3E%3C/svg%3E");
-  z-index: 99;
+  display: none;
 }
 
-/* Cursor-Tracked Warm Copper Spotlight */
+/* Soft Warm Copper Atmospheric Glow (static, zero per-pixel root reflow) */
 .spotlight,
 .garcy-spotlight {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle 480px at var(--light-x, 50%) var(--light-y, 45%), rgba(185, 120, 88, 0.09) 0%, transparent 65%);
+  background: radial-gradient(circle 520px at 50% 35%, rgba(185, 120, 88, 0.08) 0%, transparent 65%);
   z-index: 5;
-  transition: opacity 400ms ease;
 }
 
 button:focus-visible,
@@ -962,7 +979,7 @@ a:focus-visible,
   box-shadow: 0 24px 60px rgba(10, 10, 8, 0.65), 0 0 24px rgba(185, 120, 88, 0.30);
 }
 
-.dome-tile > img {
+.dome-tile>img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -972,7 +989,7 @@ a:focus-visible,
   transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.dome-tile:hover > img {
+.dome-tile:hover>img {
   transform: scale(1.05);
 }
 

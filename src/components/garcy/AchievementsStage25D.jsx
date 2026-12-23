@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { FaAward, FaExternalLinkAlt, FaTrophy } from "react-icons/fa";
 import PerspectiveRoadStage from "@/components/archive/PerspectiveRoadStage";
 import Stage25DCard from "@/components/archive/Stage25DCard";
+import { optimizeImageUrl } from "@/lib/placeholders";
 
 const COPPER = "#B97858";
 const GOLD = "#C2A36B";
@@ -171,8 +172,10 @@ export default function AchievementsStage25D({
                 }}
               >
                 <img
-                  src={rawImg}
+                  src={optimizeImageUrl(rawImg, 640)}
                   alt={title}
+                  loading="lazy"
+                  decoding="async"
                   onError={() =>
                     setBrokenImages((prev) => ({ ...prev, [id]: true }))
                   }
@@ -187,9 +190,9 @@ export default function AchievementsStage25D({
                 />
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span
-                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold backdrop-blur-md"
+                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold"
                     style={{
-                      background: "rgba(27, 28, 24, 0.85)",
+                      background: "rgba(27, 28, 24, 0.9)",
                       border: `1px solid ${cardAccent}66`,
                       color: cardAccent,
                     }}
@@ -197,9 +200,9 @@ export default function AchievementsStage25D({
                     {item.category || "Honor"}
                   </span>
                   <span
-                    className="px-2 py-0.5 rounded text-[10px] font-mono backdrop-blur-md"
+                    className="px-2 py-0.5 rounded text-[10px] font-mono"
                     style={{
-                      background: "rgba(27, 28, 24, 0.82)",
+                      background: "rgba(27, 28, 24, 0.88)",
                       color: "#F0EDE3",
                     }}
                   >

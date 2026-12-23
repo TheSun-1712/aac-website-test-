@@ -34,7 +34,7 @@ export default function Stage25DCard({
   }, []);
 
   const handleMouseMove = (e) => {
-    if (reducedMotion || !cardRef.current) return;
+    if (reducedMotion || disableSelfTilt || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / Math.max(1, rect.width);
     const py = (e.clientY - rect.top) / Math.max(1, rect.height);
@@ -50,6 +50,7 @@ export default function Stage25DCard({
   };
 
   const handleMouseLeave = () => {
+    if (disableSelfTilt) return;
     setHoverState({ active: false, rx: 0, ry: 0, gx: 50, gy: 50 });
   };
 

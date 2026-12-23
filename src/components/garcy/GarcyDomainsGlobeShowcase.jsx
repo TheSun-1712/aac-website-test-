@@ -153,9 +153,9 @@ export default function GarcyDomainsGlobeShowcase() {
   return (
     <section className="relative w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
       
-      {/* Background radial atmosphere tinted by active domain */}
+      {/* Background radial atmosphere tinted by active domain (radial gradient avoids expensive blur FBO) */}
       <div
-        className="absolute inset-0 pointer-events-none transition-colors duration-1000 opacity-20 blur-3xl"
+        className="absolute inset-0 pointer-events-none transition-colors duration-1000 opacity-20"
         style={{
           background: `radial-gradient(circle 600px at 50% 50%, ${current.accent} 0%, transparent 70%)`,
         }}

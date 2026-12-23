@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/database";
 import { readCollection } from "@/lib/jsonStore";
 
 import GarcyNavbar from "@/components/garcy/GarcyNavbar";
@@ -12,13 +12,9 @@ import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
 export async function getServerSideProps() {
   let initialProjects = [];
   if (process.env.DATABASE_URL) {
-    if (!globalThis.__aacPrisma) {
-      globalThis.__aacPrisma = new PrismaClient();
-    }
-    const prisma = globalThis.__aacPrisma;
-    try {
+    const queryProjects = async () => {
       const rows = await prisma.project.findMany({ orderBy: { createdAt: "desc" } });
-      initialProjects = rows.map((r) => {
+      return rows.map((r) => {
         let names = r.names;
         if (typeof names === "string" && names.trim().startsWith("[")) {
           try {
@@ -27,8 +23,16 @@ export async function getServerSideProps() {
         }
         return { ...r, names };
       });
+    };
+    try {
+      initialProjects = await queryProjects();
     } catch (e) {
-      initialProjects = readCollection("projects");
+      // Retry once in case Neon serverless Postgres was waking from auto-suspend
+      try {
+        initialProjects = await queryProjects();
+      } catch (e2) {
+        initialProjects = readCollection("projects");
+      }
     }
   } else {
     initialProjects = readCollection("projects");
@@ -45,18 +49,6 @@ export default function ProjectsPage({ initialProjects = [] }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
   const [selectedCaseId, setSelectedCaseId] = useState(null);
-
-  // Mouse spotlight tracking
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const xPercent = (e.clientX / window.innerWidth) * 100;
-      const yPercent = (e.clientY / window.innerHeight) * 100;
-      document.documentElement.style.setProperty("--light-x", `${xPercent}%`);
-      document.documentElement.style.setProperty("--light-y", `${yPercent}%`);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
 
   // ⌘K / Ctrl+K for command palette
   useEffect(() => {
