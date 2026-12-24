@@ -246,19 +246,22 @@
       rgba(35, 36, 31, 0.96) 100%);
   backdrop-filter: blur(10px) saturate(120%);
   -webkit-backdrop-filter: blur(10px) saturate(120%);
-  border: 1px solid rgba(185, 120, 88, 0.36);
+  border: 1px solid rgba(221, 175, 141, 0.44);
   border-radius: 14px;
   color: var(--aac-text-primary);
   box-shadow:
-    0 12px 34px rgba(10, 10, 8, 0.58),
-    inset 0 1px 0 rgba(240, 237, 227, 0.12);
+    0 0 0 1px rgba(240, 237, 227, 0.09),
+    0 12px 34px rgba(10, 10, 8, 0.62),
+    inset 0 1px 0 rgba(240, 237, 227, 0.14);
 }
 
 .garcy-glass-header.navbar-hero-dark {
-  background: rgba(24, 24, 21, 0.82);
-  border-color: rgba(185, 120, 88, 0.24);
+  background: rgba(24, 24, 21, 0.86);
+  border-color: rgba(221, 175, 141, 0.36);
   color: #F0EDE3;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(240, 237, 227, 0.08),
+    0 10px 32px rgba(0, 0, 0, 0.65);
 }
 
 .garcy-glass-card {
