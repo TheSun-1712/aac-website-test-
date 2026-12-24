@@ -14,17 +14,6 @@ export default function MomentPage() {
   const eventsRef = useRef(null);
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      const xPercent = (e.clientX / window.innerWidth) * 100;
-      const yPercent = (e.clientY / window.innerHeight) * 100;
-      document.documentElement.style.setProperty("--light-x", `${xPercent}%`);
-      document.documentElement.style.setProperty("--light-y", `${yPercent}%`);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();

@@ -27,10 +27,6 @@ export default function HorizonSpecimenSpin({
     };
 
   const accent = active.accent || "#B97858";
-  const clampedTilt = Math.max(-7, Math.min(7, velocityTiltDeg));
-  const gentleYawDeg = reducedMotion
-    ? 0
-    : Math.sin((spinDeg * Math.PI) / 180) * 16;
 
   return (
     <div className="relative w-full h-[185px] sm:h-[215px] flex flex-col items-center justify-between overflow-hidden px-4 pt-2 pb-1.5 select-none">
@@ -101,8 +97,9 @@ export default function HorizonSpecimenSpin({
             reducedMotion
               ? undefined
               : {
-                  transform: `rotateX(4deg) rotateZ(${clampedTilt.toFixed(2)}deg) rotateY(${gentleYawDeg.toFixed(1)}deg)`,
+                  transform: `rotateX(4deg) rotateZ(var(--specimen-tilt, ${Math.max(-7, Math.min(7, velocityTiltDeg)).toFixed(2)}deg)) rotateY(var(--specimen-yaw, 0deg))`,
                   transformStyle: "preserve-3d",
+                  willChange: "transform",
                 }
           }
         >
@@ -111,14 +108,15 @@ export default function HorizonSpecimenSpin({
             aria-hidden="true"
             className="absolute inset-0 rounded-full border border-dashed"
             style={{
-              transform: reducedMotion ? undefined : `rotate(${spinDeg.toFixed(1)}deg)`,
+              transform: reducedMotion ? undefined : `rotate(var(--specimen-spin, ${spinDeg.toFixed(1)}deg))`,
               borderColor: `${accent}88`,
+              willChange: "transform",
             }}
           />
 
           {/* Medallion Disc */}
           <div
-            className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 flex items-center justify-center backdrop-blur-md shadow-2xl"
+            className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 flex items-center justify-center shadow-2xl"
             style={{
               background:
                 "radial-gradient(circle at 35% 30%, rgba(58, 59, 50, 0.94), rgba(24, 25, 21, 0.96))",
@@ -148,7 +146,7 @@ export default function HorizonSpecimenSpin({
               type="button"
               onClick={() => onSelectMilestone?.(idx, ms)}
               title={ms.word}
-              className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border transition-all cursor-pointer backdrop-blur-md"
+              className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border transition-all cursor-pointer"
               style={{
                 background: isCurrent
                   ? `${ms.accent || accent}30`

@@ -298,13 +298,13 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
 
     const io = typeof IntersectionObserver !== "undefined" && scene
       ? new IntersectionObserver((entries) => {
-          isInViewRef.current = entries[0]?.isIntersecting !== false;
-          if (isInViewRef.current) startLoop();
-          else if (animFrameRef.current) {
-            cancelAnimationFrame(animFrameRef.current);
-            animFrameRef.current = null;
-          }
-        }, { threshold: 0.02 })
+        isInViewRef.current = entries[0]?.isIntersecting !== false;
+        if (isInViewRef.current) startLoop();
+        else if (animFrameRef.current) {
+          cancelAnimationFrame(animFrameRef.current);
+          animFrameRef.current = null;
+        }
+      }, { threshold: 0.02 })
       : null;
     if (io && scene) io.observe(scene);
 
@@ -534,7 +534,7 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
               {/* Top Category Pill */}
               <div>
                 <span
-                  className="font-mono text-[9px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md inline-block"
+                  className="font-mono text-[9px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-black/80 inline-block"
                   style={{
                     color: card.accent,
                     border: `1px solid ${card.border}`,
@@ -595,7 +595,7 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
         className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center cursor-pointer group pointer-events-auto"
         aria-label={onScrollDown ? "Scroll to events" : "Continue to projects"}
       >
-        <div className="w-10 h-10 rounded-full border border-[#535448] bg-[#242521]/85 backdrop-blur-md flex items-center justify-center text-[#C0BBAE] group-hover:border-[#B97858] group-hover:text-[#DDAF8D] transition-all shadow-lg">
+        <div className="w-10 h-10 rounded-full border border-[#535448] bg-[#242521]/90 flex items-center justify-center text-[#C0BBAE] group-hover:border-[#B97858] group-hover:text-[#DDAF8D] transition-all shadow-lg">
           <svg width="12" height="12" viewBox="0 0 10 10" fill="none">
             <path
               d="M5 1v8M1 5.5l4 3.5 4-3.5"

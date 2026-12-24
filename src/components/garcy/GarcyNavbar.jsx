@@ -108,7 +108,7 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
         prefetch={shouldPrefetch ? undefined : false}
         onMouseEnter={() => warmHoverAsset(item.href)}
         onClick={() => triggerNavStart(item.href)}
-        className="relative px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors duration-150 whitespace-nowrap hover:bg-white/5 hover:text-[#FFFFFF]"
+        className="relative px-3.5 py-2 rounded-lg text-[13.5px] sm:text-[14px] font-mono uppercase tracking-wider transition-colors duration-150 whitespace-nowrap hover:bg-white/5 hover:text-[#FFFFFF]"
         style={{
           color: active ? "#F3C7A6" : "#E5E1D6",
           fontWeight: active ? 700 : 600,
@@ -154,40 +154,23 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
             href="/moment"
             prefetch={shouldPrefetch ? undefined : false}
             onClick={() => triggerNavStart("/moment")}
-            className="flex items-center gap-3 px-3 py-1 rounded-xl group hover:bg-[#B97858]/10 transition-all mx-auto lg:mx-0"
+            aria-label="AAC Home"
+            className="flex items-center justify-center px-2 py-0.5 rounded-xl group mx-auto lg:mx-0"
           >
             <motion.div
-              whileHover={{ scale: 1.08, rotate: 3 }}
+              whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
-              className="relative w-9 h-9 flex items-center justify-center rounded-lg p-1"
-              style={{
-                background: "rgba(240, 237, 227, 0.08)",
-                border: "1px solid rgba(185, 120, 88, 0.32)",
-              }}
+              className="relative w-12 h-12 sm:w-13 sm:h-13 flex items-center justify-center"
             >
               <Image
                 src="/images/AAC3.png"
                 alt="AAC Logo"
-                width={32}
-                height={32}
-                className="object-contain"
+                width={48}
+                height={48}
+                className="object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
               />
             </motion.div>
-            <div className="flex flex-col leading-none text-left">
-              <span
-                className="font-extrabold text-base tracking-tight font-sans uppercase"
-                style={{ color: "#F0EDE3" }}
-              >
-                AAC
-              </span>
-              <span
-                className="text-[10px] font-mono uppercase tracking-widest mt-0.5 font-semibold"
-                style={{ color: "#DDAF8D" }}
-              >
-                GRIET // HYD
-              </span>
-            </div>
           </Link>
 
           {/* RIGHT SECTION */}
@@ -199,7 +182,7 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
               <button
                 type="button"
                 onClick={() => setMoreDropdownOpen((prev) => !prev)}
-                className="flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer hover:bg-white/5 hover:text-[#FFFFFF]"
+                className="flex items-center gap-1 px-3.5 py-2 rounded-lg text-[13.5px] sm:text-[14px] font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer hover:bg-white/5 hover:text-[#FFFFFF]"
                 style={{
                   color: isMoreActive ? "#F3C7A6" : "#E5E1D6",
                   background: isMoreActive ? "rgba(185, 120, 88, 0.22)" : "transparent",

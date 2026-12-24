@@ -196,15 +196,43 @@ function quadMatrix([p0, p1, p2, p3], width, height) {
 }
 
 const DOMAIN_MAP = {
-  uav: "Robotics",
-  nav: "App Dev",
-  pill: "Biomedical",
-  glove: "Robotics",
-  energy: "Embedded",
-  satellite: "Embedded",
+  uav: "IoT",
+  nav: "App Development",
+  pill: "IoT",
+  glove: "IoT",
+  energy: "IoT",
+  satellite: "IoT",
 };
 
-const DOMAIN_FILTERS = ["All", "Robotics", "App Dev", "Biomedical", "Embedded"];
+const DOMAIN_FILTERS = [
+  "All",
+  "Machine Learning & Deep Learning",
+  "Computer Vision",
+  "Web Development",
+  "App Development",
+  "IoT",
+];
+
+function normalizeProjectDomain(raw) {
+  const v = String(raw || "").trim().toLowerCase();
+  if (!v) return "Machine Learning & Deep Learning";
+  if (v === "cv" || v.includes("computer vision") || v.includes("image processing") || v.includes("opencv")) {
+    return "Computer Vision";
+  }
+  if (v.includes("web") || v.includes("mern") || v.includes("next") || v.includes("react")) {
+    return "Web Development";
+  }
+  if (v.includes("mobile") || v.includes("app") || v.includes("flutter") || v.includes("android") || v.includes("ios")) {
+    return "App Development";
+  }
+  if (v.includes("iot") || v.includes("embedded") || v.includes("robot") || v.includes("uav") || v.includes("rover") || v.includes("hardware") || v.includes("sensor") || v.includes("biomedical")) {
+    return "IoT";
+  }
+  if (v.includes("machine learning") || v.includes("deep learning") || v.includes("ai/ml") || v.includes("artificial intelligence") || v === "ml" || v === "dl" || v === "ai") {
+    return "Machine Learning & Deep Learning";
+  }
+  return "Machine Learning & Deep Learning";
+}
 
 export default function GarcyProjectsGallery({
   initialProjects = [],
@@ -227,7 +255,7 @@ export default function GarcyProjectsGallery({
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const dom = params.get("domain");
-      if (dom) setDomainFilter(dom);
+      if (dom) setDomainFilter(normalizeProjectDomain(dom));
     }
   }, []);
 
@@ -271,7 +299,7 @@ export default function GarcyProjectsGallery({
         : (Array.isArray(p.authors) ? p.authors.join(", ") : (parsedNames || p.author || p.team || "AAC Research Cohort"));
       const categoryStr = (p.categories || p.category || "Autonomous Systems").toUpperCase();
       const id = p.id || p._id || p.slug || `proj-${Math.random()}`;
-      const inferredDomain = DOMAIN_MAP[id] || p.domain || p.category || p.categories || p.field || "Robotics";
+      const inferredDomain = normalizeProjectDomain(DOMAIN_MAP[id] || p.domain || p.category || p.categories || p.field);
       return {
         id,
         title: p.title || "Engineering Project",
@@ -294,11 +322,9 @@ export default function GarcyProjectsGallery({
   }, [dbProjects, initialProjects]);
 
   const dynamicDomainFilters = useMemo(() => {
-    const set = new Set();
-    allProjectsData.forEach((p) => {
-      if (p.domainCategory) set.add(String(p.domainCategory).trim());
-    });
-    return set.size > 0 ? ["All", ...Array.from(set).sort()] : DOMAIN_FILTERS;
+    const present = new Set(allProjectsData.map((p) => p.domainCategory));
+    const ordered = DOMAIN_FILTERS.filter((dom) => dom === "All" || present.has(dom));
+    return ordered.length > 1 ? ordered : DOMAIN_FILTERS;
   }, [allProjectsData]);
 
   const yearOptions = useMemo(() => {
@@ -318,9 +344,7 @@ export default function GarcyProjectsGallery({
         p.services.toLowerCase().includes(q) ||
         p.desc.toLowerCase().includes(q);
       const matchesDomain =
-        domainFilter === "All" ||
-        p.domainCategory.toLowerCase().includes(domainFilter.toLowerCase()) ||
-        p.field.toLowerCase().includes(domainFilter.toLowerCase());
+        domainFilter === "All" || p.domainCategory === domainFilter;
       const matchesYear =
         yearFilter === "All" || String(p.year || "").trim() === yearFilter;
       return matchesSearch && matchesDomain && matchesYear;
@@ -553,8 +577,8 @@ export default function GarcyProjectsGallery({
     s.width = root.clientWidth;
     s.height = root.clientHeight;
 
-    s.cardWidth = clamp(s.width / 3.12, 260, 560);
-    s.cardHeight = s.cardWidth * (498 / 458);
+    s.cardWidth = clamp(s.width / 3.4, 245, 480);
+    s.cardHeight = s.cardWidth * 0.82;
     s.stepX = s.cardWidth + Math.max(12, s.cardWidth * 0.035);
     s.stepY = s.cardHeight + Math.max(12, s.cardWidth * 0.035);
 
@@ -663,9 +687,10 @@ export default function GarcyProjectsGallery({
 
       tile.card.style.transform = quadMatrix(corners, s.cardWidth, s.cardHeight);
 
-      const driftX = clamp((s.cursorX - px) / (s.stepX * 1.5), -1, 1) * 14 * s.lens;
-      const driftY = clamp((s.cursorY - py) / (s.stepX * 1.5), -1, 1) * 14 * s.lens;
-      tile.img.style.transform = `translate3d(${driftX.toFixed(1)}px, ${driftY.toFixed(1)}px, 0) scale(1.06)`;
+      const driftX = clamp((s.cursorX - px) / (s.stepX * 1.5), -1, 1) * 5 * s.lens;
+      const driftY = clamp((s.cursorY - py) / (s.stepX * 1.5), -1, 1) * 5 * s.lens;
+      const zoomScale = 1 + 0.018 * s.lens;
+      tile.img.style.transform = `translate3d(${driftX.toFixed(1)}px, ${driftY.toFixed(1)}px, 0) scale(${zoomScale.toFixed(3)})`;
     });
   }, []);
 

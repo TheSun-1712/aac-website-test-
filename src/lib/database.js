@@ -4,9 +4,32 @@ import { PrismaClient } from '@prisma/client';
 // Global prisma instance to prevent connection issues in development
 const globalForPrisma = globalThis;
 
-// Initialize Prisma with proper configuration for Vercel
+// Ensure remote Neon serverless Postgres gets generous cold-start timeouts instead of Prisma's 5s default
+export function getNeonSafeDatabaseUrl(rawUrl = process.env.DATABASE_URL) {
+  if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
+  try {
+    const parsed = new URL(rawUrl);
+    if (!parsed.searchParams.has('connect_timeout')) {
+      parsed.searchParams.set('connect_timeout', '30');
+    }
+    if (!parsed.searchParams.has('pool_timeout')) {
+      parsed.searchParams.set('pool_timeout', '30');
+    }
+    if (parsed.hostname.includes('neon.tech') && parsed.searchParams.get('channel_binding') === 'require') {
+      parsed.searchParams.delete('channel_binding');
+    }
+    return parsed.toString();
+  } catch (e) {
+    return rawUrl;
+  }
+}
+
+const safeDbUrl = getNeonSafeDatabaseUrl();
+
+// Initialize Prisma with proper configuration for Neon + Vercel
 const prismaConfig = {
-  log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
+  log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
+  ...(safeDbUrl ? { datasources: { db: { url: safeDbUrl } } } : {}),
 };
 
 export const prisma = globalForPrisma.prisma || new PrismaClient(prismaConfig);

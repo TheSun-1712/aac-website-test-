@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { FaFilePdf, FaFlask, FaLink, FaUserFriends } from "react-icons/fa";
 import PerspectiveRoadStage from "@/components/archive/PerspectiveRoadStage";
 import Stage25DCard from "@/components/archive/Stage25DCard";
+import { optimizeImageUrl } from "@/lib/placeholders";
 import {
   buildVerifiedResearchConnections,
   extractResearchDomain,
@@ -119,8 +120,10 @@ export default function ResearchStage25D({
                 }}
               >
                 <img
-                  src={imgUrl}
+                  src={optimizeImageUrl(imgUrl, 640)}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div
@@ -132,9 +135,9 @@ export default function ResearchStage25D({
                 />
                 <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 max-w-[78%]">
                   <span
-                    className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase backdrop-blur-md truncate"
+                    className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase truncate"
                     style={{
-                      background: "rgba(27, 28, 24, 0.85)",
+                      background: "rgba(27, 28, 24, 0.9)",
                       color: cardAccent,
                       border: `1px solid ${cardAccent}66`,
                     }}

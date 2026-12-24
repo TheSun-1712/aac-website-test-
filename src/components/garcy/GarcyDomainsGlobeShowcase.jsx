@@ -62,6 +62,9 @@ const AAC_DOMAINS = [
     shortName: "DL",
     title: "Deep Learning",
     tagline: "Neural Architectures, Transformers & Cognitive AI",
+    shortName: "ML & DL",
+    title: "Machine Learning & Deep Learning",
+    tagline: "Neural Architectures, Predictive Analytics & Deep Networks",
     hubCity: "SAN FRANCISCO",
     coordinates: "37.77° N, -122.41° E",
     accent: "#B97858", // Oxidised Copper
@@ -77,6 +80,9 @@ const AAC_DOMAINS = [
       "Applied artificial intelligence and deep neural network research spanning computer vision, natural language modeling, and autonomous decision systems.",
     technologies: ["PyTorch", "TensorFlow", "Transformers", "CUDA", "OpenCV", "Scikit-Learn", "Python"],
     deliverables: ["Vision Object Classifier", "NLP Academic Synthesizer", "Edge Defect Detection Model"],
+      "Applied machine learning and deep neural network research spanning predictive analytics, pattern recognition, and autonomous decision systems.",
+    technologies: ["PyTorch", "TensorFlow", "Scikit-Learn", "CUDA", "OpenCV", "Pandas", "Python"],
+    deliverables: ["Vision Object Classifier", "Predictive Diagnostic Engine", "Edge Defect Detection Model"],
     modelName: "Artificial Neural Network Synaptic Core",
   },
   {
@@ -106,6 +112,9 @@ const AAC_DOMAINS = [
     shortName: "MLOPS",
     title: "Machine Learning Operations",
     tagline: "Production Machine Learning Pipelines & Deployments",
+    shortName: "LLM & VLM",
+    title: "Language & Vision Models",
+    tagline: "Multimodal Transformers, LLMs & Visual Reasoning",
     hubCity: "SINGAPORE",
     coordinates: "1.35° N, 103.81° E",
     accent: "#8B5CF6", // Electric Violet
@@ -117,11 +126,21 @@ const AAC_DOMAINS = [
     subMetric1Val: "MLFLOW & KUBEFLOW",
     subMetric2: "DEPLOYMENT",
     subMetric2Val: "KUBERNETES & GITOPS",
+    heroMetric: "MULTIMODAL",
+    heroMetricLabel: "TEXT + VISION FOUNDATION MODELS // RAG & CV",
+    subMetric1: "LANGUAGE CORE",
+    subMetric1Val: "LLMS & TRANSFORMERS",
+    subMetric2: "VISION CORE",
+    subMetric2Val: "VLMS & IMAGE UNDERSTANDING",
     description:
       "Automated continuous training pipelines, model monitoring, containerization, scalable inference microservices, and reproducibility frameworks.",
     technologies: ["Kubeflow", "MLflow", "Docker", "Kubernetes", "FastAPI", "Prometheus", "GitOps"],
     deliverables: ["Automated Model Registry", "Live Inference Microservice", "Drift Detection Pipeline"],
     modelName: "ChatGPT Generative Operations Engine",
+      "Multimodal foundation models uniting large language understanding, computer vision reasoning, retrieval-augmented generation, and fine-tuned inference.",
+    technologies: ["PyTorch", "Transformers", "HuggingFace", "OpenCV", "LangChain", "CUDA", "FastAPI"],
+    deliverables: ["Multimodal Visual Assistant", "Domain-Specific LLM Agent", "Vision-Language Classifier"],
+    modelName: "Language & Vision Generative Core",
   },
 ];
 
@@ -153,9 +172,9 @@ export default function GarcyDomainsGlobeShowcase() {
   return (
     <section className="relative w-full py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
       
-      {/* Background radial atmosphere tinted by active domain */}
+      {/* Background radial atmosphere tinted by active domain (radial gradient avoids expensive blur FBO) */}
       <div
-        className="absolute inset-0 pointer-events-none transition-colors duration-1000 opacity-20 blur-3xl"
+        className="absolute inset-0 pointer-events-none transition-colors duration-1000 opacity-20"
         style={{
           background: `radial-gradient(circle 600px at 50% 50%, ${current.accent} 0%, transparent 70%)`,
         }}
@@ -337,6 +356,17 @@ export default function GarcyDomainsGlobeShowcase() {
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <Link
               href={`/projects?domain=${encodeURIComponent(current.shortName === "APP" ? "App Dev" : current.shortName === "IOT" ? "Embedded" : current.shortName)}`}
+              href={`/projects?domain=${encodeURIComponent(
+                current.shortName === "WEB"
+                  ? "Web Development"
+                  : current.shortName === "APP"
+                    ? "App Development"
+                    : current.shortName === "IOT"
+                      ? "IoT"
+                      : current.shortName === "LLM & VLM"
+                        ? "Computer Vision"
+                        : "Machine Learning & Deep Learning"
+              )}`}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider text-[#F0EDE3] transition-all shadow-md active:scale-95 cursor-pointer hover:brightness-110"
               style={{
                 backgroundColor: "var(--aac-primary, #B97858)",
