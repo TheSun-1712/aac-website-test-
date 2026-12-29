@@ -18,25 +18,25 @@ export default function ArchiveShell({
   mobileDrawerOpen = false,
   onSetMobileDrawerOpen,
   recordCount = 0,
-  accentColor = "#B97858",
-  stageTint = "rgba(185, 120, 88, 0.08)",
+  accentColor = "#E5A93C",
+  stageTint = "rgba(229, 169, 60, 0.08)",
   mainContent,
   dossierContent = null,
 }) {
   return (
     <div
-      className="relative w-full min-h-[calc(100vh-108px)] flex items-stretch"
+      className="relative w-full min-h-[calc(100vh-var(--aac-header-height,138px)-8px)] flex items-stretch"
       style={{
-        background: `radial-gradient(ellipse 85% 55% at 58% 0%, ${stageTint}, transparent 70%), linear-gradient(180deg, #242521 0%, #1E1F1B 100%)`,
+        background: `radial-gradient(ellipse 68% 50% at 24% 4%, ${stageTint}, transparent 68%), radial-gradient(ellipse 65% 48% at 78% 12%, color-mix(in srgb, var(--aac-teal) 14%, transparent), transparent 68%), linear-gradient(180deg, var(--aac-bg) 0%, var(--aac-bg) 100%)`,
       }}
     >
       {/* Subtle architectural perspective floor horizon */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 bottom-0 h-44 z-0 opacity-30"
+        className="pointer-events-none fixed inset-x-0 bottom-0 h-44 z-0 opacity-40"
         style={{
           background:
-            "radial-gradient(ellipse 90% 100% at 50% 100%, rgba(136, 107, 73, 0.12), transparent 72%)",
+            "radial-gradient(ellipse 90% 100% at 50% 100%, color-mix(in srgb, var(--aac-primary) 16%, var(--aac-teal)), transparent 72%)",
         }}
       />
 
@@ -50,21 +50,25 @@ export default function ArchiveShell({
             exit={{ x: -300, opacity: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
             aria-label={directoryTitle}
-            className="hidden lg:block fixed left-3 top-[114px] bottom-3 z-30 w-[280px] overflow-hidden"
+            className="hidden lg:block fixed left-3 bottom-3 z-30 w-[280px] overflow-hidden"
+            style={{ top: "calc(var(--aac-header-height, 138px) + 12px)" }}
           >
             <div
               className="w-full h-full flex flex-col rounded-xl border backdrop-blur-xl shadow-2xl overflow-hidden"
               style={{
-                background: "rgba(36, 37, 33, 0.9)",
-                borderColor: "rgba(240, 237, 227, 0.16)",
+                background: "var(--aac-rail-bg)",
+                borderColor: `color-mix(in srgb, ${accentColor} 40%, var(--aac-border))`,
               }}
             >
               <div
                 className="px-3.5 py-2.5 border-b flex items-center justify-between gap-2 shrink-0"
-                style={{ borderColor: "rgba(240, 237, 227, 0.1)" }}
+                style={{
+                  background: `color-mix(in srgb, ${accentColor} 14%, var(--aac-bg-elevated))`,
+                  borderColor: "var(--aac-border)",
+                }}
               >
                 <span
-                  className="text-[11px] font-mono uppercase tracking-wider font-bold truncate"
+                  className="text-xs font-mono uppercase tracking-wider font-bold truncate"
                   style={{ color: accentColor }}
                 >
                   {directoryTitle} ({recordCount})
@@ -75,13 +79,14 @@ export default function ArchiveShell({
                     onClick={() => onSetDirectoryOpen(false)}
                     title="Collapse side directory"
                     aria-label="Collapse side directory"
-                    className="p-1.5 rounded-md border cursor-pointer transition-colors hover:bg-white/10"
+                    className="p-1.5 rounded-md border cursor-pointer transition-colors"
                     style={{
-                      borderColor: "rgba(240, 237, 227, 0.14)",
-                      color: "var(--aac-text-secondary)",
+                      background: "var(--aac-surface)",
+                      borderColor: "var(--aac-border)",
+                      color: "var(--aac-text-primary)",
                     }}
                   >
-                    <FaChevronLeft className="text-[10px]" />
+                    <FaChevronLeft className="text-xs" />
                   </button>
                 )}
               </div>
@@ -96,11 +101,12 @@ export default function ArchiveShell({
             <button
               type="button"
               onClick={() => onSetDirectoryOpen(true)}
-              className="hidden lg:inline-flex items-center gap-2 fixed left-3 top-[116px] z-30 px-3 py-2 rounded-xl border backdrop-blur-md text-[11px] font-mono font-semibold shadow-xl cursor-pointer hover:bg-white/10"
+              className="hidden lg:inline-flex items-center gap-2 fixed left-3 z-30 px-3.5 py-2 rounded-xl border backdrop-blur-md text-xs font-mono font-bold shadow-xl cursor-pointer transition-transform hover:scale-[1.03]"
               style={{
-                background: "rgba(36, 37, 33, 0.88)",
-                borderColor: "rgba(240, 237, 227, 0.16)",
-                color: "var(--aac-text-primary)",
+                top: "calc(var(--aac-header-height, 138px) + 12px)",
+                background: "var(--aac-teal)",
+                borderColor: "var(--aac-teal)",
+                color: "#FFFFFF",
               }}
             >
               <FaBars style={{ color: accentColor }} />
@@ -163,9 +169,12 @@ export default function ArchiveShell({
         )}
       </AnimatePresence>
 
-      {/* Viewport-Docked Slide-In Right Dossier */}
+      {/* Viewport-Docked Slide-In Right Dossier (Always Cleared Below Navbar + Sub-Bar) */}
       {dossierContent ? (
-        <div className="pointer-events-none fixed top-[114px] bottom-3 right-3 left-3 lg:left-auto z-40 flex justify-end">
+        <div
+          className="pointer-events-none fixed bottom-3 right-3 left-3 lg:left-auto z-40 flex justify-end"
+          style={{ top: "calc(var(--aac-header-height, 138px) + 12px)" }}
+        >
           {dossierContent}
         </div>
       ) : null}

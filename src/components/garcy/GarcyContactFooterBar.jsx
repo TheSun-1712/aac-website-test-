@@ -18,13 +18,13 @@ const SOCIAL_LINKS = [
     label: "GitHub",
     href: "https://github.com/AAC-GRIET",
     icon: FaGithub,
-    color: "#B97858",
+    color: "#E5A93C",
   },
   {
     label: "Email",
     href: "mailto:aacgriet.org@gmail.com",
     icon: FaEnvelope,
-    color: "#719889",
+    color: "#2BB5A0",
   },
 ];
 

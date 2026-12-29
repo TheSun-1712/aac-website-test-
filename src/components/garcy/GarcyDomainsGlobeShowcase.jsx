@@ -20,9 +20,9 @@ const AAC_DOMAINS = [
     tagline: "High-Performance Cloud & Distributed Web Systems",
     hubCity: "HYDERABAD",
     coordinates: "17.52° N, 78.36° E",
-    accent: "#10B981", // Emerald
-    accentBg: "rgba(16, 185, 129, 0.15)",
-    accentBorder: "rgba(16, 185, 129, 0.4)",
+    accent: "var(--aac-teal)",
+    threeColor: "#2AD1A3",
+    badgeText: "#FFFFFF",
     heroMetric: "50+ REPOS",
     heroMetricLabel: "PRODUCTION REPOSITORIES // 100K+ SESSIONS",
     subMetric1: "EDGE COMPUTE",
@@ -42,9 +42,9 @@ const AAC_DOMAINS = [
     tagline: "Native & Cross-Platform Mobile Architectures",
     hubCity: "TOKYO",
     coordinates: "35.67° N, 139.65° E",
-    accent: "#06B6D4", // Cyan
-    accentBg: "rgba(6, 182, 212, 0.15)",
-    accentBorder: "rgba(6, 182, 212, 0.4)",
+    accent: "#38BDF8",
+    threeColor: "#38BDF8",
+    badgeText: "#0E1211",
     heroMetric: "60 FPS",
     heroMetricLabel: "ZERO FRAME DROPS // <25MB RAM USAGE",
     subMetric1: "STATE ENGINE",
@@ -59,17 +59,14 @@ const AAC_DOMAINS = [
   },
   {
     code: "03",
-    shortName: "DL",
-    title: "Deep Learning",
-    tagline: "Neural Architectures, Transformers & Cognitive AI",
     shortName: "ML & DL",
     title: "Machine Learning & Deep Learning",
     tagline: "Neural Architectures, Predictive Analytics & Deep Networks",
     hubCity: "SAN FRANCISCO",
     coordinates: "37.77° N, -122.41° E",
-    accent: "#B97858", // Oxidised Copper
-    accentBg: "rgba(185, 120, 88, 0.16)",
-    accentBorder: "rgba(185, 120, 88, 0.45)",
+    accent: "var(--aac-primary)",
+    threeColor: "#F05A3C",
+    badgeText: "var(--aac-primary-contrast)",
     heroMetric: "1.2B TENSORS",
     heroMetricLabel: "<15MS EDGE INFERENCE // COGNITIVE LAB",
     subMetric1: "VISION CORE",
@@ -77,9 +74,6 @@ const AAC_DOMAINS = [
     subMetric2: "FOUNDATION AI",
     subMetric2Val: "HUGGINGFACE & CUDA",
     description:
-      "Applied artificial intelligence and deep neural network research spanning computer vision, natural language modeling, and autonomous decision systems.",
-    technologies: ["PyTorch", "TensorFlow", "Transformers", "CUDA", "OpenCV", "Scikit-Learn", "Python"],
-    deliverables: ["Vision Object Classifier", "NLP Academic Synthesizer", "Edge Defect Detection Model"],
       "Applied machine learning and deep neural network research spanning predictive analytics, pattern recognition, and autonomous decision systems.",
     technologies: ["PyTorch", "TensorFlow", "Scikit-Learn", "CUDA", "OpenCV", "Pandas", "Python"],
     deliverables: ["Vision Object Classifier", "Predictive Diagnostic Engine", "Edge Defect Detection Model"],
@@ -92,9 +86,9 @@ const AAC_DOMAINS = [
     tagline: "Embedded Telemetry & Smart Sensor Networks",
     hubCity: "ZURICH",
     coordinates: "47.37° N, 8.54° E",
-    accent: "#F97316", // Coral Orange
-    accentBg: "rgba(249, 115, 22, 0.15)",
-    accentBorder: "rgba(249, 115, 22, 0.4)",
+    accent: "var(--aac-burgundy)",
+    threeColor: "#E06D94",
+    badgeText: "#FFFFFF",
     heroMetric: "24/7 NODES",
     heroMetricLabel: "868MHZ LORAWAN // ENCRYPTED MESH",
     subMetric1: "FIRMWARE",
@@ -109,23 +103,14 @@ const AAC_DOMAINS = [
   },
   {
     code: "05",
-    shortName: "MLOPS",
-    title: "Machine Learning Operations",
-    tagline: "Production Machine Learning Pipelines & Deployments",
     shortName: "LLM & VLM",
     title: "Language & Vision Models",
     tagline: "Multimodal Transformers, LLMs & Visual Reasoning",
     hubCity: "SINGAPORE",
     coordinates: "1.35° N, 103.81° E",
-    accent: "#8B5CF6", // Electric Violet
-    accentBg: "rgba(139, 92, 246, 0.15)",
-    accentBorder: "rgba(139, 92, 246, 0.4)",
-    heroMetric: "99.9% UPTIME",
-    heroMetricLabel: "AUTOMATED CI/CD // ZERO DOWNTIME",
-    subMetric1: "REGISTRY",
-    subMetric1Val: "MLFLOW & KUBEFLOW",
-    subMetric2: "DEPLOYMENT",
-    subMetric2Val: "KUBERNETES & GITOPS",
+    accent: "#A855F7",
+    threeColor: "#A855F7",
+    badgeText: "#FFFFFF",
     heroMetric: "MULTIMODAL",
     heroMetricLabel: "TEXT + VISION FOUNDATION MODELS // RAG & CV",
     subMetric1: "LANGUAGE CORE",
@@ -133,10 +118,6 @@ const AAC_DOMAINS = [
     subMetric2: "VISION CORE",
     subMetric2Val: "VLMS & IMAGE UNDERSTANDING",
     description:
-      "Automated continuous training pipelines, model monitoring, containerization, scalable inference microservices, and reproducibility frameworks.",
-    technologies: ["Kubeflow", "MLflow", "Docker", "Kubernetes", "FastAPI", "Prometheus", "GitOps"],
-    deliverables: ["Automated Model Registry", "Live Inference Microservice", "Drift Detection Pipeline"],
-    modelName: "ChatGPT Generative Operations Engine",
       "Multimodal foundation models uniting large language understanding, computer vision reasoning, retrieval-augmented generation, and fine-tuned inference.",
     technologies: ["PyTorch", "Transformers", "HuggingFace", "OpenCV", "LangChain", "CUDA", "FastAPI"],
     deliverables: ["Multimodal Visual Assistant", "Domain-Specific LLM Agent", "Vision-Language Classifier"],
@@ -190,7 +171,7 @@ export default function GarcyDomainsGlobeShowcase() {
             -------------------------------------------------------------------- */}
         <div className="lg:col-span-3 flex flex-col justify-between space-y-8 text-left">
           <div>
-            <h2 className="font-sans font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#F0EDE3] tracking-tight leading-none mb-3">
+            <h2 className="font-sans font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[var(--aac-text-primary)] tracking-tight leading-none mb-3">
               Every domain <br />
               <span
                 className="transition-colors duration-500 font-serif italic font-normal"
@@ -201,7 +182,7 @@ export default function GarcyDomainsGlobeShowcase() {
               excellence.
             </h2>
 
-            <p className="font-sans text-xs sm:text-sm text-[#C0BBAE] leading-relaxed font-normal">
+            <p className="font-sans text-sm font-medium text-[var(--aac-text-secondary)] leading-relaxed">
               Conceived in 2004, AAC operates five specialized technical labs preparing student fellows across computational, embedded, and cognitive disciplines.
             </p>
           </div>
@@ -211,31 +192,32 @@ export default function GarcyDomainsGlobeShowcase() {
         <div className="lg:col-span-5 relative flex flex-col items-center justify-center min-h-[480px] sm:min-h-[540px]">
           
           <div
-            className="relative w-full aspect-square max-w-[480px] rounded-full border border-[#535448] bg-gradient-to-b from-[#36372F] via-[#2D2E28] to-[#20211D] shadow-[0_28px_70px_rgba(12,12,10,0.65)] flex flex-col items-center justify-center overflow-visible"
+            className="relative w-full aspect-square max-w-[480px] rounded-full border border-[var(--aac-border)] shadow-2xl flex flex-col items-center justify-center overflow-visible"
             style={{
+              background: "linear-gradient(180deg, var(--aac-surface) 0%, var(--aac-bg-elevated) 100%)",
               transform: "perspective(1200px) rotateX(18deg)",
             }}
           >
             {/* Subtle Pedestal Concentric Ring Insets */}
-            <div className="absolute inset-4 rounded-full border border-[#F0EDE3]/10 pointer-events-none" />
-            <div className="absolute inset-12 rounded-full border border-[#F0EDE3]/10 pointer-events-none" />
+            <div className="absolute inset-4 rounded-full border border-[var(--aac-border)]/70 pointer-events-none" />
+            <div className="absolute inset-12 rounded-full border border-[var(--aac-border)]/50 pointer-events-none" />
 
             {/* Central Stage: Hero 3D Domain Model */}
             <div className="relative w-full h-[300px] sm:h-[350px] flex items-center justify-center z-10">
               <GarcyDomainModel3D
                 domainIndex={activeDomain}
-                accentColor={current.accent}
+                accentColor={current.threeColor}
               />
             </div>
 
             {/* Lower Stage: Spec Plate */}
             <div className="relative z-20 w-[92%] -mt-4 mb-2">
               <div
-                className="relative rounded-2xl p-5 border shadow-xl transition-all duration-500 backdrop-blur-md"
+                className="relative rounded-2xl p-5 border-2 shadow-xl transition-all duration-500 backdrop-blur-md"
                 style={{
-                  backgroundColor: "rgba(54, 55, 47, 0.96)",
-                  borderColor: current.accentBorder,
-                  boxShadow: `0 14px 34px -10px ${current.accent}33`,
+                  backgroundColor: "var(--aac-surface)",
+                  borderColor: current.accent,
+                  boxShadow: `0 14px 34px -10px color-mix(in srgb, ${current.accent} 30%, transparent)`,
                 }}
               >
                 <div
@@ -246,48 +228,50 @@ export default function GarcyDomainsGlobeShowcase() {
                   }}
                 />
 
-                <div className="relative flex items-center justify-between font-mono text-[9.5px] uppercase tracking-wider mb-2">
+                <div className="relative flex items-center justify-between font-mono text-xs uppercase tracking-wider mb-2">
                   <span
-                    className="font-bold px-2 py-0.5 rounded-full"
+                    className="font-bold px-2.5 py-0.5 rounded-full shadow-sm"
                     style={{
-                      color: current.accent,
-                      backgroundColor: current.accentBg,
-                      border: `1px solid ${current.accentBorder}`,
+                      backgroundColor: current.accent,
+                      color: current.badgeText,
                     }}
                   >
                     DOMAIN NO. {current.code}
                   </span>
-                  <span className="text-[#C0BBAE]">{current.modelName}</span>
+                  <span className="text-[var(--aac-text-secondary)] font-semibold truncate ml-2">{current.modelName}</span>
                 </div>
 
-                <h3 className="relative font-sans font-extrabold text-xl sm:text-2xl text-[#F0EDE3] tracking-tight">
+                <h3 className="relative font-sans font-extrabold text-xl sm:text-2xl text-[var(--aac-text-primary)] tracking-tight">
                   {current.title}
                 </h3>
-                <p className="relative font-sans text-[11px] text-[#C0BBAE] truncate mt-0.5">
+                <p className="relative font-sans text-sm font-medium text-[var(--aac-text-secondary)] truncate mt-0.5">
                   {current.tagline}
                 </p>
 
-                <div className="relative mt-4 pt-3 border-t border-[#535448] flex items-center justify-between">
+                <div className="relative mt-4 pt-3 border-t border-[var(--aac-border)] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => handleStep(-1)}
-                    className="w-8 h-8 rounded-full bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#F0EDE3] flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
+                    className="w-8 h-8 rounded-full bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] hover:border-[var(--aac-primary)] text-[var(--aac-text-primary)] flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
                     aria-label="Previous Domain"
                   >
-                    <FaChevronLeft className="text-[10px]" />
+                    <FaChevronLeft className="text-xs" />
                   </button>
 
-                  <span className="font-mono text-[9.5px] text-[#DDAF8D] font-semibold uppercase tracking-wider">
+                  <span
+                    className="font-mono text-xs font-bold uppercase tracking-wider"
+                    style={{ color: current.accent }}
+                  >
                     SPECIMEN: {current.shortName}
                   </span>
 
                   <button
                     type="button"
                     onClick={() => handleStep(1)}
-                    className="w-8 h-8 rounded-full bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#F0EDE3] flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
+                    className="w-8 h-8 rounded-full bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] hover:border-[var(--aac-primary)] text-[var(--aac-text-primary)] flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
                     aria-label="Next Domain"
                   >
-                    <FaChevronRight className="text-[10px]" />
+                    <FaChevronRight className="text-xs" />
                   </button>
                 </div>
               </div>
@@ -300,29 +284,28 @@ export default function GarcyDomainsGlobeShowcase() {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <span
-                className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border"
+                className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider shadow-sm"
                 style={{
-                  color: current.accent,
-                  backgroundColor: current.accentBg,
-                  borderColor: current.accentBorder,
+                  backgroundColor: current.accent,
+                  color: current.badgeText,
                 }}
               >
                 SPECIALIZATION &bull; DOMAIN {current.code}
               </span>
             </div>
 
-            <div className="font-mono text-[10.5px] text-[#C0BBAE] uppercase tracking-wider">
+            <div className="font-mono text-xs font-bold text-[var(--aac-text-secondary)] uppercase tracking-wider">
               <span>{current.shortName}</span> &bull; <span>DOMAIN {current.code}</span> &bull; <span>{current.technologies.length} TECHNOLOGIES</span>
             </div>
 
             <div>
-              <h3 className="font-sans font-extrabold text-3xl sm:text-4xl text-[#F0EDE3] tracking-tight leading-tight">
+              <h3 className="font-sans font-extrabold text-3xl sm:text-4xl text-[var(--aac-text-primary)] tracking-tight leading-tight">
                 {current.title}
               </h3>
             </div>
 
-            <div className="space-y-1.5 pt-2 border-t border-[#535448]">
-              <span className="font-mono text-[9.5px] text-[#C0BBAE] uppercase tracking-wider block">
+            <div className="space-y-2 pt-2 border-t border-[var(--aac-border)]">
+              <span className="font-mono text-xs font-bold text-[var(--aac-text-secondary)] uppercase tracking-wider block">
                 LANGUAGES &amp; CORE STACK:
               </span>
               <motion.div
@@ -343,7 +326,7 @@ export default function GarcyDomainsGlobeShowcase() {
                       show: { opacity: 1, y: 0, scale: 1 },
                     }}
                     transition={{ duration: 0.25 }}
-                    className="px-2.5 py-1 rounded-lg bg-[#36372F] border border-[#535448] text-[10.5px] font-mono text-[#F0EDE3]"
+                    className="px-2.5 py-1 rounded-lg bg-[var(--aac-surface)] border border-[var(--aac-border)] text-xs font-bold font-mono text-[var(--aac-text-primary)]"
                   >
                     {tech}
                   </motion.span>
@@ -355,7 +338,6 @@ export default function GarcyDomainsGlobeShowcase() {
           {/* Direct Navigation to Projects & Research */}
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <Link
-              href={`/projects?domain=${encodeURIComponent(current.shortName === "APP" ? "App Dev" : current.shortName === "IOT" ? "Embedded" : current.shortName)}`}
               href={`/projects?domain=${encodeURIComponent(
                 current.shortName === "WEB"
                   ? "Web Development"
@@ -367,22 +349,23 @@ export default function GarcyDomainsGlobeShowcase() {
                         ? "Computer Vision"
                         : "Machine Learning & Deep Learning"
               )}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider text-[#F0EDE3] transition-all shadow-md active:scale-95 cursor-pointer hover:brightness-110"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer hover:brightness-110"
               style={{
-                backgroundColor: "var(--aac-primary, #B97858)",
+                backgroundColor: "var(--aac-primary)",
+                color: "var(--aac-primary-contrast)",
               }}
             >
               <span>Explore {current.shortName} Projects</span>
-              <FaExternalLinkAlt className="text-[10px]" />
+              <FaExternalLinkAlt className="text-xs" />
             </Link>
 
             <Link
               href="/Research"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-semibold uppercase tracking-wider border transition-all cursor-pointer hover:border-[#B97858]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer"
               style={{
-                borderColor: "var(--aac-border, #535448)",
-                color: "var(--aac-text-primary, #F0EDE3)",
-                backgroundColor: "var(--aac-surface, #36372F)",
+                borderColor: "var(--aac-teal)",
+                color: "var(--aac-text-primary)",
+                backgroundColor: "color-mix(in srgb, var(--aac-teal) 18%, var(--aac-surface))",
               }}
             >
               <span>View Research</span>
@@ -393,14 +376,14 @@ export default function GarcyDomainsGlobeShowcase() {
       </div>
 
       {/* BOTTOM CASSETTE SELECTOR */}
-      <div className="relative mt-12 pt-6 border-t border-[#535448] flex flex-wrap items-center justify-between gap-6">
+      <div className="relative mt-12 pt-6 border-t border-[var(--aac-border)] flex flex-wrap items-center justify-between gap-6">
         
-        <div className="font-mono text-xs text-[#C0BBAE] flex items-center gap-2">
+        <div className="font-mono text-xs font-semibold text-[var(--aac-text-secondary)] flex items-center gap-2">
           <span
-            className="w-2 h-2 rounded-full animate-ping"
+            className="w-2.5 h-2.5 rounded-full animate-ping"
             style={{ backgroundColor: current.accent }}
           />
-          <span className="text-[#F0EDE3] font-semibold">3D SPECIMEN:</span>
+          <span className="text-[var(--aac-text-primary)] font-bold">3D SPECIMEN:</span>
           <span>{current.modelName}</span>
         </div>
 
@@ -413,10 +396,10 @@ export default function GarcyDomainsGlobeShowcase() {
                   key={dom.code}
                   type="button"
                   onClick={() => setActiveDomain(idx)}
-                  className={`w-4 sm:w-5 rounded-t-md transition-all duration-300 cursor-pointer flex flex-col items-center justify-end pb-1 ${
+                  className={`w-6 sm:w-7 rounded-t-md transition-all duration-300 cursor-pointer flex flex-col items-center justify-end pb-1 ${
                     isSelected
                       ? "h-10 shadow-md"
-                      : "h-6 bg-[#2D2E28] hover:bg-[#414238] border border-[#535448]"
+                      : "h-7 bg-[var(--aac-bg-elevated)] hover:bg-[var(--aac-surface)] border border-[var(--aac-border)]"
                   }`}
                   style={{
                     backgroundColor: isSelected ? dom.accent : undefined,
@@ -425,9 +408,10 @@ export default function GarcyDomainsGlobeShowcase() {
                   aria-label={`Select ${dom.title}`}
                 >
                   <span
-                    className={`font-mono text-[8.5px] font-bold ${
-                      isSelected ? "text-[#242521]" : "text-[#C0BBAE]"
-                    }`}
+                    className="font-mono text-xs font-bold"
+                    style={{
+                      color: isSelected ? dom.badgeText : "var(--aac-text-secondary)",
+                    }}
                   >
                     {dom.code}
                   </span>
@@ -436,9 +420,9 @@ export default function GarcyDomainsGlobeShowcase() {
             })}
           </div>
 
-          <div className="font-mono text-xs font-bold text-[#F0EDE3] tracking-wider pl-2 border-l border-[#535448]">
+          <div className="font-mono text-xs font-bold text-[var(--aac-text-primary)] tracking-wider pl-2 border-l border-[var(--aac-border)]">
             <span style={{ color: current.accent }}>{current.code}</span>
-            <span className="text-[#C0BBAE]"> / 05</span>
+            <span className="text-[var(--aac-text-secondary)]"> / 05</span>
           </div>
         </div>
 
@@ -449,20 +433,20 @@ export default function GarcyDomainsGlobeShowcase() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-[130] bg-[var(--aac-overlay)] backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="relative w-full max-w-2xl rounded-3xl bg-[#36372F] border border-[#535448] p-6 sm:p-8 shadow-2xl text-left overflow-y-auto max-h-[90vh]"
+            className="relative w-full max-w-2xl rounded-3xl bg-[var(--aac-surface)] border border-[var(--aac-border)] p-6 sm:p-8 shadow-2xl text-left overflow-y-auto max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#535448] pb-4 mb-6">
+            <div className="flex items-center justify-between border-b border-[var(--aac-border)] pb-4 mb-6">
               <div className="flex items-center gap-2">
                 <span
-                  className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider"
+                  className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider"
                   style={{
-                    color: current.accent,
-                    backgroundColor: current.accentBg,
+                    backgroundColor: current.accent,
+                    color: current.badgeText,
                   }}
                 >
                   DOMAIN {current.code} SPECIFICATION
@@ -471,48 +455,48 @@ export default function GarcyDomainsGlobeShowcase() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="w-8 h-8 rounded-lg bg-[#2D2E28] border border-[#535448] text-[#C0BBAE] hover:text-[#F0EDE3] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-text-primary)] flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
                 <FaTimes className="text-xs" />
               </button>
             </div>
 
-            <h3 className="font-sans font-extrabold text-2xl sm:text-3xl text-[#F0EDE3] mb-1">
+            <h3 className="font-sans font-extrabold text-2xl sm:text-3xl text-[var(--aac-text-primary)] mb-1">
               {current.title}
             </h3>
-            <p className="font-sans text-xs sm:text-sm text-[#C0BBAE] mb-6">
+            <p className="font-sans text-sm font-medium text-[var(--aac-text-secondary)] mb-6">
               {current.tagline}
             </p>
 
-            <div className="p-4 rounded-2xl bg-[#2D2E28] border border-[#535448] mb-6 flex items-center gap-4">
+            <div className="p-4 rounded-2xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] mb-6 flex items-center gap-4">
               <div
                 className="w-12 h-12 rounded-xl flex items-center justify-center text-lg flex-shrink-0"
-                style={{ backgroundColor: current.accentBg, color: current.accent }}
+                style={{ backgroundColor: current.accent, color: current.badgeText }}
               >
                 <FaLayerGroup />
               </div>
               <div>
-                <span className="font-mono text-[9.5px] text-[#C0BBAE] uppercase tracking-wider block">
+                <span className="font-mono text-xs font-bold text-[var(--aac-text-secondary)] uppercase tracking-wider block">
                   3D HARDWARE SPECIMEN
                 </span>
-                <span className="font-sans text-sm text-[#F0EDE3] font-bold block">
+                <span className="font-sans text-sm text-[var(--aac-text-primary)] font-bold block">
                   {current.modelName}
                 </span>
               </div>
             </div>
 
             <div className="space-y-3 mb-6">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE3] font-bold block">
+              <span className="font-mono text-xs uppercase tracking-wider text-[var(--aac-text-primary)] font-bold block">
                 FLAGSHIP LAB DELIVERABLES &amp; PROTOTYPES
               </span>
               <div className="space-y-2">
                 {current.deliverables.map((del) => (
                   <div
                     key={del}
-                    className="p-3 rounded-xl bg-[#2D2E28] border border-[#535448] flex items-center gap-3 text-xs text-[#F0EDE3]"
+                    className="p-3 rounded-xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] flex items-center gap-3 text-sm font-medium text-[var(--aac-text-primary)]"
                   >
-                    <FaCheckCircle className="text-[#82977A] flex-shrink-0" />
+                    <FaCheckCircle className="text-[var(--aac-teal)] flex-shrink-0" />
                     <span>{del}</span>
                   </div>
                 ))}
@@ -520,14 +504,14 @@ export default function GarcyDomainsGlobeShowcase() {
             </div>
 
             <div className="space-y-2 mb-6">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE3] font-bold block">
+              <span className="font-mono text-xs uppercase tracking-wider text-[var(--aac-text-primary)] font-bold block">
                 CURRICULAR TECHNOLOGIES
               </span>
               <div className="flex flex-wrap gap-2">
                 {current.technologies.map((t) => (
                   <span
                     key={t}
-                    className="px-3 py-1 rounded-lg bg-[#2D2E28] border border-[#535448] text-xs font-mono text-[#F0EDE3]"
+                    className="px-3 py-1 rounded-lg bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] text-xs font-bold font-mono text-[var(--aac-text-primary)]"
                   >
                     {t}
                   </span>
@@ -535,11 +519,11 @@ export default function GarcyDomainsGlobeShowcase() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#535448] flex justify-end">
+            <div className="pt-4 border-t border-[var(--aac-border)] flex justify-end">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-6 py-2 rounded-xl bg-[#B97858] hover:bg-[#D0926F] text-[#F0EDE3] font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                className="px-6 py-2 rounded-xl bg-[var(--aac-primary)] hover:bg-[var(--aac-primary-hover)] text-[var(--aac-primary-contrast)] font-bold font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Close Spec
               </button>

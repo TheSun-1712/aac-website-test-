@@ -36,7 +36,7 @@ export default function RapidfireStats({ team }) {
             <div className="grid-3" style={{ marginBottom: '1.2rem' }}>
                 <div className="card-sm" style={{ padding: '0.8rem 1rem' }}>
                     <div style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.3rem' }}>Score</div>
-                    <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#f97316', fontVariantNumeric: 'tabular-nums' }}>{totalScore.toFixed(3)}</div>
+                    <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#E5A93C', fontVariantNumeric: 'tabular-nums' }}>{totalScore.toFixed(3)}</div>
                 </div>
                 <div className="card-sm" style={{ padding: '0.8rem 1rem' }}>
                     <div style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.3rem' }}>Accuracy</div>
@@ -91,7 +91,7 @@ export default function RapidfireStats({ team }) {
                                     </div>
                                 </div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
-                                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: q.score_awarded > 0 ? '#f97316' : 'rgba(255,255,255,0.25)', fontVariantNumeric: 'tabular-nums' }}>
+                                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: q.score_awarded > 0 ? '#E5A93C' : 'rgba(255,255,255,0.25)', fontVariantNumeric: 'tabular-nums' }}>
                                         {q.score_awarded > 0 ? `+${q.score_awarded.toFixed(3)}` : '—'}
                                     </span>
                                     <span className={`badge ${cls}`} style={{ fontSize: '0.6rem', padding: '0.15rem 0.55rem' }}>{label}</span>

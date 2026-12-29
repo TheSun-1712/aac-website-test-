@@ -4,9 +4,9 @@ import { motion } from 'framer-motion';
 
 // Export the colors so they can be used consistently across the site
 export const themeColors = {
-  darkBg: '#0e1421',
+  darkBg: '#171A20',
   lightBg: '#1a2535',
-  primaryAccent: '#57e1ff',
+  primaryAccent: '#2BB5A0',
   secondaryAccent1: '#3b82f6', // blue-500
   secondaryAccent2: '#4f46e5', // indigo-600
 };
@@ -196,7 +196,7 @@ const CSSHeroAnimation = () => {
 
         /* Gradient text effect */
         .text-gradient {
-          background: linear-gradient(135deg, #ffffff 0%, #57e1ff 50%, #3b82f6 100%);
+          background: linear-gradient(135deg, #ffffff 0%, #2BB5A0 50%, #3b82f6 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;

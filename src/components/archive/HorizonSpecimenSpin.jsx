@@ -1,167 +1,162 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import GarcyLogoParticleField from "@/components/garcy/GarcyLogoParticleField";
 
 /**
  * HorizonSpecimenSpin
- * Architectural horizon centerpiece & scroll-reactive AAC Club Logo emblem:
- * - Features the official AAC crest (/images/AAC3.png) seated cleanly inside a
- *   translucent bronze/graphite medallion with an orbital ring driven smoothly by scroll
- * - Always keeps the club logo upright and readable (no crossed/distorted 3D box meshes)
- * - Swaps giant horizon typography, milestone counters, and atmospheric accent glow per bay
+ * Architectural horizon centerpiece & compact scroll/hover-reactive 3D Particle Disintegration AAC Logo:
+ * - Embeds the compact interactive GarcyLogoParticleField cleanly beside the active section/year wordmark (never obscuring it)
+ * - Reacts to active light/dark theme so the gunmetal C stays crisp on dark stages and ink-sharp on light stages
+ * - Displays solid triad-colored milestone pills & bold embossed telemetry indicators
  */
 export default function HorizonSpecimenSpin({
   milestones = [], // [{ id, word, subtitle, count, accent }]
   activeIndex = 0,
-  spinDeg = 0,
-  velocityTiltDeg = 0,
   reducedMotion = false,
   onSelectMilestone,
 }) {
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
+  useEffect(() => {
+    const syncThemeMode = () => {
+      if (typeof document === "undefined") return;
+      setIsDarkMode(document.documentElement.dataset.theme !== "light");
+    };
+    syncThemeMode();
+    window.addEventListener("aac:theme-change", syncThemeMode);
+    return () => window.removeEventListener("aac:theme-change", syncThemeMode);
+  }, []);
+
   const active = milestones[activeIndex] ||
     milestones[0] || {
       id: "all",
       word: "ARCHIVE",
       subtitle: "AAC COLLECTION",
       count: 0,
-      accent: "#B97858",
+      accent: "var(--aac-primary)",
     };
 
-  const accent = active.accent || "#B97858";
+  const accent = active.accent || "var(--aac-primary)";
 
   return (
-    <div className="relative w-full h-[185px] sm:h-[215px] flex flex-col items-center justify-between overflow-hidden px-4 pt-2 pb-1.5 select-none">
-      {/* Horizon Dusk/Solar Halo Behind Emblem */}
+    <div className="relative w-full h-[178px] sm:h-[200px] flex flex-col items-center justify-between overflow-hidden px-4 pt-2 pb-2 select-none">
+      {/* Dual-Tone Horizon Atmospheric Halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[195px] transition-colors duration-700"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[185px] transition-colors duration-700"
         style={{
-          background: `radial-gradient(ellipse 46% 85% at 50% 96%, ${accent}38 0%, ${accent}14 48%, transparent 78%)`,
+          background: `radial-gradient(ellipse 52% 88% at 45% 96%, color-mix(in srgb, ${accent} 24%, transparent) 0%, color-mix(in srgb, var(--aac-teal) 12%, transparent) 48%, transparent 80%)`,
         }}
       />
 
-      {/* Horizon Silhouette Glow Line separating sky from inclined card road */}
+      {/* Horizon Silhouette Divider Line separating sky from inclined card road */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px]"
         style={{
-          background: `linear-gradient(90deg, transparent 5%, ${accent}66 35%, ${accent} 50%, ${accent}66 65%, transparent 95%)`,
-          boxShadow: `0 0 22px 2px ${accent}55`,
+          background: `linear-gradient(90deg, transparent 4%, var(--aac-teal) 26%, ${accent} 52%, var(--aac-burgundy) 78%, transparent 96%)`,
+          boxShadow: `0 0 22px 2px color-mix(in srgb, ${accent} 32%, transparent)`,
         }}
       />
 
-      {/* Giant Swapping Architectural Wordmark Behind Club Emblem */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
-      >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${active.id}-${active.word}`}
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -24, scale: 1.03 }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="font-sans font-black uppercase tracking-[-0.04em] whitespace-nowrap text-center leading-none"
-            style={{
-              fontSize: "clamp(2.8rem, 8.2vw, 6.4rem)",
-              color: accent,
-              opacity: 0.16,
-              textShadow: `0 0 48px ${accent}40`,
-            }}
-          >
-            {active.word}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
       {/* Top Subtle Telemetry Subtitle Line */}
-      <div className="relative z-10 w-full max-w-5xl flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em]">
-        <span style={{ color: "rgba(240, 237, 227, 0.62)" }}>
+      <div className="relative z-10 w-full max-w-5xl flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] font-bold">
+        <span className="aac-emboss-label" style={{ color: "var(--aac-text-secondary)" }}>
           {active.subtitle}
         </span>
-        <span style={{ color: accent }} className="font-semibold">
+        <span
+          className="px-2.5 py-0.5 rounded-full text-[11.5px] font-mono font-bold shadow-sm"
+          style={{
+            background: `color-mix(in srgb, ${accent} 20%, var(--aac-surface))`,
+            color: accent,
+            border: `1px solid color-mix(in srgb, ${accent} 55%, transparent)`,
+          }}
+        >
           {String(activeIndex + 1).padStart(2, "0")} /{" "}
           {String(Math.max(1, milestones.length)).padStart(2, "0")} · {active.count}{" "}
           {active.count === 1 ? "ITEM" : "ITEMS"}
         </span>
       </div>
 
-      {/* Central Crisp AAC Club Logo Medallion (gentle scroll-reactive shimmer + orbiting ring) */}
-      <div
-        className="relative z-10 flex-1 flex items-center justify-center"
-        style={{ perspective: "900px" }}
-      >
+      {/* Central Non-Overlapping Lockup: Compact 3D Particle AAC Model + Bold Section/Year Wordmark */}
+      <div className="relative z-10 flex-1 w-full max-w-5xl flex items-center justify-center gap-4 sm:gap-7 px-2">
+        {/* Compact Interactive Particle Disintegration AAC Model */}
         <div
-          className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center transition-transform duration-150 ease-out"
-          style={
-            reducedMotion
-              ? undefined
-              : {
-                  transform: `rotateX(4deg) rotateZ(var(--specimen-tilt, ${Math.max(-7, Math.min(7, velocityTiltDeg)).toFixed(2)}deg)) rotateY(var(--specimen-yaw, 0deg))`,
-                  transformStyle: "preserve-3d",
-                  willChange: "transform",
-                }
-          }
+          className="relative w-[112px] h-[56px] sm:w-[132px] sm:h-[64px] shrink-0 rounded-2xl border px-2 py-1 flex items-center justify-center shadow-lg transition-all hover:scale-[1.03]"
+          style={{
+            background: "color-mix(in srgb, var(--aac-surface) 92%, var(--aac-bg-elevated))",
+            borderColor: "color-mix(in srgb, var(--aac-teal) 55%, var(--aac-border))",
+            boxShadow:
+              "inset 0 1px 0 color-mix(in srgb, var(--aac-text-primary) 12%, transparent), 0 10px 24px var(--aac-shadow-card)",
+          }}
+          title="Hover, click, or scroll to disintegrate AAC letters"
         >
-          {/* Orbiting Outer Calibration Ring Driven by Scroll */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 rounded-full border border-dashed"
-            style={{
-              transform: reducedMotion ? undefined : `rotate(var(--specimen-spin, ${spinDeg.toFixed(1)}deg))`,
-              borderColor: `${accent}88`,
-              willChange: "transform",
-            }}
+          <GarcyLogoParticleField
+            logoSrc="/images/aac-letters.jpg"
+            reactToScroll
+            darkBg={isDarkMode}
+            className="w-full h-full"
           />
+        </div>
 
-          {/* Medallion Disc */}
-          <div
-            className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 flex items-center justify-center shadow-2xl"
-            style={{
-              background:
-                "radial-gradient(circle at 35% 30%, rgba(58, 59, 50, 0.94), rgba(24, 25, 21, 0.96))",
-              borderColor: accent,
-              boxShadow: `0 12px 30px rgba(0, 0, 0, 0.6), inset 0 0 22px ${accent}2E`,
-            }}
-          >
-            <img
-              src="/images/AAC3.png"
-              alt="Advanced Academic Center Logo"
-              className="w-12 h-12 sm:w-14 sm:h-14 object-contain pointer-events-none select-none"
+        {/* Geometric Hairline Triad Divider */}
+        <div
+          aria-hidden="true"
+          className="w-[3px] h-10 sm:h-12 rounded-full shrink-0"
+          style={{
+            background: `linear-gradient(180deg, var(--aac-teal) 0%, ${accent} 55%, var(--aac-burgundy) 100%)`,
+          }}
+        />
+
+        {/* Crisp Unobstructed Section / Year Display Wordmark */}
+        <div className="min-w-0 flex items-center overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${active.id}-${active.word}`}
+              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -14, scale: 1.02 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="font-sans font-black uppercase tracking-[-0.035em] whitespace-nowrap leading-none truncate"
               style={{
-                filter: "drop-shadow(0 2px 10px rgba(240, 237, 227, 0.25))",
+                fontSize: "clamp(2rem, 4.6vw, 4rem)",
+                color: accent,
+                textShadow: isDarkMode
+                  ? `0 4px 24px color-mix(in srgb, ${accent} 28%, transparent)`
+                  : `0 1px 0 rgba(255,255,255,0.85)`,
               }}
-            />
-          </div>
+            >
+              {active.word}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Bottom Interactive Milestone Pills */}
+      {/* Bottom Interactive Multi-Color Milestone Pills */}
       <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 pb-0.5">
         {milestones.map((ms, idx) => {
           const isCurrent = idx === activeIndex;
+          const msAccent = ms.accent || accent;
           return (
             <button
               key={ms.id}
               type="button"
               onClick={() => onSelectMilestone?.(idx, ms)}
               title={ms.word}
-              className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border transition-all cursor-pointer"
+              className="group inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider font-bold border transition-all cursor-pointer shadow-sm"
               style={{
                 background: isCurrent
-                  ? `${ms.accent || accent}30`
-                  : "rgba(36, 37, 33, 0.78)",
-                borderColor: isCurrent
-                  ? ms.accent || accent
-                  : "rgba(240, 237, 227, 0.16)",
-                color: isCurrent ? "#F0EDE3" : "#C9C4B8",
+                  ? msAccent
+                  : `color-mix(in srgb, ${msAccent} 14%, var(--aac-surface))`,
+                borderColor: msAccent,
+                color: isCurrent ? "#FFFFFF" : "var(--aac-text-primary)",
               }}
             >
               <span
                 className="w-2 h-2 rounded-full transition-transform group-hover:scale-125"
-                style={{ background: ms.accent || accent }}
+                style={{ background: isCurrent ? "#FFFFFF" : msAccent }}
               />
-              <span className="hidden sm:inline max-w-[125px] truncate">{ms.word}</span>
+              <span className="hidden sm:inline max-w-[140px] truncate">{ms.word}</span>
             </button>
           );
         })}

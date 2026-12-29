@@ -206,7 +206,10 @@ export default function PatentsPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage home-page relative overflow-hidden bg-[#242521] text-[#F0EDE3] min-h-screen pb-20">
+      <main
+        className="stage home-page relative overflow-hidden min-h-screen pb-20"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
         {/* Floating Header */}
         <GarcyNavbar
           onOpenSearch={() => setSearchOpen(true)}
@@ -214,40 +217,64 @@ export default function PatentsPage() {
         />
 
         {/* Hero Section */}
-        <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <section className="pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#B97858]/15 border-[#B97858]/40 text-[#DDAF8D]">
-              <FaLightbulb className="text-[10px]" />
+            <div
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-mono text-xs font-bold tracking-wide uppercase mb-4 shadow-sm"
+              style={{
+                background: "var(--aac-primary)",
+                color: "var(--aac-primary-contrast)",
+              }}
+            >
+              <FaLightbulb className="text-xs" />
               <span>Intellectual Property Cell &bull; Published Patents</span>
             </div>
 
-            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#F0EDE3] uppercase font-sans">
+            <h1
+              className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 uppercase font-sans"
+              style={{ color: "var(--aac-text-primary)" }}
+            >
               Patents &amp; Intellectual <br />
-              <span className="italic font-serif font-normal text-[#DDAF8D] lowercase tracking-normal text-3xl sm:text-5xl">
+              <span
+                className="italic font-serif font-normal lowercase tracking-normal text-3xl sm:text-5xl"
+                style={{ color: "var(--aac-teal)" }}
+              >
                 property
               </span>{" "}
               Portfolio.
             </h1>
 
-            <p className="text-sm sm:text-base text-[#C0BBAE] leading-relaxed font-sans font-normal mb-8">
+            <p
+              className="text-sm sm:text-base leading-relaxed font-sans font-medium mb-8"
+              style={{ color: "var(--aac-text-secondary)" }}
+            >
               Official Indian Patent Office filings spanning automated pharmaceutical dispensers, sign language translating wearables, autonomous drone arrays, and optical scanners.
             </p>
 
             {/* Interactive Search Bar */}
             <div className="relative max-w-lg mx-auto mb-6">
-              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#C0BBAE] text-xs pointer-events-none" />
+              <FaSearch
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-xs pointer-events-none"
+                style={{ color: "var(--aac-text-secondary)" }}
+              />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by patent title, application number, or keyword..."
-                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#36372F] border border-[#535448] text-[#F0EDE3] placeholder-[#C0BBAE]/60 text-xs font-sans focus:outline-none focus:border-[#B97858] transition-colors shadow-lg"
+                className="w-full pl-10 pr-10 py-3 rounded-2xl border text-xs sm:text-sm font-sans font-medium focus:outline-none transition-colors shadow-lg"
+                style={{
+                  background: "var(--aac-surface)",
+                  borderColor: "var(--aac-border)",
+                  color: "var(--aac-text-primary)",
+                }}
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#C0BBAE] hover:text-[#F0EDE3] text-xs p-1"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs p-1 cursor-pointer"
+                  style={{ color: "var(--aac-text-secondary)" }}
                 >
                   <FaTimes />
                 </button>
@@ -255,17 +282,26 @@ export default function PatentsPage() {
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center justify-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-3">
+            <div className="flex items-center justify-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-3 flex-wrap">
               {categories.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-sans font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                  className="px-4 py-2 rounded-xl text-xs font-sans font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap border"
+                  style={
                     selectedCategory === cat.id
-                      ? "bg-[#B97858] text-[#F0EDE3] font-bold shadow-md"
-                      : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
-                  }`}
+                      ? {
+                          background: "var(--aac-primary)",
+                          borderColor: "var(--aac-primary)",
+                          color: "var(--aac-primary-contrast)",
+                        }
+                      : {
+                          background: "var(--aac-surface)",
+                          borderColor: "var(--aac-border)",
+                          color: "var(--aac-text-secondary)",
+                        }
+                  }
                 >
                   {cat.label}
                 </button>
@@ -274,9 +310,12 @@ export default function PatentsPage() {
 
             {/* Dynamic Year Filter Pills */}
             {availableYears.length > 2 && (
-              <div className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none pb-2 mb-3">
-                <span className="text-[10px] font-mono text-[#C0BBAE] uppercase tracking-wider mr-1 flex items-center gap-1">
-                  <FaCalendarAlt className="text-[9px] text-[#DDAF8D]" />
+              <div className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none pb-2 mb-3 flex-wrap">
+                <span
+                  className="text-xs font-mono uppercase tracking-wider font-bold mr-1 flex items-center gap-1"
+                  style={{ color: "var(--aac-text-secondary)" }}
+                >
+                  <FaCalendarAlt className="text-xs" style={{ color: "var(--aac-teal)" }} />
                   Year:
                 </span>
                 {availableYears.map((yr) => (
@@ -284,11 +323,20 @@ export default function PatentsPage() {
                     key={yr}
                     type="button"
                     onClick={() => setSelectedYear(yr)}
-                    className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                    className="px-3 py-1 rounded-lg text-xs font-mono font-bold tracking-wider transition-all cursor-pointer whitespace-nowrap border"
+                    style={
                       selectedYear === yr
-                        ? "bg-[#B97858]/20 border border-[#B97858] text-[#DDAF8D] font-bold"
-                        : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
-                    }`}
+                        ? {
+                            background: "var(--aac-teal)",
+                            borderColor: "var(--aac-teal)",
+                            color: "var(--aac-primary-contrast)",
+                          }
+                        : {
+                            background: "var(--aac-surface)",
+                            borderColor: "var(--aac-border)",
+                            color: "var(--aac-text-secondary)",
+                          }
+                    }
                   >
                     {yr === "all" ? "All Years" : yr}
                   </button>
@@ -297,8 +345,8 @@ export default function PatentsPage() {
             )}
 
             {/* Result Counter & Active Filter Badge */}
-            <div className="text-[11px] font-mono text-[#C0BBAE] mt-2">
-              Showing <span className="text-[#DDAF8D] font-bold">{filtered.length}</span> of {displayPatents.length} patents
+            <div className="text-xs font-mono font-semibold mt-2" style={{ color: "var(--aac-text-secondary)" }}>
+              Showing <span className="font-bold" style={{ color: "var(--aac-primary)" }}>{filtered.length}</span> of {displayPatents.length} patents
               {(searchTerm || selectedCategory !== "all" || selectedYear !== "all") && (
                 <button
                   type="button"
@@ -307,7 +355,8 @@ export default function PatentsPage() {
                     setSelectedCategory("all");
                     setSelectedYear("all");
                   }}
-                  className="ml-3 text-[10px] text-[#DDAF8D] hover:underline cursor-pointer"
+                  className="ml-3 text-xs font-bold hover:underline cursor-pointer"
+                  style={{ color: "var(--aac-teal)" }}
                 >
                   Reset filters
                 </button>
@@ -321,51 +370,112 @@ export default function PatentsPage() {
           </div>
 
           {/* Detailed Patent Cards Grid */}
-          <div className="pt-8 border-t border-[#535448]">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#F0EDE3] uppercase font-sans tracking-tight mb-6 text-center sm:text-left">
+          <div className="pt-8" style={{ borderTop: "1px solid var(--aac-border)" }}>
+            <h2
+              className="text-xl sm:text-2xl font-extrabold uppercase font-sans tracking-tight mb-6 text-center sm:text-left"
+              style={{ color: "var(--aac-text-primary)" }}
+            >
               Patent Registry Dossiers
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((patent) => (
-                <div
-                  key={patent.id}
-                  onClick={() => setSelectedPatent(patent)}
-                  className="garcy-glass-card garcy-gold-sheen p-6 flex flex-col justify-between hover:border-[#B97858]/70 transition-all duration-300 group hover:-translate-y-1 cursor-pointer border border-[#535448] shadow-xl bg-[#36372F]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-[10px] font-mono uppercase mb-4">
-                      <span className="text-[#C0BBAE] font-bold truncate max-w-[170px]">
-                        {patent.category}
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#2D2E28] text-[#DDAF8D] border border-[#B97858]/40 text-[8.5px] font-bold">
-                        {patent.status}
-                      </span>
+              {filtered.map((patent, idx) => {
+                const triadTones = [
+                  "var(--aac-primary)",
+                  "var(--aac-teal)",
+                  "var(--aac-burgundy)",
+                ];
+                const tone = triadTones[idx % triadTones.length];
+                return (
+                  <div
+                    key={patent.id}
+                    onClick={() => setSelectedPatent(patent)}
+                    className="aac-emboss-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5 cursor-pointer"
+                    style={{
+                      background: `color-mix(in srgb, ${tone} 13%, var(--aac-surface))`,
+                      border: `1px solid color-mix(in srgb, ${tone} 36%, var(--aac-border))`,
+                      borderTop: `3px solid ${tone}`,
+                    }}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-xs font-mono uppercase mb-4">
+                        <span
+                          className="font-bold truncate max-w-[170px] px-2.5 py-1 rounded-full"
+                          style={{
+                            background: `color-mix(in srgb, ${tone} 18%, var(--aac-bg-elevated))`,
+                            color: tone,
+                          }}
+                        >
+                          {patent.category}
+                        </span>
+                        <span
+                          className="px-2.5 py-1 rounded-full text-xs font-bold shrink-0"
+                          style={{
+                            background: tone,
+                            color: "var(--aac-primary-contrast)",
+                          }}
+                        >
+                          {patent.status}
+                        </span>
+                      </div>
+
+                      <h3
+                        className="text-base sm:text-lg font-extrabold mb-3 font-sans leading-snug"
+                        style={{ color: "var(--aac-text-primary)" }}
+                      >
+                        {patent.shortTitle || patent.title}
+                      </h3>
+
+                      <div
+                        className="p-3 rounded-xl text-xs font-mono mb-4 space-y-1 border"
+                        style={{
+                          background: "var(--aac-bg-elevated)",
+                          borderColor: `color-mix(in srgb, ${tone} 28%, var(--aac-border))`,
+                          color: "var(--aac-text-secondary)",
+                        }}
+                      >
+                        <div className="font-bold" style={{ color: "var(--aac-text-primary)" }}>
+                          App No. {patent.applicationNumber}
+                        </div>
+                        <div className="font-bold" style={{ color: tone }}>
+                          {patent.patentOffice} &bull; {formatPatentDate(patent.date)}
+                        </div>
+                        {Array.isArray(patent.inventors) && patent.inventors.length > 0 && (
+                          <div className="truncate font-medium" title={patent.inventors.join(", ")}>
+                            Inventors: {patent.inventors.join(", ")}
+                          </div>
+                        )}
+                      </div>
+
+                      <p
+                        className="text-sm font-medium leading-relaxed font-sans line-clamp-3 mb-6"
+                        style={{ color: "var(--aac-text-secondary)" }}
+                      >
+                        {patent.description}
+                      </p>
                     </div>
 
-                    <h3 className="text-base font-bold text-[#F0EDE3] mb-2 font-sans group-hover:text-[#DDAF8D] transition-colors leading-snug">
-                      {patent.shortTitle || patent.title}
-                    </h3>
-
-                    <div className="p-2.5 rounded-lg bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#C0BBAE] mb-4 space-y-0.5">
-                      <div className="text-[#F0EDE3] font-bold">App No. {patent.applicationNumber}</div>
-                      <div className="text-[#DDAF8D]">{patent.patentOffice} &bull; {formatPatentDate(patent.date)}</div>
+                    <div
+                      className="pt-3.5 flex items-center justify-between text-xs font-mono"
+                      style={{ borderTop: `1px solid color-mix(in srgb, ${tone} 26%, var(--aac-border))` }}
+                    >
+                      <span
+                        className="px-3 py-1.5 rounded-full flex items-center gap-1.5 uppercase font-bold transition-transform group-hover:translate-x-0.5"
+                        style={{
+                          background: tone,
+                          color: "var(--aac-primary-contrast)",
+                        }}
+                      >
+                        <span>Inspect Claims</span>
+                        <span>&rarr;</span>
+                      </span>
+                      <span className="text-xs font-mono font-bold" style={{ color: "var(--aac-teal)" }}>
+                        VERIFIED IP
+                      </span>
                     </div>
-
-                    <p className="text-xs text-[#C0BBAE] leading-relaxed font-sans font-normal line-clamp-3 mb-6">
-                      {patent.description}
-                    </p>
                   </div>
-
-                  <div className="pt-3 border-t border-[#535448] flex items-center justify-between text-xs font-mono text-[#C0BBAE]">
-                    <span className="group-hover:text-[#DDAF8D] transition-colors flex items-center gap-1.5 uppercase font-bold text-[10px]">
-                      <span>Inspect Claims</span>
-                      <span>&rarr;</span>
-                    </span>
-                    <span className="text-[9px] font-mono text-[#688A7B]">VERIFIED IP</span>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -373,52 +483,93 @@ export default function PatentsPage() {
         {/* Patent Modal Dossier */}
         {selectedPatent && (
           <div
-            className="fixed inset-0 z-50 bg-[#171815]/85 backdrop-blur-xl flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 backdrop-blur-xl flex items-center justify-center p-4"
+            style={{ background: "var(--aac-overlay)" }}
             onClick={() => setSelectedPatent(null)}
           >
             <div
-              className="garcy-glass-card max-w-2xl w-full p-6 sm:p-8 text-left relative border border-[#B97858]/50 shadow-[0_0_50px_rgba(185,120,88,0.28)] bg-[#36372F]"
+              className="aac-emboss-card rounded-2xl max-w-2xl w-full p-6 sm:p-8 text-left relative"
+              style={{
+                background: "var(--aac-surface)",
+                border: "1px solid color-mix(in srgb, var(--aac-primary) 50%, var(--aac-border))",
+                boxShadow: "0 0 50px color-mix(in srgb, var(--aac-primary) 28%, transparent)",
+              }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-[#B97858]/20 border border-[#B97858]/40 text-[#DDAF8D] font-bold">
+              <div className="flex items-center gap-2 mb-4 flex-wrap">
+                <span
+                  className="text-xs font-mono uppercase px-3 py-1 rounded-full font-bold"
+                  style={{
+                    background: "var(--aac-primary)",
+                    color: "var(--aac-primary-contrast)",
+                  }}
+                >
                   {selectedPatent.category}
                 </span>
-                <span className="text-[10px] font-mono text-[#C0BBAE]">
+                <span
+                  className="text-xs font-mono font-semibold"
+                  style={{ color: "var(--aac-text-secondary)" }}
+                >
                   {selectedPatent.patentOffice} &bull; {formatPatentDate(selectedPatent.date)}
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#F0EDE3] mb-4 font-sans leading-snug">
+              <h2
+                className="text-xl sm:text-2xl font-extrabold mb-4 font-sans leading-snug"
+                style={{ color: "var(--aac-text-primary)" }}
+              >
                 {selectedPatent.title}
               </h2>
 
-              <div className="p-3 rounded-xl bg-[#2D2E28] border border-[#535448] font-mono text-xs text-[#C0BBAE] mb-5">
-                <span className="text-[#F0EDE3] font-bold block mb-1">
+              <div
+                className="p-3.5 rounded-xl border font-mono text-xs mb-5"
+                style={{
+                  background: "var(--aac-bg-elevated)",
+                  borderColor: "var(--aac-border)",
+                  color: "var(--aac-text-secondary)",
+                }}
+              >
+                <span className="font-bold block mb-1" style={{ color: "var(--aac-text-primary)" }}>
                   Application Number: {selectedPatent.applicationNumber}
                 </span>
-                <span>Status: <strong className="text-[#688A7B]">{selectedPatent.status}</strong></span>
+                <span>
+                  Status: <strong style={{ color: "var(--aac-teal)" }}>{selectedPatent.status}</strong>
+                </span>
               </div>
 
               <div className="mb-5">
-                <h4 className="text-xs font-mono text-[#DDAF8D] uppercase tracking-wider font-bold mb-2">
+                <h4
+                  className="text-xs font-mono uppercase tracking-wider font-bold mb-2"
+                  style={{ color: "var(--aac-primary)" }}
+                >
                   Technical Abstract &amp; Specifications
                 </h4>
-                <p className="text-xs sm:text-sm text-[#C0BBAE] leading-relaxed font-sans">
+                <p
+                  className="text-sm font-medium leading-relaxed font-sans"
+                  style={{ color: "var(--aac-text-secondary)" }}
+                >
                   {selectedPatent.description}
                 </p>
               </div>
 
               {selectedPatent.inventors && (
                 <div className="mb-6">
-                  <h4 className="text-xs font-mono text-[#DDAF8D] uppercase tracking-wider font-bold mb-2">
+                  <h4
+                    className="text-xs font-mono uppercase tracking-wider font-bold mb-2"
+                    style={{ color: "var(--aac-teal)" }}
+                  >
                     Inventor Registry
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedPatent.inventors.map((inv) => (
                       <span
                         key={inv}
-                        className="px-2.5 py-1 rounded-lg bg-[#2D2E28] border border-[#535448] text-[#F0EDE3] font-mono text-[10px]"
+                        className="px-3 py-1 rounded-lg border font-mono text-xs font-semibold"
+                        style={{
+                          background: "var(--aac-bg-elevated)",
+                          borderColor: "var(--aac-border)",
+                          color: "var(--aac-text-primary)",
+                        }}
                       >
                         {inv}
                       </span>
@@ -427,11 +578,18 @@ export default function PatentsPage() {
                 </div>
               )}
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div
+                className="pt-4 flex items-center justify-between"
+                style={{ borderTop: "1px solid var(--aac-border)" }}
+              >
                 <button
                   type="button"
                   onClick={() => setSelectedPatent(null)}
-                  className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-[#9E988A] uppercase transition-colors"
+                  className="px-4 py-2 rounded-lg text-xs font-mono font-bold uppercase transition-colors cursor-pointer"
+                  style={{
+                    background: "var(--aac-primary)",
+                    color: "var(--aac-primary-contrast)",
+                  }}
                 >
                   Close Dossier
                 </button>
@@ -440,7 +598,8 @@ export default function PatentsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedPatent(null)}
-                className="absolute top-4 right-4 text-[#9E988A] hover:text-white text-base p-1"
+                className="absolute top-4 right-4 text-base p-1 cursor-pointer"
+                style={{ color: "var(--aac-text-secondary)" }}
                 aria-label="Close"
               >
                 <FaTimes />

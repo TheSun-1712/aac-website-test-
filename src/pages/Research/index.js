@@ -214,7 +214,7 @@ export default function ResearchPage() {
         />
 
         {/* Full-Viewport Edge-to-Edge 2.5D Monograph Road */}
-        <div className="pt-[104px] w-full">
+        <div className="w-full" style={{ paddingTop: "calc(var(--aac-header-height, 138px) + 8px)" }}>
           <GarcyResearchObservatory items={displayResearch} />
         </div>
 
@@ -240,37 +240,43 @@ export default function ResearchPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {subpagePortals.map((portal) => {
+              {subpagePortals.map((portal, idx) => {
                 const Icon = portal.icon;
+                const portalTones = [
+                  "var(--aac-primary)",
+                  "var(--aac-teal)",
+                  "var(--aac-burgundy)",
+                  "var(--aac-primary-hover)",
+                ];
+                const tone = portalTones[idx % portalTones.length];
                 return (
                   <Link
                     key={portal.path}
                     href={portal.path}
-                    className="garcy-glass-card p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1"
+                    className="aac-emboss-card p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5"
                     style={{
-                      border: "1px solid var(--aac-border)",
-                      background: "var(--aac-surface)",
+                      border: `1px solid color-mix(in srgb, ${tone} 38%, var(--aac-border))`,
+                      borderTop: `3px solid ${tone}`,
+                      background: `color-mix(in srgb, ${tone} 13%, var(--aac-surface))`,
                       borderRadius: "var(--aac-radius-md)",
                     }}
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center justify-between gap-2 mb-4">
                         <span
-                          className="w-10 h-10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform"
+                          className="w-11 h-11 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform shadow-md"
                           style={{
-                            background: "var(--aac-bg-elevated)",
-                            border: "1px solid var(--aac-border)",
-                            color: "var(--aac-cobalt)",
+                            background: tone,
+                            color: "var(--aac-primary-contrast)",
                           }}
                         >
-                          <Icon size={16} />
+                          <Icon size={18} />
                         </span>
                         <span
-                          className="text-[9px] font-mono px-2 py-0.5 rounded-full font-semibold"
+                          className="text-xs font-mono px-2.5 py-1 rounded-full font-bold uppercase tracking-wide"
                           style={{
-                            color: "var(--aac-teal)",
-                            background: "rgba(71, 125, 118, 0.12)",
-                            border: "1px solid rgba(71, 125, 118, 0.35)",
+                            background: tone,
+                            color: "var(--aac-primary-contrast)",
                           }}
                         >
                           {portal.tag}
@@ -278,14 +284,14 @@ export default function ResearchPage() {
                       </div>
 
                       <h3
-                        className="text-base font-bold uppercase tracking-tight group-hover:opacity-80 transition-colors mb-2 font-sans"
+                        className="text-base sm:text-lg font-extrabold uppercase tracking-tight group-hover:opacity-85 transition-colors mb-2 font-sans"
                         style={{ color: "var(--aac-text-primary)" }}
                       >
                         {portal.title}
                       </h3>
 
                       <p
-                        className="text-xs leading-relaxed font-sans line-clamp-3"
+                        className="text-sm font-medium leading-relaxed font-sans line-clamp-3"
                         style={{ color: "var(--aac-text-secondary)" }}
                       >
                         {portal.description}
@@ -293,14 +299,21 @@ export default function ResearchPage() {
                     </div>
 
                     <div
-                      className="mt-5 pt-3 flex items-center justify-between text-xs font-mono font-semibold"
+                      className="mt-5 pt-3.5 flex items-center justify-between"
                       style={{
-                        borderTop: "1px solid var(--aac-border)",
-                        color: "var(--aac-cobalt)",
+                        borderTop: `1px solid color-mix(in srgb, ${tone} 28%, var(--aac-border))`,
                       }}
                     >
-                      <span>Open Section</span>
-                      <FaArrowRight className="text-[10px] group-hover:translate-x-1 transition-transform" />
+                      <span
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-transform group-hover:translate-x-0.5"
+                        style={{
+                          background: tone,
+                          color: "var(--aac-primary-contrast)",
+                        }}
+                      >
+                        <span>Open Section</span>
+                        <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
+                      </span>
                     </div>
                   </Link>
                 );
@@ -309,27 +322,28 @@ export default function ResearchPage() {
 
             {/* Proposal Submission Callout */}
             <div
-              className="mt-8 p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md"
+              className="aac-emboss-card mt-8 p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md"
               style={{
-                border: "1px solid var(--aac-border)",
-                background: "var(--aac-surface)",
+                border: "1px solid color-mix(in srgb, var(--aac-teal) 42%, var(--aac-border))",
+                borderLeft: "4px solid var(--aac-teal)",
+                background: "color-mix(in srgb, var(--aac-teal) 10%, var(--aac-surface))",
               }}
             >
-              <div className="space-y-1 text-center sm:text-left">
+              <div className="space-y-1.5 text-center sm:text-left">
                 <span
-                  className="text-[10px] font-mono font-bold uppercase tracking-wider block"
+                  className="text-xs font-mono font-bold uppercase tracking-wider block"
                   style={{ color: "var(--aac-teal)" }}
                 >
-                  Collaborative R&D Pipeline
+                  Collaborative R&amp;D Pipeline
                 </span>
                 <h3
                   className="text-xl sm:text-2xl font-extrabold font-sans uppercase"
                   style={{ color: "var(--aac-text-primary)" }}
                 >
-                  Have an R&D Proposal or Innovation?
+                  Have an R&amp;D Proposal or Innovation?
                 </h3>
                 <p
-                  className="text-xs max-w-xl font-sans"
+                  className="text-sm font-medium max-w-xl font-sans"
                   style={{ color: "var(--aac-text-secondary)" }}
                 >
                   AAC welcomes student and faculty project proposals in autonomous robotics, biomedical wearables, and embedded AI.
@@ -338,14 +352,14 @@ export default function ResearchPage() {
 
               <a
                 href="mailto:aacgriet.org@gmail.com"
-                className="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-md flex-shrink-0"
+                className="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-md flex-shrink-0 hover:opacity-90"
                 style={{
-                  background: "var(--aac-cobalt)",
-                  color: "#FAF7F1",
+                  background: "var(--aac-primary)",
+                  color: "var(--aac-primary-contrast)",
                 }}
               >
                 <FaEnvelope className="text-xs" />
-                <span>Submit R&D Proposal</span>
+                <span>Submit R&amp;D Proposal</span>
               </a>
             </div>
           </div>

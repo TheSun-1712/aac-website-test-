@@ -191,7 +191,7 @@ export default function GarcyDomainModel3D({
   const webglFallback = (
     <div
       className="w-40 h-40 rounded-full border-2 flex items-center justify-center font-mono text-xs uppercase tracking-widest"
-      style={{ borderColor: accentColor, color: accentColor, background: "rgba(36, 37, 33, 0.7)" }}
+      style={{ borderColor: accentColor, color: accentColor, background: "rgba(17, 19, 23, 0.7)" }}
     >
       AAC 3D Lab
     </div>

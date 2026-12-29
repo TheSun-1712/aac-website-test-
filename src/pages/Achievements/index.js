@@ -186,7 +186,7 @@ export default function AchievementsPage() {
         />
 
         {/* Edge-to-Edge Full-Viewport 2.5D Trophy Promenade */}
-        <div className="pt-[104px] w-full">
+        <div className="w-full" style={{ paddingTop: "calc(var(--aac-header-height, 138px) + 8px)" }}>
           <GarcyAchievementsGallery items={displayAchievements} />
         </div>
 

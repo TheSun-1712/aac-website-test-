@@ -14,6 +14,8 @@ import {
   FaRocket,
   FaMapMarkerAlt,
   FaExternalLinkAlt,
+  FaArrowRight,
+  FaArrowDown,
 } from "react-icons/fa";
 
 export default function AboutPage() {
@@ -104,7 +106,10 @@ export default function AboutPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage about-page relative overflow-hidden bg-[var(--bg)] text-[var(--cloud-white)] min-h-screen pb-20">
+      <main
+        className="stage about-page relative overflow-hidden min-h-screen pb-20"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
 
         {/* Floating Header */}
         <GarcyNavbar
@@ -113,62 +118,88 @@ export default function AboutPage() {
         />
 
         {/* Hero Section */}
-        <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-[#535448]">
+        <section
+          className="pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+          style={{ borderBottom: "1px solid var(--aac-border)" }}
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
             {/* Left Column: Mission Narrative */}
             <div className="lg:col-span-7">
-              <h1 className="font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tighter leading-none mb-6 text-[#F0EDE3] font-sans">
+              <h1
+                className="font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tighter leading-none mb-6 font-sans"
+                style={{ color: "var(--aac-text-primary)" }}
+              >
                 About <br />
-                <span className="italic font-serif font-normal text-[#82977A] lowercase tracking-normal text-3xl sm:text-5xl">
+                <span
+                  className="italic font-serif font-normal lowercase tracking-normal text-3xl sm:text-5xl"
+                  style={{ color: "var(--aac-teal)" }}
+                >
                   the center.
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#C0BBAE] leading-relaxed font-sans mb-6 font-normal">
-                The <strong className="text-[#F0EDE3] font-bold">Advanced Academic Center (AAC)</strong> of GRIET, Hyderabad is an inter-disciplinary research center and technology incubator. Conceived in 2004 by Dr. S.N.N. Pandit, AAC empowers ambitious student researchers to engineer production systems, file patents, publish peer-reviewed papers, and launch commercial ventures.
+              <p
+                className="text-base sm:text-lg leading-relaxed font-sans mb-6 font-medium"
+                style={{ color: "var(--aac-text-secondary)" }}
+              >
+                The <strong className="font-bold" style={{ color: "var(--aac-text-primary)" }}>Advanced Academic Center (AAC)</strong> of GRIET, Hyderabad is an inter-disciplinary research center and technology incubator. Conceived in 2004 by Dr. S.N.N. Pandit, AAC empowers ambitious student researchers to engineer production systems, file patents, publish peer-reviewed papers, and launch commercial ventures.
               </p>
 
-              <div className="flex flex-wrap gap-2 text-xs font-mono text-[#C0BBAE]">
-                <span className="px-3 py-1.5 rounded-lg bg-[#36372F] border border-[#535448] text-[#F0EDE3]">
+              <div className="flex flex-wrap gap-2 text-xs font-mono font-bold">
+                <span
+                  className="px-3.5 py-2 rounded-xl border"
+                  style={{
+                    background: "color-mix(in srgb, var(--aac-primary) 14%, var(--aac-surface))",
+                    borderColor: "color-mix(in srgb, var(--aac-primary) 45%, var(--aac-border))",
+                    color: "var(--aac-text-primary)",
+                  }}
+                >
                   Room 3614, Block 3, GRIET
                 </span>
               </div>
             </div>
 
-            {/* Right Column: Key Metric Tiles */}
+            {/* Right Column: Key Metric Tiles (Multi-Color Triad Blocks) */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
-                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">FOUNDING</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#DDAF8D] my-1 font-sans">
-                  2004
+              {[
+                { label: "FOUNDING", value: "2004", sub: "20+ YRS HERITAGE", tone: "var(--aac-primary)" },
+                { label: "PROJECTS", value: "50+", sub: "PROTOTYPES", tone: "var(--aac-teal)" },
+                { label: "PATENTS", value: "2", sub: "PUBLISHED IP", tone: "var(--aac-burgundy)" },
+                { label: "COHORT", value: "400+", sub: "RESEARCH FELLOWS", tone: "var(--aac-primary-hover)" },
+              ].map((m) => (
+                <div
+                  key={m.label}
+                  className="aac-emboss-card rounded-2xl p-6 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
+                  style={{
+                    background: `color-mix(in srgb, ${m.tone} 14%, var(--aac-surface))`,
+                    border: `1px solid color-mix(in srgb, ${m.tone} 38%, var(--aac-border))`,
+                    borderTop: `3px solid ${m.tone}`,
+                  }}
+                >
+                  <span
+                    className="inline-block self-start px-2.5 py-1 rounded-full font-mono text-xs font-bold uppercase tracking-wider mb-2"
+                    style={{
+                      background: m.tone,
+                      color: "var(--aac-primary-contrast)",
+                    }}
+                  >
+                    {m.label}
+                  </span>
+                  <div
+                    className="text-3xl sm:text-4xl font-extrabold my-1.5 font-sans tracking-tight"
+                    style={{ color: m.tone }}
+                  >
+                    {m.value}
+                  </div>
+                  <span
+                    className="font-mono text-xs font-bold uppercase tracking-wide"
+                    style={{ color: "var(--aac-text-secondary)" }}
+                  >
+                    {m.sub}
+                  </span>
                 </div>
-                <span className="font-mono text-[10px] text-[#C0BBAE]">20+ YRS HERITAGE</span>
-              </div>
-
-              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
-                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">PROJECTS</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#F0EDE3] my-1 font-sans">
-                  50+
-                </div>
-                <span className="font-mono text-[10px] text-[#82977A] font-semibold">PROTOTYPES</span>
-              </div>
-
-              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
-                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">PATENTS</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#A75B65] my-1 font-sans">
-                  2
-                </div>
-                <span className="font-mono text-[10px] text-[#C0BBAE]">PUBLISHED IP</span>
-              </div>
-
-              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
-                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">COHORT</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#F0EDE3] my-1 font-sans">
-                  400+
-                </div>
-                <span className="font-mono text-[10px] text-[#82977A] font-semibold">RESEARCH FELLOWS</span>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -176,76 +207,167 @@ export default function AboutPage() {
         {/* 5 Specialized Research Domains & 3D Interactive Globe Showcase */}
         <GarcyDomainsGlobeShowcase />
 
-        {/* 5-Stage Selection & Induction Protocol */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-[#535448]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        {/* 5-Stage Selection & Induction Flowchart */}
+        <section
+          className="py-20 px-4 sm:px-6 lg:px-8 max-w-[1480px] mx-auto"
+          style={{ borderBottom: "1px solid var(--aac-border)" }}
+        >
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-3 border bg-[#82977A]/15 border-[#82977A]/40 text-[#82977A]">
-                <span>02 // Recruitment &amp; Onboarding</span>
+              <div
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-mono text-xs font-bold tracking-wide uppercase mb-3"
+                style={{
+                  background: "var(--aac-teal)",
+                  color: "var(--aac-primary-contrast)",
+                }}
+              >
+                <span>02 // Recruitment &amp; Onboarding Flowchart</span>
               </div>
-              <h2 className="font-extrabold text-3xl sm:text-5xl tracking-tighter text-[#F0EDE3] uppercase font-sans">
+              <h2
+                className="font-extrabold text-3xl sm:text-5xl tracking-tighter uppercase font-sans"
+                style={{ color: "var(--aac-text-primary)" }}
+              >
                 5-Stage Induction.
               </h2>
             </div>
-            <p className="mt-4 md:mt-0 text-xs sm:text-sm text-[#C0BBAE] max-w-sm font-sans font-normal leading-relaxed">
-              Every student cohort undergoes a rigorous merit-driven selection process evaluating aptitude, literature synthesis, and oral defense.
+            <p
+              className="mt-4 md:mt-0 text-sm max-w-md font-sans font-medium leading-relaxed"
+              style={{ color: "var(--aac-text-secondary)" }}
+            >
+              Connected end-to-end selection pipeline evaluating aptitude, research synthesis, and oral defense — all five stages shown together at a glance.
             </p>
           </div>
 
-          {/* Steps Timeline Selector */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-8">
-            {selectionSteps.map((s, idx) => {
-              const isSelected = activeStep === idx;
-              return (
-                <button
-                  key={s.step}
-                  type="button"
-                  onClick={() => setActiveStep(idx)}
-                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${isSelected
-                    ? "bg-[#36372F] border-[#82977A] shadow-md"
-                    : "bg-[#2D2E28] border-[#535448] hover:border-[#82977A]/60"
-                    }`}
-                >
-                  <div className="text-[10px] font-mono text-[#82977A] font-bold mb-1">
-                    {s.phase}
+          {/* Visual Connected Flowchart Pipeline */}
+          <div className="relative">
+            <div className="flex flex-col lg:flex-row items-stretch gap-3 lg:gap-0">
+              {selectionSteps.map((s, idx) => {
+                const isSelected = activeStep === idx;
+                const isLast = idx === selectionSteps.length - 1;
+                const triadTones = [
+                  "var(--aac-primary)",
+                  "var(--aac-teal)",
+                  "var(--aac-burgundy)",
+                ];
+                const tone = triadTones[idx % triadTones.length];
+                return (
+                  <div key={s.step} className="flex flex-col lg:flex-row items-stretch flex-1 min-w-0">
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveStep(idx)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setActiveStep(idx);
+                        }
+                      }}
+                      className="aac-emboss-card w-full rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 cursor-pointer hover:-translate-y-1"
+                      style={{
+                        background: isSelected
+                          ? `color-mix(in srgb, ${tone} 22%, var(--aac-surface))`
+                          : `color-mix(in srgb, ${tone} 13%, var(--aac-surface))`,
+                        border: isSelected
+                          ? `2px solid ${tone}`
+                          : `1px solid color-mix(in srgb, ${tone} 36%, var(--aac-border))`,
+                        borderTop: `3px solid ${tone}`,
+                      }}
+                    >
+                      <div>
+                        {/* Node Top Row: Number Circle + Status */}
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <div className="inline-flex items-center gap-2">
+                            <span
+                              className="w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-extrabold shadow-sm"
+                              style={{
+                                background: tone,
+                                color: "var(--aac-primary-contrast)",
+                              }}
+                            >
+                              {s.step}
+                            </span>
+                            <span
+                              className="font-mono text-xs font-bold uppercase tracking-wider"
+                              style={{ color: tone }}
+                            >
+                              {s.status}
+                            </span>
+                          </div>
+                          <span
+                            className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase"
+                            style={{
+                              background: "var(--aac-bg-elevated)",
+                              border: `1px solid color-mix(in srgb, ${tone} 45%, var(--aac-border))`,
+                              color: "var(--aac-text-primary)",
+                            }}
+                          >
+                            {s.tag}
+                          </span>
+                        </div>
+
+                        <h3
+                          className="text-base sm:text-lg font-extrabold font-sans leading-snug"
+                          style={{ color: "var(--aac-text-primary)" }}
+                        >
+                          {s.title}
+                        </h3>
+                        <p
+                          className="text-xs font-mono font-bold uppercase tracking-wider mt-1 mb-2.5"
+                          style={{ color: tone }}
+                        >
+                          {s.subtitle}
+                        </p>
+                        <p
+                          className="text-sm font-medium leading-relaxed font-sans mb-4"
+                          style={{ color: "var(--aac-text-secondary)" }}
+                        >
+                          {s.description}
+                        </p>
+                      </div>
+
+                      {/* Inline Flowchart Criteria & Deliverable */}
+                      <div
+                        className="pt-3 space-y-2 text-xs font-mono"
+                        style={{
+                          borderTop: `1px solid color-mix(in srgb, ${tone} 28%, var(--aac-border))`,
+                          color: "var(--aac-text-secondary)",
+                        }}
+                      >
+                        <div>
+                          <span className="font-bold uppercase" style={{ color: "var(--aac-text-primary)" }}>
+                            Criteria:{" "}
+                          </span>
+                          <span className="leading-snug font-medium">{s.criteria}</span>
+                        </div>
+                        <div>
+                          <span className="font-bold uppercase" style={{ color: tone }}>
+                            Output:{" "}
+                          </span>
+                          <span className="leading-snug font-medium">{s.deliverable}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Flowchart Directional Connector */}
+                    {!isLast && (
+                      <div
+                        className="flex items-center justify-center shrink-0 py-1 lg:py-0 lg:px-1.5"
+                        style={{ color: tone }}
+                        aria-hidden="true"
+                      >
+                        <div className="lg:hidden flex flex-col items-center">
+                          <div className="w-px h-3 opacity-60" style={{ background: tone }} />
+                          <FaArrowDown className="text-xs" />
+                        </div>
+                        <div className="hidden lg:flex items-center">
+                          <div className="w-3 h-px opacity-75" style={{ background: tone }} />
+                          <FaArrowRight className="text-xs -ml-0.5" />
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <div className="text-xs font-bold text-[#F0EDE3] font-sans truncate">
-                    {s.title}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Step Card */}
-          <div className="garcy-glass-card p-6 sm:p-8 border border-[#535448] bg-[#36372F]">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
-              <div>
-                <span className="text-[10px] font-mono text-[#82977A] font-bold uppercase tracking-wider">
-                  {currentStep.phase} &bull; {currentStep.subtitle}
-                </span>
-                <h3 className="text-2xl font-extrabold text-[#F0EDE3] font-sans mt-1">
-                  {currentStep.title}
-                </h3>
-              </div>
-              <span className="px-3 py-1 rounded-full bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#DDAF8D] font-bold">
-                {currentStep.tag}
-              </span>
-            </div>
-
-            <p className="text-xs sm:text-sm text-[#C0BBAE] leading-relaxed font-sans mb-6">
-              {currentStep.description}
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#535448] text-xs font-mono text-[#C0BBAE]">
-              <div>
-                <span className="text-[#F0EDE3] font-bold uppercase block mb-1">Eligibility:</span>
-                <span>{currentStep.criteria}</span>
-              </div>
-              <div>
-                <span className="text-[#82977A] font-bold uppercase block mb-1">Deliverable:</span>
-                <span>{currentStep.deliverable}</span>
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>

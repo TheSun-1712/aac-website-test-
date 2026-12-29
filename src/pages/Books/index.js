@@ -61,7 +61,10 @@ export default function BooksPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage events-page relative overflow-hidden bg-[#242521] text-[#F0EDE3] min-h-screen pb-20">
+      <main
+        className="stage events-page relative overflow-hidden min-h-screen pb-20"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
         
         {/* Floating Header */}
         <GarcyNavbar
@@ -70,22 +73,37 @@ export default function BooksPage() {
         />
 
         {/* Hero Section */}
-        <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <section className="pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#C4A878]/15 border-[#C4A878]/40 text-[#C4A878]">
-              <FaBook className="text-[10px]" />
+            <div
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-mono text-xs font-bold tracking-wide uppercase mb-4 shadow-sm"
+              style={{
+                background: "var(--aac-primary)",
+                color: "var(--aac-primary-contrast)",
+              }}
+            >
+              <FaBook className="text-xs" />
               <span>Authored Literature &bull; AAC Press</span>
             </div>
 
-            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#F0EDE3] uppercase font-sans">
+            <h1
+              className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 uppercase font-sans"
+              style={{ color: "var(--aac-text-primary)" }}
+            >
               Books &amp; <br />
-              <span className="italic font-serif font-normal text-[#C4A878] lowercase tracking-normal text-3xl sm:text-5xl">
+              <span
+                className="italic font-serif font-normal lowercase tracking-normal text-3xl sm:text-5xl"
+                style={{ color: "var(--aac-teal)" }}
+              >
                 treatises
               </span>{" "}
               Archived.
             </h1>
 
-            <p className="text-sm sm:text-base text-[#C0BBAE] leading-relaxed font-sans font-normal">
+            <p
+              className="text-sm sm:text-base leading-relaxed font-sans font-medium"
+              style={{ color: "var(--aac-text-secondary)" }}
+            >
               Technical treatises, programming guides, and engineering deep-dives documented and published by AAC student researchers.
             </p>
           </div>
@@ -93,13 +111,21 @@ export default function BooksPage() {
           {/* Search & Filter Bar */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10 garcy-glass-header p-3">
             <div className="relative w-full sm:w-80">
-              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C0BBAE] text-xs" />
+              <FaSearch
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"
+                style={{ color: "var(--aac-text-secondary)" }}
+              />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by book title or author..."
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#36372F] border border-[#535448] text-xs font-mono text-[#F0EDE3] placeholder-[#C0BBAE]/60 focus:outline-none focus:border-[#C4A878]"
+                className="w-full pl-9 pr-4 py-2 rounded-xl border text-xs sm:text-sm font-mono font-medium focus:outline-none"
+                style={{
+                  background: "var(--aac-surface)",
+                  borderColor: "var(--aac-border)",
+                  color: "var(--aac-text-primary)",
+                }}
               />
             </div>
 
@@ -109,11 +135,20 @@ export default function BooksPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
+                  className="px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider font-bold transition-all whitespace-nowrap cursor-pointer border"
+                  style={
                     selectedCategory === cat.id
-                      ? "bg-[#C4A878] text-[#242521] font-bold"
-                      : "text-[#C0BBAE] hover:text-[#F0EDE3]"
-                  }`}
+                      ? {
+                          background: "var(--aac-primary)",
+                          borderColor: "var(--aac-primary)",
+                          color: "var(--aac-primary-contrast)",
+                        }
+                      : {
+                          background: "var(--aac-surface)",
+                          borderColor: "var(--aac-border)",
+                          color: "var(--aac-text-secondary)",
+                        }
+                  }
                 >
                   {cat.label}
                 </button>
@@ -123,62 +158,111 @@ export default function BooksPage() {
 
           {/* Books Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredBooks.map((book) => (
-              <div
-                key={book.id}
-                onClick={() => setSelectedBook(book)}
-                className="garcy-glass-card garcy-book-tilt p-6 flex flex-col justify-between hover:border-[#C4A878]/70 transition-all duration-300 group cursor-pointer border border-[#535448] shadow-xl bg-[#36372F]"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs font-mono uppercase text-[#C0BBAE] mb-4">
-                    <span className="text-[9.5px] font-bold text-[#C4A878] px-2.5 py-0.5 rounded-full bg-[#2D2E28] border border-[#C4A878]/30">
-                      {book.category}
-                    </span>
-                    <span className="text-[#C0BBAE] font-mono text-[10px] flex items-center gap-1">
-                      <FaCalendarAlt className="text-[9px]" />
-                      <span>{book.year}</span>
-                    </span>
+            {filteredBooks.map((book, idx) => {
+              const triadTones = [
+                "var(--aac-primary)",
+                "var(--aac-teal)",
+                "var(--aac-burgundy)",
+              ];
+              const tone = triadTones[idx % triadTones.length];
+              return (
+                <div
+                  key={book.id}
+                  onClick={() => setSelectedBook(book)}
+                  className="aac-emboss-card rounded-2xl garcy-book-tilt p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5 cursor-pointer"
+                  style={{
+                    background: `color-mix(in srgb, ${tone} 13%, var(--aac-surface))`,
+                    border: `1px solid color-mix(in srgb, ${tone} 36%, var(--aac-border))`,
+                    borderTop: `3px solid ${tone}`,
+                  }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs font-mono uppercase mb-4">
+                      <span
+                        className="text-xs font-bold px-2.5 py-1 rounded-full"
+                        style={{
+                          background: tone,
+                          color: "var(--aac-primary-contrast)",
+                        }}
+                      >
+                        {book.category}
+                      </span>
+                      <span
+                        className="font-mono text-xs font-bold flex items-center gap-1"
+                        style={{ color: "var(--aac-text-secondary)" }}
+                      >
+                        <FaCalendarAlt className="text-xs" style={{ color: tone }} />
+                        <span>{book.year}</span>
+                      </span>
+                    </div>
+
+                    {/* Book Cover Image */}
+                    {book.cover && (
+                      <div
+                        className="w-full h-48 rounded-xl overflow-hidden mb-5 border flex items-center justify-center relative"
+                        style={{
+                          background: "var(--aac-bg-elevated)",
+                          borderColor: `color-mix(in srgb, ${tone} 30%, var(--aac-border))`,
+                        }}
+                      >
+                        <img
+                          src={book.cover}
+                          alt={book.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          onError={(e) => {
+                            e.target.style.display = "none";
+                          }}
+                        />
+                      </div>
+                    )}
+
+                    <h2
+                      className="text-lg font-extrabold mb-2 font-sans transition-colors leading-snug"
+                      style={{ color: "var(--aac-text-primary)" }}
+                    >
+                      {book.title}
+                    </h2>
+
+                    <p
+                      className="text-sm font-medium leading-relaxed font-sans line-clamp-3 mb-6"
+                      style={{ color: "var(--aac-text-secondary)" }}
+                    >
+                      {book.description}
+                    </p>
                   </div>
 
-                  {/* Book Cover Image */}
-                  {book.cover && (
-                    <div className="w-full h-48 rounded-xl overflow-hidden mb-5 border border-[#535448] bg-[#2D2E28] flex items-center justify-center relative">
-                      <img
-                        src={book.cover}
-                        alt={book.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        onError={(e) => {
-                          e.target.style.display = "none";
-                        }}
-                      />
-                    </div>
-                  )}
+                  <div
+                    className="pt-4 flex items-center justify-between gap-3 text-xs font-mono"
+                    style={{ borderTop: `1px solid color-mix(in srgb, ${tone} 26%, var(--aac-border))` }}
+                  >
+                    <span
+                      className="truncate text-xs font-bold"
+                      style={{ color: tone }}
+                      title={Array.isArray(book.authors) ? book.authors.join(", ") : book.authors}
+                    >
+                      {Array.isArray(book.authors)
+                        ? book.authors.join(", ")
+                        : book.authors || "AAC Authors"}
+                    </span>
 
-                  <h2 className="text-lg font-bold text-[#F0EDE3] mb-2 font-sans group-hover:text-[#C4A878] transition-colors leading-snug">
-                    {book.title}
-                  </h2>
-
-                  <p className="text-xs text-[#C0BBAE] leading-relaxed font-sans line-clamp-3 mb-6 font-normal">
-                    {book.description}
-                  </p>
+                    <span
+                      className="shrink-0 px-3 py-1 rounded-full flex items-center gap-1 uppercase font-bold text-xs"
+                      style={{
+                        background: tone,
+                        color: "var(--aac-primary-contrast)",
+                      }}
+                    >
+                      <span>Read More</span>
+                      <span>&rarr;</span>
+                    </span>
+                  </div>
                 </div>
-
-                <div className="pt-4 border-t border-[#535448] flex items-center justify-between text-xs font-mono text-[#C0BBAE]">
-                  <span className="group-hover:text-[#F0EDE3] transition-colors flex items-center gap-1.5 uppercase font-bold text-[10px]">
-                    <span>Inspect Treatise</span>
-                    <span className="text-[#C4A878]">&rarr;</span>
-                  </span>
-
-                  <span className="text-[9.5px] font-mono text-[#C4A878] uppercase font-bold">
-                    AAC AUTHOR
-                  </span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {filteredBooks.length === 0 && (
-            <div className="text-center py-16 text-[#C0BBAE] font-mono text-sm">
+            <div className="text-center py-16 font-mono text-sm font-semibold" style={{ color: "var(--aac-text-secondary)" }}>
               No books found matching your filter criteria.
             </div>
           )}
@@ -187,19 +271,33 @@ export default function BooksPage() {
         {/* Book Details Modal */}
         {selectedBook && (
           <div
-            className="fixed inset-0 z-[160] bg-[#171815]/88 backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto"
+            className="fixed inset-0 z-[160] backdrop-blur-2xl flex items-center justify-center p-4 overflow-y-auto"
+            style={{ background: "var(--aac-overlay)" }}
             onClick={() => setSelectedBook(null)}
           >
             <div
-              className="garcy-glass-card max-w-2xl w-full p-6 sm:p-8 text-left relative border border-[#C4A878]/60 shadow-[0_0_60px_rgba(196,168,120,0.3)] my-8 bg-[#36372F]"
+              className="aac-emboss-card rounded-2xl max-w-2xl w-full p-6 sm:p-8 text-left relative my-8"
+              style={{
+                background: "var(--aac-surface)",
+                border: "1px solid color-mix(in srgb, var(--aac-primary) 55%, var(--aac-border))",
+                boxShadow: "0 0 60px color-mix(in srgb, var(--aac-primary) 28%, transparent)",
+              }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between text-xs font-mono uppercase text-[#C4A878] mb-5 font-bold">
+              <div
+                className="flex items-center justify-between text-xs font-mono uppercase mb-5 font-bold"
+                style={{ color: "var(--aac-primary)" }}
+              >
                 <span>{selectedBook.category} {"// BOOK TREATISE"}</span>
                 <button
                   type="button"
                   onClick={() => setSelectedBook(null)}
-                  className="w-8 h-8 rounded-lg bg-[#2D2E28] hover:bg-[#414238] text-[#C0BBAE] hover:text-[#F0EDE3] flex items-center justify-center transition-colors border border-[#535448]"
+                  className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors border cursor-pointer"
+                  style={{
+                    background: "var(--aac-bg-elevated)",
+                    borderColor: "var(--aac-border)",
+                    color: "var(--aac-text-secondary)",
+                  }}
                   aria-label="Close"
                 >
                   <FaTimes />
@@ -208,7 +306,13 @@ export default function BooksPage() {
 
               <div className="flex flex-col sm:flex-row gap-6 mb-6">
                 {selectedBook.cover && (
-                  <div className="w-full sm:w-44 h-56 rounded-xl overflow-hidden border border-[#535448] bg-[#2D2E28] flex-shrink-0">
+                  <div
+                    className="w-full sm:w-44 h-56 rounded-xl overflow-hidden border flex-shrink-0"
+                    style={{
+                      background: "var(--aac-bg-elevated)",
+                      borderColor: "var(--aac-border)",
+                    }}
+                  >
                     <img
                       src={selectedBook.cover}
                       alt={selectedBook.title}
@@ -217,17 +321,28 @@ export default function BooksPage() {
                   </div>
                 )}
                 <div className="min-w-0">
-                  <h3 className="text-2xl font-extrabold text-[#F0EDE3] font-sans mb-2">
+                  <h3
+                    className="text-2xl font-extrabold font-sans mb-2"
+                    style={{ color: "var(--aac-text-primary)" }}
+                  >
                     {selectedBook.title}
                   </h3>
-                  <div className="text-xs font-mono text-[#C4A878] font-bold mb-4">
+                  <div
+                    className="text-xs font-mono font-bold mb-4"
+                    style={{ color: "var(--aac-teal)" }}
+                  >
                     Published: {selectedBook.year} &bull; {selectedBook.category}
                   </div>
-                  <div className="text-xs font-mono text-[#C0BBAE] uppercase mb-2">Authors:</div>
-                  <div className="space-y-1.5 text-xs text-[#F0EDE3] font-sans">
+                  <div
+                    className="text-xs font-mono uppercase font-bold mb-2"
+                    style={{ color: "var(--aac-text-secondary)" }}
+                  >
+                    Authors:
+                  </div>
+                  <div className="space-y-1.5 text-sm font-medium font-sans" style={{ color: "var(--aac-text-primary)" }}>
                     {Array.isArray(selectedBook.authors) ? (
                       selectedBook.authors.map((a, i) => (
-                        <div key={i} className="text-xs text-[#C0BBAE] leading-relaxed">
+                        <div key={i} className="text-sm leading-relaxed" style={{ color: "var(--aac-text-secondary)" }}>
                           &bull; {a}
                         </div>
                       ))
@@ -238,11 +353,17 @@ export default function BooksPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#535448]">
-                <div className="text-[10px] font-mono uppercase text-[#C0BBAE] tracking-wider mb-2 font-semibold">
+              <div className="pt-4" style={{ borderTop: "1px solid var(--aac-border)" }}>
+                <div
+                  className="text-xs font-mono uppercase tracking-wider mb-2 font-bold"
+                  style={{ color: "var(--aac-primary)" }}
+                >
                   Treatise Overview:
                 </div>
-                <p className="text-xs sm:text-sm text-[#9E988A] leading-relaxed font-sans">
+                <p
+                  className="text-sm font-medium leading-relaxed font-sans"
+                  style={{ color: "var(--aac-text-secondary)" }}
+                >
                   {selectedBook.description}
                 </p>
               </div>

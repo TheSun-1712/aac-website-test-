@@ -10,7 +10,7 @@ import React, { useRef, useState, useEffect } from "react";
  */
 export default function Stage25DCard({
   variant = "plinth",
-  accentColor = "#B97858",
+  accentColor = "var(--aac-primary)",
   isSelected = false,
   isHighlighted = false,
   tiltBiasDeg = 0,
@@ -78,13 +78,17 @@ export default function Stage25DCard({
       ? accentColor
       : hoverState.active
         ? accentColor
-        : "rgba(240, 237, 227, 0.14)";
+        : `color-mix(in srgb, ${accentColor} 38%, var(--aac-border))`;
+
+  const cardTintSurface = isSelected
+    ? `linear-gradient(165deg, color-mix(in srgb, ${accentColor} 20%, var(--aac-surface)) 0%, var(--aac-surface) 100%)`
+    : `linear-gradient(165deg, color-mix(in srgb, ${accentColor} 12%, var(--aac-surface)) 0%, var(--aac-surface) 100%)`;
 
   const depthShadow = isSelected
-    ? `0 22px 46px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px ${accentColor}, 0 0 28px -8px ${accentColor}55`
+    ? `0 22px 46px -12px var(--aac-shadow-card), 0 0 0 1.5px ${accentColor}, 0 0 28px -8px color-mix(in srgb, ${accentColor} 42%, transparent)`
     : hoverState.active
-      ? `0 20px 42px -12px rgba(0, 0, 0, 0.68), 0 0 20px -8px ${accentColor}38`
-      : "0 14px 32px -12px rgba(0, 0, 0, 0.62)";
+      ? `0 20px 42px -12px var(--aac-shadow-card), 0 0 20px -8px color-mix(in srgb, ${accentColor} 30%, transparent)`
+      : `inset 0 1px 0 color-mix(in srgb, var(--aac-text-primary) 10%, transparent), 0 14px 32px -12px var(--aac-shadow-card)`;
 
   return (
     <div
@@ -101,16 +105,16 @@ export default function Stage25DCard({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 translate-x-[5px] translate-y-[5px] rounded-xl border"
             style={{
-              background: "#2A2C26",
-              borderColor: "rgba(233, 224, 207, 0.14)",
+              background: "var(--aac-card-back)",
+              borderColor: "var(--aac-border)",
             }}
           />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px] rounded-xl border"
             style={{
-              background: "#31332C",
-              borderColor: "rgba(233, 224, 207, 0.18)",
+              background: "var(--aac-card-back)",
+              borderColor: "var(--aac-border)",
             }}
           />
         </>
@@ -130,24 +134,20 @@ export default function Stage25DCard({
         aria-pressed={isSelected}
         className="relative w-full text-left rounded-xl border overflow-hidden cursor-pointer transition-all duration-300 flex flex-col focus:outline-none focus-visible:ring-2"
         style={{
-          background:
-            variant === "easel"
-              ? "linear-gradient(165deg, #2D2E28 0%, #23241F 100%)"
-              : variant === "monograph"
-                ? "linear-gradient(165deg, #2C2E28 0%, #22241F 100%)"
-                : "linear-gradient(165deg, #2E2E28 0%, #22231E 100%)",
+          background: cardTintSurface,
           borderColor: activeBorderColor,
           boxShadow: depthShadow,
+          color: "var(--aac-text-primary)",
         }}
       >
-        {/* Top Machined Metallic / Spine Trim */}
+        {/* Top Multi-Tone Machined Accent Band */}
         <div
-          className="h-1.5 w-full shrink-0 transition-opacity"
+          className="h-2 w-full shrink-0 transition-opacity"
           style={{
             background: isSelected
               ? accentColor
-              : `linear-gradient(90deg, ${accentColor}, rgba(136, 107, 73, 0.65))`,
-            opacity: isSelected || hoverState.active || isHighlighted ? 1 : 0.72,
+              : `linear-gradient(90deg, ${accentColor} 0%, color-mix(in srgb, ${accentColor} 62%, var(--aac-teal)) 65%, color-mix(in srgb, ${accentColor} 35%, var(--aac-burgundy)) 100%)`,
+            opacity: 1,
           }}
         />
 
@@ -157,7 +157,7 @@ export default function Stage25DCard({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
             style={{
-              background: `radial-gradient(360px circle at ${hoverState.gx}% ${hoverState.gy}%, rgba(240, 237, 227, 0.08), transparent 65%)`,
+              background: `radial-gradient(360px circle at ${hoverState.gx}% ${hoverState.gy}%, color-mix(in srgb, var(--aac-text-primary) 7%, transparent), transparent 65%)`,
             }}
           />
         )}
@@ -166,26 +166,21 @@ export default function Stage25DCard({
         <div className="relative z-0 flex-1 flex flex-col">{children}</div>
       </div>
 
-      {/* Stepped Museum Pedestal Lip for Plinth / Easel Variants */}
+      {/* Stepped Color-Tinted Museum Pedestal Lip for Plinth / Easel Variants */}
       {(variant === "plinth" || variant === "easel") && (
         <div
           aria-hidden="true"
-          className="mx-3 h-2.5 rounded-b-lg border-x border-b flex items-center justify-center transition-colors"
+          className="mx-3 h-3 rounded-b-lg border-x border-b flex items-center justify-center transition-colors"
           style={{
-            background:
-              variant === "plinth"
-                ? "linear-gradient(180deg, #3A3931 0%, #252620 100%)"
-                : "linear-gradient(180deg, #323029 0%, #22231E 100%)",
-            borderColor: isSelected
-              ? accentColor
-              : "rgba(136, 107, 73, 0.45)",
-            boxShadow: "0 8px 16px -6px rgba(0,0,0,0.65)",
+            background: `linear-gradient(180deg, color-mix(in srgb, ${accentColor} 20%, var(--aac-bg-elevated)) 0%, var(--aac-bg-elevated) 100%)`,
+            borderColor: isSelected ? accentColor : `color-mix(in srgb, ${accentColor} 40%, var(--aac-border))`,
+            boxShadow: "0 8px 16px -6px var(--aac-shadow-card)",
           }}
         >
           {plinthFooter || (
             <span
               className="h-[2px] w-12 rounded-full"
-              style={{ background: isSelected ? accentColor : "rgba(136, 107, 73, 0.5)" }}
+              style={{ background: isSelected ? accentColor : "var(--aac-border)" }}
             />
           )}
         </div>

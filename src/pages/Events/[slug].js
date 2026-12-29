@@ -87,7 +87,7 @@ const DynamicEventPage = () => {
         </Head>
         
         {/* Hero Section for Error */}
-        <div className="relative bg-gradient-to-br from-slate-900 via-red-900 to-orange-900 pt-24 pb-20 mb-12 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-slate-900 via-red-900 to-orange-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
           {/* Animated background blobs */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-red-400/20 to-orange-600/20 rounded-full blur-3xl animate-pulse"></div>
@@ -176,7 +176,7 @@ const DynamicEventPage = () => {
         </Head>
         
         {/* Hero Section for Error */}
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-24 pb-20 mb-12 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
           {/* Animated background blobs */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-red-400/20 to-orange-600/20 rounded-full blur-3xl animate-pulse"></div>
@@ -271,6 +271,7 @@ const DynamicEventPage = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
+        className="pt-8 sm:pt-12"
       >
         <EventDetail
           title={event.event || event.title}

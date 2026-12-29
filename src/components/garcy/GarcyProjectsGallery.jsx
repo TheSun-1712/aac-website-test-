@@ -513,11 +513,11 @@ export default function GarcyProjectsGallery({
         const h3 = document.createElement("h3");
         h3.textContent = project.title;
         h3.style.margin = "0";
-        h3.style.fontSize = "16px";
-        h3.style.fontWeight = "700";
-        h3.style.color = "#F4EFE6";
+        h3.style.fontSize = "18px";
+        h3.style.fontWeight = "800";
+        h3.style.color = "#FFFFFF";
         h3.style.letterSpacing = "-0.02em";
-        h3.style.lineHeight = "1.15";
+        h3.style.lineHeight = "1.2";
         titleDiv.appendChild(h3);
 
         const metaDiv = document.createElement("div");
@@ -526,21 +526,28 @@ export default function GarcyProjectsGallery({
         metaDiv.style.display = "flex";
         metaDiv.style.flexDirection = "column";
         metaDiv.style.alignItems = "flex-end";
-        metaDiv.style.gap = "2px";
+        metaDiv.style.gap = "4px";
 
         const domainSpan = document.createElement("span");
         domainSpan.textContent = project.domainCategory || "Project";
         domainSpan.style.fontFamily = "var(--garcy-mono, monospace)";
         domainSpan.style.fontSize = "12px";
-        domainSpan.style.color = "#C58A65";
-        domainSpan.style.fontWeight = "600";
+        domainSpan.style.background = "var(--aac-teal)";
+        domainSpan.style.color = "#FFFFFF";
+        domainSpan.style.padding = "2px 8px";
+        domainSpan.style.borderRadius = "9999px";
+        domainSpan.style.fontWeight = "700";
 
         const yearSpan = document.createElement("span");
         yearSpan.textContent = project.year || "2025";
         yearSpan.style.fontFamily = "var(--garcy-mono, monospace)";
         yearSpan.style.fontSize = "12px";
-        yearSpan.style.color = "#E0A93B";
-        yearSpan.style.fontWeight = "600";
+        yearSpan.style.background = "color-mix(in srgb, var(--aac-burgundy) 32%, #141A18)";
+        yearSpan.style.border = "1px solid var(--aac-burgundy)";
+        yearSpan.style.color = "#FFFFFF";
+        yearSpan.style.padding = "2px 8px";
+        yearSpan.style.borderRadius = "9999px";
+        yearSpan.style.fontWeight = "700";
 
         metaDiv.appendChild(domainSpan);
         metaDiv.appendChild(yearSpan);
@@ -944,7 +951,7 @@ export default function GarcyProjectsGallery({
         stateRef.current.lensTarget = 0;
         wakeRef.current?.();
       }}
-      className={`projects projects-page relative w-full h-full overflow-hidden select-none bg-[var(--bg)] text-[var(--cloud-white)] ${isDragging ? "dome-dragging cursor-grabbing" : "cursor-grab"
+      className={`projects projects-page relative w-full h-full overflow-hidden select-none bg-[var(--aac-bg)] text-[var(--aac-text-primary)] ${isDragging ? "dome-dragging cursor-grabbing" : "cursor-grab"
         }`}
       style={{
         position: "absolute",
@@ -956,8 +963,8 @@ export default function GarcyProjectsGallery({
       <div
         className="relative z-30 flex flex-wrap items-center justify-between gap-3 px-6 sm:px-10 pt-24 sm:pt-28 pb-3 border-b pointer-events-auto backdrop-blur-md"
         style={{
-          borderColor: "var(--garcy-border)",
-          background: "color-mix(in srgb, var(--bg) 82%, transparent)",
+          borderColor: "var(--aac-border)",
+          background: "color-mix(in srgb, var(--aac-bg) 85%, transparent)",
         }}
       >
         <div className="flex items-center gap-3">
@@ -965,18 +972,18 @@ export default function GarcyProjectsGallery({
             <button
               type="button"
               onClick={onNavigateBack}
-              className="font-mono text-[10.5px] uppercase tracking-[0.2em] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
-              style={{ color: "var(--garcy-accent)" }}
+              className="font-mono text-xs uppercase tracking-[0.2em] font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+              style={{ color: "var(--aac-primary)" }}
             >
               <span>← 02 // 3D HELIX</span>
             </button>
           ) : (
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] font-semibold" style={{ color: "var(--garcy-accent)" }}>
+            <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold" style={{ color: "var(--aac-primary)" }}>
               03 // SHOWCASE
             </span>
           )}
-          <span style={{ color: "var(--garcy-hud)", opacity: 0.4 }}>/</span>
-          <h2 className="font-sans font-bold text-xs sm:text-sm uppercase tracking-wider" style={{ color: "var(--cloud-white)" }}>
+          <span style={{ color: "var(--aac-text-secondary)", opacity: 0.4 }}>/</span>
+          <h2 className="font-sans font-extrabold text-sm sm:text-base uppercase tracking-wider" style={{ color: "var(--aac-text-primary)" }}>
             Engineering Projects
           </h2>
         </div>
@@ -984,40 +991,40 @@ export default function GarcyProjectsGallery({
         <div className="projects-filter-bar flex flex-wrap items-center gap-2">
           {/* Search by Name */}
           <div className="relative flex items-center">
-            <FaSearch className="absolute left-2.5 text-[10px] pointer-events-none" style={{ color: "var(--garcy-hud)" }} />
+            <FaSearch className="absolute left-2.5 text-xs pointer-events-none" style={{ color: "var(--aac-text-secondary)" }} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects..."
-              className="pl-7 pr-3 py-1.5 rounded-lg border focus:border-[#C58A65] focus:outline-none text-[11px] font-mono w-44 sm:w-52 transition-colors"
+              className="pl-8 pr-3 py-1.5 rounded-lg border focus:border-[var(--aac-primary)] focus:outline-none text-xs font-mono font-semibold w-44 sm:w-52 transition-colors"
               style={{
-                background: "var(--surface)",
-                borderColor: "var(--garcy-border)",
-                color: "var(--cloud-white)",
+                background: "var(--aac-surface)",
+                borderColor: "var(--aac-border)",
+                color: "var(--aac-text-primary)",
               }}
             />
           </div>
 
           {/* Domain Filters */}
-          <div className="flex items-center gap-1 flex-wrap">
+          <div className="flex items-center gap-1.5 flex-wrap">
             {dynamicDomainFilters.map((dom) => (
               <button
                 key={dom}
                 type="button"
                 onClick={() => setDomainFilter(dom)}
-                className="px-2.5 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer border font-semibold"
+                className="px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all cursor-pointer border font-bold"
                 style={
                   domainFilter === dom
                     ? {
-                      background: "var(--page-accent, #C58A65)",
-                      borderColor: "var(--page-accent, #C58A65)",
-                      color: "#F0EDE3",
+                      background: "var(--aac-primary)",
+                      borderColor: "var(--aac-primary)",
+                      color: "var(--aac-primary-contrast)",
                     }
                     : {
-                      background: "var(--surface)",
-                      borderColor: "var(--garcy-border)",
-                      color: "var(--garcy-hud)",
+                      background: "var(--aac-surface)",
+                      borderColor: "var(--aac-border)",
+                      color: "var(--aac-text-secondary)",
                     }
                 }
               >
@@ -1031,11 +1038,11 @@ export default function GarcyProjectsGallery({
             value={yearFilter}
             onChange={(e) => setYearFilter(e.target.value)}
             aria-label="Filter projects by year"
-            className="px-2.5 py-1.5 rounded-lg border focus:border-[#C58A65] focus:outline-none text-[10px] font-mono uppercase tracking-wider cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg border focus:border-[var(--aac-primary)] focus:outline-none text-xs font-mono font-bold uppercase tracking-wider cursor-pointer"
             style={{
-              background: "var(--surface)",
-              borderColor: "var(--garcy-border)",
-              color: "var(--cloud-white)",
+              background: "var(--aac-surface)",
+              borderColor: "var(--aac-border)",
+              color: "var(--aac-text-primary)",
             }}
           >
             {yearOptions.map((yr) => (
@@ -1050,11 +1057,11 @@ export default function GarcyProjectsGallery({
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value)}
             aria-label="Sort projects"
-            className="px-2.5 py-1.5 rounded-lg border focus:border-[#C58A65] focus:outline-none text-[10px] font-mono uppercase tracking-wider cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg border focus:border-[var(--aac-primary)] focus:outline-none text-xs font-mono font-bold uppercase tracking-wider cursor-pointer"
             style={{
-              background: "var(--surface)",
-              borderColor: "var(--garcy-border)",
-              color: "var(--cloud-white)",
+              background: "var(--aac-surface)",
+              borderColor: "var(--aac-border)",
+              color: "var(--aac-text-primary)",
             }}
           >
             <option value="newest">Newest</option>
@@ -1065,7 +1072,7 @@ export default function GarcyProjectsGallery({
 
       {projectsData.length === 0 && (
         <div className="relative z-30 flex items-center justify-center h-[55vh] pointer-events-none">
-          <div className="text-center font-mono text-xs" style={{ color: "var(--garcy-hud)" }}>
+          <div className="text-center font-mono text-sm font-medium" style={{ color: "var(--aac-text-secondary)" }}>
             No projects match &ldquo;{searchQuery || domainFilter}&rdquo;{yearFilter !== "All" ? ` (${yearFilter})` : ""}.
           </div>
         </div>
@@ -1117,7 +1124,7 @@ export default function GarcyProjectsGallery({
       {/* Full-Viewport Project Showcase Overlay */}
       {selectedProject && (
         <div
-          className="case-modal fixed inset-0 z-50 bg-[#0B101A]/85 backdrop-blur-xl p-3 sm:p-5 lg:p-7 flex flex-col justify-center items-center pointer-events-auto animate-fadeIn overflow-y-auto"
+          className="case-modal fixed inset-0 z-[130] bg-[var(--aac-overlay)] backdrop-blur-xl p-3 sm:p-5 lg:p-7 flex flex-col justify-center items-center pointer-events-auto animate-fadeIn overflow-y-auto"
           onClick={() => setSelectedProject(null)}
         >
           <div
@@ -1127,37 +1134,37 @@ export default function GarcyProjectsGallery({
             <div className="w-full h-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
 
               {/* LEFT COLUMN */}
-              <div className="lg:col-span-6 h-[440px] sm:h-[520px] lg:h-full relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#535448] bg-[#36372F] shadow-2xl group flex flex-col justify-between">
+              <div className="lg:col-span-6 h-[440px] sm:h-[520px] lg:h-full relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--aac-border)] bg-[var(--aac-surface)] shadow-2xl group flex flex-col justify-between">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
                   className="w-full h-full object-cover absolute inset-0 select-none group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#171815]/85 via-transparent to-[#171815]/60 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F13]/85 via-transparent to-[#0D0F13]/60 pointer-events-none" />
 
                 <div className="relative z-10 p-5 sm:p-7 flex items-center justify-between pointer-events-auto">
                   <div className="flex flex-col gap-2.5">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/90 font-bold drop-shadow">
+                    <span className="font-mono text-xs uppercase tracking-[0.25em] text-white/95 font-bold drop-shadow">
                       aac // griet
                     </span>
                     <button
                       type="button"
                       onClick={() => setSelectedProject(null)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2D2E28]/90 hover:bg-[#36372F] backdrop-blur-md border border-[#535448] text-[#F0EDE3] font-sans text-xs font-semibold hover:border-[#C58A65] transition-all cursor-pointer shadow-lg active:scale-95 group/back"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--aac-surface)] hover:bg-[var(--aac-bg-elevated)] backdrop-blur-md border border-[var(--aac-border)] text-[var(--aac-text-primary)] font-sans text-xs font-bold hover:border-[var(--aac-primary)] transition-all cursor-pointer shadow-lg active:scale-95 group/back"
                     >
-                      <FaArrowLeft className="text-[10px] text-[#DDAF8D] group-hover/back:-translate-x-0.5 transition-transform" />
+                      <FaArrowLeft className="text-xs text-[var(--aac-primary)] group-hover/back:-translate-x-0.5 transition-transform" />
                       <span>Back</span>
                     </button>
                   </div>
 
-                  <span className="px-3 py-1 rounded-full bg-[#2D2E28]/90 backdrop-blur-md border border-[#535448] text-[10px] font-mono text-[#DDAF8D] uppercase tracking-wider font-bold">
+                  <span className="px-3 py-1 rounded-full bg-[var(--aac-teal)] text-white text-xs font-mono uppercase tracking-wider font-bold shadow-md">
                     {selectedProject.services?.split(",")[0] || "PROJECT"}
                   </span>
                 </div>
 
                 <div className="relative z-10 p-5 sm:p-7">
-                  <p className="font-mono text-xs text-white/90 font-bold truncate">
+                  <p className="font-mono text-xs text-white/95 font-bold truncate">
                     {selectedProject.field || selectedProject.client || "AAC GRIET"}
                   </p>
                 </div>
@@ -1167,9 +1174,9 @@ export default function GarcyProjectsGallery({
               <div className="lg:col-span-6 flex flex-col gap-4 lg:gap-6 h-full min-h-0">
 
                 {/* TOP-RIGHT PANEL */}
-                <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
-                  <div className="flex items-center justify-between border-b border-[#535448] pb-3 mb-4">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#DDAF8D] font-bold">
+                <div className="flex-1 bg-[var(--aac-surface)] border border-[var(--aac-border)] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
+                  <div className="flex items-center justify-between border-b border-[var(--aac-border)] pb-3 mb-4">
+                    <span className="font-mono text-xs uppercase tracking-widest text-[var(--aac-primary)] font-bold">
                       Project Overview
                     </span>
 
@@ -1177,7 +1184,7 @@ export default function GarcyProjectsGallery({
                       <button
                         type="button"
                         onClick={() => setSelectedProject(null)}
-                        className="w-8 h-8 rounded-lg bg-[#2D2E28] border border-[#535448] text-[#C0BBAE] hover:text-[#F0EDE3] flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-8 h-8 rounded-lg bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-text-primary)] flex items-center justify-center transition-colors cursor-pointer"
                         aria-label="Close project"
                       >
                         <FaTimes className="text-xs" />
@@ -1186,71 +1193,71 @@ export default function GarcyProjectsGallery({
                   </div>
 
                   <div className="space-y-3 mb-4">
-                    <p className="font-sans text-xs sm:text-sm text-[#F0EDE3]/90 leading-relaxed font-normal">
+                    <p className="font-sans text-sm text-[var(--aac-text-primary)] leading-relaxed font-medium">
                       {selectedProject.desc || selectedProject.content}
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 border-y border-[#535448] font-mono text-[10.5px] sm:text-[11.5px]">
+                  <div className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 border-y border-[var(--aac-border)] font-mono text-xs">
                     <div>
-                      <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">LAB</span>
-                      <span className="text-[#F0EDE3] font-semibold uppercase">{selectedProject.client || "AAC RESEARCH LAB"}</span>
+                      <span className="text-[var(--aac-text-secondary)] uppercase tracking-wider block text-xs font-bold mb-0.5">LAB</span>
+                      <span className="text-[var(--aac-text-primary)] font-bold uppercase">{selectedProject.client || "AAC RESEARCH LAB"}</span>
                     </div>
                     <div>
-                      <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">FIELD</span>
-                      <span className="text-[#F0EDE3] font-semibold uppercase">{selectedProject.field || selectedProject.services}</span>
+                      <span className="text-[var(--aac-text-secondary)] uppercase tracking-wider block text-xs font-bold mb-0.5">FIELD</span>
+                      <span className="text-[var(--aac-text-primary)] font-bold uppercase">{selectedProject.field || selectedProject.services}</span>
                     </div>
                     <div>
-                      <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">STACK</span>
-                      <span className="text-[#F0EDE3] font-semibold uppercase truncate block" title={selectedProject.services}>
+                      <span className="text-[var(--aac-text-secondary)] uppercase tracking-wider block text-xs font-bold mb-0.5">STACK</span>
+                      <span className="text-[var(--aac-text-primary)] font-bold uppercase truncate block" title={selectedProject.services}>
                         {selectedProject.services || "HARDWARE & EDGE AI"}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">YEAR</span>
-                      <span className="text-[#DDAF8D] font-bold uppercase">{selectedProject.year || "2024–2025"}</span>
+                      <span className="text-[var(--aac-text-secondary)] uppercase tracking-wider block text-xs font-bold mb-0.5">YEAR</span>
+                      <span className="text-[var(--aac-primary)] font-extrabold uppercase">{selectedProject.year || "2024–2025"}</span>
                     </div>
                   </div>
 
                   <div className="pt-3">
-                    <h2 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#F0EDE3] tracking-tight leading-tight">
+                    <h2 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[var(--aac-text-primary)] tracking-tight leading-tight">
                       {selectedProject.title}
                     </h2>
-                    <p className="font-sans text-xs sm:text-sm text-[#C0BBAE] mt-1.5 font-normal">
+                    <p className="font-sans text-sm text-[var(--aac-text-secondary)] mt-1.5 font-medium">
                       {selectedProject.subtitle}
                     </p>
                   </div>
                 </div>
 
                 {/* BOTTOM-RIGHT PANEL */}
-                <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
+                <div className="flex-1 bg-[var(--aac-surface)] border border-[var(--aac-border)] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between border-b border-[#535448] pb-3 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-wider">
-                      <span className="flex items-center gap-1.5 text-[#719889] font-bold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#719889]" />
+                    <div className="flex items-center justify-between border-b border-[var(--aac-border)] pb-3 font-mono text-xs text-[var(--aac-text-secondary)] uppercase tracking-wider font-bold">
+                      <span className="flex items-center gap-1.5 text-[var(--aac-teal)] font-bold">
+                        <span className="w-2 h-2 rounded-full bg-[var(--aac-teal)]" />
                         Implementation Details
                       </span>
-                      <span className="text-[#C0BBAE]">AAC REPOSITORY</span>
+                      <span className="text-[var(--aac-text-secondary)]">AAC REPOSITORY</span>
                     </div>
 
-                    <div className="font-sans text-xs sm:text-sm text-[#C0BBAE] leading-relaxed max-h-36 overflow-y-auto pr-2 custom-scroll">
-                      <p className="text-[#F0EDE3]/90">
+                    <div className="font-sans text-sm text-[var(--aac-text-secondary)] leading-relaxed max-h-36 overflow-y-auto pr-2 custom-scroll">
+                      <p className="text-[var(--aac-text-primary)] font-medium">
                         {selectedProject.content && selectedProject.content !== selectedProject.desc
                           ? selectedProject.content
                           : selectedProject.desc}
                       </p>
 
                       {selectedProject.team && (
-                        <div className="mt-3 pt-3 border-t border-[#535448] flex items-center gap-2 font-mono text-[11px]">
-                          <span className="text-[#DDAF8D] uppercase font-bold">Team:</span>
-                          <span className="text-[#F0EDE3]">{selectedProject.team}</span>
+                        <div className="mt-3 pt-3 border-t border-[var(--aac-border)] flex items-center gap-2 font-mono text-xs">
+                          <span className="text-[var(--aac-burgundy)] uppercase font-bold">Team:</span>
+                          <span className="text-[var(--aac-text-primary)] font-semibold">{selectedProject.team}</span>
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[#535448] flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-widest">
+                  <div className="pt-4 border-t border-[var(--aac-border)] flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-2 font-mono text-xs font-bold text-[var(--aac-text-secondary)] uppercase tracking-widest">
                       <span>Project Links</span>
                     </div>
 
@@ -1260,7 +1267,7 @@ export default function GarcyProjectsGallery({
                           href={selectedProject.githubRepo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                          className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] hover:border-[var(--aac-teal)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-teal)] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                           aria-label="GitHub Repository"
                           title="Open GitHub Repository"
                         >
@@ -1273,7 +1280,7 @@ export default function GarcyProjectsGallery({
                           href={selectedProject.link || selectedProject.demoLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                          className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] hover:border-[var(--aac-teal)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-teal)] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                           aria-label="Live Project Page"
                           title="Open Live Project Page"
                         >
@@ -1286,7 +1293,7 @@ export default function GarcyProjectsGallery({
                           href={selectedProject.paperLink || "/Patents"}
                           target={selectedProject.paperLink ? "_blank" : "_self"}
                           rel="noopener noreferrer"
-                          className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                          className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] hover:border-[var(--aac-burgundy)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-burgundy)] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                           aria-label="Documentation / Patent"
                           title="View Patent / Research Docs"
                         >
@@ -1296,7 +1303,7 @@ export default function GarcyProjectsGallery({
 
                       <a
                         href={`/projects/${selectedProject.slug || selectedProject.id}`}
-                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#88543F] border border-[#C58A65] text-[#F0EDE3] hover:bg-[#B97858] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--aac-primary)] border border-[var(--aac-primary)] text-[var(--aac-primary-contrast)] hover:bg-[var(--aac-primary-hover)] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                         aria-label="Direct Link"
                         title="Open Full Project Page"
                       >
@@ -1306,12 +1313,12 @@ export default function GarcyProjectsGallery({
                       <button
                         type="button"
                         onClick={() => handleCopyProjectRef(selectedProject)}
-                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] hover:border-[var(--aac-teal)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-teal)] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                         aria-label="Share / Copy Link"
                         title="Share Project"
                       >
                         {copiedRef ? (
-                          <FaCheck className="text-[#719889] text-sm" />
+                          <FaCheck className="text-[var(--aac-teal)] text-sm" />
                         ) : (
                           <FaShareAlt className="text-base" />
                         )}

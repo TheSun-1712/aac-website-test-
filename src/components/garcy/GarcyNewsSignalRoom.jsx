@@ -75,11 +75,13 @@ import {
 } from "@/components/archive/newsMetadata";
 
 const NEWS_THEME = {
-  textPrimary: "#F0EDE3",
-  textSecondary: "#C0BBAE",
-  burgundy: "#A75B65",
-  burgundyLight: "#D58A83",
-  paper: "#E9E0CF",
+  textPrimary: "var(--aac-text-primary)",
+  textSecondary: "var(--aac-text-secondary)",
+  burgundy: "var(--aac-burgundy)",
+  burgundyLight: "var(--aac-burgundy)",
+  paper: "var(--aac-paper, #F7EFE0)",
+  paperBorder: "var(--aac-paper-border, #D2C3A7)",
+  paperText: "var(--aac-paper-text, #201D18)",
 };
 
 const MONTH_OPTIONS = [
@@ -395,7 +397,7 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
         `${extractNewsCategory(item)} · ${formatNewsDate(item)}`
       }
       accentColor={NEWS_THEME.burgundy}
-      accentSoftBg="rgba(167, 91, 101, 0.16)"
+      accentSoftBg="color-mix(in srgb, var(--aac-burgundy) 18%, var(--aac-surface))"
       emptyMessage="No publications match these filters."
     />
   );
@@ -429,15 +431,21 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
                 className="text-left rounded-xl border overflow-hidden transition-all flex flex-col"
                 style={{
                   background: isSelected
-                    ? "rgba(167, 91, 101, 0.14)"
-                    : "rgba(36, 37, 33, 0.72)",
+                    ? "color-mix(in srgb, var(--aac-burgundy) 14%, var(--aac-surface))"
+                    : "var(--aac-surface)",
                   borderColor: isSelected
                     ? NEWS_THEME.burgundy
-                    : "rgba(240, 237, 227, 0.1)",
+                    : "var(--aac-border)",
                 }}
               >
                 {img ? (
-                  <div className="h-40 w-full overflow-hidden border-b border-white/10 bg-[#1B1C18]">
+                  <div
+                    className="h-40 w-full overflow-hidden border-b"
+                    style={{
+                      background: "var(--aac-bg-elevated)",
+                      borderColor: "var(--aac-border)",
+                    }}
+                  >
                     <img
                       src={img}
                       alt={item.mainImageAltText || item.title}
@@ -446,20 +454,32 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
                   </div>
                 ) : null}
                 <div className="p-4 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider mb-1.5">
-                    <span style={{ color: NEWS_THEME.burgundyLight }}>{cat}</span>
-                    <span style={{ color: NEWS_THEME.textSecondary }}>
+                  <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+                    <span
+                      className="px-2.5 py-0.5 rounded-full"
+                      style={{ background: "var(--aac-burgundy)", color: "#FFFFFF" }}
+                    >
+                      {cat}
+                    </span>
+                    <span
+                      className="px-2 py-0.5 rounded border"
+                      style={{
+                        background: "color-mix(in srgb, var(--aac-burgundy) 20%, var(--aac-surface))",
+                        borderColor: "var(--aac-burgundy)",
+                        color: NEWS_THEME.textPrimary,
+                      }}
+                    >
                       {dateLabel}
                     </span>
                   </div>
                   <h3
-                    className="text-sm font-bold leading-snug mb-2"
+                    className="text-lg font-extrabold leading-snug mb-2"
                     style={{ color: NEWS_THEME.textPrimary }}
                   >
                     {item.title}
                   </h3>
                   <p
-                    className="text-xs line-clamp-3 leading-relaxed"
+                    className="text-sm font-medium line-clamp-3 leading-relaxed"
                     style={{ color: NEWS_THEME.textSecondary }}
                   >
                     {body}
@@ -491,27 +511,28 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
         exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 28 }}
         transition={{ duration: 0.26, ease: "easeOut" }}
         aria-label="Article Dossier"
-        className="w-full lg:w-[440px] xl:w-[480px] h-full flex flex-col rounded-xl border shadow-2xl overflow-hidden pointer-events-auto backdrop-blur-xl"
+        className="w-full lg:w-[440px] xl:w-[480px] h-full max-h-full flex flex-col rounded-xl border shadow-2xl overflow-hidden pointer-events-auto backdrop-blur-xl"
         style={{
-          background: "rgba(36, 37, 33, 0.94)",
-          borderColor: "rgba(167, 91, 101, 0.55)",
+          background: "var(--aac-surface)",
+          borderColor: "var(--aac-burgundy)",
+          color: "var(--aac-text-primary)",
         }}
       >
         {/* Dossier Top Toolbar */}
         <div
-          className="px-4 py-3 border-b flex items-center justify-between gap-2"
+          className="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0"
           style={{
-            background: "rgba(27, 28, 24, 0.92)",
-            borderColor: "rgba(240, 237, 227, 0.1)",
+            background: "var(--aac-bg-elevated)",
+            borderColor: "var(--aac-border)",
           }}
         >
-          <div className="flex items-center gap-1.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <IconNewspaper
               className="w-4 h-4 shrink-0"
               style={{ color: NEWS_THEME.burgundyLight }}
             />
             <span
-              className="text-[11px] font-mono uppercase tracking-wider truncate"
+              className="text-xs font-mono font-bold uppercase tracking-wider truncate"
               style={{ color: NEWS_THEME.textSecondary }}
             >
               Editorial Dispatch
@@ -523,9 +544,10 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
               type="button"
               onClick={clearSelection}
               aria-label="Close article dossier"
-              className="p-1.5 rounded border transition-colors hover:bg-white/10"
+              className="p-1.5 rounded border transition-colors hover:opacity-80 cursor-pointer"
               style={{
-                borderColor: "rgba(240, 237, 227, 0.15)",
+                background: "var(--aac-surface)",
+                borderColor: "var(--aac-border)",
                 color: NEWS_THEME.textPrimary,
               }}
             >
@@ -535,22 +557,25 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
         </div>
 
         {/* Scrollable Editorial Folio Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4">
           {/* Category & Date Metadata */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span
-              className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border"
+              className="px-3 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider"
               style={{
-                background: "rgba(167, 91, 101, 0.18)",
-                borderColor: "rgba(167, 91, 101, 0.45)",
-                color: NEWS_THEME.burgundyLight,
+                background: "var(--aac-burgundy)",
+                color: "#FFFFFF",
               }}
             >
               {extractNewsCategory(selectedItem)}
             </span>
             <span
-              className="inline-flex items-center gap-1 text-[11px] font-mono"
-              style={{ color: NEWS_THEME.textSecondary }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border"
+              style={{
+                background: "color-mix(in srgb, var(--aac-burgundy) 22%, var(--aac-surface))",
+                borderColor: "var(--aac-burgundy)",
+                color: NEWS_THEME.textPrimary,
+              }}
             >
               <IconCalendar className="w-3.5 h-3.5" />
               {formatNewsDate(selectedItem)}
@@ -571,8 +596,8 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
               {selectedImages.map((src, i) => (
                 <div
                   key={`${src}-${i}`}
-                  className="relative group rounded-xl overflow-hidden border bg-[#1B1C18]"
-                  style={{ borderColor: "rgba(240, 237, 227, 0.12)" }}
+                  className="relative group rounded-xl overflow-hidden border"
+                  style={{ background: "var(--aac-bg-elevated)", borderColor: "var(--aac-border)" }}
                 >
                   <img
                     src={src}
@@ -591,7 +616,12 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
                         alt: selectedItem.mainImageAltText || selectedItem.title,
                       })
                     }
-                    className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-mono bg-black/70 text-[#F0EDE3] border border-white/15 opacity-90 hover:opacity-100"
+                    className="absolute bottom-2 right-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-bold border cursor-pointer"
+                    style={{
+                      background: "var(--aac-primary)",
+                      borderColor: "var(--aac-primary)",
+                      color: "var(--aac-primary-contrast)",
+                    }}
                   >
                     <IconMaximize2 className="w-3 h-3" />
                     Enlarge
@@ -606,8 +636,8 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
             className="rounded-xl p-4 sm:p-5 border space-y-3"
             style={{
               background: NEWS_THEME.paper,
-              borderColor: "rgba(136, 107, 73, 0.45)",
-              color: "#302D27",
+              borderColor: NEWS_THEME.paperBorder,
+              color: NEWS_THEME.paperText,
             }}
           >
             {String(selectedItem.content || selectedItem.rawBody || "Full dispatch text is not yet archived.")
@@ -615,8 +645,8 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
               .map((para, i) => (
                 <p
                   key={i}
-                  className="text-sm leading-relaxed font-sans"
-                  style={{ color: "#302D27" }}
+                  className="text-sm font-medium leading-relaxed font-sans"
+                  style={{ color: NEWS_THEME.paperText }}
                 >
                   {para}
                 </p>
@@ -627,7 +657,7 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
           {selectedLinks.length > 0 ? (
             <div className="space-y-1.5 pt-1">
               <div
-                className="text-[10px] font-mono uppercase tracking-wider"
+                className="text-xs font-mono font-bold uppercase tracking-wider"
                 style={{ color: NEWS_THEME.textSecondary }}
               >
                 Associated Links
@@ -639,10 +669,11 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
                     href={lnk.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors hover:bg-white/5"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-colors hover:opacity-90"
                     style={{
-                      borderColor: "rgba(167, 91, 101, 0.45)",
-                      color: NEWS_THEME.burgundyLight,
+                      background: "color-mix(in srgb, var(--aac-teal) 20%, var(--aac-surface))",
+                      borderColor: "var(--aac-teal)",
+                      color: NEWS_THEME.textPrimary,
                     }}
                   >
                     {lnk.label}
@@ -656,10 +687,10 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
 
         {/* Dossier Bottom Actions */}
         <div
-          className="px-4 py-3 border-t flex flex-wrap items-center justify-between gap-2"
+          className="px-4 py-3 border-t flex flex-wrap items-center justify-between gap-2 shrink-0"
           style={{
-            background: "rgba(27, 28, 24, 0.94)",
-            borderColor: "rgba(240, 237, 227, 0.1)",
+            background: "var(--aac-bg-elevated)",
+            borderColor: "var(--aac-border)",
           }}
         >
           <button
@@ -668,10 +699,11 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
               clearSelection();
               setMobileDrawerOpen(true);
             }}
-            className="text-[11px] font-mono px-2.5 py-1.5 rounded-lg border transition-colors hover:bg-white/5"
+            className="text-xs font-mono font-bold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer"
             style={{
-              borderColor: "rgba(240, 237, 227, 0.14)",
-              color: NEWS_THEME.textSecondary,
+              background: "color-mix(in srgb, var(--aac-teal) 20%, var(--aac-surface))",
+              borderColor: "var(--aac-teal)",
+              color: NEWS_THEME.textPrimary,
             }}
           >
             Back to Directory
@@ -682,9 +714,10 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
               type="button"
               disabled={activeFilteredIdx <= 0}
               onClick={selectPrev}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono border disabled:opacity-40"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono font-bold border disabled:opacity-40 cursor-pointer"
               style={{
-                borderColor: "rgba(240, 237, 227, 0.14)",
+                background: "var(--aac-surface)",
+                borderColor: "var(--aac-border)",
                 color: NEWS_THEME.textPrimary,
               }}
             >
@@ -698,10 +731,11 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
                 activeFilteredIdx >= filteredItems.length - 1
               }
               onClick={selectNext}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono border disabled:opacity-40"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono font-bold border disabled:opacity-40 cursor-pointer"
               style={{
-                borderColor: "rgba(240, 237, 227, 0.14)",
-                color: NEWS_THEME.textPrimary,
+                background: "var(--aac-primary)",
+                borderColor: "var(--aac-primary)",
+                color: "var(--aac-primary-contrast)",
               }}
             >
               Next
@@ -725,7 +759,7 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
         onSetMobileDrawerOpen={setMobileDrawerOpen}
         recordCount={filteredItems.length}
         accentColor={NEWS_THEME.burgundyLight}
-        stageTint="rgba(167, 91, 101, 0.12)"
+        stageTint="color-mix(in srgb, var(--aac-burgundy) 12%, transparent)"
         mainContent={
           viewMode === "25d" ? (
             <NewsStage25D
@@ -744,18 +778,24 @@ export default function GarcyNewsSignalRoom({ items = [] }) {
       {/* Image Enlargement Modal */}
       {lightboxImage ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-[130] flex items-center justify-center p-4 backdrop-blur-sm"
+          style={{ background: "var(--aac-overlay)" }}
           onClick={() => setLightboxImage(null)}
         >
           <div
-            className="relative max-w-4xl w-full rounded-2xl overflow-hidden border bg-[#1B1C18]"
-            style={{ borderColor: "rgba(240, 237, 227, 0.2)" }}
+            className="relative max-w-4xl w-full rounded-2xl overflow-hidden border"
+            style={{ background: "var(--aac-surface)", borderColor: "var(--aac-border)" }}
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightboxImage(null)}
-              className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/75 text-[#F0EDE3] border border-white/15"
+              className="absolute top-3 right-3 z-10 p-2 rounded-full border cursor-pointer"
+              style={{
+                background: "var(--aac-bg-elevated)",
+                color: "var(--aac-text-primary)",
+                borderColor: "var(--aac-border)",
+              }}
               aria-label="Close enlarged photo"
             >
               <IconX className="w-4 h-4" />

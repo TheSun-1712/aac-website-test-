@@ -50,7 +50,7 @@ const NewsDetailPage = () => {
         </Head>
         
         {/* Hero Section for Error */}
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-24 pb-20 mb-12 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
           {/* Animated background blobs */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-red-400/20 to-orange-600/20 rounded-full blur-3xl animate-pulse"></div>
@@ -123,7 +123,7 @@ const NewsDetailPage = () => {
         </Head>
         
         {/* Hero Section for Error */}
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-24 pb-20 mb-12 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
           {/* Animated background blobs */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-red-400/20 to-orange-600/20 rounded-full blur-3xl animate-pulse"></div>
@@ -257,7 +257,7 @@ const NewsDetailPage = () => {
       </Head>
       
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-24 pb-20 mb-12 overflow-hidden">
+      <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
         {/* Animated background blobs */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
@@ -444,32 +444,41 @@ const NewsDetailPage = () => {
               
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-[10px] font-mono font-bold text-white">01</span>
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+                    style={{ background: "var(--aac-teal)", color: "var(--aac-primary-contrast)" }}
+                  >
+                    <span className="text-xs font-mono font-bold">01</span>
                   </div>
                   <div>
                     <h4 className="font-semibold text-white mb-1">Latest Updates</h4>
-                    <p className="text-gray-400 text-sm">Stay informed with the most recent developments and announcements.</p>
+                    <p className="text-gray-400 text-sm font-medium">Stay informed with the most recent developments and announcements.</p>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-[10px] font-mono font-bold text-white">02</span>
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+                    style={{ background: "var(--aac-primary)", color: "var(--aac-primary-contrast)" }}
+                  >
+                    <span className="text-xs font-mono font-bold">02</span>
                   </div>
                   <div>
                     <h4 className="font-semibold text-white mb-1">Key Insights</h4>
-                    <p className="text-gray-400 text-sm">Important information and insights relevant to our community.</p>
+                    <p className="text-gray-400 text-sm font-medium">Important information and insights relevant to our community.</p>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-[10px] font-mono font-bold text-white">03</span>
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+                    style={{ background: "var(--aac-burgundy)", color: "var(--aac-primary-contrast)" }}
+                  >
+                    <span className="text-xs font-mono font-bold">03</span>
                   </div>
                   <div>
                     <h4 className="font-semibold text-white mb-1">Connected Stories</h4>
-                    <p className="text-gray-400 text-sm">Related news and updates from across our organization.</p>
+                    <p className="text-gray-400 text-sm font-medium">Related news and updates from across our organization.</p>
                   </div>
                 </div>
               </div>

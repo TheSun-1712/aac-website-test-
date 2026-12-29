@@ -10,9 +10,13 @@ import {
   formatNewsDate,
 } from "@/components/archive/newsMetadata";
 
-const BURGUNDY = "#A75B65";
-const BURGUNDY_LIGHT = "#D58A83";
-const NEWS_ACCENTS = ["#A75B65", "#B97858", "#C2A36B", "#719889"];
+const BURGUNDY = "var(--aac-burgundy)";
+const BURGUNDY_LIGHT = "var(--aac-burgundy)";
+const NEWS_ACCENTS = ["var(--aac-burgundy)", "var(--aac-primary)", "var(--aac-teal)"];
+
+function getBadgeTextColor(accent) {
+  return accent === "var(--aac-primary)" ? "var(--aac-primary-contrast)" : "#FFFFFF";
+}
 
 /**
  * NewsStage25D
@@ -49,9 +53,9 @@ export default function NewsStage25D({
   if (items.length === 0) {
     return (
       <div
-        className="m-6 p-12 text-center rounded-2xl border font-mono text-xs"
+        className="m-6 p-12 text-center rounded-2xl border font-mono text-sm font-medium"
         style={{
-          background: "rgba(45, 46, 40, 0.72)",
+          background: "var(--aac-surface)",
           borderColor: "var(--aac-border)",
           color: "var(--aac-text-secondary)",
         }}
@@ -92,9 +96,9 @@ export default function NewsStage25D({
             onClick={() => onSelectArticle?.(id)}
             plinthFooter={
               <span
-                className="text-[9px] font-mono uppercase tracking-[0.2em]"
+                className="text-xs font-mono font-bold uppercase tracking-[0.2em]"
                 style={{
-                  color: isSelected ? BURGUNDY_LIGHT : "rgba(192, 187, 174, 0.65)",
+                  color: isSelected ? BURGUNDY_LIGHT : cardAccent,
                 }}
               >
                 {catLabel}
@@ -105,8 +109,8 @@ export default function NewsStage25D({
               <div
                 className="relative h-48 w-full overflow-hidden border-b"
                 style={{
-                  background: "#1B1C18",
-                  borderColor: "rgba(136, 107, 73, 0.35)",
+                  background: "var(--aac-bg-elevated)",
+                  borderColor: "var(--aac-border)",
                 }}
               >
                 <img
@@ -120,28 +124,28 @@ export default function NewsStage25D({
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(27,28,24,0.08) 45%, rgba(27,28,24,0.82) 100%)",
+                      "linear-gradient(180deg, rgba(14,18,17,0.08) 45%, rgba(14,18,17,0.78) 100%)",
                   }}
                 />
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span
-                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold"
+                    className="px-2.5 py-0.5 rounded-full text-xs font-mono uppercase tracking-wider font-bold shadow-sm"
                     style={{
-                      background: "rgba(27, 28, 24, 0.9)",
-                      border: `1px solid ${cardAccent}77`,
-                      color: BURGUNDY_LIGHT,
+                      background: cardAccent,
+                      color: getBadgeTextColor(cardAccent),
                     }}
                   >
                     {catLabel}
                   </span>
                   <span
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border"
                     style={{
-                      background: "rgba(27, 28, 24, 0.88)",
-                      color: "#F0EDE3",
+                      background: "color-mix(in srgb, var(--aac-burgundy) 22%, var(--aac-surface))",
+                      borderColor: "var(--aac-burgundy)",
+                      color: "var(--aac-text-primary)",
                     }}
                   >
-                    <FaCalendarAlt className="text-[9px]" />
+                    <FaCalendarAlt className="text-xs" />
                     {dateLabel}
                   </span>
                 </div>
@@ -150,25 +154,31 @@ export default function NewsStage25D({
               <div
                 className="relative h-48 w-full p-5 flex flex-col justify-between border-b"
                 style={{
-                  background: "linear-gradient(160deg, #EFE7D7 0%, #E3D6BF 100%)",
-                  borderColor: "rgba(136, 107, 73, 0.45)",
-                  color: "#302D27",
+                  background: "linear-gradient(160deg, var(--aac-paper, #F7EFE0) 0%, var(--aac-paper-alt, #FAF4E8) 100%)",
+                  borderColor: "var(--aac-paper-border, #D2C3A7)",
+                  color: "var(--aac-paper-text, #201D18)",
                 }}
               >
                 <div
                   className="flex items-center justify-between gap-2 border-b pb-2"
-                  style={{ borderColor: "rgba(48, 45, 39, 0.18)" }}
+                  style={{ borderColor: "var(--aac-paper-border, #D2C3A7)" }}
                 >
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#82333E]">
-                    <FaNewspaper className="text-[10px]" />
+                  <span
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider"
+                    style={{
+                      background: cardAccent,
+                      color: getBadgeTextColor(cardAccent),
+                    }}
+                  >
+                    <FaNewspaper className="text-xs" />
                     {catLabel}
                   </span>
-                  <span className="text-[10px] font-mono text-[#685E4F]">{dateLabel}</span>
+                  <span className="text-xs font-mono font-bold" style={{ color: "var(--aac-paper-muted, #6C6355)" }}>{dateLabel}</span>
                 </div>
-                <div className="font-serif font-bold text-lg leading-snug line-clamp-3">
+                <div className="font-serif font-extrabold text-lg leading-snug line-clamp-3">
                   {item.title}
                 </div>
-                <p className="text-xs font-sans line-clamp-2 leading-relaxed text-[#4D463B]">
+                <p className="text-sm font-medium font-sans line-clamp-2 leading-relaxed" style={{ color: "var(--aac-paper-muted, #6C6355)" }}>
                   {body}
                 </p>
               </div>
@@ -177,7 +187,7 @@ export default function NewsStage25D({
             <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
               <div className="space-y-1.5">
                 <h3
-                  className="font-serif font-bold text-base sm:text-lg leading-snug line-clamp-2 transition-colors group-hover:text-[#D58A83]"
+                  className="font-serif font-extrabold text-lg leading-snug line-clamp-2 transition-colors"
                   style={{
                     color: isSelected ? BURGUNDY_LIGHT : "var(--aac-text-primary)",
                   }}
@@ -186,7 +196,7 @@ export default function NewsStage25D({
                 </h3>
                 {imgUrl && body ? (
                   <p
-                    className="text-xs font-sans line-clamp-2 leading-relaxed"
+                    className="text-sm font-medium font-sans line-clamp-2 leading-relaxed"
                     style={{ color: "var(--aac-text-secondary)" }}
                   >
                     {body}
@@ -195,18 +205,18 @@ export default function NewsStage25D({
               </div>
 
               <div
-                className="pt-2 border-t flex items-center justify-between text-[11px] font-mono font-semibold"
-                style={{ borderColor: "rgba(240, 237, 227, 0.1)" }}
+                className="pt-2.5 border-t flex items-center justify-between text-xs font-mono font-bold"
+                style={{ borderColor: "var(--aac-border)" }}
               >
                 <span style={{ color: isSelected ? BURGUNDY_LIGHT : cardAccent }}>
                   {isSelected ? "Reading Dispatch" : "Read Dispatch →"}
                 </span>
                 {hasLinks && (
                   <span
-                    className="inline-flex items-center gap-1 text-[10px]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold"
                     style={{ color: "var(--aac-text-secondary)" }}
                   >
-                    <FaExternalLinkAlt className="text-[9px]" />
+                    <FaExternalLinkAlt className="text-xs" />
                     Sources
                   </span>
                 )}

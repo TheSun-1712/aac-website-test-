@@ -1,10 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import {
   FaChevronLeft,
   FaChevronRight,
-  FaExternalLinkAlt,
   FaExpand,
   FaTimes,
   FaBookmark,
@@ -20,32 +18,32 @@ if (typeof window !== "undefined") {
 const GarcyBook3DCanvas = dynamic(() => import("./GarcyBook3DCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[480px] sm:h-[560px] lg:h-[620px] rounded-2xl flex items-center justify-center relative" style={{ perspective: "1400px" }}>
+    <div className="w-full h-[620px] sm:h-[760px] lg:h-[860px] rounded-2xl flex items-center justify-center relative" style={{ perspective: "1400px" }}>
       <div
-        className="w-[270px] sm:w-[300px] h-[360px] sm:h-[400px] rounded-r-xl rounded-l-sm border flex flex-col items-center justify-center p-6 text-center shadow-2xl"
+        className="w-[310px] sm:w-[350px] h-[420px] sm:h-[470px] rounded-r-xl rounded-l-sm border flex flex-col items-center justify-center p-6 text-center shadow-2xl"
         style={{
           background: "linear-gradient(155deg, #2C2823 0%, #24211D 52%, #181613 100%)",
-          borderColor: "rgba(198, 161, 91, 0.55)",
+          borderColor: "color-mix(in srgb, var(--aac-primary) 55%, transparent)",
           transform: "rotateX(16deg) rotateY(-12deg)",
           boxShadow: "-12px 24px 48px rgba(0,0,0,0.55), 8px 0 0 #E8DFCC",
         }}
       >
-        <span className="text-[10px] font-mono uppercase tracking-[0.2em] mb-4" style={{ color: "#A17A37" }}>
+        <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] mb-4" style={{ color: "var(--aac-teal)" }}>
           ADVANCED ACADEMIC CENTER
         </span>
         <div
           className="w-20 h-20 rounded-full border-2 flex items-center justify-center mb-4 font-serif italic font-bold text-2xl"
-          style={{ borderColor: "#C6A15B", color: "#C6A15B" }}
+          style={{ borderColor: "var(--aac-primary)", color: "var(--aac-primary)" }}
         >
           AAC
         </div>
         <div className="text-2xl font-sans font-extrabold tracking-tight" style={{ color: "#F2EDE2" }}>
           EVENTS
         </div>
-        <div className="text-xl font-serif italic mb-5" style={{ color: "#C6A15B" }}>
+        <div className="text-xl font-serif italic mb-5" style={{ color: "var(--aac-primary)" }}>
           Chronicle
         </div>
-        <span className="text-[9.5px] font-mono uppercase tracking-widest animate-pulse" style={{ color: "#C6A15B" }}>
+        <span className="text-xs font-mono font-bold uppercase tracking-widest animate-pulse" style={{ color: "var(--aac-teal)" }}>
           Initializing 3D Canvas...
         </span>
       </div>
@@ -68,6 +66,7 @@ export default function GarcyMagazineBook({
   const [flipTrigger, setFlipTrigger] = useState(0);
   const [flipDir, setFlipDir] = useState("next");
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [contentsOpen, setContentsOpen] = useState(false);
   const prevTopIdRef = useRef(null);
 
   const goToEvent = (idx, dir = "next") => {
@@ -77,6 +76,7 @@ export default function GarcyMagazineBook({
     setBookState("event");
     setActiveIdx(idx);
     setPhotoIdx(0);
+    setContentsOpen(false);
   };
 
   const handlePrev = () => {
@@ -179,141 +179,219 @@ export default function GarcyMagazineBook({
       : null);
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        {/* =================================================================
-            LEFT: 3D MINI HARDCOVER CONTENTS BOOK
-            ================================================================= */}
-        <div className="lg:col-span-3 flex justify-center">
-          <div className="mini-contents-book w-full max-w-[300px]" style={{ perspective: "1200px" }}>
-            <div
-              className="mini-book-body relative rounded-r-xl rounded-l-sm border overflow-hidden transition-transform duration-500"
+    <div className="max-w-[1740px] mx-auto px-2 sm:px-4 lg:px-6">
+      <div className="relative flex flex-col items-center">
+        {/* TOP-LEFT COMPACT CONTENTS TRIGGER & VIEW SHORTCUTS */}
+        <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-2 px-1 z-20">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setContentsOpen((o) => !o)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer shadow-md"
               style={{
-                background: "#FAF3E3",
-                borderColor: "#D8C7A4",
-                transform: "rotateY(14deg) rotateX(4deg)",
-                transformStyle: "preserve-3d",
-                boxShadow:
-                  "-10px 16px 32px rgba(0,0,0,0.35), 6px 0 0 -1px #E6D9BE, 11px 5px 0 -2px #CBB78F",
+                background: contentsOpen ? "var(--aac-burgundy)" : "#FAF3E3",
+                borderColor: contentsOpen ? "var(--aac-burgundy)" : "#D8C7A4",
+                color: contentsOpen ? "#FAF7F1" : "#29251F",
               }}
             >
-              {/* Hardcover Left Spine */}
+              <FaBookmark className="text-xs" />
+              <span>{contentsOpen ? "Close Contents" : "Contents"}</span>
+              <span className="opacity-80">
+                ({String(activeIdx + 1).padStart(2, "0")}/{String(items.length).padStart(2, "0")})
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setBookState("cover");
+                setContentsOpen(false);
+              }}
+              className="px-3.5 py-2 rounded-xl border font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer"
+              style={
+                bookState === "cover"
+                  ? {
+                      background: "var(--aac-primary)",
+                      color: "var(--aac-primary-contrast)",
+                      borderColor: "var(--aac-primary)",
+                    }
+                  : {
+                      background: "var(--aac-surface)",
+                      color: "var(--aac-text-secondary)",
+                      borderColor: "var(--aac-border)",
+                    }
+              }
+            >
+              Cover
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setFlipDir(bookState === "cover" ? "next" : "prev");
+                setFlipTrigger((t) => t + 1);
+                setBookState("contents");
+                setContentsOpen(false);
+              }}
+              className="px-3.5 py-2 rounded-xl border font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer"
+              style={
+                bookState === "contents"
+                  ? {
+                      background: "var(--aac-teal)",
+                      color: "var(--aac-primary-contrast)",
+                      borderColor: "var(--aac-teal)",
+                    }
+                  : {
+                      background: "var(--aac-surface)",
+                      color: "var(--aac-text-secondary)",
+                      borderColor: "var(--aac-border)",
+                    }
+              }
+            >
+              Index
+            </button>
+          </div>
+
+          {bookState === "event" && activeItem && (
+            <div
+              className="hidden sm:flex items-center gap-2 font-mono text-xs font-semibold px-3.5 py-1.5 rounded-xl border"
+              style={{
+                background: "var(--aac-surface)",
+                borderColor: "var(--aac-border)",
+                color: "var(--aac-text-primary)",
+              }}
+            >
+              <span className="font-bold" style={{ color: "var(--aac-primary)" }}>
+                {String(activeIdx + 1).padStart(2, "0")}
+              </span>
+              <span className="truncate max-w-[340px]">{activeItem.title || activeItem.event}</span>
+            </div>
+          )}
+        </div>
+
+        {/* SLIDE-OVER 3D MINI HARDCOVER CONTENTS BOOK DRAWER */}
+        {contentsOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-start justify-start pt-28 sm:pt-32 pl-4 sm:pl-10 pr-4"
+            onClick={() => setContentsOpen(false)}
+          >
+            <div
+              className="mini-contents-book w-full max-w-[390px]"
+              style={{ perspective: "1200px" }}
+              onClick={(e) => e.stopPropagation()}
+            >
               <div
-                aria-hidden="true"
-                className="absolute left-0 top-0 bottom-0 w-4 z-10 pointer-events-none"
+                className="mini-book-body relative rounded-r-xl rounded-l-sm border overflow-hidden transition-transform duration-500"
                 style={{
-                  background: "linear-gradient(90deg, #8D343B 0%, #A17A37 55%, rgba(0,0,0,0.22) 100%)",
+                  background: "#FAF3E3",
+                  borderColor: "#D8C7A4",
+                  transform: "rotateY(10deg) rotateX(2deg)",
+                  transformStyle: "preserve-3d",
+                  boxShadow:
+                    "-10px 18px 40px rgba(0,0,0,0.55), 6px 0 0 -1px #E6D9BE, 11px 5px 0 -2px #CBB78F",
                 }}
-              />
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 bottom-0 w-5 z-10 pointer-events-none"
+                  style={{
+                    background: "linear-gradient(90deg, var(--aac-burgundy) 0%, var(--aac-primary) 55%, rgba(0,0,0,0.22) 100%)",
+                  }}
+                />
 
-              {/* Contents Header */}
-              <div className="pl-7 pr-4 pt-5 pb-3 border-b" style={{ borderColor: "var(--aac-paper-border, #C5B79E)" }}>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold" style={{ color: "var(--aac-burgundy, #8D343B)" }}>
-                    AAC // CHRONICLE
-                  </span>
-                  <FaBookmark className="text-xs" style={{ color: "var(--aac-burgundy, #8D343B)" }} />
-                </div>
-                <h3 className="font-serif italic font-bold text-xl mt-1" style={{ color: "var(--aac-paper-text, #29251F)" }}>
-                  Contents
-                </h3>
-                <div className="flex items-center gap-2 mt-2">
+                <div className="pl-8 pr-5 pt-5 pb-3.5 border-b flex items-center justify-between" style={{ borderColor: "#C5B79E" }}>
+                  <div>
+                    <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold" style={{ color: "var(--aac-burgundy)" }}>
+                      AAC // CHRONICLE
+                    </span>
+                    <h3 className="font-serif italic font-bold text-2xl sm:text-3xl mt-0.5" style={{ color: "#29251F" }}>
+                      Contents
+                    </h3>
+                  </div>
                   <button
                     type="button"
-                    onClick={() => setBookState("cover")}
-                    className="px-2.5 py-1 rounded text-[10px] font-mono uppercase border cursor-pointer font-bold"
-                    style={
-                      bookState === "cover"
-                        ? { background: "var(--aac-burgundy, #8D343B)", color: "#FAF7F1", borderColor: "var(--aac-burgundy, #8D343B)" }
-                        : { color: "var(--aac-paper-muted, #756B5C)", borderColor: "var(--aac-paper-border, #C5B79E)" }
-                    }
+                    onClick={() => setContentsOpen(false)}
+                    className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer"
+                    style={{ borderColor: "#C5B79E", color: "#29251F" }}
+                    aria-label="Close Contents"
                   >
-                    Cover
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFlipDir(bookState === "cover" ? "next" : "prev");
-                      setFlipTrigger((t) => t + 1);
-                      setBookState("contents");
-                    }}
-                    className="px-2.5 py-1 rounded text-[10px] font-mono uppercase border cursor-pointer font-bold"
-                    style={
-                      bookState === "contents"
-                        ? { background: "var(--aac-burgundy, #8D343B)", color: "#FAF7F1", borderColor: "var(--aac-burgundy, #8D343B)" }
-                        : { color: "var(--aac-paper-muted, #756B5C)", borderColor: "var(--aac-paper-border, #C5B79E)" }
-                    }
-                  >
-                    Index
+                    <FaTimes className="text-xs" />
                   </button>
                 </div>
-              </div>
 
-              {/* Scrollable Table of Contents */}
-              <div className="pl-6 pr-3 py-2 max-h-[360px] overflow-y-auto space-y-1">
-                {items.map((ev, idx) => {
-                  const isCurrent = bookState === "event" && idx === activeIdx;
-                  const title = ev.title || ev.event || "Event";
-                  return (
-                    <button
-                      key={ev.id || ev._id || idx}
-                      type="button"
-                      onClick={() => goToEvent(idx, idx >= activeIdx ? "next" : "prev")}
-                      className="w-full text-left px-2.5 py-2 rounded-lg transition-all cursor-pointer flex items-start gap-2.5 group"
-                      style={{
-                        background: isCurrent ? "rgba(141, 52, 59, 0.12)" : "transparent",
-                        borderLeft: isCurrent ? "2px solid #8D343B" : "2px solid transparent",
-                      }}
-                    >
-                      <span
-                        className="font-mono text-[10px] font-bold mt-0.5 flex-shrink-0"
-                        style={{ color: isCurrent ? "#8D343B" : "#5C5449" }}
+                <div className="pl-7 pr-4 py-3 max-h-[60vh] overflow-y-auto space-y-1.5">
+                  {items.map((ev, idx) => {
+                    const isCurrent = bookState === "event" && idx === activeIdx;
+                    const title = ev.title || ev.event || "Event";
+                    return (
+                      <button
+                        key={ev.id || ev._id || idx}
+                        type="button"
+                        onClick={() => goToEvent(idx, idx >= activeIdx ? "next" : "prev")}
+                        className="w-full text-left px-3 py-2.5 rounded-lg transition-all cursor-pointer flex items-start gap-3 group"
+                        style={{
+                          background: isCurrent ? "color-mix(in srgb, var(--aac-burgundy) 14%, transparent)" : "transparent",
+                          borderLeft: isCurrent ? "3px solid var(--aac-burgundy)" : "3px solid transparent",
+                        }}
                       >
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div
-                          className="font-sans text-xs font-bold leading-snug line-clamp-2 group-hover:text-[#8D343B]"
-                          style={{ color: isCurrent ? "#8D343B" : "#29251F" }}
+                        <span
+                          className="font-mono text-xs font-bold mt-0.5 flex-shrink-0"
+                          style={{ color: isCurrent ? "var(--aac-burgundy)" : "#5C5449" }}
                         >
-                          {title}
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div
+                            className="font-sans text-sm sm:text-[15px] font-bold leading-snug line-clamp-2"
+                            style={{ color: isCurrent ? "var(--aac-burgundy)" : "#29251F" }}
+                          >
+                            {title}
+                          </div>
+                          <div className="font-mono text-xs uppercase tracking-wider mt-0.5 font-semibold" style={{ color: "#756B5C" }}>
+                            {ev.date || "AAC EVENT"}
+                          </div>
                         </div>
-                        <div className="font-mono text-[9px] uppercase tracking-wider mt-0.5 font-semibold" style={{ color: "#756B5C" }}>
-                          {ev.date || "AAC EVENT"}
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* =================================================================
-            CENTER: REAL 3D BOOK MODEL + INTERACTIVE CONTROLS
+            FULL-WIDTH 3D BOOK STAGE (Keeps Open Book Huge!)
             ================================================================= */}
-        <div className="lg:col-span-9 flex flex-col items-center">
+        <div className="w-full flex flex-col items-center">
           <div className="w-full relative">
             <GarcyBook3DCanvas
               bookState={bookState}
               items={items}
               activeIdx={activeIdx}
               photoUrl={currentPhoto}
+              galleryUrls={eventGallery}
               photoIdx={photoIdx}
               photoCount={eventGallery.length}
               flipTrigger={flipTrigger}
               flipDir={flipDir}
               onOpenFromCover={handleNext}
+              onSelectPhoto={(idx) => setPhotoIdx(idx)}
+              onStepPhoto={(delta) =>
+                setPhotoIdx((p) =>
+                  eventGallery.length > 0
+                    ? (p + delta + eventGallery.length) % eventGallery.length
+                    : 0
+                )
+              }
             />
           </div>
 
           {/* Sleek Book Navigation & Multi-Photo Bar */}
           <div
-            className="w-full max-w-4xl mt-2 px-4 py-3 rounded-2xl border flex flex-wrap items-center justify-between gap-3 shadow-lg"
+            className="w-full max-w-5xl mt-2 px-5 py-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3 shadow-lg"
             style={{
-              background: "var(--surface)",
-              borderColor: "var(--garcy-border)",
+              background: "var(--aac-surface)",
+              borderColor: "var(--aac-border)",
             }}
           >
             {/* Book Page Arrows */}
@@ -322,14 +400,14 @@ export default function GarcyMagazineBook({
                 type="button"
                 disabled={bookState === "cover"}
                 onClick={handlePrev}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border font-mono text-[10.5px] uppercase tracking-wider font-bold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed hover:border-[#C4A878]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                 style={{
-                  background: "var(--bg)",
-                  borderColor: "var(--garcy-border)",
-                  color: "var(--cloud-white)",
+                  background: "var(--aac-bg)",
+                  borderColor: "var(--aac-border)",
+                  color: "var(--aac-text-primary)",
                 }}
               >
-                <FaChevronLeft className="text-[9px]" />
+                <FaChevronLeft className="text-xs" />
                 <span>Prev</span>
               </button>
 
@@ -337,21 +415,21 @@ export default function GarcyMagazineBook({
                 type="button"
                 disabled={bookState === "event" && activeIdx >= items.length - 1}
                 onClick={handleNext}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-mono text-[10.5px] uppercase tracking-wider font-bold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                 style={{
-                  background: "var(--aac-brass, #C4A878)",
-                  color: "#242521",
+                  background: "var(--aac-primary)",
+                  color: "var(--aac-primary-contrast)",
                 }}
               >
                 {bookState === "cover" ? (
                   <>
-                    <FaBookOpen className="text-[10px]" />
+                    <FaBookOpen className="text-xs" />
                     <span>Open Book</span>
                   </>
                 ) : (
                   <>
                     <span>Next</span>
-                    <FaChevronRight className="text-[9px]" />
+                    <FaChevronRight className="text-xs" />
                   </>
                 )}
               </button>
@@ -365,51 +443,41 @@ export default function GarcyMagazineBook({
                     <button
                       type="button"
                       onClick={() => setPhotoIdx((p) => (p - 1 + eventGallery.length) % eventGallery.length)}
-                      className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:border-[#C4A878]"
-                      style={{ borderColor: "var(--garcy-border)", color: "var(--cloud-white)" }}
+                      className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer"
+                      style={{ borderColor: "var(--aac-border)", color: "var(--aac-text-primary)" }}
                       aria-label="Previous photo"
                     >
-                      <FaChevronLeft className="text-[10px]" />
+                      <FaChevronLeft className="text-xs" />
                     </button>
-                    <span className="font-mono text-[10px]" style={{ color: "var(--garcy-hud)" }}>
+                    <span className="font-mono text-xs font-bold" style={{ color: "var(--aac-teal)" }}>
                       IMG {photoIdx + 1}/{eventGallery.length}
                     </span>
                     <button
                       type="button"
                       onClick={() => setPhotoIdx((p) => (p + 1) % eventGallery.length)}
-                      className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:border-[#C4A878]"
-                      style={{ borderColor: "var(--garcy-border)", color: "var(--cloud-white)" }}
+                      className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer"
+                      style={{ borderColor: "var(--aac-border)", color: "var(--aac-text-primary)" }}
                       aria-label="Next photo"
                     >
-                      <FaChevronRight className="text-[10px]" />
+                      <FaChevronRight className="text-xs" />
                     </button>
                   </>
                 )}
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:border-[#C4A878]"
-                  style={{ borderColor: "var(--garcy-border)", color: "var(--aac-brass, #C4A878)" }}
+                  className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer"
+                  style={{ borderColor: "var(--aac-border)", color: "var(--aac-primary)" }}
                   title="Expand current photo"
                   aria-label="Expand current photo"
                 >
-                  <FaExpand className="text-[10px]" />
+                  <FaExpand className="text-xs" />
                 </button>
-                {eventHref && (
-                  <Link
-                    href={eventHref}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-[10px] uppercase tracking-wider font-bold hover:border-[#C4A878]"
-                    style={{ borderColor: "var(--garcy-border)", color: "var(--aac-brass, #C4A878)" }}
-                  >
-                    <span>Full Story</span>
-                    <FaExternalLinkAlt className="text-[9px]" />
-                  </Link>
-                )}
               </div>
             )}
 
             {bookState !== "event" && (
-              <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: "var(--garcy-hud)" }}>
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--aac-text-secondary)" }}>
                 Drag slightly to inspect 3D book &bull; Click Open Book to start
               </span>
             )}

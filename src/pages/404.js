@@ -27,7 +27,7 @@ const NotFoundPage = () => {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-[#172E7C] hover:bg-blue-700 text-white font-medium py-4 px-8 rounded-full transition duration-300"
+              className="bg-[#171A20] hover:bg-blue-700 text-white font-medium py-4 px-8 rounded-full transition duration-300"
             >
               Go to Home
             </motion.button>

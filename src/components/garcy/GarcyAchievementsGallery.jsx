@@ -293,9 +293,9 @@ export default function GarcyAchievementsGallery({ items = [] }) {
                 style={
                   active
                     ? {
-                        background: "rgba(194, 163, 107, 0.16)",
-                        color: "var(--aac-antique-gold, #C2A36B)",
-                        border: "1px solid var(--aac-antique-gold, #C2A36B)",
+                        background: "var(--aac-primary)",
+                        color: "var(--aac-primary-contrast)",
+                        border: "1px solid var(--aac-primary)",
                         fontWeight: 700,
                       }
                     : {
@@ -333,9 +333,9 @@ export default function GarcyAchievementsGallery({ items = [] }) {
                   style={
                     active
                       ? {
-                          background: "var(--aac-cobalt)",
-                          color: "#FAF7F1",
-                          border: "1px solid var(--aac-cobalt)",
+                          background: "var(--aac-teal)",
+                          color: "#FFFFFF",
+                          border: "1px solid var(--aac-teal)",
                           fontWeight: 700,
                         }
                       : {
@@ -360,7 +360,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
           className="text-xs font-mono uppercase tracking-wider font-semibold mb-2 flex items-center gap-1.5"
           style={{ color: "var(--aac-text-secondary)" }}
         >
-          <FaSortAmountDown className="text-xs" style={{ color: "var(--aac-cobalt)" }} />
+          <FaSortAmountDown className="text-xs" style={{ color: "var(--aac-teal)" }} />
           <span>Sort Exhibits</span>
         </label>
         <select
@@ -387,7 +387,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
           style={{ color: "var(--aac-text-secondary)" }}
         >
           <span>All Exhibits</span>
-          <span style={{ color: "var(--aac-cobalt)" }}>{filteredItems.length}</span>
+          <span style={{ color: "var(--aac-teal)" }}>{filteredItems.length}</span>
         </div>
         <div className="space-y-1.5 max-h-[260px] overflow-y-auto pr-1">
           {filteredItems.map((item) => {
@@ -408,21 +408,21 @@ export default function GarcyAchievementsGallery({ items = [] }) {
                 className="w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer border"
                 style={{
                   background: isSelected
-                    ? "rgba(194, 163, 107, 0.16)"
+                    ? "color-mix(in srgb, var(--aac-primary) 16%, var(--aac-surface))"
                     : "var(--aac-bg-elevated)",
                   borderColor: isSelected
-                    ? "var(--aac-antique-gold, #C2A36B)"
+                    ? "var(--aac-primary)"
                     : "var(--aac-border)",
                 }}
               >
                 <div
-                  className="text-xs font-sans font-semibold line-clamp-1"
-                  style={{ color: isSelected ? "#C2A36B" : "var(--aac-text-primary)" }}
+                  className="text-xs font-sans font-bold line-clamp-1"
+                  style={{ color: isSelected ? "var(--aac-primary)" : "var(--aac-text-primary)" }}
                 >
                   {cleanTitle(item.title || "Achievement")}
                 </div>
                 <div
-                  className="text-[10px] font-mono mt-0.5 flex items-center justify-between"
+                  className="text-xs font-mono font-semibold mt-0.5 flex items-center justify-between"
                   style={{ color: "var(--aac-text-secondary)" }}
                 >
                   <span className="truncate">{item.category || "Honor"}</span>
@@ -465,7 +465,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
 
   const roomNavbarConfig = useMemo(
     () => ({
-      accentColor: "#C2A36B",
+      accentColor: "var(--aac-primary)",
       directoryOpen,
       recordCount: filteredItems.length,
       viewMode,
@@ -538,123 +538,168 @@ export default function GarcyAchievementsGallery({ items = [] }) {
         No matching achievements found.
       </div>
     ) : (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 px-4 sm:px-8 py-6 max-w-[1380px] mx-auto">
-        {filteredItems.map((item) => {
-          const masterIdx = items.indexOf(item);
-          const exId = getExhibitId(item, masterIdx);
-          const rawImg = getAchievementPhoto(item);
-          const showPhoto = isRealPhoto(rawImg) && !brokenImages[exId];
-          const title = cleanTitle(item.title || "Achievement");
-          const isSelected = selectedExhibitId === exId;
-
-          return (
-            <motion.button
-              key={exId}
-              type="button"
-              onClick={() => openExhibit(item, masterIdx)}
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.22 }}
-              className="text-left rounded-[14px] overflow-hidden flex flex-col justify-between cursor-pointer group transition-all"
-              style={{
-                background: "var(--aac-surface)",
-                border: isSelected
-                  ? "1.5px solid var(--aac-antique-gold, #C2A36B)"
-                  : "1px solid var(--aac-border)",
-                boxShadow: isSelected
-                  ? "0 16px 36px rgba(194, 163, 107, 0.22)"
-                  : "0 10px 26px rgba(12, 12, 10, 0.28)",
-              }}
-            >
-              {/* Framed Exhibit Image or Plaque Header */}
-              {showPhoto ? (
+      <div className="px-4 sm:px-8 py-6 max-w-[1380px] mx-auto space-y-10">
+        {(() => {
+          const yearBuckets = new Map();
+          filteredItems.forEach((item) => {
+            const yr = extractYearNum(item);
+            const key = yr ? String(yr) : "Heritage";
+            if (!yearBuckets.has(key)) yearBuckets.set(key, []);
+            yearBuckets.get(key).push(item);
+          });
+          const keys = Array.from(yearBuckets.keys()).sort((a, b) => {
+            if (a === "Heritage") return 1;
+            if (b === "Heritage") return -1;
+            return Number(b) - Number(a);
+          });
+          return keys.map((yearKey) => {
+            const bucketItems = yearBuckets.get(yearKey) || [];
+            return (
+              <div key={yearKey}>
                 <div
-                  className="relative w-full h-48 overflow-hidden border-b"
-                  style={{
-                    background: "var(--aac-bg-elevated)",
-                    borderColor: "var(--aac-border)",
-                  }}
+                  className="flex items-baseline justify-between border-b pb-2.5 mb-5"
+                  style={{ borderColor: "var(--aac-border)" }}
                 >
-                  <img
-                    src={rawImg}
-                    alt={title}
-                    onError={() =>
-                      setBrokenImages((prev) => ({ ...prev, [exId]: true }))
-                    }
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-              ) : (
-                <div
-                  className="w-full h-24 px-5 flex items-center justify-between border-b"
-                  style={{
-                    background: "var(--aac-paper, #E8DFCC)",
-                    borderColor: "var(--aac-paper-border, #C5B79E)",
-                  }}
-                >
-                  <span
-                    className="font-mono text-xs font-bold uppercase tracking-wider"
-                    style={{ color: "var(--aac-burgundy, #8D343B)" }}
-                  >
-                    {item.category || "Recognition"}
+                  <h2 className="font-serif italic font-bold text-2xl sm:text-3xl" style={{ color: "var(--aac-primary)" }}>
+                    {yearKey}
+                  </h2>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider" style={{ color: "var(--aac-text-secondary)" }}>
+                    {bucketItems.length} {bucketItems.length === 1 ? "Milestone" : "Milestones"}
                   </span>
-                  <FaAward
-                    className="text-2xl"
-                    style={{ color: "var(--aac-gold-deep, #9C783F)" }}
-                  />
                 </div>
-              )}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {bucketItems.map((item) => {
+                    const masterIdx = items.indexOf(item);
+                    const exId = getExhibitId(item, masterIdx);
+                    const rawImg = getAchievementPhoto(item);
+                    const showPhoto = isRealPhoto(rawImg) && !brokenImages[exId];
+                    const title = cleanTitle(item.title || "Achievement");
+                    const isSelected = selectedExhibitId === exId;
 
-              {/* Exhibit Metadata */}
-              <div className="p-5 flex-1 flex flex-col justify-between w-full">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span
-                      className="text-xs font-mono font-semibold"
-                      style={{ color: "var(--aac-burgundy)" }}
-                    >
-                      {item.category || "Honor"}
-                    </span>
-                    {item.date && (
-                      <span
-                        className="text-xs font-mono"
-                        style={{ color: "var(--aac-text-secondary)" }}
+                    return (
+                      <motion.button
+                        key={exId}
+                        type="button"
+                        onClick={() => openExhibit(item, masterIdx)}
+                        whileHover={{ y: -4 }}
+                        transition={{ duration: 0.22 }}
+                        className="text-left rounded-[14px] overflow-hidden flex flex-col justify-between cursor-pointer group transition-all"
+                        style={{
+                          background: "var(--aac-surface)",
+                          border: isSelected
+                            ? "1.5px solid var(--aac-primary)"
+                            : "1px solid var(--aac-border)",
+                          boxShadow: isSelected
+                            ? "0 16px 36px color-mix(in srgb, var(--aac-primary) 24%, transparent)"
+                            : "0 10px 26px var(--aac-shadow-card)",
+                        }}
                       >
-                        {item.date}
-                      </span>
-                    )}
-                  </div>
+                        {showPhoto ? (
+                          <div
+                            className="relative w-full h-48 overflow-hidden border-b"
+                            style={{
+                              background: "var(--aac-bg-elevated)",
+                              borderColor: "var(--aac-border)",
+                            }}
+                          >
+                            <img
+                              src={rawImg}
+                              alt={title}
+                              onError={() =>
+                                setBrokenImages((prev) => ({ ...prev, [exId]: true }))
+                              }
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </div>
+                        ) : (
+                          <div
+                            className="w-full h-24 px-5 flex items-center justify-between border-b"
+                            style={{
+                              background: "var(--aac-paper, #F7EFE0)",
+                              borderColor: "var(--aac-paper-border, #D2C3A7)",
+                            }}
+                          >
+                            <span
+                              className="px-2.5 py-0.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider"
+                              style={{ background: "var(--aac-burgundy)", color: "#FFFFFF" }}
+                            >
+                              {item.category || "Recognition"}
+                            </span>
+                            <FaAward
+                              className="text-2xl"
+                              style={{ color: "var(--aac-primary)" }}
+                            />
+                          </div>
+                        )}
 
-                  <h3
-                    className="font-sans font-bold text-lg leading-snug mb-2 group-hover:text-[#C2A36B] transition-colors"
-                    style={{ color: "var(--aac-text-primary)" }}
-                  >
-                    {title}
-                  </h3>
+                        <div className="p-5 flex-1 flex flex-col justify-between w-full">
+                          <div>
+                            <div className="flex items-center justify-between gap-2 mb-2.5">
+                              <span
+                                className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold"
+                                style={{ background: "var(--aac-burgundy)", color: "#FFFFFF" }}
+                              >
+                                {item.category || "Honor"}
+                              </span>
+                              {item.date && (
+                                <span
+                                  className="px-2 py-0.5 rounded text-xs font-mono font-bold border"
+                                  style={{
+                                    background: "color-mix(in srgb, var(--aac-burgundy) 18%, var(--aac-surface))",
+                                    borderColor: "var(--aac-burgundy)",
+                                    color: "var(--aac-text-primary)",
+                                  }}
+                                >
+                                  {formatAchievementDate(item.date)}
+                                </span>
+                              )}
+                            </div>
 
-                  {item.registry && (
-                    <p
-                      className="text-xs font-sans line-clamp-1"
-                      style={{ color: "var(--aac-text-secondary)" }}
-                    >
-                      {item.registry}
-                    </p>
-                  )}
-                </div>
+                            <h3
+                              className="font-sans font-extrabold text-lg leading-snug mb-2 transition-colors"
+                              style={{ color: "var(--aac-text-primary)" }}
+                            >
+                              {title}
+                            </h3>
 
-                <div
-                  className="mt-4 pt-3 border-t flex items-center justify-between text-xs font-mono font-semibold"
-                  style={{
-                    borderColor: "var(--aac-border)",
-                    color: "var(--aac-cobalt)",
-                  }}
-                >
-                  <span>Inspect Exhibit</span>
-                  <FaExternalLinkAlt className="text-[10px]" />
+                            {(item.desc || item.description) && (
+                              <p
+                                className="text-sm font-medium font-sans line-clamp-2 leading-relaxed mb-2"
+                                style={{ color: "var(--aac-text-secondary)" }}
+                              >
+                                {cleanTitle(item.desc || item.description)}
+                              </p>
+                            )}
+
+                            {item.registry && (
+                              <p
+                                className="text-xs font-mono font-bold line-clamp-1"
+                                style={{ color: "var(--aac-teal)" }}
+                              >
+                                {item.registry}
+                              </p>
+                            )}
+                          </div>
+
+                          <div
+                            className="mt-4 pt-3 border-t flex items-center justify-between text-xs font-mono font-bold"
+                            style={{
+                              borderColor: "var(--aac-border)",
+                              color: "var(--aac-primary)",
+                            }}
+                          >
+                            <span>View Record</span>
+                            <FaExternalLinkAlt className="text-xs" />
+                          </div>
+                        </div>
+                      </motion.button>
+                    );
+                  })}
                 </div>
               </div>
-            </motion.button>
-          );
-        })}
+            );
+          });
+        })()}
       </div>
     )
   );
@@ -662,10 +707,11 @@ export default function GarcyAchievementsGallery({ items = [] }) {
   const dossierNode = activeExhibit ? (
     <aside
       aria-label="Selected Exhibit Details"
-      className="w-full lg:w-[440px] xl:w-[480px] h-full flex flex-col rounded-xl border backdrop-blur-xl shadow-2xl overflow-hidden pointer-events-auto"
+      className="w-full lg:w-[440px] xl:w-[480px] h-full max-h-full flex flex-col rounded-xl border backdrop-blur-xl shadow-2xl overflow-hidden pointer-events-auto"
       style={{
-        background: "rgba(36, 37, 33, 0.96)",
-        borderColor: "#C2A36B",
+        background: "var(--aac-surface)",
+        borderColor: "var(--aac-primary)",
+        color: "var(--aac-text-primary)",
       }}
     >
       <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-4">
@@ -689,35 +735,41 @@ export default function GarcyAchievementsGallery({ items = [] }) {
         )}
 
         <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
             <span
-              className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold"
+              className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold"
               style={{
-                background: "rgba(194, 163, 107, 0.16)",
-                color: "#C2A36B",
-                border: "1px solid rgba(194, 163, 107, 0.42)",
+                background: "var(--aac-burgundy)",
+                color: "#FFFFFF",
               }}
             >
               {activeExhibit.category || "Achievement"}
             </span>
             {activeExhibit.date && (
-              <span className="text-xs font-mono" style={{ color: "var(--aac-text-secondary)" }}>
+              <span
+                className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border"
+                style={{
+                  background: "color-mix(in srgb, var(--aac-burgundy) 22%, var(--aac-surface))",
+                  borderColor: "var(--aac-burgundy)",
+                  color: "var(--aac-text-primary)",
+                }}
+              >
                 {formatAchievementDate(activeExhibit.date)}
               </span>
             )}
           </div>
 
-          <h3 className="font-sans font-bold text-xl leading-snug mb-1" style={{ color: "var(--aac-text-primary)" }}>
+          <h3 className="font-sans font-extrabold text-xl leading-snug mb-1.5" style={{ color: "var(--aac-text-primary)" }}>
             {cleanTitle(activeExhibit.title)}
           </h3>
 
           {activeExhibit.registry && (
-            <div className="text-xs font-mono font-semibold mb-2" style={{ color: "#C2A36B" }}>
+            <div className="text-xs font-mono font-bold mb-2" style={{ color: "var(--aac-teal)" }}>
               {activeExhibit.registry}
             </div>
           )}
 
-          <p className="text-sm font-sans leading-relaxed mb-4" style={{ color: "var(--aac-text-secondary)" }}>
+          <p className="text-sm font-medium font-sans leading-relaxed mb-4" style={{ color: "var(--aac-text-secondary)" }}>
             {cleanTitle(activeExhibit.desc || activeExhibit.description)}
           </p>
 
@@ -725,15 +777,15 @@ export default function GarcyAchievementsGallery({ items = [] }) {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer"
-              style={{ background: "var(--aac-antique-gold, #C2A36B)", color: "#242521" }}
+              className="px-3.5 py-2 rounded-lg text-xs font-mono font-bold cursor-pointer"
+              style={{ background: "var(--aac-primary)", color: "var(--aac-primary-contrast)" }}
             >
               Open Full Dossier
             </button>
             <button
               type="button"
               onClick={closeExhibit}
-              className="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border cursor-pointer"
+              className="px-3.5 py-2 rounded-lg text-xs font-mono font-bold border cursor-pointer"
               style={{
                 background: "var(--aac-bg-elevated)",
                 borderColor: "var(--aac-border)",
@@ -745,14 +797,15 @@ export default function GarcyAchievementsGallery({ items = [] }) {
             {activeExhibit.link && (
               <Link
                 href={activeExhibit.link}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-bold border"
                 style={{
-                  borderColor: "var(--aac-border)",
-                  color: "#C2A36B",
+                  background: "color-mix(in srgb, var(--aac-teal) 20%, var(--aac-surface))",
+                  borderColor: "var(--aac-teal)",
+                  color: "var(--aac-text-primary)",
                 }}
               >
                 <span>Official Record</span>
-                <FaExternalLinkAlt className="text-[9px]" />
+                <FaExternalLinkAlt className="text-xs" />
               </Link>
             )}
           </div>
@@ -771,8 +824,8 @@ export default function GarcyAchievementsGallery({ items = [] }) {
         mobileDrawerOpen={mobileDrawerOpen}
         onSetMobileDrawerOpen={setMobileDrawerOpen}
         recordCount={filteredItems.length}
-        accentColor="#C2A36B"
-        stageTint="rgba(194, 163, 107, 0.1)"
+        accentColor="var(--aac-primary)"
+        stageTint="color-mix(in srgb, var(--aac-primary) 12%, transparent)"
         mainContent={
           viewMode === "25d" ? (
             <AchievementsStage25D
@@ -795,7 +848,8 @@ export default function GarcyAchievementsGallery({ items = [] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[130] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-[130] backdrop-blur-md flex items-center justify-center p-4"
+            style={{ background: "var(--aac-overlay)" }}
             onClick={() => setModalOpen(false)}
           >
             <motion.div
@@ -806,7 +860,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
               className="w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-[20px] shadow-2xl"
               style={{
                 background: "var(--aac-surface)",
-                border: "1px solid var(--aac-cobalt)",
+                border: "1px solid var(--aac-primary)",
               }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -829,19 +883,22 @@ export default function GarcyAchievementsGallery({ items = [] }) {
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                       <span
-                        className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold"
+                        className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold"
                         style={{
-                          background: "rgba(141, 52, 59, 0.12)",
-                          color: "var(--aac-burgundy)",
-                          border: "1px solid rgba(141, 52, 59, 0.35)",
+                          background: "var(--aac-burgundy)",
+                          color: "#FFFFFF",
                         }}
                       >
                         {activeExhibit.category || "Achievement"}
                       </span>
                       {activeExhibit.date && (
                         <span
-                          className="text-xs font-mono"
-                          style={{ color: "var(--aac-text-secondary)" }}
+                          className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border"
+                          style={{
+                            background: "color-mix(in srgb, var(--aac-burgundy) 22%, var(--aac-surface))",
+                            borderColor: "var(--aac-burgundy)",
+                            color: "var(--aac-text-primary)",
+                          }}
                         >
                           {formatAchievementDate(activeExhibit.date)}
                         </span>
@@ -849,7 +906,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
                     </div>
 
                     <h2
-                      className="font-sans font-bold text-2xl sm:text-3xl leading-tight"
+                      className="font-sans font-extrabold text-2xl sm:text-3xl leading-tight"
                       style={{ color: "var(--aac-text-primary)" }}
                     >
                       {cleanTitle(activeExhibit.title)}
@@ -873,8 +930,8 @@ export default function GarcyAchievementsGallery({ items = [] }) {
 
                 {activeExhibit.registry && (
                   <div
-                    className="text-sm font-sans font-semibold mb-4 flex items-center gap-2"
-                    style={{ color: "var(--aac-cobalt)" }}
+                    className="text-sm font-sans font-bold mb-4 flex items-center gap-2"
+                    style={{ color: "var(--aac-teal)" }}
                   >
                     <FaTrophy className="text-xs" />
                     <span>{activeExhibit.registry}</span>
@@ -882,7 +939,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
                 )}
 
                 <p
-                  className="font-sans text-base leading-relaxed mb-6"
+                  className="font-sans text-base font-medium leading-relaxed mb-6"
                   style={{ color: "var(--aac-text-secondary)" }}
                 >
                   {cleanTitle(activeExhibit.desc || activeExhibit.description)}
@@ -913,12 +970,12 @@ export default function GarcyAchievementsGallery({ items = [] }) {
                       href={activeExhibit.link}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-sans font-bold"
                       style={{
-                        background: "var(--aac-cobalt)",
-                        color: "#FAF7F1",
+                        background: "var(--aac-primary)",
+                        color: "var(--aac-primary-contrast)",
                       }}
                     >
                       <span>View Official Record</span>
-                      <FaExternalLinkAlt className="text-[10px]" />
+                      <FaExternalLinkAlt className="text-xs" />
                     </Link>
                   )}
                 </div>

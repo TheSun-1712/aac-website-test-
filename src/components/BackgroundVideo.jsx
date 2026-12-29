@@ -6,7 +6,7 @@ export default function BackgroundVideo() {
         className="w-full h-full"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 20% 10%, rgba(185, 120, 88, 0.10) 0%, transparent 60%), radial-gradient(ellipse 70% 55% at 85% 20%, rgba(113, 152, 137, 0.08) 0%, transparent 55%), radial-gradient(ellipse 75% 60% at 50% 95%, rgba(136, 84, 63, 0.09) 0%, transparent 60%), var(--aac-bg, #242521)",
+            "radial-gradient(ellipse 80% 60% at 20% 10%, rgba(229, 169, 60, 0.10) 0%, transparent 60%), radial-gradient(ellipse 70% 55% at 85% 20%, rgba(113, 152, 137, 0.08) 0%, transparent 55%), radial-gradient(ellipse 75% 60% at 50% 95%, rgba(136, 84, 63, 0.09) 0%, transparent 60%), var(--aac-bg, #111317)",
         }}
       />
     </div>

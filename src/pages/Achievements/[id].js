@@ -58,7 +58,10 @@ const AchievementDetail = () => {
   if (isDataLoading) {
     return (
       <Layout>
-        <div className="min-h-screen bg-[#0e1421] flex items-center justify-center">
+        <div
+          className="stage achievements-page min-h-screen pt-28 sm:pt-32 flex items-center justify-center"
+          style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+        >
           <LoadingSpinner size="lg" text="Loading achievement details..." />
         </div>
       </Layout>
@@ -69,21 +72,32 @@ const AchievementDetail = () => {
   if (!achievement) {
     return (
       <Layout>
-        <div className="min-h-screen bg-[#0e1421] flex items-center justify-center">
+        <div
+          className="stage achievements-page min-h-screen pt-28 sm:pt-32 flex items-center justify-center"
+          style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+        >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <div className="w-24 h-24 mx-auto mb-8 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center">
-              <span className="text-4xl">❌</span>
+            <div
+              className="w-24 h-24 mx-auto mb-8 rounded-full flex items-center justify-center"
+              style={{ background: "var(--aac-burgundy)", color: "var(--aac-primary-contrast)" }}
+            >
+              <span className="text-3xl font-mono font-bold">404</span>
             </div>
-            <h2 className="text-3xl font-bold text-white mb-4">Achievement Not Found</h2>
-            <p className="text-gray-400 mb-8 text-lg">The achievement you&apos;re looking for doesn&apos;t exist or has been removed.</p>
+            <h2 className="text-3xl font-bold mb-4" style={{ color: "var(--aac-text-primary)" }}>
+              Achievement Not Found
+            </h2>
+            <p className="mb-8 text-lg" style={{ color: "var(--aac-text-secondary)" }}>
+              The achievement you&apos;re looking for doesn&apos;t exist or has been removed.
+            </p>
             <Link
               href="/Achievements"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold hover:shadow-lg transition-all duration-300 hover:scale-105"
+              style={{ background: "var(--aac-primary)", color: "var(--aac-primary-contrast)" }}
             >
               <FaArrowLeft />
               Back to Achievements
@@ -103,9 +117,12 @@ const AchievementDetail = () => {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-[#0e1421]">
+      <div
+        className="stage achievements-page min-h-screen"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
         {/* Hero Section */}
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-24 pb-20 mb-12 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
           {/* Animated background blobs */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
@@ -163,9 +180,14 @@ const AchievementDetail = () => {
           >
             <Link
               href="/Achievements"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 text-white rounded-xl font-medium hover:bg-white/10 transition-all duration-200 border border-white/20 hover:border-white/30 hover:scale-105"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 border hover:scale-105"
+              style={{
+                background: "var(--aac-surface)",
+                borderColor: "var(--aac-border)",
+                color: "var(--aac-text-primary)",
+              }}
             >
-              <FaArrowLeft />
+              <FaArrowLeft style={{ color: "var(--aac-primary)" }} />
               <span>Back to Achievements</span>
             </Link>
           </motion.div>
@@ -178,19 +200,37 @@ const AchievementDetail = () => {
             className="mb-12"
           >
             <div className="flex flex-wrap justify-center gap-4 mb-6">
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-blue-300 rounded-full border border-white/20 shadow-lg">
-                <FaCalendar className="text-blue-400" />
+              <div
+                className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold shadow-lg"
+                style={{
+                  background: "var(--aac-primary)",
+                  color: "var(--aac-primary-contrast)",
+                }}
+              >
+                <FaCalendar />
                 <span>{formattedDate}</span>
               </div>
-              
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-emerald-300 rounded-full border border-white/20 shadow-lg">
-                <FaTag className="text-emerald-400" />
+
+              <div
+                className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold shadow-lg"
+                style={{
+                  background: "var(--aac-teal)",
+                  color: "var(--aac-primary-contrast)",
+                }}
+              >
+                <FaTag />
                 <span>{achievement.category}</span>
               </div>
-              
+
               {achievement.names && achievement.names.length > 0 && (
-                <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-purple-300 rounded-full border border-white/20 shadow-lg">
-                  <FaUsers className="text-purple-400" />
+                <div
+                  className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold shadow-lg"
+                  style={{
+                    background: "var(--aac-burgundy)",
+                    color: "var(--aac-primary-contrast)",
+                  }}
+                >
+                  <FaUsers />
                   <span>{achievement.names.length} Contributor{achievement.names.length !== 1 ? 's' : ''}</span>
                 </div>
               )}

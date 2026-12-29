@@ -159,7 +159,10 @@ export default function ProjectDetailPage() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <main className="stage projects-page min-h-screen flex flex-col justify-between" style={{ background: "var(--aac-bg, #242521)", color: "var(--aac-text-primary, #F0EDE3)" }}>
+      <main
+        className="stage projects-page min-h-screen flex flex-col justify-between"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
         {/* Floating Header */}
         <GarcyNavbar
           onOpenSearch={() => setSearchOpen(true)}
@@ -167,23 +170,34 @@ export default function ProjectDetailPage() {
         />
 
         {/* Stage Viewport */}
-        <div className="pt-28 pb-12 px-3 sm:px-6 lg:px-8 max-w-[1720px] mx-auto w-full flex-1 flex flex-col">
+        <div className="pt-28 sm:pt-32 pb-12 px-3 sm:px-6 lg:px-8 max-w-[1720px] mx-auto w-full flex-1 flex flex-col">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs font-mono text-[#C0BBAE]">
-            <Link href="/projects" className="hover:text-[#DDAF8D] transition-colors">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-4 flex items-center gap-2 text-xs font-mono font-semibold"
+            style={{ color: "var(--aac-text-secondary)" }}
+          >
+            <Link href="/projects" className="hover:underline transition-colors" style={{ color: "var(--aac-primary)" }}>
               Projects
             </Link>
             <span>/</span>
-            <span className="text-[#C58A65] font-semibold">{project.field || "Prototype"}</span>
+            <span className="font-bold" style={{ color: "var(--aac-teal)" }}>
+              {project.field || "Prototype"}
+            </span>
             <span>/</span>
-            <span className="text-[#F0EDE3] font-semibold truncate">{project.title}</span>
+            <span className="font-bold truncate" style={{ color: "var(--aac-text-primary)" }}>
+              {project.title}
+            </span>
           </nav>
           <div className="w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch min-h-[600px] lg:min-h-[720px]">
 
             {/* ====================================================================
                 LEFT COLUMN: BIG PANEL WITH UPLOADED IMAGE
                 ==================================================================== */}
-            <div className="lg:col-span-6 h-[440px] sm:h-[520px] lg:h-auto relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#535448] bg-[#36372F] shadow-xl group flex flex-col justify-between">
+            <div
+              className="aac-emboss-card lg:col-span-6 h-[440px] sm:h-[520px] lg:h-auto relative rounded-2xl sm:rounded-3xl overflow-hidden border shadow-xl group flex flex-col justify-between"
+              style={{ background: "var(--aac-surface)", borderColor: "var(--aac-border)" }}
+            >
               {/* Uploaded Image */}
               <img
                 src={project.image}
@@ -197,26 +211,40 @@ export default function ProjectDetailPage() {
               {/* Top-Left Bar over image: Brand + Back Button */}
               <div className="relative z-10 p-5 sm:p-7 flex items-center justify-between pointer-events-auto">
                 <div className="flex flex-col gap-2.5">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/90 font-bold drop-shadow">
+                  <span className="aac-on-photo font-mono text-xs uppercase tracking-[0.22em] text-white/95 font-bold drop-shadow">
                     aac // griet
                   </span>
                   <Link
                     href="/projects"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2D2E28]/90 hover:bg-[#36372F] backdrop-blur-md border border-[#535448] text-[#F0EDE3] font-sans text-xs font-semibold hover:border-[#C58A65] transition-all cursor-pointer shadow-lg active:scale-95 group/back"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border font-sans text-xs font-bold transition-all cursor-pointer shadow-lg active:scale-95 group/back"
+                    style={{
+                      background: "var(--aac-surface)",
+                      borderColor: "var(--aac-border)",
+                      color: "var(--aac-text-primary)",
+                    }}
                   >
-                    <FaArrowLeft className="text-[10px] text-[#DDAF8D] group-hover/back:-translate-x-0.5 transition-transform" />
+                    <FaArrowLeft
+                      className="text-xs group-hover/back:-translate-x-0.5 transition-transform"
+                      style={{ color: "var(--aac-primary)" }}
+                    />
                     <span>Back to Projects</span>
                   </Link>
                 </div>
 
-                <span className="px-3 py-1 rounded-full bg-[#2D2E28]/90 backdrop-blur-md border border-[#535448] text-[10px] font-mono text-[#DDAF8D] uppercase tracking-wider font-bold">
+                <span
+                  className="px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-wider font-bold shadow-md"
+                  style={{
+                    background: "var(--aac-primary)",
+                    color: "var(--aac-primary-contrast)",
+                  }}
+                >
                   {project.services?.split(",")[0] || "PROJECT"}
                 </span>
               </div>
 
               {/* Bottom Over Image */}
-              <div className="relative z-10 p-5 sm:p-7">
-                <p className="font-mono text-xs text-white/90 font-bold truncate">
+              <div className="relative z-10 p-5 sm:p-7 aac-on-photo">
+                <p className="font-mono text-xs text-white/95 font-bold truncate">
                   {project.client}
                 </p>
               </div>
@@ -228,14 +256,30 @@ export default function ProjectDetailPage() {
             <div className="lg:col-span-6 flex flex-col gap-4 lg:gap-6 min-h-0">
 
               {/* TOP-RIGHT PANEL: BRIEF, SPECS TABLE, AND PROJECT TITLE */}
-              <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg relative overflow-y-auto">
-                <div className="flex items-center justify-between border-b border-[#535448] pb-3 mb-4">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#C58A65] font-bold">
+              <div
+                className="aac-emboss-card flex-1 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg relative overflow-y-auto"
+                style={{
+                  background: "color-mix(in srgb, var(--aac-primary) 10%, var(--aac-surface))",
+                  border: "1px solid color-mix(in srgb, var(--aac-primary) 34%, var(--aac-border))",
+                  borderTop: "3px solid var(--aac-primary)",
+                }}
+              >
+                <div
+                  className="flex items-center justify-between pb-3 mb-4"
+                  style={{ borderBottom: "1px solid var(--aac-border)" }}
+                >
+                  <span
+                    className="font-mono text-xs uppercase tracking-widest font-bold"
+                    style={{ color: "var(--aac-primary)" }}
+                  >
                     Project Overview
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-[#719889] font-bold uppercase flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#719889]" />
+                    <span
+                      className="font-mono text-xs font-bold uppercase flex items-center gap-1.5"
+                      style={{ color: "var(--aac-teal)" }}
+                    >
+                      <span className="w-2 h-2 rounded-full" style={{ background: "var(--aac-teal)" }} />
                       AAC GRIET
                     </span>
                   </div>
@@ -243,75 +287,146 @@ export default function ProjectDetailPage() {
 
                 {/* Overview paragraph */}
                 <div className="space-y-3 mb-4">
-                  <p className="font-sans text-xs sm:text-sm text-[#F0EDE3]/85 leading-relaxed font-normal">
+                  <p
+                    className="font-sans text-sm leading-relaxed font-medium"
+                    style={{ color: "var(--aac-text-primary)" }}
+                  >
                     {project.desc}
                   </p>
                 </div>
 
                 {/* Technical Specifications Grid */}
-                <div className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 border-y border-[#535448] font-mono text-[10.5px] sm:text-[11.5px]">
+                <div
+                  className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 font-mono text-xs"
+                  style={{
+                    borderTop: "1px solid var(--aac-border)",
+                    borderBottom: "1px solid var(--aac-border)",
+                  }}
+                >
                   <div>
-                    <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">CLIENT</span>
-                    <span className="text-[#F0EDE3] font-semibold uppercase">{project.client}</span>
+                    <span
+                      className="uppercase tracking-wider block text-xs font-bold mb-0.5"
+                      style={{ color: "var(--aac-text-secondary)" }}
+                    >
+                      CLIENT
+                    </span>
+                    <span className="font-bold uppercase" style={{ color: "var(--aac-text-primary)" }}>
+                      {project.client}
+                    </span>
                   </div>
                   <div>
-                    <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">FIELD</span>
-                    <span className="text-[#F0EDE3] font-semibold uppercase">{project.field}</span>
+                    <span
+                      className="uppercase tracking-wider block text-xs font-bold mb-0.5"
+                      style={{ color: "var(--aac-text-secondary)" }}
+                    >
+                      FIELD
+                    </span>
+                    <span className="font-bold uppercase" style={{ color: "var(--aac-text-primary)" }}>
+                      {project.field}
+                    </span>
                   </div>
                   <div>
-                    <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">SERVICES</span>
-                    <span className="text-[#F0EDE3] font-semibold uppercase truncate block" title={project.services}>
+                    <span
+                      className="uppercase tracking-wider block text-xs font-bold mb-0.5"
+                      style={{ color: "var(--aac-text-secondary)" }}
+                    >
+                      SERVICES
+                    </span>
+                    <span
+                      className="font-bold uppercase truncate block"
+                      style={{ color: "var(--aac-text-primary)" }}
+                      title={project.services}
+                    >
                       {project.services}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">YEAR</span>
-                    <span className="text-[#DDAF8D] font-bold uppercase">{project.year}</span>
+                    <span
+                      className="uppercase tracking-wider block text-xs font-bold mb-0.5"
+                      style={{ color: "var(--aac-text-secondary)" }}
+                    >
+                      YEAR
+                    </span>
+                    <span className="font-bold uppercase" style={{ color: "var(--aac-burgundy)" }}>
+                      {project.year}
+                    </span>
                   </div>
                 </div>
 
                 {/* Project Title and Subtitle */}
                 <div className="pt-3">
-                  <h1 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#F0EDE3] tracking-tight leading-tight">
+                  <h1
+                    className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight"
+                    style={{ color: "var(--aac-text-primary)" }}
+                  >
                     {project.title}
                   </h1>
-                  <p className="font-sans text-xs sm:text-sm text-[#C0BBAE] mt-1.5 font-normal">
+                  <p
+                    className="font-sans text-sm mt-1.5 font-medium"
+                    style={{ color: "var(--aac-text-secondary)" }}
+                  >
                     {project.subtitle}
                   </p>
                 </div>
               </div>
 
               {/* BOTTOM-RIGHT PANEL: CONTENT & ICON BUTTONS */}
-              <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg relative overflow-y-auto">
+              <div
+                className="aac-emboss-card flex-1 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg relative overflow-y-auto"
+                style={{
+                  background: "color-mix(in srgb, var(--aac-teal) 10%, var(--aac-surface))",
+                  border: "1px solid color-mix(in srgb, var(--aac-teal) 34%, var(--aac-border))",
+                  borderTop: "3px solid var(--aac-teal)",
+                }}
+              >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#535448] pb-3 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-wider">
-                    <span className="flex items-center gap-1.5 text-[#719889] font-bold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#719889]" />
+                  <div
+                    className="flex items-center justify-between pb-3 font-mono text-xs font-bold uppercase tracking-wider"
+                    style={{
+                      borderBottom: "1px solid var(--aac-border)",
+                      color: "var(--aac-text-secondary)",
+                    }}
+                  >
+                    <span className="flex items-center gap-1.5 font-bold" style={{ color: "var(--aac-teal)" }}>
+                      <span className="w-2 h-2 rounded-full" style={{ background: "var(--aac-teal)" }} />
                       Implementation Details
                     </span>
-                    <span className="text-[#C0BBAE]">AAC REPOSITORY</span>
+                    <span>AAC REPOSITORY</span>
                   </div>
 
                   {/* Detailed Body Paragraphs / Team */}
-                  <div className="font-sans text-xs sm:text-sm text-[#C0BBAE] leading-relaxed max-h-36 overflow-y-auto pr-2 custom-scroll">
-                    <p className="text-[#F0EDE3]/85">
+                  <div className="font-sans text-sm font-medium leading-relaxed max-h-36 overflow-y-auto pr-2 custom-scroll">
+                    <p style={{ color: "var(--aac-text-primary)" }}>
                       {project.content && project.content !== project.desc
                         ? project.content
                         : project.desc}
                     </p>
 
                     {project.team && (
-                      <div className="mt-3 pt-3 border-t border-[#535448] flex items-center gap-2 font-mono text-[11px]">
-                        <span className="text-[#DDAF8D] uppercase font-bold">Contributors:</span>
-                        <span className="text-[#F0EDE3]">{project.team}</span>
+                      <div
+                        className="mt-3 pt-3 flex items-center gap-2 font-mono text-xs"
+                        style={{ borderTop: "1px solid var(--aac-border)" }}
+                      >
+                        <span className="uppercase font-bold" style={{ color: "var(--aac-burgundy)" }}>
+                          Contributors:
+                        </span>
+                        <span className="font-semibold" style={{ color: "var(--aac-text-primary)" }}>
+                          {project.team}
+                        </span>
                       </div>
                     )}
                   </div>
                 </div>
 
                 {/* Tactile Icon Buttons for Opening Project Links */}
-                <div className="pt-4 border-t border-[#535448] flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-widest">
+                <div
+                  className="pt-4 flex flex-wrap items-center justify-between gap-4"
+                  style={{ borderTop: "1px solid var(--aac-border)" }}
+                >
+                  <div
+                    className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest"
+                    style={{ color: "var(--aac-text-secondary)" }}
+                  >
                     <span>Project Links</span>
                   </div>
 
@@ -321,7 +436,12 @@ export default function ProjectDetailPage() {
                         href={project.githubRepo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                        style={{
+                          background: "var(--aac-bg-elevated)",
+                          borderColor: "var(--aac-border)",
+                          color: "var(--aac-text-primary)",
+                        }}
                         aria-label="GitHub Repository"
                         title="Open GitHub Repository"
                       >
@@ -334,7 +454,12 @@ export default function ProjectDetailPage() {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                        style={{
+                          background: "var(--aac-bg-elevated)",
+                          borderColor: "var(--aac-border)",
+                          color: "var(--aac-teal)",
+                        }}
                         aria-label="Live Project Page"
                         title="Open Live Project Page"
                       >
@@ -347,7 +472,12 @@ export default function ProjectDetailPage() {
                         href={project.paperLink || "/Patents"}
                         target={project.paperLink ? "_blank" : "_self"}
                         rel="noopener noreferrer"
-                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                        className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                        style={{
+                          background: "var(--aac-bg-elevated)",
+                          borderColor: "var(--aac-border)",
+                          color: "var(--aac-burgundy)",
+                        }}
                         aria-label="Documentation / Patent"
                         title="View Patent / Research Docs"
                       >
@@ -357,7 +487,11 @@ export default function ProjectDetailPage() {
 
                     <a
                       href={project.link || "/projects"}
-                      className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#C58A65] border border-[#C58A65] text-[#F0EDE3] hover:bg-[#B97858] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                      className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                      style={{
+                        background: "var(--aac-primary)",
+                        color: "var(--aac-primary-contrast)",
+                      }}
                       aria-label="Direct Link"
                       title="Open Project Direct Link"
                     >
@@ -367,12 +501,17 @@ export default function ProjectDetailPage() {
                     <button
                       type="button"
                       onClick={handleCopyRef}
-                      className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#C58A65] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                      className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                      style={{
+                        background: "var(--aac-bg-elevated)",
+                        borderColor: "var(--aac-border)",
+                        color: copiedRef ? "var(--aac-teal)" : "var(--aac-text-secondary)",
+                      }}
                       aria-label="Share Link"
                       title="Share Project"
                     >
                       {copiedRef ? (
-                        <FaCheck className="text-[#719889] text-sm" />
+                        <FaCheck className="text-sm" />
                       ) : (
                         <FaShareAlt className="text-base" />
                       )}

@@ -5,7 +5,7 @@ const LINKS = [
         name: 'Round 1 Answers',
         url: 'https://docs.google.com/document/d/1yhlGRjF5R7no8DbgIrYIWn_egJgkFAHMKshMc_Vm8Cg/edit?tab=t.0',
         icon: 'bolt',
-        accent: '#f97316',
+        accent: '#E5A93C',
         bg: 'rgba(249,115,22,0.1)',
         border: 'rgba(249,115,22,0.3)'
     },

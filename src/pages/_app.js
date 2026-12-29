@@ -8,6 +8,7 @@ import GarcyHyperspaceLoader, {
   preloadTunnelPhotos,
 } from '@/components/garcy/GarcyHyperspaceLoader';
 import { RoomNavbarProvider } from '@/components/archive/RoomNavbarContext';
+import { applyTheme, getStoredTheme } from '@/lib/themeConfig';
 import '../styles/globals.css';
 import '../styles/gprime2026-results.css';
 import '../styles/garcy.css';
@@ -54,13 +55,13 @@ const theme = extendTheme({
       50: '#fbf5f1',
       100: '#f3e3d8',
       200: '#e6c5b0',
-      300: '#ddaf8d',
+      300: '#F2C15A',
       400: '#d0926f',
-      500: '#b97858',
+      500: '#E5A93C',
       600: '#88543f',
       700: '#643d2d',
       800: '#42281e',
-      900: '#242521',
+      900: '#111317',
     },
   },
   fonts: {
@@ -99,9 +100,9 @@ function MyApp({ Component, pageProps, router }) {
   useEffect(() => {
     preloadTunnelPhotos();
 
-    // Clear any stale dark attribute on document root
-    document.documentElement.removeAttribute('data-theme');
-    document.documentElement.classList.remove('dark');
+    // Restore persisted multi-theme palette & Light/Dark mode cleanly
+    const { palette, mode } = getStoredTheme();
+    applyTheme(palette, mode);
 
     // Warm up primary navigation routes quietly in production (skip in dev so JIT compilation stays responsive)
     let idleCallbackId = null;

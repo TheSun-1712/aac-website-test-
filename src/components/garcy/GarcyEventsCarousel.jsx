@@ -133,13 +133,13 @@ export default function GarcyEventsCarousel() {
       >
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
           <div>
-            <div style={{ fontSize: 10, fontFamily: "IBM Plex Mono, monospace", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--garcy-accent)", fontWeight: 700, marginBottom: 8 }}>
+            <div style={{ fontSize: 12, fontFamily: "IBM Plex Mono, monospace", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--aac-primary)", fontWeight: 700, marginBottom: 8 }}>
               AAC // CAPTURED MOMENTS
             </div>
-            <h2 style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 800, color: "var(--cloud-white)", margin: 0, lineHeight: 1.1 }}>
+            <h2 style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 800, color: "var(--aac-text-primary)", margin: 0, lineHeight: 1.1 }}>
               Our Events
             </h2>
-            <p style={{ color: "var(--garcy-hud)", fontSize: 14, marginTop: 8, fontFamily: "Inter, sans-serif" }}>
+            <p style={{ color: "var(--aac-text-secondary)", fontSize: 14, marginTop: 8, fontFamily: "Inter, sans-serif", fontWeight: 500 }}>
               Drag, use arrow keys, or hover any photo to zoom in
             </p>
           </div>
@@ -228,12 +228,13 @@ export default function GarcyEventsCarousel() {
                 draggable={false}
               />
               <div
+                className="aac-on-photo"
                 style={{
                   position: "absolute",
                   bottom: 0,
                   left: 0,
                   right: 0,
-                  background: "linear-gradient(to top, rgba(0,0,0,0.86) 0%, transparent 100%)",
+                  background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 100%)",
                   padding: "24px 14px 12px",
                   display: "flex",
                   alignItems: "flex-end",
@@ -241,14 +242,14 @@ export default function GarcyEventsCarousel() {
                 }}
               >
                 <div>
-                  <div style={{ color: "#FAF6ED", fontSize: 12.5, fontWeight: 700, fontFamily: "Space Grotesk, sans-serif" }}>
+                  <div style={{ color: "#F7F5F0", fontSize: 13.5, fontWeight: 700, fontFamily: "Space Grotesk, sans-serif" }}>
                     {img.event}
                   </div>
-                  <div style={{ color: "#C4A878", fontSize: 10, fontFamily: "IBM Plex Mono, monospace", letterSpacing: "0.1em" }}>
+                  <div style={{ color: "var(--aac-teal)", fontSize: 12, fontWeight: 700, fontFamily: "IBM Plex Mono, monospace", letterSpacing: "0.08em" }}>
                     {img.year}
                   </div>
                 </div>
-                <FaExpand style={{ color: "rgba(255,255,255,0.65)", fontSize: 10 }} />
+                <FaExpand style={{ color: "rgba(255,255,255,0.75)", fontSize: 12 }} />
               </div>
             </div>
           );
@@ -298,13 +299,13 @@ export default function GarcyEventsCarousel() {
               alt={EVENT_IMAGES[lightbox].event}
               style={{ maxWidth: "90vw", maxHeight: "80vh", objectFit: "contain", borderRadius: 12, display: "block" }}
             />
-            <div style={{ textAlign: "center", marginTop: 12, color: "#FAF6ED", fontFamily: "Space Grotesk, sans-serif", fontWeight: 700 }}>
+            <div style={{ textAlign: "center", marginTop: 12, color: "#F7F5F0", fontFamily: "Space Grotesk, sans-serif", fontWeight: 700 }}>
               {EVENT_IMAGES[lightbox].event}{" "}
-              <span style={{ color: "#C4A878", fontFamily: "IBM Plex Mono, monospace", fontSize: 12 }}>
+              <span style={{ color: "var(--aac-primary)", fontFamily: "IBM Plex Mono, monospace", fontSize: 12 }}>
                 {"//"} {EVENT_IMAGES[lightbox].year}
               </span>
             </div>
-            <div style={{ textAlign: "center", color: "#9E988A", fontSize: 11, fontFamily: "IBM Plex Mono, monospace", marginTop: 4 }}>
+            <div style={{ textAlign: "center", color: "#B8C2BD", fontSize: 12, fontWeight: 600, fontFamily: "IBM Plex Mono, monospace", marginTop: 4 }}>
               {lightbox + 1} / {EVENT_IMAGES.length}
             </div>
           </div>

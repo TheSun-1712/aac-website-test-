@@ -145,7 +145,7 @@ export default function GarcyTimelineSpine({
 
                 const cardInner = (
                   <article
-                    className={`rounded-2xl border overflow-hidden shadow-xl transition-all duration-300 group hover:border-[#C59B27]/75 ${
+                    className={`rounded-2xl border overflow-hidden shadow-xl transition-all duration-300 group hover:border-[#E5A93C]/75 ${
                       isCompact ? "p-5 sm:p-6" : ""
                     }`}
                     style={{
@@ -187,7 +187,7 @@ export default function GarcyTimelineSpine({
                       </div>
 
                       <h3
-                        className="font-sans font-extrabold text-lg sm:text-xl leading-snug group-hover:text-[#C59B27] transition-colors"
+                        className="font-sans font-extrabold text-lg sm:text-xl leading-snug group-hover:text-[#E5A93C] transition-colors"
                         style={{ color: "var(--cloud-white)" }}
                       >
                         {item.title || item.event}
