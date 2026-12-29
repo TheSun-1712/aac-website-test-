@@ -34,7 +34,7 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      {/* Full-screen Boot Loader — clicking "Enter" routes directly to /moment */}
+      {/* Initial Landing Screen — routes into /moment upon entering */}
       <GarcyBootLoader onComplete={handleBootComplete} />
     </>
   );

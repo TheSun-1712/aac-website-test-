@@ -143,7 +143,7 @@ const Footer = ({ variant = "default" }) => {
                   className="space-y-6 text-center md:text-left"
                 >
                   <div>
-                    <div className={`h-1.5 w-24 mb-4 rounded-full shadow-lg mx-auto md:mx-0 ${isOpulence ? "bg-gradient-to-r from-orange-600 via-amber-500 to-orange-500" : "bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-500"}`}></div>
+                    <div className={`h-1.5 w-24 mb-4 rounded-full shadow-lg mx-auto md:mx-0 ${isOpulence ? "bg-gradient-to-r from-[#C8A2FF] via-[#7E57C2] to-[#5E3E99]" : "bg-gradient-to-r from-[#C8A2FF] via-[#A78BFA] to-[#7E57C2]"}`}></div>
                     <h3 className="text-2xl font-bold text-white">About AAC</h3>
                   </div>
                   <p className="text-gray-300 leading-relaxed">
@@ -154,9 +154,9 @@ const Footer = ({ variant = "default" }) => {
                     of innovative problem areas.
                   </p>
                   <div className="flex items-center gap-3 justify-center md:justify-start">
-                    <div className={`w-2 h-2 rounded-full animate-pulse ${isOpulence ? "bg-orange-500" : "bg-blue-500"}`}></div>
-                    <div className={`w-1.5 h-1.5 rounded-full animate-pulse animation-delay-500 ${isOpulence ? "bg-amber-500" : "bg-purple-500"}`}></div>
-                    <div className={`w-1 h-1 rounded-full animate-pulse animation-delay-1000 ${isOpulence ? "bg-red-500" : "bg-indigo-500"}`}></div>
+                    <div className="w-2 h-2 rounded-full animate-pulse bg-[#C8A2FF]"></div>
+                    <div className="w-1.5 h-1.5 rounded-full animate-pulse animation-delay-500 bg-[#A78BFA]"></div>
+                    <div className="w-1 h-1 rounded-full animate-pulse animation-delay-1000 bg-[#7E57C2]"></div>
                   </div>
                 </motion.div>
 
@@ -166,7 +166,7 @@ const Footer = ({ variant = "default" }) => {
                   className="space-y-6 text-center md:text-left"
                 >
                   <div>
-                    <div className={`h-1.5 w-24 mb-4 rounded-full shadow-lg mx-auto md:mx-0 ${isOpulence ? "bg-gradient-to-r from-amber-600 via-orange-500 to-amber-500" : "bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"}`}></div>
+                    <div className="h-1.5 w-24 mb-4 rounded-full shadow-lg mx-auto md:mx-0 bg-gradient-to-r from-[#D8B4FE] via-[#A78BFA] to-[#7E57C2]"></div>
                     <h3 className="text-2xl font-bold text-white">
                       Quick Links
                     </h3>
@@ -281,9 +281,9 @@ const Footer = ({ variant = "default" }) => {
               <div className="flex items-center justify-center gap-4 mb-4">
                 <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
                 <div className="flex items-center gap-2">
-                  <div className={`w-2 h-2 rounded-full animate-pulse ${isOpulence ? "bg-orange-500" : "bg-blue-500"}`}></div>
-                  <div className={`w-2 h-2 rounded-full animate-pulse animation-delay-300 ${isOpulence ? "bg-amber-500" : "bg-purple-500"}`}></div>
-                  <div className={`w-2 h-2 rounded-full animate-pulse animation-delay-600 ${isOpulence ? "bg-red-500" : "bg-pink-500"}`}></div>
+                  <div className="w-2 h-2 rounded-full animate-pulse bg-[#C8A2FF]"></div>
+                  <div className="w-2 h-2 rounded-full animate-pulse animation-delay-300 bg-[#A78BFA]"></div>
+                  <div className="w-2 h-2 rounded-full animate-pulse animation-delay-600 bg-[#7E57C2]"></div>
                 </div>
                 <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
               </div>

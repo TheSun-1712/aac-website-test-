@@ -144,7 +144,7 @@ function FBXModel({ path, targetSize, baseRot }) {
 }
 
 // Fallback tech hologram while loading
-function FallbackHologram({ color = "#E5A93C" }) {
+function FallbackHologram({ color = "#C8A2FF" }) {
   const meshRef = useRef();
   const { useFrame } = require("@react-three/fiber");
 
@@ -170,7 +170,7 @@ function FallbackHologram({ color = "#E5A93C" }) {
 
 export default function GarcyDomainModel3D({
   domainIndex = 0,
-  accentColor = "#E5A93C",
+  accentColor = "#C8A2FF",
 }) {
   const modelSpec = DOMAIN_MODELS[domainIndex % DOMAIN_MODELS.length];
   const { OrbitControls } = require("@react-three/drei");

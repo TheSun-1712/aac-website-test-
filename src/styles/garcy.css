@@ -1,10 +1,9 @@
 /* ==========================================================================
-   ADVANCED ACADEMIC CENTER (AAC) — MULTI-THEME DESIGN SYSTEM
-   3 Curated Palettes × Dual Light & Dark Modes:
-   1. brutalist — Swiss Vermilion & Deep Verdigris (Alabaster / Basalt)
-   2. quantum   — Imperial Crimson, Jade & Plum (Porcelain / Onyx)
-   3. monolith  — Swiss Monochrome, Terracotta & Botanical Moss
-   (Initial Splash .entry and 3D Helix .tornado-scene remain dramatic obsidian)
+   ADVANCED ACADEMIC CENTER (AAC) — BLACK & LILAC THEME SYSTEM
+   3 Cohesive Monochrome Black & Lilac Variations (Dark & Light):
+   1. brutalist ("Noir Lilac")     — Pitch Black (#050507) & Pastel Lilac (#C8A2FF)
+   2. quantum   ("Velvet Amethyst")— Obsidian (#06050A) & Radiant Violet (#D4B3FF)
+   3. monolith  ("Dusk Lavender")  — Smoked Onyx (#070709) & Silver Lilac (#DDD6FE)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
@@ -14,42 +13,42 @@ html[data-palette="brutalist"],
 html[data-palette="brutalist"][data-theme="dark"] {
   color-scheme: dark;
 
-  --aac-bg: #0E1211;
-  --aac-bg-elevated: #141A18;
-  --aac-surface: #1A2220;
-  --aac-surface-raised: #222C29;
-  --aac-border: #2E3B38;
+  --aac-bg: #050507;
+  --aac-bg-elevated: #0B0910;
+  --aac-surface: #120F1A;
+  --aac-surface-raised: #1A1626;
+  --aac-border: #2C243D;
 
-  --aac-text-primary: #F5F2EC;
-  --aac-text-secondary: #B8C2BD;
-  --aac-text-disabled: #7A8681;
-  --aac-text-inactive: #596560;
+  --aac-text-primary: #F5F2FB;
+  --aac-text-secondary: #B7AFCC;
+  --aac-text-disabled: #7B7391;
+  --aac-text-inactive: #59526D;
 
-  --aac-primary: #F05A3C;
-  --aac-primary-hover: #FF7357;
-  --aac-primary-contrast: #FFFFFF;
-  --aac-copper-light: #FF8E75;
-  --aac-copper-deep: #B8381E;
-  --aac-patina: #2AD1A3;
+  --aac-primary: #C8A2FF;
+  --aac-primary-hover: #DFC6FF;
+  --aac-primary-contrast: #09070D;
+  --aac-copper-light: #DFC6FF;
+  --aac-copper-deep: #7E57C2;
+  --aac-patina: #7E57C2;
 
-  --aac-teal: #2AD1A3;
-  --aac-sage: #2AD1A3;
-  --aac-burgundy: #E06D94;
-  --aac-stone: #C5CFC9;
-  --aac-brass: #F05A3C;
-  --aac-antique-gold: #F05A3C;
-  --aac-terracotta: #F05A3C;
+  --aac-teal: #7E57C2;
+  --aac-sage: #7E57C2;
+  --aac-burgundy: #5E3E99;
+  --aac-stone: #CFC8DF;
+  --aac-brass: #C8A2FF;
+  --aac-antique-gold: #C8A2FF;
+  --aac-terracotta: #C8A2FF;
 
-  --aac-card-bg: linear-gradient(165deg, #1E2725 0%, #151C1A 100%);
-  --aac-card-back: #141A18;
-  --aac-plinth-bg: linear-gradient(180deg, #24302D 0%, #141A18 100%);
-  --aac-shadow-card: rgba(0, 0, 0, 0.52);
-  --aac-nav-bg: rgba(18, 24, 22, 0.94);
-  --aac-nav-subbg: rgba(14, 18, 17, 0.72);
-  --aac-nav-border: rgba(240, 90, 60, 0.34);
-  --aac-rail-bg: rgba(16, 22, 20, 0.94);
-  --aac-overlay: rgba(10, 14, 13, 0.84);
-  --aac-focus-ring: rgba(240, 90, 60, 0.65);
+  --aac-card-bg: linear-gradient(165deg, #15121F 0%, #0C0A12 100%);
+  --aac-card-back: #0B0910;
+  --aac-plinth-bg: linear-gradient(180deg, #1C1729 0%, #0B0910 100%);
+  --aac-shadow-card: rgba(0, 0, 0, 0.65);
+  --aac-nav-bg: rgba(11, 9, 16, 0.94);
+  --aac-nav-subbg: rgba(5, 5, 7, 0.80);
+  --aac-nav-border: rgba(200, 162, 255, 0.32);
+  --aac-rail-bg: rgba(11, 9, 16, 0.95);
+  --aac-overlay: rgba(4, 3, 7, 0.86);
+  --aac-focus-ring: rgba(200, 162, 255, 0.65);
 
   --aac-paper: #F7EFE0;
   --aac-paper-alt: #FAF4E8;
@@ -118,204 +117,204 @@ html[data-palette="brutalist"][data-theme="dark"] {
   --project-scale: 1;
 }
 
-/* Option 1 — Light Mode: Brutalist Gallery (Warm Alabaster, Vermilion & Verdigris) */
+/* Option 1 — Light Mode: Noir Lilac Light */
 html[data-palette="brutalist"][data-theme="light"] {
   color-scheme: light;
-  --aac-bg: #F4F1EA;
-  --aac-bg-elevated: #EAE5DA;
+  --aac-bg: #F8F5FC;
+  --aac-bg-elevated: #EFEAF7;
   --aac-surface: #FFFFFF;
-  --aac-surface-raised: #FAF8F3;
-  --aac-border: #D6CFC2;
+  --aac-surface-raised: #FAF8FE;
+  --aac-border: #DDD4EE;
 
-  --aac-text-primary: #181715;
-  --aac-text-secondary: #46433B;
-  --aac-text-disabled: #757065;
-  --aac-text-inactive: #948E82;
+  --aac-text-primary: #120D1C;
+  --aac-text-secondary: #4D4463;
+  --aac-text-disabled: #7D7394;
+  --aac-text-inactive: #9E94B5;
 
-  --aac-primary: #D64226;
-  --aac-primary-hover: #B83219;
+  --aac-primary: #7E57C2;
+  --aac-primary-hover: #6941B0;
   --aac-primary-contrast: #FFFFFF;
-  --aac-copper-light: #D64226;
-  --aac-copper-deep: #9E2B15;
-  --aac-patina: #166F5B;
-  --aac-teal: #166F5B;
-  --aac-sage: #166F5B;
-  --aac-burgundy: #7A2E4B;
-  --aac-stone: #5C584F;
-  --aac-brass: #D64226;
-  --aac-antique-gold: #D64226;
-  --aac-terracotta: #D64226;
+  --aac-copper-light: #7E57C2;
+  --aac-copper-deep: #583599;
+  --aac-patina: #6441A5;
+  --aac-teal: #6441A5;
+  --aac-sage: #6441A5;
+  --aac-burgundy: #4B2E83;
+  --aac-stone: #4D4463;
+  --aac-brass: #7E57C2;
+  --aac-antique-gold: #7E57C2;
+  --aac-terracotta: #7E57C2;
 
-  --aac-card-bg: linear-gradient(165deg, #FFFFFF 0%, #F7F4ED 100%);
-  --aac-card-back: #ECE7DC;
-  --aac-plinth-bg: linear-gradient(180deg, #E6E0D3 0%, #D9D2C4 100%);
-  --aac-shadow-card: rgba(24, 23, 21, 0.10);
+  --aac-card-bg: linear-gradient(165deg, #FFFFFF 0%, #F5F0FC 100%);
+  --aac-card-back: #ECE4F7;
+  --aac-plinth-bg: linear-gradient(180deg, #E3D9F3 0%, #D5C8EB 100%);
+  --aac-shadow-card: rgba(18, 13, 28, 0.10);
   --aac-nav-bg: rgba(255, 255, 255, 0.92);
-  --aac-nav-subbg: rgba(244, 241, 234, 0.88);
-  --aac-nav-border: rgba(214, 66, 38, 0.30);
+  --aac-nav-subbg: rgba(248, 245, 252, 0.90);
+  --aac-nav-border: rgba(126, 87, 194, 0.30);
   --aac-rail-bg: rgba(255, 255, 255, 0.95);
-  --aac-overlay: rgba(24, 23, 21, 0.56);
-  --aac-focus-ring: rgba(214, 66, 38, 0.55);
+  --aac-overlay: rgba(18, 13, 28, 0.56);
+  --aac-focus-ring: rgba(126, 87, 194, 0.55);
 }
 
-/* Option 2 — Dark Mode: Quantum Press (Pitch Onyx, Crimson & Jade) */
+/* Option 2 — Dark Mode: Velvet Amethyst */
 html[data-palette="quantum"][data-theme="dark"] {
   color-scheme: dark;
-  --aac-bg: #0E1012;
-  --aac-bg-elevated: #15181C;
-  --aac-surface: #1C2026;
-  --aac-surface-raised: #242932;
-  --aac-border: #2D333B;
+  --aac-bg: #06050A;
+  --aac-bg-elevated: #0D0A14;
+  --aac-surface: #141020;
+  --aac-surface-raised: #1D172E;
+  --aac-border: #302747;
 
-  --aac-text-primary: #F4F6F5;
-  --aac-text-secondary: #B6BEC6;
-  --aac-text-disabled: #7C848D;
-  --aac-text-inactive: #5A626B;
+  --aac-text-primary: #F6F3FC;
+  --aac-text-secondary: #B9B0CE;
+  --aac-text-disabled: #7F7596;
+  --aac-text-inactive: #5D5473;
 
-  --aac-primary: #F43F5E;
-  --aac-primary-hover: #FB7185;
-  --aac-primary-contrast: #FFFFFF;
-  --aac-copper-light: #FB7185;
-  --aac-copper-deep: #BE123C;
-  --aac-patina: #34D399;
-  --aac-teal: #34D399;
-  --aac-sage: #34D399;
-  --aac-burgundy: #B48CFF;
-  --aac-stone: #C4C9D4;
-  --aac-brass: #F43F5E;
-  --aac-antique-gold: #F43F5E;
-  --aac-terracotta: #F43F5E;
+  --aac-primary: #D4B3FF;
+  --aac-primary-hover: #E6D1FF;
+  --aac-primary-contrast: #09070D;
+  --aac-copper-light: #E6D1FF;
+  --aac-copper-deep: #8B5CF6;
+  --aac-patina: #8B5CF6;
+  --aac-teal: #8B5CF6;
+  --aac-sage: #8B5CF6;
+  --aac-burgundy: #6D28D9;
+  --aac-stone: #D2CAE3;
+  --aac-brass: #D4B3FF;
+  --aac-antique-gold: #D4B3FF;
+  --aac-terracotta: #D4B3FF;
 
-  --aac-card-bg: linear-gradient(165deg, #20252C 0%, #171A1F 100%);
-  --aac-card-back: #15181C;
-  --aac-plinth-bg: linear-gradient(180deg, #272D36 0%, #16191E 100%);
-  --aac-shadow-card: rgba(0, 0, 0, 0.56);
-  --aac-nav-bg: rgba(20, 23, 28, 0.94);
-  --aac-nav-subbg: rgba(14, 16, 18, 0.78);
-  --aac-nav-border: rgba(244, 63, 94, 0.36);
-  --aac-rail-bg: rgba(21, 24, 28, 0.95);
-  --aac-overlay: rgba(10, 12, 14, 0.85);
-  --aac-focus-ring: rgba(244, 63, 94, 0.65);
+  --aac-card-bg: linear-gradient(165deg, #171226 0%, #0E0B17 100%);
+  --aac-card-back: #0D0A14;
+  --aac-plinth-bg: linear-gradient(180deg, #1F1833 0%, #0D0A14 100%);
+  --aac-shadow-card: rgba(0, 0, 0, 0.65);
+  --aac-nav-bg: rgba(13, 10, 20, 0.94);
+  --aac-nav-subbg: rgba(6, 5, 10, 0.80);
+  --aac-nav-border: rgba(212, 179, 255, 0.34);
+  --aac-rail-bg: rgba(13, 10, 20, 0.95);
+  --aac-overlay: rgba(5, 4, 8, 0.86);
+  --aac-focus-ring: rgba(212, 179, 255, 0.65);
 }
 
-/* Option 2 — Light Mode: Quantum Press (Porcelain, Imperial Crimson & Jade) */
+/* Option 2 — Light Mode: Velvet Amethyst Light */
 html[data-palette="quantum"][data-theme="light"] {
   color-scheme: light;
-  --aac-bg: #F2F4F3;
-  --aac-bg-elevated: #E5E9E7;
+  --aac-bg: #F5F3FA;
+  --aac-bg-elevated: #EBE6F5;
   --aac-surface: #FFFFFF;
-  --aac-surface-raised: #F8FAFA;
-  --aac-border: #CDD4D1;
+  --aac-surface-raised: #FAF8FE;
+  --aac-border: #D9D0EC;
 
-  --aac-text-primary: #111514;
-  --aac-text-secondary: #3F4844;
-  --aac-text-disabled: #6F7A75;
-  --aac-text-inactive: #8B9691;
+  --aac-text-primary: #110C1A;
+  --aac-text-secondary: #48405E;
+  --aac-text-disabled: #79708F;
+  --aac-text-inactive: #9B91B2;
 
-  --aac-primary: #C82348;
-  --aac-primary-hover: #A81B3B;
+  --aac-primary: #7C3AED;
+  --aac-primary-hover: #6D28D9;
   --aac-primary-contrast: #FFFFFF;
-  --aac-copper-light: #C82348;
-  --aac-copper-deep: #8F1531;
-  --aac-patina: #0F7A65;
-  --aac-teal: #0F7A65;
-  --aac-sage: #0F7A65;
-  --aac-burgundy: #5B3788;
-  --aac-stone: #525C58;
-  --aac-brass: #C82348;
-  --aac-antique-gold: #C82348;
-  --aac-terracotta: #C82348;
+  --aac-copper-light: #7C3AED;
+  --aac-copper-deep: #5B21B6;
+  --aac-patina: #6D28D9;
+  --aac-teal: #6D28D9;
+  --aac-sage: #6D28D9;
+  --aac-burgundy: #5B21B6;
+  --aac-stone: #48405E;
+  --aac-brass: #7C3AED;
+  --aac-antique-gold: #7C3AED;
+  --aac-terracotta: #7C3AED;
 
-  --aac-card-bg: linear-gradient(165deg, #FFFFFF 0%, #F4F7F6 100%);
-  --aac-card-back: #E6EBE9;
-  --aac-plinth-bg: linear-gradient(180deg, #DDE3E1 0%, #CED6D3 100%);
-  --aac-shadow-card: rgba(17, 21, 20, 0.10);
+  --aac-card-bg: linear-gradient(165deg, #FFFFFF 0%, #F3EFFA 100%);
+  --aac-card-back: #EAE4F5;
+  --aac-plinth-bg: linear-gradient(180deg, #E1D8F0 0%, #D3C6EA 100%);
+  --aac-shadow-card: rgba(17, 12, 26, 0.10);
   --aac-nav-bg: rgba(255, 255, 255, 0.92);
-  --aac-nav-subbg: rgba(242, 244, 243, 0.90);
-  --aac-nav-border: rgba(200, 35, 72, 0.30);
+  --aac-nav-subbg: rgba(245, 243, 250, 0.90);
+  --aac-nav-border: rgba(124, 58, 237, 0.30);
   --aac-rail-bg: rgba(255, 255, 255, 0.95);
-  --aac-overlay: rgba(17, 21, 20, 0.56);
-  --aac-focus-ring: rgba(200, 35, 72, 0.55);
+  --aac-overlay: rgba(17, 12, 26, 0.56);
+  --aac-focus-ring: rgba(124, 58, 237, 0.55);
 }
 
-/* Option 3 — Dark Mode: Swiss Monolith (Matte Carbon, Terracotta & Mineral Mint) */
+/* Option 3 — Dark Mode: Dusk Lavender */
 html[data-palette="monolith"][data-theme="dark"] {
   color-scheme: dark;
-  --aac-bg: #101010;
-  --aac-bg-elevated: #171717;
-  --aac-surface: #1D1D1D;
-  --aac-surface-raised: #272727;
-  --aac-border: #2E2E2E;
+  --aac-bg: #070709;
+  --aac-bg-elevated: #0E0D12;
+  --aac-surface: #131118;
+  --aac-surface-raised: #1C1924;
+  --aac-border: #2B2738;
 
-  --aac-text-primary: #F5F5F3;
-  --aac-text-secondary: #BABAB2;
-  --aac-text-disabled: #80807A;
-  --aac-text-inactive: #60605B;
+  --aac-text-primary: #F4F2F8;
+  --aac-text-secondary: #B5B0C4;
+  --aac-text-disabled: #7A758A;
+  --aac-text-inactive: #595568;
 
-  --aac-primary: #FF6B42;
-  --aac-primary-hover: #FF8764;
-  --aac-primary-contrast: #101010;
-  --aac-copper-light: #FF8764;
-  --aac-copper-deep: #C44320;
-  --aac-patina: #3EB489;
-  --aac-teal: #3EB489;
-  --aac-sage: #3EB489;
-  --aac-burgundy: #E06377;
-  --aac-stone: #C9C9C2;
-  --aac-brass: #FF6B42;
-  --aac-antique-gold: #FF6B42;
-  --aac-terracotta: #FF6B42;
+  --aac-primary: #DDD6FE;
+  --aac-primary-hover: #EDE9FE;
+  --aac-primary-contrast: #09070D;
+  --aac-copper-light: #EDE9FE;
+  --aac-copper-deep: #7C66B8;
+  --aac-patina: #7C66B8;
+  --aac-teal: #7C66B8;
+  --aac-sage: #7C66B8;
+  --aac-burgundy: #58458C;
+  --aac-stone: #CCC7DA;
+  --aac-brass: #DDD6FE;
+  --aac-antique-gold: #DDD6FE;
+  --aac-terracotta: #DDD6FE;
 
-  --aac-card-bg: linear-gradient(165deg, #212121 0%, #171717 100%);
-  --aac-card-back: #161616;
-  --aac-plinth-bg: linear-gradient(180deg, #292929 0%, #171717 100%);
-  --aac-shadow-card: rgba(0, 0, 0, 0.56);
-  --aac-nav-bg: rgba(20, 20, 20, 0.94);
-  --aac-nav-subbg: rgba(16, 16, 16, 0.78);
-  --aac-nav-border: rgba(255, 107, 66, 0.36);
-  --aac-rail-bg: rgba(22, 22, 22, 0.95);
-  --aac-overlay: rgba(10, 10, 10, 0.85);
-  --aac-focus-ring: rgba(255, 107, 66, 0.65);
+  --aac-card-bg: linear-gradient(165deg, #16141D 0%, #0D0C12 100%);
+  --aac-card-back: #0E0D12;
+  --aac-plinth-bg: linear-gradient(180deg, #1E1B28 0%, #0E0D12 100%);
+  --aac-shadow-card: rgba(0, 0, 0, 0.65);
+  --aac-nav-bg: rgba(14, 13, 18, 0.94);
+  --aac-nav-subbg: rgba(7, 7, 9, 0.80);
+  --aac-nav-border: rgba(221, 214, 254, 0.30);
+  --aac-rail-bg: rgba(14, 13, 18, 0.95);
+  --aac-overlay: rgba(6, 5, 8, 0.86);
+  --aac-focus-ring: rgba(221, 214, 254, 0.65);
 }
 
-/* Option 3 — Light Mode: Swiss Monolith (Architectural Studio White & Terracotta) */
+/* Option 3 — Light Mode: Dusk Lavender Light */
 html[data-palette="monolith"][data-theme="light"] {
   color-scheme: light;
-  --aac-bg: #F6F5F2;
-  --aac-bg-elevated: #ECEAE4;
+  --aac-bg: #F7F6FA;
+  --aac-bg-elevated: #ECEAF4;
   --aac-surface: #FFFFFF;
-  --aac-surface-raised: #FAF9F6;
-  --aac-border: #DCD9D0;
+  --aac-surface-raised: #FAF9FD;
+  --aac-border: #DAD5E8;
 
-  --aac-text-primary: #141413;
-  --aac-text-secondary: #494842;
-  --aac-text-disabled: #78766E;
-  --aac-text-inactive: #96948B;
+  --aac-text-primary: #131118;
+  --aac-text-secondary: #4B4659;
+  --aac-text-disabled: #7A758A;
+  --aac-text-inactive: #9B96A8;
 
-  --aac-primary: #DC532D;
-  --aac-primary-hover: #BC411F;
+  --aac-primary: #6E56CF;
+  --aac-primary-hover: #5B43BA;
   --aac-primary-contrast: #FFFFFF;
-  --aac-copper-light: #DC532D;
-  --aac-copper-deep: #A13517;
-  --aac-patina: #246B53;
-  --aac-teal: #246B53;
-  --aac-sage: #246B53;
-  --aac-burgundy: #7A2431;
-  --aac-stone: #5E5D59;
-  --aac-brass: #DC532D;
-  --aac-antique-gold: #DC532D;
-  --aac-terracotta: #DC532D;
+  --aac-copper-light: #6E56CF;
+  --aac-copper-deep: #4A359E;
+  --aac-patina: #5742AD;
+  --aac-teal: #5742AD;
+  --aac-sage: #5742AD;
+  --aac-burgundy: #423087;
+  --aac-stone: #4B4659;
+  --aac-brass: #6E56CF;
+  --aac-antique-gold: #6E56CF;
+  --aac-terracotta: #6E56CF;
 
-  --aac-card-bg: linear-gradient(165deg, #FFFFFF 0%, #F7F6F3 100%);
-  --aac-card-back: #ECEAE4;
-  --aac-plinth-bg: linear-gradient(180deg, #E3E0D8 0%, #D6D3CA 100%);
-  --aac-shadow-card: rgba(20, 20, 19, 0.10);
+  --aac-card-bg: linear-gradient(165deg, #FFFFFF 0%, #F4F2FA 100%);
+  --aac-card-back: #ECE9F5;
+  --aac-plinth-bg: linear-gradient(180deg, #E2DEF0 0%, #D4CEE8 100%);
+  --aac-shadow-card: rgba(19, 17, 24, 0.10);
   --aac-nav-bg: rgba(255, 255, 255, 0.92);
-  --aac-nav-subbg: rgba(246, 245, 242, 0.90);
-  --aac-nav-border: rgba(220, 83, 45, 0.30);
+  --aac-nav-subbg: rgba(247, 246, 250, 0.90);
+  --aac-nav-border: rgba(110, 86, 207, 0.30);
   --aac-rail-bg: rgba(255, 255, 255, 0.95);
-  --aac-overlay: rgba(20, 20, 19, 0.56);
-  --aac-focus-ring: rgba(220, 83, 45, 0.55);
+  --aac-overlay: rgba(19, 17, 24, 0.56);
+  --aac-focus-ring: rgba(110, 86, 207, 0.55);
 }
 
 @media (max-width: 768px) {

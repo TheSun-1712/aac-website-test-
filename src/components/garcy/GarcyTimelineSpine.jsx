@@ -145,7 +145,7 @@ export default function GarcyTimelineSpine({
 
                 const cardInner = (
                   <article
-                    className={`rounded-2xl border overflow-hidden shadow-xl transition-all duration-300 group hover:border-[#E5A93C]/75 ${
+                    className={`rounded-2xl border overflow-hidden shadow-xl transition-all duration-300 group hover:border-[#C8A2FF]/75 ${
                       isCompact ? "p-5 sm:p-6" : ""
                     }`}
                     style={{
@@ -164,7 +164,7 @@ export default function GarcyTimelineSpine({
                           }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
-                        <span className="absolute bottom-3 left-4 font-mono text-[9.5px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-black/70 text-[#E5A93C] border border-[#E5A93C]/40 font-bold">
+                        <span className="absolute bottom-3 left-4 font-mono text-[9.5px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-black/75 text-[#C8A2FF] border border-[#C8A2FF]/40 font-bold">
                           {badge}
                         </span>
                       </div>
@@ -179,7 +179,7 @@ export default function GarcyTimelineSpine({
                         {isCompact && (
                           <span
                             className="uppercase tracking-wider px-2 py-0.5 rounded border"
-                            style={{ color: "var(--garcy-accent)", borderColor: "rgba(197,155,39,0.35)" }}
+                            style={{ color: "var(--garcy-accent)", borderColor: "rgba(200,162,255,0.35)" }}
                           >
                             {badge}
                           </span>
@@ -187,7 +187,7 @@ export default function GarcyTimelineSpine({
                       </div>
 
                       <h3
-                        className="font-sans font-extrabold text-lg sm:text-xl leading-snug group-hover:text-[#E5A93C] transition-colors"
+                        className="font-sans font-extrabold text-lg sm:text-xl leading-snug group-hover:text-[#C8A2FF] transition-colors"
                         style={{ color: "var(--cloud-white)" }}
                       >
                         {item.title || item.event}

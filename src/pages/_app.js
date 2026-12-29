@@ -1,5 +1,5 @@
 // src/pages/_app.js
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import Head from 'next/head';
 import { ChakraProvider, extendTheme } from '@chakra-ui/react';
 import { Inter, Merriweather, Plus_Jakarta_Sans, Sora, Work_Sans } from 'next/font/google';
@@ -7,6 +7,7 @@ import { AnimatePresence } from 'framer-motion';
 import GarcyHyperspaceLoader, {
   preloadTunnelPhotos,
 } from '@/components/garcy/GarcyHyperspaceLoader';
+import { getBlueprintForPath } from '@/components/garcy/blueprintRoutes';
 import { RoomNavbarProvider } from '@/components/archive/RoomNavbarContext';
 import { applyTheme, getStoredTheme } from '@/lib/themeConfig';
 import '../styles/globals.css';
@@ -90,12 +91,27 @@ const TOP_NAV_ROUTES = [
 
 function MyApp({ Component, pageProps, router }) {
   const [loading, setLoading] = useState(false);
+  const [targetRoute, setTargetRoute] = useState('');
   const startTimeRef = useRef(0);
   const hideTimerRef = useRef(null);
   const safetyTimerRef = useRef(null);
   const rafRef = useRef(null);
+  const cursorDoneRef = useRef(false);
+  const routeReadyRef = useRef(false);
   const routerRef = useRef(router);
   routerRef.current = router;
+
+  const attemptReveal = useCallback(() => {
+    if (cursorDoneRef.current && routeReadyRef.current) {
+      if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
+      setLoading(false);
+    }
+  }, []);
+
+  const handleSequenceComplete = useCallback(() => {
+    cursorDoneRef.current = true;
+    attemptReveal();
+  }, [attemptReveal]);
 
   useEffect(() => {
     preloadTunnelPhotos();
@@ -114,7 +130,7 @@ function MyApp({ Component, pageProps, router }) {
         const t = setTimeout(() => {
           try {
             routerRef.current.prefetch(route);
-          } catch (e) {}
+          } catch (e) { }
         }, idx * 140);
         staggerTimers.push(t);
       });
@@ -133,33 +149,37 @@ function MyApp({ Component, pageProps, router }) {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
 
-    const startLoader = () => {
+    const startLoader = (rawUrl) => {
       clearTimers();
+      const dest = typeof rawUrl === 'string' && rawUrl.trim() ? rawUrl : routerRef.current.asPath;
+      const bp = getBlueprintForPath(dest);
       startTimeRef.current = performance.now();
+      cursorDoneRef.current = bp.isHome;
+      routeReadyRef.current = false;
+      setTargetRoute(dest);
       setLoading(true);
       // Long safety timeout (20s) so slow dev compiles stay covered until destination mounts
-      safetyTimerRef.current = setTimeout(() => setLoading(false), 20000);
+      safetyTimerRef.current = setTimeout(() => {
+        cursorDoneRef.current = true;
+        routeReadyRef.current = true;
+        setLoading(false);
+      }, 20000);
     };
 
     const finishLoader = () => {
       if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
-      const elapsed = performance.now() - startTimeRef.current;
-      const minDisplayMs = 240;
-      const waitMs = Math.max(0, minDisplayMs - elapsed);
-
-      hideTimerRef.current = setTimeout(() => {
-        // Wait for React commit + browser paint frame of the new route before revealing
+      // Ensure DOM commit + paint of the whole built route before lifting the loader
+      rafRef.current = requestAnimationFrame(() => {
         rafRef.current = requestAnimationFrame(() => {
-          rafRef.current = requestAnimationFrame(() => {
-            setLoading(false);
-          });
+          routeReadyRef.current = true;
+          attemptReveal();
         });
-      }, waitMs);
+      });
     };
 
-    const handleRouteStart = (_url, options) => {
+    const handleRouteStart = (url, options) => {
       if (options?.shallow) return;
-      startLoader();
+      startLoader(url);
     };
 
     const handleRouteComplete = (_url, options) => {
@@ -169,11 +189,12 @@ function MyApp({ Component, pageProps, router }) {
 
     const handleRouteError = (err, _url, options) => {
       if (options?.shallow || err?.cancelled) return;
+      cursorDoneRef.current = true;
       finishLoader();
     };
 
-    const handleImmediateNav = () => {
-      startLoader();
+    const handleImmediateNav = (e) => {
+      startLoader(e?.detail);
     };
 
     window.addEventListener('aac:nav-start', handleImmediateNav);
@@ -195,11 +216,11 @@ function MyApp({ Component, pageProps, router }) {
       router.events.off('routeChangeComplete', handleRouteComplete);
       router.events.off('routeChangeError', handleRouteError);
     };
-  }, [router.events]);
+  }, [router.events, attemptReveal]);
 
   useEffect(() => {
     if (process.env.NODE_ENV === 'development') {
-      window.console.warn = () => {};
+      window.console.warn = () => { };
     }
   }, []);
 
@@ -218,7 +239,13 @@ function MyApp({ Component, pageProps, router }) {
         <ChakraProvider theme={theme}>
           <RoomNavbarProvider>
             <AnimatePresence>
-              {loading && <GarcyHyperspaceLoader key="hyperspace-loader" />}
+              {loading && (
+                <GarcyHyperspaceLoader
+                  key={`blueprint-${targetRoute}`}
+                  targetPath={targetRoute}
+                  onSequenceComplete={handleSequenceComplete}
+                />
+              )}
             </AnimatePresence>
 
             <Component {...pageProps} key={router.route} />

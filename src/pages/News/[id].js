@@ -9,6 +9,7 @@ import { useRouter } from 'next/router';
 import { motion } from 'framer-motion';
 import { FaCalendar, FaArrowLeft, FaExternalLinkAlt, FaTag, FaUser } from 'react-icons/fa';
 import Layout from '@/components/Layout';
+import AgenticBlueprintLoader from '@/components/garcy/AgenticBlueprintLoader';
 import { useDatabase } from '@/hooks/useDatabase';
 
 const NewsDetailPage = () => {
@@ -29,15 +30,7 @@ const NewsDetailPage = () => {
   if (loading) {
     return (
       <Layout>
-        <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-          <div className="text-center">
-            <div className="relative mb-8 mx-auto w-16 h-16">
-              <div className="w-16 h-16 border-4 border-white/10 border-t-emerald-500 rounded-full animate-spin"></div>
-              <div className="absolute inset-0 w-16 h-16 border-4 border-transparent border-t-blue-500 rounded-full animate-spin animation-delay-150"></div>
-            </div>
-            <p className="text-xl text-gray-400">Loading article...</p>
-          </div>
-        </div>
+        <AgenticBlueprintLoader targetPath={router.asPath || '/News/record'} inline />
       </Layout>
     );
   }
@@ -335,20 +328,20 @@ const NewsDetailPage = () => {
         >
           <div className="flex flex-wrap justify-center gap-4 mb-6">
             {newsItem.categories && (
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-emerald-300 rounded-full border border-white/20 shadow-lg">
-                <FaTag className="text-emerald-400" />
+              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-[#D8B4FE] rounded-full border border-[#C8A2FF]/25 shadow-lg">
+                <FaTag className="text-[#C8A2FF]" />
                 <span>{newsItem.categories}</span>
               </div>
             )}
             
-            <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-blue-300 rounded-full border border-white/20 shadow-lg">
-              <FaCalendar className="text-blue-400" />
+            <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-[#DDD6FE] rounded-full border border-[#C8A2FF]/25 shadow-lg">
+              <FaCalendar className="text-[#C8A2FF]" />
               <span>{formatDate(newsItem.publishedAt || newsItem._createdAt)}</span>
             </div>
             
             {newsItem.author && (
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-purple-300 rounded-full border border-white/20 shadow-lg">
-                <FaUser className="text-purple-400" />
+              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-[#E9D5FF] rounded-full border border-[#C8A2FF]/25 shadow-lg">
+                <FaUser className="text-[#A78BFA]" />
                 <span>{newsItem.author}</span>
               </div>
             )}

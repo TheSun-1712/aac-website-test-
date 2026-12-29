@@ -115,29 +115,29 @@ const EventDetail = ({ title, description, images = [], date, location, organize
         >
           <div className="flex flex-wrap justify-center gap-4 mb-6">
             {date && (
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-blue-300 rounded-full border border-white/20 shadow-lg">
-                <FaCalendar className="text-blue-400" />
+              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-[#DDD6FE] rounded-full border border-[#C8A2FF]/25 shadow-lg">
+                <FaCalendar className="text-[#C8A2FF]" />
                 <span>{date}</span>
               </div>
             )}
 
             {location && (
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-emerald-300 rounded-full border border-white/20 shadow-lg">
-                <FaMapMarkerAlt className="text-emerald-400" />
+              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-[#E9D5FF] rounded-full border border-[#C8A2FF]/25 shadow-lg">
+                <FaMapMarkerAlt className="text-[#C8A2FF]" />
                 <span>{location}</span>
               </div>
             )}
 
             {organizer && (
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-purple-300 rounded-full border border-white/20 shadow-lg">
-                <FaUser className="text-purple-400" />
+              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-[#DDD6FE] rounded-full border border-[#C8A2FF]/25 shadow-lg">
+                <FaUser className="text-[#A78BFA]" />
                 <span>{organizer}</span>
               </div>
             )}
 
             {category && (
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-amber-300 rounded-full border border-white/20 shadow-lg">
-                <FaTag className="text-amber-400" />
+              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-[#D8B4FE] rounded-full border border-[#C8A2FF]/25 shadow-lg">
+                <FaTag className="text-[#C8A2FF]" />
                 <span>{category}</span>
               </div>
             )}
