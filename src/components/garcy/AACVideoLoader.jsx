@@ -207,11 +207,6 @@ export default function AACVideoLoader({ onEnded, className = "" }) {
         gl.deleteBuffer(texCoordBuffer);
         gl.deleteTexture(texture);
       }
-      try {
-        gl?.getExtension("WEBGL_lose_context")?.loseContext();
-      } catch {
-        // ignore context release errors
-      }
     };
   }, []);
 
