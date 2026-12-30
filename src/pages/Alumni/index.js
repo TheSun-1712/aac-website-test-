@@ -98,22 +98,11 @@ export default function AlumniPage() {
           onOpenCaseStudies={() => setCaseStudiesOpen(true)}
         />
 
-        <section className="pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
+        <section className="pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
           {/* Editorial Header */}
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-mono text-xs font-bold tracking-wide uppercase mb-4 shadow-sm"
-              style={{
-                background: "var(--aac-primary)",
-                color: "var(--aac-primary-contrast)",
-              }}
-            >
-              <FaGraduationCap className="text-xs" />
-              <span>Global Network &bull; Former AAC Fellows</span>
-            </div>
-
             <h1
-              className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 uppercase font-sans"
+              className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight uppercase font-sans"
               style={{ color: "var(--aac-text-primary)" }}
             >
               AAC Alumni{" "}
@@ -124,13 +113,6 @@ export default function AlumniPage() {
                 directory
               </span>
             </h1>
-
-            <p
-              className="text-sm sm:text-base leading-relaxed font-sans font-medium"
-              style={{ color: "var(--aac-text-secondary)" }}
-            >
-              Engineers, researchers, inventors, and founders who built their foundation at the Advanced Academic Center, GRIET.
-            </p>
           </div>
 
           {/* Search & Batch Filter Bar */}

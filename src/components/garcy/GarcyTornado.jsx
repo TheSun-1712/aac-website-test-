@@ -484,9 +484,6 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
           >
             begins here.
           </h2>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#B6BEC6] mt-3 font-semibold">
-            Advanced Academic Center // GRIET
-          </p>
         </div>
       </div>
 
@@ -554,7 +551,7 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
                 </span>
               </div>
 
-              {/* Bottom Title, Subtitle & Explore Link */}
+              {/* Bottom Title & Explore Link */}
               <div>
                 <h3
                   className="font-bold text-[15px] sm:text-[16px] text-white font-sans leading-tight transition-colors"
@@ -562,12 +559,6 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
                 >
                   {card.title}
                 </h3>
-                <p
-                  className="font-sans text-[11.5px] text-[#E5E7EB] leading-relaxed mt-1.5 line-clamp-2"
-                  style={{ textShadow: "0 1px 6px rgba(0,0,0,0.9)" }}
-                >
-                  {card.subtitle}
-                </p>
 
                 <div
                   className="flex items-center justify-between pt-2.5 mt-3"
@@ -589,11 +580,6 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
         ))}
       </div>
 
-      {/* Hint Text (.tornado-hint) */}
-      <p className="tornado-hint" style={{ color: "#9CA4B3" }} aria-hidden="true">
-        DRAG TO ROTATE HELIX &bull; SCROLL DOWN TO EVENTS
-      </p>
-
       {/* Down arrow to scroll to Events or navigate to /projects */}
       <button
         type="button"
@@ -602,10 +588,10 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
           else if (onNavigateProjects) onNavigateProjects();
           else router.push("/projects");
         }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center cursor-pointer group pointer-events-auto"
+        className="absolute bottom-5 right-5 sm:bottom-6 sm:right-10 z-40 flex items-center justify-center cursor-pointer group pointer-events-auto"
         aria-label={onScrollDown ? "Scroll to events" : "Continue to projects"}
       >
-        <div className="w-10 h-10 rounded-full border border-[#303642] bg-[#111317]/90 flex items-center justify-center text-[#9CA4B3] group-hover:border-[#E5A93C] group-hover:text-[#F2C15A] transition-all shadow-lg">
+        <div className="w-10 h-10 rounded-full border border-[#2C243D] bg-[#0B0911]/90 flex items-center justify-center text-[#C8A2FF] group-hover:border-[#C8A2FF] group-hover:text-white group-hover:bg-[#5E3E99]/40 transition-all shadow-lg">
           <svg width="12" height="12" viewBox="0 0 10 10" fill="none">
             <path
               d="M5 1v8M1 5.5l4 3.5 4-3.5"

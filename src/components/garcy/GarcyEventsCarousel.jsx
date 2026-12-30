@@ -133,15 +133,9 @@ export default function GarcyEventsCarousel() {
       >
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
           <div>
-            <div style={{ fontSize: 12, fontFamily: "IBM Plex Mono, monospace", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--aac-primary)", fontWeight: 700, marginBottom: 8 }}>
-              AAC // CAPTURED MOMENTS
-            </div>
             <h2 style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 800, color: "var(--aac-text-primary)", margin: 0, lineHeight: 1.1 }}>
               Our Events
             </h2>
-            <p style={{ color: "var(--aac-text-secondary)", fontSize: 14, marginTop: 8, fontFamily: "Inter, sans-serif", fontWeight: 500 }}>
-              Drag, use arrow keys, or hover any photo to zoom in
-            </p>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
             <button

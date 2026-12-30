@@ -30,6 +30,8 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
   const router = useRouter();
   const { controls: roomControls, actionsRef: roomActionsRef } = useRoomNavbarControls();
   const [scrolled, setScrolled] = useState(false);
+  const [hoverRevealed, setHoverRevealed] = useState(false);
+  const [focusRevealed, setFocusRevealed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
   const [themeDropdownOpen, setThemeDropdownOpen] = useState(false);
@@ -37,28 +39,43 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
   const dropdownRef = useRef(null);
   const themeRef = useRef(null);
   const headerRef = useRef(null);
+  const hideTimerRef = useRef(null);
+
+  const isNavVisible =
+    hoverRevealed ||
+    focusRevealed ||
+    mobileOpen ||
+    moreDropdownOpen ||
+    themeDropdownOpen;
 
   const isHeroDark = router.pathname === "/moment" && !scrolled;
 
+  const scheduleHideNav = () => {
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = setTimeout(() => {
+      setHoverRevealed(false);
+    }, 240);
+  };
+
+  const revealNavNow = () => {
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+    setHoverRevealed(true);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    };
+  }, []);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const el = headerRef.current;
-    if (!el) return;
-    const updateOffset = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom > 0) {
-        document.documentElement.style.setProperty("--aac-header-height", `${Math.ceil(rect.bottom)}px`);
-      }
-    };
-    updateOffset();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateOffset) : null;
-    if (ro) ro.observe(el);
-    window.addEventListener("resize", updateOffset);
-    return () => {
-      if (ro) ro.disconnect();
-      window.removeEventListener("resize", updateOffset);
-    };
-  }, [roomControls, scrolled, router.pathname]);
+    // Navbar is hover-revealed overlay across all pages, so pages claim full top viewport without jumping
+    document.documentElement.style.setProperty("--aac-header-height", "0px");
+  }, [roomControls, router.pathname]);
 
   useEffect(() => {
     setThemeState(getStoredTheme());
@@ -95,6 +112,8 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
     setMobileOpen(false);
     setMoreDropdownOpen(false);
     setThemeDropdownOpen(false);
+    setHoverRevealed(false);
+    setFocusRevealed(false);
   }, [router.pathname]);
 
   const activeThemeMeta = getActivePaletteMeta(themeState.palette, themeState.mode);
@@ -198,15 +217,59 @@ export default function GarcyNavbar({ onOpenSearch, onOpenCaseStudies }) {
 
   return (
     <>
+      {/* Top-Edge Hover Sensor Strip + Subtle Minimum Hairline Pull Pill (Hidden when full nav is visible) */}
+      <div
+        onMouseEnter={revealNavNow}
+        onMouseMove={revealNavNow}
+        className="fixed top-0 left-0 right-0 h-[22px] z-[55] flex items-start justify-center pointer-events-auto"
+        style={{ pointerEvents: isNavVisible ? "none" : "auto" }}
+      >
+        <button
+          type="button"
+          onClick={revealNavNow}
+          onFocus={() => setFocusRevealed(true)}
+          aria-label="Show navigation bar"
+          title="Hover or tap to show navigation"
+          className={`mt-1 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border backdrop-blur-md transition-all duration-300 cursor-pointer ${
+            isNavVisible ? "opacity-0 -translate-y-4 pointer-events-none" : "opacity-55 hover:opacity-100"
+          }`}
+          style={{
+            background: "color-mix(in srgb, var(--aac-surface) 78%, transparent)",
+            borderColor: "color-mix(in srgb, var(--aac-primary) 42%, var(--aac-border))",
+            color: "var(--aac-text-secondary)",
+          }}
+        >
+          <span
+            className="w-6 h-[2px] rounded-full"
+            style={{ background: "var(--aac-primary)" }}
+          />
+          <span className="font-mono text-[9px] uppercase tracking-[0.2em] font-bold">NAV</span>
+        </button>
+      </div>
+
       <header
         ref={headerRef}
-        className={`fixed left-0 right-0 z-50 pointer-events-none transition-all duration-300 ${roomControls ? "px-2 sm:px-3 top-2" : `px-3 sm:px-6 ${scrolled ? "top-2" : "top-3"}`
-          }`}
+        onMouseEnter={revealNavNow}
+        onMouseLeave={scheduleHideNav}
+        onFocus={() => setFocusRevealed(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) {
+            setFocusRevealed(false);
+          }
+        }}
+        className={`fixed left-0 right-0 top-0 z-[60] transition-all duration-300 ease-out ${
+          roomControls ? "px-2 sm:px-3 pt-2" : "px-3 sm:px-6 pt-2.5"
+        } ${
+          isNavVisible
+            ? "translate-y-0 opacity-100 pointer-events-none"
+            : "-translate-y-[115%] opacity-0 pointer-events-none"
+        }`}
       >
         <div
           className={`${roomControls ? "max-w-none" : "max-w-[1480px]"
-            } mx-auto pointer-events-auto garcy-glass-header ${isHeroDark ? "navbar-hero-dark" : ""
+            } mx-auto garcy-glass-header ${isHeroDark ? "navbar-hero-dark" : ""
             }`}
+          style={{ pointerEvents: isNavVisible ? "auto" : "none" }}
         >
           <div className="px-4 sm:px-6 py-2.5 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center gap-4">
             {/* LEFT SECTION */}

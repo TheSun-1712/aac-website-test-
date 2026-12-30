@@ -25,7 +25,7 @@ export default function ArchiveShell({
 }) {
   return (
     <div
-      className="relative w-full min-h-[calc(100vh-var(--aac-header-height,138px)-8px)] flex items-stretch"
+      className="relative w-full min-h-[calc(100vh-var(--aac-header-height,0px)-6px)] flex items-stretch"
       style={{
         background: `radial-gradient(ellipse 68% 50% at 24% 4%, ${stageTint}, transparent 68%), radial-gradient(ellipse 65% 48% at 78% 12%, color-mix(in srgb, var(--aac-teal) 14%, transparent), transparent 68%), linear-gradient(180deg, var(--aac-bg) 0%, var(--aac-bg) 100%)`,
       }}
@@ -51,7 +51,7 @@ export default function ArchiveShell({
             transition={{ duration: 0.22, ease: "easeOut" }}
             aria-label={directoryTitle}
             className="hidden lg:block fixed left-3 bottom-3 z-30 w-[280px] overflow-hidden"
-            style={{ top: "calc(var(--aac-header-height, 138px) + 12px)" }}
+            style={{ top: "calc(var(--aac-header-height, 0px) + 12px)" }}
           >
             <div
               className="w-full h-full flex flex-col rounded-xl border backdrop-blur-xl shadow-2xl overflow-hidden"
@@ -103,7 +103,7 @@ export default function ArchiveShell({
               onClick={() => onSetDirectoryOpen(true)}
               className="hidden lg:inline-flex items-center gap-2 fixed left-3 z-30 px-3.5 py-2 rounded-xl border backdrop-blur-md text-xs font-mono font-bold shadow-xl cursor-pointer transition-transform hover:scale-[1.03]"
               style={{
-                top: "calc(var(--aac-header-height, 138px) + 12px)",
+                top: "calc(var(--aac-header-height, 0px) + 12px)",
                 background: "var(--aac-teal)",
                 borderColor: "var(--aac-teal)",
                 color: "#FFFFFF",
@@ -173,7 +173,7 @@ export default function ArchiveShell({
       {dossierContent ? (
         <div
           className="pointer-events-none fixed bottom-3 right-3 left-3 lg:left-auto z-40 flex justify-end"
-          style={{ top: "calc(var(--aac-header-height, 138px) + 12px)" }}
+          style={{ top: "calc(var(--aac-header-height, 0px) + 12px)" }}
         >
           {dossierContent}
         </div>

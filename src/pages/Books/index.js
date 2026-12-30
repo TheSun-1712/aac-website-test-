@@ -73,21 +73,10 @@ export default function BooksPage() {
         />
 
         {/* Hero Section */}
-        <section className="pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-mono text-xs font-bold tracking-wide uppercase mb-4 shadow-sm"
-              style={{
-                background: "var(--aac-primary)",
-                color: "var(--aac-primary-contrast)",
-              }}
-            >
-              <FaBook className="text-xs" />
-              <span>Authored Literature &bull; AAC Press</span>
-            </div>
-
+        <section className="pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10">
             <h1
-              className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 uppercase font-sans"
+              className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight uppercase font-sans"
               style={{ color: "var(--aac-text-primary)" }}
             >
               Books &amp; <br />
@@ -99,13 +88,6 @@ export default function BooksPage() {
               </span>{" "}
               Archived.
             </h1>
-
-            <p
-              className="text-sm sm:text-base leading-relaxed font-sans font-medium"
-              style={{ color: "var(--aac-text-secondary)" }}
-            >
-              Technical treatises, programming guides, and engineering deep-dives documented and published by AAC student researchers.
-            </p>
           </div>
 
           {/* Search & Filter Bar */}

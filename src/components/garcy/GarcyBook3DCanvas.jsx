@@ -590,21 +590,17 @@ function createLeftPageTexture({ mode, photoUrl, photoIdx, galleryUrls = [] }) {
   const gold = "#9A7414";
 
   if (mode === "contents") {
-    ctx.fillStyle = gold;
-    ctx.font = "bold 28px monospace";
-    ctx.fillText("AAC // ARCHIVE EDITION", 64, 110);
-
     ctx.fillStyle = ink;
     ctx.font = "italic bold 84px Georgia, serif";
-    ctx.fillText("Table of", 64, 268);
+    ctx.fillText("Table of", 64, 220);
     ctx.fillStyle = gold;
-    ctx.fillText("Contents", 64, 362);
+    ctx.fillText("Contents", 64, 314);
 
     ctx.strokeStyle = gold;
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(64, 410);
-    ctx.lineTo(350, 410);
+    ctx.moveTo(64, 362);
+    ctx.lineTo(350, 362);
     ctx.stroke();
 
     ctx.fillStyle = muted;
@@ -613,15 +609,11 @@ function createLeftPageTexture({ mode, photoUrl, photoIdx, galleryUrls = [] }) {
       ctx,
       "Explore flagship symposiums, national hackathons, research lab inaugurations, and technical conclaves hosted by the Advanced Academic Center at GRIET.",
       64,
-      492,
+      444,
       770,
       50,
       8
     );
-
-    ctx.fillStyle = gold;
-    ctx.font = "bold 24px monospace";
-    ctx.fillText("CLICK AN EVENT IN THE SIDE BOOK OR PRESS NEXT", 64, 1110);
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;

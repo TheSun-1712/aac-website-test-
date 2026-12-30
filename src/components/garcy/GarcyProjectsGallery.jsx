@@ -959,30 +959,28 @@ export default function GarcyProjectsGallery({
         touchAction: "none",
       }}
     >
-      {/* Top Breadcrumb & Filter Bar — Positioned cleanly BELOW fixed navbar */}
+      {/* Top Breadcrumb & Filter Bar */}
       <div
-        className="relative z-30 flex flex-wrap items-center justify-between gap-3 px-6 sm:px-10 pt-24 sm:pt-28 pb-3 border-b pointer-events-auto backdrop-blur-md"
+        className="relative z-30 flex flex-wrap items-center justify-between gap-3 px-6 sm:px-10 pt-8 sm:pt-10 pb-3 border-b pointer-events-auto backdrop-blur-md"
         style={{
           borderColor: "var(--aac-border)",
           background: "color-mix(in srgb, var(--aac-bg) 85%, transparent)",
         }}
       >
         <div className="flex items-center gap-3">
-          {onNavigateBack ? (
-            <button
-              type="button"
-              onClick={onNavigateBack}
-              className="font-mono text-xs uppercase tracking-[0.2em] font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
-              style={{ color: "var(--aac-primary)" }}
-            >
-              <span>← 02 // 3D HELIX</span>
-            </button>
-          ) : (
-            <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold" style={{ color: "var(--aac-primary)" }}>
-              03 // SHOWCASE
-            </span>
+          {onNavigateBack && (
+            <>
+              <button
+                type="button"
+                onClick={onNavigateBack}
+                className="font-mono text-xs uppercase tracking-[0.18em] font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+                style={{ color: "var(--aac-primary)" }}
+              >
+                <span>← Back</span>
+              </button>
+              <span style={{ color: "var(--aac-text-secondary)", opacity: 0.4 }}>/</span>
+            </>
           )}
-          <span style={{ color: "var(--aac-text-secondary)", opacity: 0.4 }}>/</span>
           <h2 className="font-sans font-extrabold text-sm sm:text-base uppercase tracking-wider" style={{ color: "var(--aac-text-primary)" }}>
             Engineering Projects
           </h2>
@@ -1145,9 +1143,6 @@ export default function GarcyProjectsGallery({
 
                 <div className="relative z-10 p-5 sm:p-7 flex items-center justify-between pointer-events-auto">
                   <div className="flex flex-col gap-2.5">
-                    <span className="font-mono text-xs uppercase tracking-[0.25em] text-white/95 font-bold drop-shadow">
-                      aac // griet
-                    </span>
                     <button
                       type="button"
                       onClick={() => setSelectedProject(null)}
@@ -1223,9 +1218,6 @@ export default function GarcyProjectsGallery({
                     <h2 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[var(--aac-text-primary)] tracking-tight leading-tight">
                       {selectedProject.title}
                     </h2>
-                    <p className="font-sans text-sm text-[var(--aac-text-secondary)] mt-1.5 font-medium">
-                      {selectedProject.subtitle}
-                    </p>
                   </div>
                 </div>
 
@@ -1237,7 +1229,6 @@ export default function GarcyProjectsGallery({
                         <span className="w-2 h-2 rounded-full bg-[var(--aac-teal)]" />
                         Implementation Details
                       </span>
-                      <span className="text-[var(--aac-text-secondary)]">AAC REPOSITORY</span>
                     </div>
 
                     <div className="font-sans text-sm text-[var(--aac-text-secondary)] leading-relaxed max-h-36 overflow-y-auto pr-2 custom-scroll">

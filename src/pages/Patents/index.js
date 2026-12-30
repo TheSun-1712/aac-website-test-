@@ -217,21 +217,10 @@ export default function PatentsPage() {
         />
 
         {/* Hero Section */}
-        <section className="pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <section className="pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-mono text-xs font-bold tracking-wide uppercase mb-4 shadow-sm"
-              style={{
-                background: "var(--aac-primary)",
-                color: "var(--aac-primary-contrast)",
-              }}
-            >
-              <FaLightbulb className="text-xs" />
-              <span>Intellectual Property Cell &bull; Published Patents</span>
-            </div>
-
             <h1
-              className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 uppercase font-sans"
+              className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-8 uppercase font-sans"
               style={{ color: "var(--aac-text-primary)" }}
             >
               Patents &amp; Intellectual <br />
@@ -243,13 +232,6 @@ export default function PatentsPage() {
               </span>{" "}
               Portfolio.
             </h1>
-
-            <p
-              className="text-sm sm:text-base leading-relaxed font-sans font-medium mb-8"
-              style={{ color: "var(--aac-text-secondary)" }}
-            >
-              Official Indian Patent Office filings spanning automated pharmaceutical dispensers, sign language translating wearables, autonomous drone arrays, and optical scanners.
-            </p>
 
             {/* Interactive Search Bar */}
             <div className="relative max-w-lg mx-auto mb-6">

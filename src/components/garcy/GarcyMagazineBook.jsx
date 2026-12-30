@@ -28,9 +28,6 @@ const GarcyBook3DCanvas = dynamic(() => import("./GarcyBook3DCanvas"), {
           boxShadow: "-12px 24px 48px rgba(0,0,0,0.55), 8px 0 0 #E8DFCC",
         }}
       >
-        <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] mb-4" style={{ color: "var(--aac-teal)" }}>
-          ADVANCED ACADEMIC CENTER
-        </span>
         <div
           className="w-20 h-20 rounded-full border-2 flex items-center justify-center mb-4 font-serif italic font-bold text-2xl"
           style={{ borderColor: "var(--aac-primary)", color: "var(--aac-primary)" }}
@@ -39,9 +36,6 @@ const GarcyBook3DCanvas = dynamic(() => import("./GarcyBook3DCanvas"), {
         </div>
         <div className="text-2xl font-sans font-extrabold tracking-tight" style={{ color: "#F2EDE2" }}>
           EVENTS
-        </div>
-        <div className="text-xl font-serif italic mb-5" style={{ color: "var(--aac-primary)" }}>
-          Chronicle
         </div>
         <span className="text-xs font-mono font-bold uppercase tracking-widest animate-pulse" style={{ color: "var(--aac-teal)" }}>
           Initializing 3D Canvas...
@@ -271,7 +265,7 @@ export default function GarcyMagazineBook({
         {/* SLIDE-OVER 3D MINI HARDCOVER CONTENTS BOOK DRAWER */}
         {contentsOpen && (
           <div
-            className="fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-start justify-start pt-28 sm:pt-32 pl-4 sm:pl-10 pr-4"
+            className="fixed inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-start justify-start pt-10 sm:pt-14 pl-4 sm:pl-10 pr-4"
             onClick={() => setContentsOpen(false)}
           >
             <div
@@ -300,9 +294,6 @@ export default function GarcyMagazineBook({
 
                 <div className="pl-8 pr-5 pt-5 pb-3.5 border-b flex items-center justify-between" style={{ borderColor: "#C5B79E" }}>
                   <div>
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold" style={{ color: "var(--aac-burgundy)" }}>
-                      AAC // CHRONICLE
-                    </span>
                     <h3 className="font-serif italic font-bold text-2xl sm:text-3xl mt-0.5" style={{ color: "#29251F" }}>
                       Contents
                     </h3>

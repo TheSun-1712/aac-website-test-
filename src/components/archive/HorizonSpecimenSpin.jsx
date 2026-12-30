@@ -59,11 +59,8 @@ export default function HorizonSpecimenSpin({
         }}
       />
 
-      {/* Top Subtle Telemetry Subtitle Line */}
-      <div className="relative z-10 w-full max-w-5xl flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] font-bold">
-        <span className="aac-emboss-label" style={{ color: "var(--aac-text-secondary)" }}>
-          {active.subtitle}
-        </span>
+      {/* Top Right Active Group Count */}
+      <div className="relative z-10 w-full max-w-5xl flex items-center justify-end text-xs font-mono uppercase tracking-[0.14em] font-bold">
         <span
           className="px-2.5 py-0.5 rounded-full text-[11.5px] font-mono font-bold shadow-sm"
           style={{

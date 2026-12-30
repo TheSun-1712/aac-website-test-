@@ -31,9 +31,6 @@ function AACAboutModal({ onClose }) {
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--aac-border)]">
           <div>
-            <div className="text-xs font-mono text-[var(--aac-primary)] uppercase tracking-widest font-bold mb-0.5">
-              CLASSIFIED DOSSIER // LEVEL-1
-            </div>
             <h2 className="text-[var(--aac-text-primary)] font-sans font-extrabold text-lg tracking-tight">
               Advanced Academic Center
             </h2>
@@ -80,7 +77,6 @@ function AACAboutModal({ onClose }) {
                 <div className="text-3xl font-serif italic font-bold text-[var(--aac-primary)] leading-none">2004</div>
                 <div>
                   <div className="text-[var(--aac-text-primary)] font-bold text-sm">Founded at GRIET Hyderabad</div>
-                  <div className="text-[var(--aac-text-secondary)] text-xs font-medium mt-0.5">Over 20 years of research excellence</div>
                 </div>
               </div>
               <p className="text-[var(--aac-text-secondary)] text-sm font-medium leading-relaxed">
@@ -199,43 +195,12 @@ export default function GarcyBootLoader({ onComplete }) {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[100] bg-[#08090C] text-[#F4F2ED] flex flex-col justify-between p-6 sm:p-10 select-none overflow-hidden"
         >
-          {/* TOP WATERMARK HEADER */}
-          <div className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 z-10 border-b border-white/5 pb-4">
-            <div className="max-w-md space-y-1">
-              <span className="text-xs font-mono uppercase tracking-widest text-[var(--aac-primary)] font-bold block">
-                GRIET HYDERABAD &bull; ADVANCED ACADEMIC CENTER
-              </span>
-              <p className="font-sans text-xs sm:text-sm text-[#9CA4B3] leading-snug font-medium">
-                Where curiosity evolves into research, and innovation becomes reality.
-              </p>
-            </div>
-            <div className="text-left sm:text-right flex-shrink-0">
-              <span className="font-mono text-xs text-[#9CA4B3] uppercase tracking-widest flex items-center gap-1.5 sm:justify-end font-semibold">
-                <span className="text-[var(--aac-primary)] font-bold text-sm">*</span>
-                <span>Curiosity Begins Here &bull; EST. 2004</span>
-              </span>
-            </div>
-          </div>
-
           {/* CENTER HERO */}
           <div className="my-auto z-20 flex flex-col items-center justify-center text-center px-4 w-full max-w-4xl mx-auto py-2 sm:py-4">
             <div className="relative w-full max-w-[560px] sm:max-w-[680px] flex flex-col items-center justify-center mb-6 select-none">
               <div className="relative z-10 w-full flex items-center justify-center">
                 <AACVideoLoader />
               </div>
-
-              <motion.div
-                variants={buttonVariants}
-                initial="hidden"
-                animate="visible"
-                className="flex flex-col items-center justify-center gap-3"
-              >
-                <img
-                  src="/images/logo_subtitle.png"
-                  alt="ADVANCED ACADEMIC CENTER"
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(185,120,88,0.28)]"
-                />
-              </motion.div>
             </div>
 
             <motion.div
@@ -260,28 +225,7 @@ export default function GarcyBootLoader({ onComplete }) {
               >
                 About AAC &rarr; Dossier
               </button>
-
-              <span className="text-xs font-mono font-semibold text-[#9CA4B3] uppercase tracking-widest block">
-                Press Enter or click to enter
-              </span>
             </motion.div>
-          </div>
-
-          {/* BOTTOM METADATA */}
-          <div className="w-full border-t border-white/10 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 z-10 text-xs font-mono text-[#9CA4B3] uppercase tracking-wider font-semibold">
-            <div className="flex items-center gap-2">
-              <span className="text-white/50">DIRECTORATE:</span>
-              <span className="text-[#F4F2ED] font-bold">GRIET / AUTONOMOUS</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[var(--aac-teal)]" />
-              <span className="text-white/50">R&amp;D STATUS:</span>
-              <span className="text-[var(--aac-teal)] font-bold">ACTIVE RESEARCH LAB</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-white/50">LOCATION:</span>
-              <span className="text-[#F4F2ED] font-bold">ROOM 3614 BLOCK 3</span>
-            </div>
           </div>
         </motion.div>
       </AnimatePresence >

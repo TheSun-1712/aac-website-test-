@@ -43,7 +43,7 @@ const NewsDetailPage = () => {
         </Head>
         
         {/* Hero Section for Error */}
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-10 sm:pt-14 pb-20 mb-12 overflow-hidden">
           {/* Animated background blobs */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-red-400/20 to-orange-600/20 rounded-full blur-3xl animate-pulse"></div>
@@ -116,7 +116,7 @@ const NewsDetailPage = () => {
         </Head>
         
         {/* Hero Section for Error */}
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-10 sm:pt-14 pb-20 mb-12 overflow-hidden">
           {/* Animated background blobs */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-red-400/20 to-orange-600/20 rounded-full blur-3xl animate-pulse"></div>
@@ -250,7 +250,7 @@ const NewsDetailPage = () => {
       </Head>
       
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
+      <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-10 sm:pt-14 pb-20 mb-12 overflow-hidden">
         {/* Animated background blobs */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>

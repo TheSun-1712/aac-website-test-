@@ -604,7 +604,7 @@ export default function AdministrationPage() {
           background: "var(--aac-bg)",
           color: "var(--aac-text-primary)",
           display: "flex",
-          paddingTop: "var(--aac-header-height, 96px)",
+          paddingTop: "var(--aac-header-height, 0px)",
           scrollBehavior: "smooth",
         }}
       >
@@ -614,8 +614,8 @@ export default function AdministrationPage() {
             width: 240,
             flexShrink: 0,
             position: "sticky",
-            top: "var(--aac-header-height, 96px)",
-            height: "calc(100vh - var(--aac-header-height, 96px))",
+            top: "var(--aac-header-height, 0px)",
+            height: "calc(100vh - var(--aac-header-height, 0px))",
             borderRight: "1px solid var(--aac-border)",
             background: "var(--aac-surface)",
             display: "flex",
@@ -739,31 +739,6 @@ export default function AdministrationPage() {
             }}
           >
             <GarcyLogoParticleField logoSrc="/images/aac-letters.jpg" reactToScroll />
-          </div>
-          {/* Subtitle tag */}
-          <div
-            style={{
-              position: "relative",
-              zIndex: 5,
-              textAlign: "center",
-              marginBottom: 24,
-            }}
-          >
-            <span
-              className="px-3.5 py-1.5 rounded-full"
-              style={{
-                fontFamily: "IBM Plex Mono, monospace",
-                fontSize: 12,
-                background: "color-mix(in srgb, var(--aac-burgundy) 16%, var(--aac-surface))",
-                border: "1px solid color-mix(in srgb, var(--aac-burgundy) 45%, var(--aac-border))",
-                color: "var(--aac-burgundy)",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                fontWeight: 700,
-              }}
-            >
-              AAC // {activeCategory === "core" ? `Core Committee ${selectedYear}` : currentCategory?.label}
-            </span>
           </div>
 
           {/* CENTER STAGE: Giant 2-Line Interactive Serif Text + Portraits / Core Org Tree */}
@@ -1210,17 +1185,6 @@ export default function AdministrationPage() {
                         {domainLabel}
                       </span>
                     </div>
-                    <div>
-                      <span
-                        className="uppercase tracking-wider block text-xs font-bold mb-0.5"
-                        style={{ color: "var(--aac-text-secondary)" }}
-                      >
-                        INSTITUTION
-                      </span>
-                      <span className="font-bold uppercase" style={{ color: "var(--aac-burgundy)" }}>
-                        AAC // GRIET
-                      </span>
-                    </div>
                   </div>
                 </div>
 
@@ -1244,7 +1208,6 @@ export default function AdministrationPage() {
                         <span className="w-2 h-2 rounded-full" style={{ background: "var(--aac-teal)" }} />
                         Biography &amp; Contributions
                       </span>
-                      <span>AAC RECORD</span>
                     </div>
 
                     <p

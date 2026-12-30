@@ -85,13 +85,6 @@ export default function GarcyFooter() {
               </span>
             </div>
 
-            <p
-              className="text-sm font-medium leading-relaxed max-w-sm mb-5 font-sans"
-              style={{ color: "var(--aac-text-secondary)" }}
-            >
-              Advanced Academic Center at Gokaraju Rangaraju Institute of Engineering and Technology — an interdisciplinary hub for student research, robotics, and patentable engineering.
-            </p>
-
             <div className="text-xs font-mono font-semibold space-y-1.5" style={{ color: "var(--aac-text-secondary)" }}>
               <div>Room 3614, Block 3, GRIET Campus, Hyderabad 500090</div>
               <div>

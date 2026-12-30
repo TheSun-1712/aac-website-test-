@@ -97,7 +97,7 @@ export default function NewsPage() {
         />
 
         {/* Edge-to-Edge Full-Viewport 2.5D Road Stage */}
-        <div className="w-full" style={{ paddingTop: "calc(var(--aac-header-height, 138px) + 8px)" }}>
+        <div className="w-full" style={{ paddingTop: "calc(var(--aac-header-height, 0px) + 6px)" }}>
           <GarcyNewsSignalRoom items={newsList} />
         </div>
 

@@ -170,7 +170,7 @@ export default function ProjectDetailPage() {
         />
 
         {/* Stage Viewport */}
-        <div className="pt-28 sm:pt-32 pb-12 px-3 sm:px-6 lg:px-8 max-w-[1720px] mx-auto w-full flex-1 flex flex-col">
+        <div className="pt-10 sm:pt-12 pb-12 px-3 sm:px-6 lg:px-8 max-w-[1720px] mx-auto w-full flex-1 flex flex-col">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"

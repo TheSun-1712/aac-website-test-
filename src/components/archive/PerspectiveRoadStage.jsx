@@ -327,7 +327,7 @@ export default function PerspectiveRoadStage({
   return (
     <div
       ref={stageViewportRef}
-      className="relative w-full h-[calc(100vh-var(--aac-header-height,138px)-8px)] min-h-[600px] overflow-hidden flex flex-col select-none"
+      className="relative w-full h-[calc(100vh-var(--aac-header-height,0px)-6px)] min-h-[600px] overflow-hidden flex flex-col select-none"
     >
       {/* Upper Pinned Horizon & Compact Particle Disintegration Lockup */}
       <HorizonSpecimenSpin
@@ -487,20 +487,6 @@ export default function PerspectiveRoadStage({
               );
             })}
           </div>
-        </div>
-
-        {/* Bottom Subtle Drive Cue */}
-        <div
-          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full border text-xs font-mono font-bold uppercase tracking-wider hidden sm:block backdrop-blur-md shadow-lg"
-          style={{
-            background: "var(--aac-rail-bg)",
-            borderColor: `color-mix(in srgb, ${activeAccent} 45%, var(--aac-border))`,
-            color: "var(--aac-text-primary)",
-          }}
-        >
-          {canScrollRoad
-            ? "Scroll inside road to drive smoothly · Hover to straighten · Click any card"
-            : "Hover any card to straighten · Click milestone pills or any card to inspect"}
         </div>
       </div>
     </div>

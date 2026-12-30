@@ -190,24 +190,15 @@ export default function PublicationsPage() {
         />
 
         {/* Hero Section */}
-        <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <section className="pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#2BB5A0]/15 border-[#2BB5A0]/40 text-[#2BB5A0]">
-              <FaBookOpen className="text-[10px]" />
-              <span>Peer-Reviewed Literature &bull; IEEE &amp; Scopus Proceedings</span>
-            </div>
-
-            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#F4F2ED] uppercase font-sans">
+            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-8 text-[#F4F2ED] uppercase font-sans">
               Scholarly &amp; Research <br />
-              <span className="italic font-serif font-normal text-[#2BB5A0] lowercase tracking-normal text-3xl sm:text-5xl">
+              <span className="italic font-serif font-normal text-[#C8A2FF] lowercase tracking-normal text-3xl sm:text-5xl">
                 publications
               </span>{" "}
               Index.
             </h1>
-
-            <p className="text-sm sm:text-base text-[#9CA4B3] leading-relaxed font-sans font-normal mb-8">
-              International journal papers, conference proceedings, and engineering treatises authored by AAC student fellows and faculty mentors.
-            </p>
 
             {/* Interactive Search Bar */}
             <div className="relative max-w-lg mx-auto mb-6">

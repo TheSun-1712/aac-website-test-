@@ -101,7 +101,7 @@ export default function AboutPage() {
 
         {/* Hero / What is AAC */}
         <section
-          className="pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+          className="pt-10 sm:pt-14 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
           style={{ borderBottom: "1px solid var(--aac-border)" }}
         >
           <div className="text-center max-w-3xl mx-auto mb-12">

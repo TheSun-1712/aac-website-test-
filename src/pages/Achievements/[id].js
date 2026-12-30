@@ -68,7 +68,7 @@ const AchievementDetail = () => {
     return (
       <Layout>
         <div
-          className="stage achievements-page min-h-screen pt-28 sm:pt-32 flex items-center justify-center"
+          className="stage achievements-page min-h-screen pt-10 sm:pt-14 flex items-center justify-center"
           style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
         >
           <motion.div
@@ -117,7 +117,7 @@ const AchievementDetail = () => {
         style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
       >
         {/* Hero Section */}
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-28 sm:pt-32 pb-20 mb-12 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-10 sm:pt-14 pb-20 mb-12 overflow-hidden">
           {/* Animated background blobs */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>

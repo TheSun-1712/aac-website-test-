@@ -289,8 +289,8 @@ export default function EventsPage() {
           onOpenCaseStudies={() => setCaseStudiesOpen(true)}
         />
 
-        {/* Search & Filters Header (positioned directly below navbar) */}
-        <section className="pt-28 sm:pt-32 pb-6 px-3 sm:px-6 lg:px-8 max-w-[1740px] mx-auto">
+        {/* Search & Filters Header */}
+        <section className="pt-10 sm:pt-14 pb-6 px-3 sm:px-6 lg:px-8 max-w-[1740px] mx-auto">
           <div className="max-w-5xl mx-auto mb-5 space-y-3.5">
             {/* Larger Interactive Search Bar */}
             <div className="relative max-w-2xl mx-auto">
