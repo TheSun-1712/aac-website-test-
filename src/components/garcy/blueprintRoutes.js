@@ -29,7 +29,7 @@ export function getBlueprintForPath(rawUrl = "") {
       key: `detail-${seg}`,
       isHome: false,
       layout: "dossier",
-      totalMs: 3650,
+      totalMs: 880,
       sections: [
         {
           id: "navbar",
@@ -68,7 +68,7 @@ export function getBlueprintForPath(rawUrl = "") {
       key: "achievements",
       isHome: false,
       layout: "stage25d",
-      totalMs: 3650,
+      totalMs: 880,
       sections: [
         {
           id: "hall",
@@ -100,7 +100,7 @@ export function getBlueprintForPath(rawUrl = "") {
       key: "research",
       isHome: false,
       layout: "stage25d",
-      totalMs: 3750,
+      totalMs: 900,
       sections: [
         {
           id: "navbar",
@@ -139,7 +139,7 @@ export function getBlueprintForPath(rawUrl = "") {
       key: "news",
       isHome: false,
       layout: "stage25d",
-      totalMs: 3750,
+      totalMs: 900,
       sections: [
         {
           id: "navbar",
@@ -178,7 +178,7 @@ export function getBlueprintForPath(rawUrl = "") {
       key: "projects",
       isHome: false,
       layout: "dome3d",
-      totalMs: 3550,
+      totalMs: 860,
       sections: [
         {
           id: "navbar",
@@ -210,7 +210,7 @@ export function getBlueprintForPath(rawUrl = "") {
       key: "events",
       isHome: false,
       layout: "book3d",
-      totalMs: 3650,
+      totalMs: 880,
       sections: [
         {
           id: "navbar",
@@ -242,7 +242,7 @@ export function getBlueprintForPath(rawUrl = "") {
       key: "administration",
       isHome: false,
       layout: "admin",
-      totalMs: 3750,
+      totalMs: 900,
       sections: [
         {
           id: "navbar",
@@ -281,7 +281,7 @@ export function getBlueprintForPath(rawUrl = "") {
       key: "about",
       isHome: false,
       layout: "about",
-      totalMs: 3750,
+      totalMs: 900,
       sections: [
         {
           id: "navbar",
@@ -320,7 +320,7 @@ export function getBlueprintForPath(rawUrl = "") {
     key: routeName,
     isHome: false,
     layout: "directory",
-    totalMs: 3500,
+    totalMs: 840,
     sections: [
       {
         id: "navbar",

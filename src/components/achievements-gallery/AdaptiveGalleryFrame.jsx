@@ -18,6 +18,7 @@ export default function AdaptiveGalleryFrame({
   showPlacard = true,
   isLightbox = false,
   imgFilter = "none",
+  imgOpacity = 1,
   onClick,
   onMouseEnter,
   onMouseLeave,
@@ -123,11 +124,12 @@ export default function AdaptiveGalleryFrame({
               onError={() => setBroken(true)}
               className={
                 isLightbox
-                  ? "max-w-[76vw] sm:max-w-[54vw] lg:max-w-[46vw] max-h-[58vh] lg:max-h-[70vh] w-auto h-auto object-contain transition-all duration-300 block"
+                  ? "max-w-[76vw] sm:max-w-[54vw] lg:max-w-[46vw] max-h-[58vh] lg:max-h-[70vh] w-auto h-auto object-contain block"
                   : "w-full h-full object-contain block"
               }
               style={{
                 filter: imgFilter,
+                opacity: imgOpacity,
               }}
             />
           </div>

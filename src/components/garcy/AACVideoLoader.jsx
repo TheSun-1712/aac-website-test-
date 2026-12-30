@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 export default function AACVideoLoader({ onEnded, className = "" }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
+  const readyMarkedRef = useRef(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
 
   useEffect(() => {
@@ -69,7 +70,10 @@ export default function AACVideoLoader({ onEnded, className = "" }) {
             }
           }
           ctx.putImageData(frame, 0, 0);
-          if (!isVideoReady) setIsVideoReady(true);
+          if (!readyMarkedRef.current) {
+            readyMarkedRef.current = true;
+            setIsVideoReady(true);
+          }
         }
         animId = requestAnimationFrame(render2D);
       };
@@ -173,7 +177,10 @@ export default function AACVideoLoader({ onEnded, className = "" }) {
     const render = () => {
       if (isCancelled) return;
       if (video.readyState >= 2) {
-        if (!isVideoReady) setIsVideoReady(true);
+        if (!readyMarkedRef.current) {
+          readyMarkedRef.current = true;
+          setIsVideoReady(true);
+        }
         gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.texImage2D(
           gl.TEXTURE_2D,
@@ -200,8 +207,13 @@ export default function AACVideoLoader({ onEnded, className = "" }) {
         gl.deleteBuffer(texCoordBuffer);
         gl.deleteTexture(texture);
       }
+      try {
+        gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      } catch {
+        // ignore context release errors
+      }
     };
-  }, [isVideoReady]);
+  }, []);
 
   return (
     <div

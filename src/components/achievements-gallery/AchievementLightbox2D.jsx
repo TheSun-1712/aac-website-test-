@@ -19,22 +19,80 @@ export default function AchievementLightbox2D({
   theme,
   onChangeIdx,
   onClose,
-  onOpenMenu,
 }) {
-  const [rippleScale, setRippleScale] = useState(0);
-  const current = exhibits[activeIdx] || exhibits[0];
+  const [displayedIdx, setDisplayedIdx] = useState(activeIdx);
+  const [morph, setMorph] = useState({
+    scale: 0,
+    freq: 0.018,
+    seed: 5,
+    imgOpacity: 1,
+    metaOpacity: 1,
+  });
+
+  const current = exhibits[displayedIdx] || exhibits[activeIdx] || exhibits[0];
   const raw = current?.raw || {};
 
-  // Trigger ink/watercolor displacement wave smoothly on image step
+  // Trigger continuous 60fps liquid-ink / watercolor morph on prev/next item switch (video 54s+)
   useEffect(() => {
-    setRippleScale(46);
-    const t1 = setTimeout(() => setRippleScale(16), 110);
-    const t2 = setTimeout(() => setRippleScale(0), 310);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+    if (activeIdx === displayedIdx) return undefined;
+
+    let rafId = null;
+    let swapped = false;
+    const totalMs = 760;
+    const midMs = 360;
+    const maxScale = 240;
+    const start = performance.now();
+    const targetSeed = activeIdx + 5;
+
+    const easeInOut = (t) =>
+      t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+    const step = (now) => {
+      const elapsed = now - start;
+      if (elapsed >= totalMs) {
+        setDisplayedIdx(activeIdx);
+        setMorph({
+          scale: 0,
+          freq: 0.018,
+          seed: targetSeed,
+          imgOpacity: 1,
+          metaOpacity: 1,
+        });
+        return;
+      }
+
+      if (elapsed < midMs) {
+        const u = easeInOut(elapsed / midMs);
+        setMorph({
+          scale: maxScale * u,
+          freq: 0.018 + 0.008 * u,
+          seed: displayedIdx + 5,
+          imgOpacity: 1 - 0.55 * u,
+          metaOpacity: Math.max(0, 1 - u * 1.9),
+        });
+      } else {
+        if (!swapped) {
+          swapped = true;
+          setDisplayedIdx(activeIdx);
+        }
+        const u = easeInOut((elapsed - midMs) / (totalMs - midMs));
+        setMorph({
+          scale: maxScale * (1 - u),
+          freq: 0.026 - 0.008 * u,
+          seed: targetSeed,
+          imgOpacity: 0.45 + 0.55 * u,
+          metaOpacity: Math.max(0, (u - 0.35) / 0.65),
+        });
+      }
+
+      rafId = requestAnimationFrame(step);
     };
-  }, [activeIdx]);
+
+    rafId = requestAnimationFrame(step);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [activeIdx]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -68,21 +126,21 @@ export default function AchievementLightbox2D({
         color: theme.textPrimary,
       }}
     >
-      {/* Inline SVG Turbulence + Displacement Filter for Ink-Ripple Morph */}
+      {/* Inline SVG Turbulence + Displacement Filter for Organic Liquid-Ink Morph */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
-          <filter id="aac-ink-ripple">
+          <filter id="aac-ink-ripple" x="-25%" y="-25%" width="150%" height="150%">
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.025"
-              numOctaves="3"
-              seed={activeIdx + 5}
+              baseFrequency={morph.freq}
+              numOctaves="4"
+              seed={morph.seed}
               result="noise"
             />
             <feDisplacementMap
               in="SourceGraphic"
               in2="noise"
-              scale={rippleScale}
+              scale={morph.scale}
               xChannelSelector="R"
               yChannelSelector="G"
             />
@@ -102,21 +160,6 @@ export default function AchievementLightbox2D({
         }}
       />
 
-      {/* Top Right MENU Button */}
-      <button
-        type="button"
-        onClick={onOpenMenu}
-        className="fixed top-4 right-5 z-50 px-3.5 py-1.5 rounded-full font-sans text-xs sm:text-sm font-medium tracking-[0.16em] uppercase transition-all cursor-pointer hover:opacity-75"
-        style={{
-          color: theme.textPrimary,
-          background: theme.hudBg,
-          border: `1px solid ${theme.hudBorder}`,
-          backdropFilter: "blur(10px)",
-        }}
-      >
-        MENU
-      </button>
-
       {/* Top Left Back-to-Room Pill */}
       <button
         type="button"
@@ -129,13 +172,16 @@ export default function AchievementLightbox2D({
           backdropFilter: "blur(10px)",
         }}
       >
-        &larr; Back to Room (ESC)
+        &larr; Back to Gallery (ESC)
       </button>
 
       {/* Main Centered Exhibit Row: Left Metadata + Frame + Right Arrow */}
       <div className="relative z-10 w-full max-w-[1440px] flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10">
-        {/* Top-Left Metadata Block (Placed directly left of the center frame as in f_018/f_024/f_029) */}
-        <div className="w-full lg:w-[270px] flex flex-col justify-between lg:self-stretch py-2 lg:py-4 text-left order-2 lg:order-1">
+        {/* Top-Left Metadata Block (Fades cleanly during ink morph transition as in video) */}
+        <div
+          className="w-full lg:w-[270px] flex flex-col justify-between lg:self-stretch py-2 lg:py-4 text-left order-2 lg:order-1 transition-opacity duration-150"
+          style={{ opacity: morph.metaOpacity }}
+        >
           <div className="space-y-1.5">
             <h1
               className="font-sans font-extrabold text-xl sm:text-2xl leading-tight"
@@ -199,7 +245,7 @@ export default function AchievementLightbox2D({
           disabled={!hasPrev}
           aria-label="Previous achievement"
           className="hidden lg:flex w-11 h-11 rounded-full items-center justify-center text-xl transition-all cursor-pointer disabled:opacity-20 order-2 hover:scale-110"
-          style={{ color: theme.textPrimary }}
+          style={{ color: theme.textPrimary, opacity: hasPrev ? morph.metaOpacity : 0.15 }}
         >
           &larr;
         </button>
@@ -214,7 +260,8 @@ export default function AchievementLightbox2D({
             highlighted
             showPlacard={false}
             isLightbox
-            imgFilter={rippleScale > 0 ? "url(#aac-ink-ripple)" : "none"}
+            imgFilter={morph.scale > 0.5 ? "url(#aac-ink-ripple)" : "none"}
+            imgOpacity={morph.imgOpacity}
           />
         </div>
 
@@ -225,7 +272,7 @@ export default function AchievementLightbox2D({
           disabled={!hasNext}
           aria-label="Next achievement"
           className="hidden lg:flex w-11 h-11 rounded-full items-center justify-center text-xl transition-all cursor-pointer disabled:opacity-20 order-4 hover:scale-110"
-          style={{ color: theme.textPrimary }}
+          style={{ color: theme.textPrimary, opacity: hasNext ? morph.metaOpacity : 0.15 }}
         >
           &rarr;
         </button>
@@ -257,7 +304,8 @@ export default function AchievementLightbox2D({
       <button
         type="button"
         onClick={onClose}
-        className="fixed bottom-3 right-5 z-40 hidden sm:flex items-end gap-2 cursor-pointer group"
+        className="fixed bottom-3 right-5 z-40 hidden sm:flex items-end gap-2 cursor-pointer group transition-opacity duration-150"
+        style={{ opacity: morph.metaOpacity }}
       >
         <div className="pb-3 flex items-center gap-1 font-sans text-xs font-semibold" style={{ color: theme.textSecondary }}>
           <span className="group-hover:underline">Back to gallery</span>

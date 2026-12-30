@@ -18,14 +18,13 @@ const WING_OPTIONS = [
 export default function AchievementsMenuOverlay({
   open = false,
   theme,
-  viewLevel = "years", // "years" | "year-3d" | "year-2d"
+  viewLevel = "years", // "years" | "year-2d"
   selectedYear = null,
   availableYears = [],
   selectedWing = "all",
   onClose,
   onSelectYearsHall,
   onSelectYear,
-  onSelectYearMode,
   onSelectWing,
 }) {
   if (!open) return null;
@@ -80,10 +79,10 @@ export default function AchievementsMenuOverlay({
               style={
                 viewLevel === "years"
                   ? {
-                      background: theme.accent,
-                      color: theme.isDark ? "#09070D" : "#FFFFFF",
-                      borderColor: theme.accent,
-                    }
+                    background: theme.accent,
+                    color: theme.isDark ? "#09070D" : "#FFFFFF",
+                    borderColor: theme.accent,
+                  }
                   : { borderColor: theme.hudBorder, color: theme.textPrimary }
               }
             >
@@ -91,46 +90,27 @@ export default function AchievementsMenuOverlay({
             </button>
 
             {selectedYear && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectYearMode("year-3d");
-                    onClose();
-                  }}
-                  className="px-4 py-2 rounded-xl border font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-all"
-                  style={
-                    viewLevel === "year-3d"
-                      ? {
-                          background: theme.accent,
-                          color: theme.isDark ? "#09070D" : "#FFFFFF",
-                          borderColor: theme.accent,
-                        }
-                      : { borderColor: theme.hudBorder, color: theme.textPrimary }
+              <button
+                type="button"
+                onClick={() => {
+                  if (viewLevel !== "year-2d") {
+                    onSelectYear(selectedYear);
                   }
-                >
-                  {selectedYear} &bull; 3D Room
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectYearMode("year-2d");
-                    onClose();
-                  }}
-                  className="px-4 py-2 rounded-xl border font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-all"
-                  style={
-                    viewLevel === "year-2d"
-                      ? {
-                          background: theme.accent,
-                          color: theme.isDark ? "#09070D" : "#FFFFFF",
-                          borderColor: theme.accent,
-                        }
-                      : { borderColor: theme.hudBorder, color: theme.textPrimary }
-                  }
-                >
-                  {selectedYear} &bull; 2D Wall Gallery
-                </button>
-              </>
+                  onClose();
+                }}
+                className="px-4 py-2 rounded-xl border font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-all"
+                style={
+                  viewLevel === "year-2d"
+                    ? {
+                        background: theme.accent,
+                        color: theme.isDark ? "#09070D" : "#FFFFFF",
+                        borderColor: theme.accent,
+                      }
+                    : { borderColor: theme.hudBorder, color: theme.textPrimary }
+                }
+              >
+                {selectedYear} &bull; 2D Wall Gallery
+              </button>
             )}
           </div>
         </div>
@@ -155,10 +135,10 @@ export default function AchievementsMenuOverlay({
                   style={
                     isSelected
                       ? {
-                          background: theme.accent,
-                          color: theme.isDark ? "#09070D" : "#FFFFFF",
-                          borderColor: theme.accent,
-                        }
+                        background: theme.accent,
+                        color: theme.isDark ? "#09070D" : "#FFFFFF",
+                        borderColor: theme.accent,
+                      }
                       : { borderColor: theme.hudBorder, color: theme.textPrimary }
                   }
                 >
@@ -186,10 +166,10 @@ export default function AchievementsMenuOverlay({
                   style={
                     isSelected
                       ? {
-                          background: theme.accent,
-                          color: theme.isDark ? "#09070D" : "#FFFFFF",
-                          borderColor: theme.accent,
-                        }
+                        background: theme.accent,
+                        color: theme.isDark ? "#09070D" : "#FFFFFF",
+                        borderColor: theme.accent,
+                      }
                       : { borderColor: theme.hudBorder, color: theme.textSecondary }
                   }
                 >

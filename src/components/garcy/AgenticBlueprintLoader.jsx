@@ -14,13 +14,13 @@ function EmbeddedLinuxTerminal({ id, cmd, output, typingElapsedMs }) {
   if (typingElapsedMs < 0) return null;
 
   const isCompactBar = id === "navbar" || id === "filters" || id === "header";
-  const typeDuration = 580;
+  const typeDuration = 190;
   const charCount = Math.min(
     cmd.length,
     Math.floor(clamp(typingElapsedMs / typeDuration, 0, 1) * cmd.length)
   );
   const typedCmd = cmd.slice(0, charCount);
-  const showOutput = typingElapsedMs >= typeDuration + 80;
+  const showOutput = typingElapsedMs >= typeDuration + 35;
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-2 sm:p-4 select-none">
@@ -469,7 +469,7 @@ function RealisticSectionSkeleton({ id }) {
 /**
  * AgenticBlueprintLoader
  * Full-screen (100vw x 100vh) GitHub Dark drafting environment:
- * - Cursor deliberately drag-draws each upcoming section outline corner-to-corner (~2.5s total)
+ * - Cursor deliberately drag-draws each upcoming section outline corner-to-corner (~1.0s draw + ~0.3s tail <= 1.5s total)
  * - Once drawn, each section window opens its own internal Linux terminal typing clean route-context commands
  */
 export default function AgenticBlueprintLoader({
@@ -479,8 +479,8 @@ export default function AgenticBlueprintLoader({
 }) {
   const blueprint = useMemo(() => getBlueprintForPath(targetPath), [targetPath]);
   const sections = blueprint.sections || [];
-  const totalDrawMs = blueprint.totalMs || 3650;
-  const finishTailMs = 750; // Allow last centered Linux terminal command + output to complete cleanly
+  const totalDrawMs = blueprint.totalMs || 880;
+  const finishTailMs = 270; // Complete centered Linux command + output strictly inside 0.5-1.5s window
   const totalMs = totalDrawMs + finishTailMs;
 
   const [elapsed, setElapsed] = useState(0);
@@ -568,7 +568,7 @@ export default function AgenticBlueprintLoader({
       initial={{ opacity: 0.96 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.12, ease: [0.22, 1, 0.36, 1] }}
       className={`${inline ? "relative w-full min-h-screen" : "fixed inset-0 z-[999]"} w-screen h-screen overflow-hidden select-none`}
       style={{
         background: "#050507",

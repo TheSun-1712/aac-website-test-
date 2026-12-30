@@ -3,7 +3,6 @@ import { useRouter } from "next/router";
 import AchievementsRoom3D from "@/components/achievements-gallery/AchievementsRoom3D";
 import AchievementsWall2D from "@/components/achievements-gallery/AchievementsWall2D";
 import AchievementLightbox2D from "@/components/achievements-gallery/AchievementLightbox2D";
-import AchievementsMenuOverlay from "@/components/achievements-gallery/AchievementsMenuOverlay";
 import ScribbleSlashTransition from "@/components/achievements-gallery/ScribbleSlashTransition";
 import {
   classifyAchievementWing,
@@ -32,10 +31,8 @@ export default function GarcyAchievementsGallery({ items = [] }) {
   const router = useRouter();
   const theme = useGalleryTheme();
 
-  const [viewLevel, setViewLevel] = useState("years"); // "years" | "year-3d" | "year-2d"
+  const [viewLevel, setViewLevel] = useState("years"); // "years" | "year-2d"
   const [selectedYear, setSelectedYear] = useState(null);
-  const [selectedWing, setSelectedWing] = useState("all");
-  const [menuOpen, setMenuOpen] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [slashActive, setSlashActive] = useState(false);
   const pendingTransitionRef = useRef(null);
@@ -52,11 +49,8 @@ export default function GarcyAchievementsGallery({ items = [] }) {
     }));
   }, [items]);
 
-  // Wing-filtered master pool
-  const wingFilteredItems = useMemo(() => {
-    if (selectedWing === "all") return normalizedItems;
-    return normalizedItems.filter((it) => it.wing === selectedWing);
-  }, [normalizedItems, selectedWing]);
+  // Full normalized pool (no menu wing filter)
+  const wingFilteredItems = normalizedItems;
 
   // Group achievements year-wise (newest first, Heritage last)
   const yearGroups = useMemo(() => {
@@ -84,7 +78,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
         year: yr,
         title: yr,
         image: lead?.image || "/images/pic.webp",
-        countLabel: `${entries.length} ${entries.length === 1 ? "ACHIEVEMENT" : "ACHIEVEMENTS"}`,
+        countLabel: "",
         entries,
       };
     });
@@ -121,7 +115,7 @@ export default function GarcyAchievementsGallery({ items = [] }) {
       const match = normalizedItems.find((it) => it.id === qId);
       if (match) {
         setSelectedYear(match.yearLabel);
-        setViewLevel("year-3d");
+        setViewLevel("year-2d");
         const grp = yearGroups.find((g) => g.year === match.yearLabel);
         const foundIdx = grp ? grp.entries.findIndex((e) => e.id === qId) : 0;
         setLightboxIdx(foundIdx >= 0 ? foundIdx : 0);
@@ -131,22 +125,9 @@ export default function GarcyAchievementsGallery({ items = [] }) {
 
     if (qYear && availableYears.includes(qYear)) {
       setSelectedYear(qYear);
-      setViewLevel("year-3d");
+      setViewLevel("year-2d");
     }
   }, [router.isReady]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Keep ESC toggled cleanly for Menu (when not inside 2D Lightbox)
-  useEffect(() => {
-    if (lightboxIdx !== null) return undefined;
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        setMenuOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxIdx]);
 
   const runWithScribbleTransition = useCallback((fn) => {
     if (slashActive) {
@@ -158,10 +139,10 @@ export default function GarcyAchievementsGallery({ items = [] }) {
   }, [slashActive]);
 
   const enterYearGallery = useCallback(
-    (yearStr, targetLevel = "year-3d") => {
+    (yearStr) => {
       runWithScribbleTransition(() => {
         setSelectedYear(yearStr);
-        setViewLevel(targetLevel);
+        setViewLevel("year-2d");
         setLightboxIdx(null);
         router.replace({ pathname: router.pathname, query: { year: yearStr } }, undefined, { shallow: true });
       });
@@ -177,15 +158,18 @@ export default function GarcyAchievementsGallery({ items = [] }) {
     });
   }, [runWithScribbleTransition, router]);
 
-  const switchYearViewMode = useCallback(
-    (targetLevel) => {
-      runWithScribbleTransition(() => {
-        setViewLevel(targetLevel);
-        setLightboxIdx(null);
-      });
-    },
-    [runWithScribbleTransition]
-  );
+  // Step-back ESC hierarchy: Detailed Lightbox -> 2D Wall -> 3D Years Hall
+  useEffect(() => {
+    if (lightboxIdx !== null || viewLevel !== "year-2d") return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        returnToYearsHall();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIdx, viewLevel, returnToYearsHall]);
 
   const openExhibitLightbox = useCallback(
     (item, idx) => {
@@ -204,6 +188,25 @@ export default function GarcyAchievementsGallery({ items = [] }) {
       });
     },
     [runWithScribbleTransition, router, selectedYear]
+  );
+
+  // Inside Lightbox, step directly between exhibits so the SVG liquid-ink morph plays cleanly
+  const stepExhibitLightbox = useCallback(
+    (nextIdx) => {
+      const item = activeYearExhibits[nextIdx];
+      setLightboxIdx(nextIdx);
+      if (item?.id) {
+        router.replace(
+          {
+            pathname: router.pathname,
+            query: { ...(selectedYear ? { year: selectedYear } : {}), id: item.id },
+          },
+          undefined,
+          { shallow: true }
+        );
+      }
+    },
+    [activeYearExhibits, router, selectedYear]
   );
 
   const closeExhibitLightbox = useCallback(() => {
@@ -227,15 +230,6 @@ export default function GarcyAchievementsGallery({ items = [] }) {
     []
   );
 
-  const yearWallParagraphs = useMemo(
-    () => [
-      `Displaying ${activeYearExhibits.length} verified milestone${activeYearExhibits.length === 1 ? "" : "s"} recorded during ${activeYearGroup?.year || selectedYear}.`,
-      "Walk forward along the gallery floor to visit each framed exhibit, or switch to the 2D Horizontal Wall from the top-left bar or MENU.",
-      "Stand on any floor hotspot and press Enter — or click a frame directly — to inspect full high-resolution visuals.",
-    ],
-    [activeYearExhibits.length, activeYearGroup?.year, selectedYear]
-  );
-
   return (
     <div
       className="relative w-screen h-screen overflow-hidden"
@@ -249,83 +243,46 @@ export default function GarcyAchievementsGallery({ items = [] }) {
             id: g.id,
             title: g.title,
             image: g.image,
-            countLabel: g.countLabel,
+            countLabel: "",
             year: g.year,
           }))}
           wallTitle="AAC Achievements"
           wallEyebrow="Years Gallery"
           wallParagraphs={mainWallParagraphs}
           theme={theme}
-          menuOpen={menuOpen}
-          paused={menuOpen || slashActive}
+          paused={slashActive}
           onInspectExhibit={(yearPortal) => {
             if (yearPortal?.year) {
-              enterYearGallery(yearPortal.year, "year-3d");
+              enterYearGallery(yearPortal.year);
             }
           }}
-          onOpenMenu={() => setMenuOpen(true)}
         />
       )}
 
-      {/* TIER 2A: SELECTED YEAR 3D GALLERY ROOM */}
-      {viewLevel === "year-3d" && (
-        <AchievementsRoom3D
-          mode="year-events"
-          exhibits={activeYearExhibits}
-          wallTitle={activeYearGroup?.year || selectedYear || "Archive"}
-          wallEyebrow={`${activeYearExhibits.length} Milestones`}
-          wallParagraphs={yearWallParagraphs}
-          theme={theme}
-          menuOpen={menuOpen}
-          paused={menuOpen || lightboxIdx !== null || slashActive}
-          onInspectExhibit={(item, idx) => openExhibitLightbox(item, idx)}
-          onOpenMenu={() => setMenuOpen(true)}
-          onSwitchTo2DWall={() => switchYearViewMode("year-2d")}
-          onBackToYears={returnToYearsHall}
-        />
-      )}
-
-      {/* TIER 2B: SELECTED YEAR 2D STAGGERED HORIZONTAL WALL */}
+      {/* TIER 2: SELECTED YEAR 2D STAGGERED HORIZONTAL WALL */}
       {viewLevel === "year-2d" && (
         <AchievementsWall2D
           yearLabel={activeYearGroup?.year || selectedYear || "Archive"}
           exhibits={activeYearExhibits}
+          availableYears={availableYears}
           theme={theme}
-          menuOpen={menuOpen}
-          paused={menuOpen || lightboxIdx !== null || slashActive}
+          paused={lightboxIdx !== null || slashActive}
           onInspectExhibit={(item, idx) => openExhibitLightbox(item, idx)}
-          onBackToRoom3D={() => switchYearViewMode("year-3d")}
+          onSelectYear={(yr) => enterYearGallery(yr)}
           onBackToYears={returnToYearsHall}
-          onOpenMenu={() => setMenuOpen(true)}
         />
       )}
 
-      {/* TIER 3: ZOOMED 2D FRAMED LIGHTBOX WITH WATERCOLOR / INK-RIPPLE */}
+      {/* TIER 3: ZOOMED 2D FRAMED LIGHTBOX WITH LIQUID-INK MORPH */}
       {lightboxIdx !== null && activeYearExhibits.length > 0 && (
         <AchievementLightbox2D
           exhibits={activeYearExhibits}
           activeIdx={lightboxIdx}
           theme={theme}
-          onChangeIdx={(nextIdx) => openExhibitLightbox(activeYearExhibits[nextIdx], nextIdx)}
+          onChangeIdx={stepExhibitLightbox}
           onClose={closeExhibitLightbox}
-          onOpenMenu={() => setMenuOpen(true)}
         />
       )}
-
-      {/* TOP-RIGHT / ESC MENU OVERLAY */}
-      <AchievementsMenuOverlay
-        open={menuOpen}
-        theme={theme}
-        viewLevel={viewLevel}
-        selectedYear={activeYearGroup?.year || selectedYear}
-        availableYears={availableYears}
-        selectedWing={selectedWing}
-        onClose={() => setMenuOpen(false)}
-        onSelectYearsHall={returnToYearsHall}
-        onSelectYear={(yr) => enterYearGallery(yr, "year-3d")}
-        onSelectYearMode={(mode) => switchYearViewMode(mode)}
-        onSelectWing={(wingId) => setSelectedWing(wingId)}
-      />
 
       {/* CHAOTIC INK-LINE SLASH TRANSITION BETWEEN HALLS / WALLS */}
       <ScribbleSlashTransition

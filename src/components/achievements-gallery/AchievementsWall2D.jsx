@@ -12,18 +12,20 @@ import AdaptiveGalleryFrame from "./AdaptiveGalleryFrame";
 export default function AchievementsWall2D({
   yearLabel = "2026",
   exhibits = [],
+  availableYears = [],
   theme,
-  menuOpen = false,
   paused = false,
   onInspectExhibit,
-  onBackToRoom3D,
+  onSelectYear,
   onBackToYears,
-  onOpenMenu,
 }) {
   const spacingX = 310;
   const startOffsetX = 430;
   const exhibitsCount = exhibits.length;
-  const wallTotalWidth = Math.max(1440, startOffsetX + exhibitsCount * spacingX + 260);
+  const otherYears = availableYears.filter((yr) => yr !== yearLabel);
+  const hasSignpost = otherYears.length > 0 && typeof onSelectYear === "function";
+  const signpostX = startOffsetX + Math.max(0, exhibitsCount - 1) * spacingX + (hasSignpost ? 340 : 0);
+  const wallTotalWidth = Math.max(1440, signpostX + (hasSignpost ? 320 : 260));
 
   const charXRef = useRef(150);
   const headingRef = useRef(Math.PI * 0.5);
@@ -65,7 +67,7 @@ export default function AchievementsWall2D({
   };
 
   useEffect(() => {
-    if (paused || menuOpen) {
+    if (paused) {
       keysRef.current = { left: false, right: false };
       return undefined;
     }
@@ -86,7 +88,7 @@ export default function AchievementsWall2D({
           e.preventDefault();
           onInspectExhibit?.(exhibits[nearest], nearest);
         } else if (charXRef.current < 190) {
-          onBackToRoom3D?.();
+          onBackToYears?.();
         }
       }
     };
@@ -106,7 +108,7 @@ export default function AchievementsWall2D({
 
   // Mouse wheel horizontal glide
   const handleWheel = (e) => {
-    if (paused || menuOpen) return;
+    if (paused) return;
     const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     charXRef.current = Math.max(
       85,
@@ -228,18 +230,6 @@ export default function AchievementsWall2D({
     >
       {/* Top Left Navigation Controls */}
       <div className="fixed top-4 left-5 z-40 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onBackToRoom3D}
-          className="px-3.5 py-1.5 rounded-full border font-mono text-xs font-bold tracking-wider uppercase cursor-pointer backdrop-blur-md hover:scale-[1.03]"
-          style={{
-            background: theme.hudBg,
-            borderColor: theme.hudBorder,
-            color: theme.textPrimary,
-          }}
-        >
-          &larr; 3D Room ({yearLabel})
-        </button>
         {onBackToYears && (
           <button
             type="button"
@@ -248,28 +238,13 @@ export default function AchievementsWall2D({
             style={{
               background: theme.hudBg,
               borderColor: theme.hudBorder,
-              color: theme.accent,
+              color: theme.textPrimary,
             }}
           >
-            All Years
+            &larr; All Years (ESC)
           </button>
         )}
       </div>
-
-      {/* Top Right MENU */}
-      <button
-        type="button"
-        onClick={onOpenMenu}
-        className="fixed top-4 right-5 z-40 px-3.5 py-1.5 rounded-full font-sans text-xs sm:text-sm font-medium tracking-[0.16em] uppercase transition-all cursor-pointer hover:opacity-75"
-        style={{
-          color: theme.textPrimary,
-          background: theme.hudBg,
-          border: `1px solid ${theme.hudBorder}`,
-          backdropFilter: "blur(10px)",
-        }}
-      >
-        MENU
-      </button>
 
       {/* Scrolling Horizontal Gallery World */}
       <div
@@ -292,7 +267,7 @@ export default function AchievementsWall2D({
           <div className="absolute left-8 bottom-32 flex flex-col items-start">
             <button
               type="button"
-              onClick={onBackToRoom3D}
+              onClick={onBackToYears}
               className="group cursor-pointer text-left mb-3"
             >
               <span
@@ -314,7 +289,7 @@ export default function AchievementsWall2D({
               className="font-mono text-xs uppercase tracking-widest"
               style={{ color: theme.textSecondary }}
             >
-              &larr; Return to 3D Room
+              &larr; Return to Years Hall
             </span>
           </div>
 
@@ -348,6 +323,113 @@ export default function AchievementsWall2D({
               </div>
             );
           })}
+
+          {/* Grounded Wayfinder Year Signpost ("Arrow Map") at the Right End of the Wall */}
+          {hasSignpost && (
+            <div
+              className="pointer-events-auto"
+              style={{
+                position: "absolute",
+                left: signpostX,
+                bottom: -64,
+                transform: "translateX(-50%)",
+                zIndex: 28,
+              }}
+            >
+              <div className="relative flex flex-col items-center">
+                <div
+                  className="relative flex flex-col items-center gap-2.5 pb-14"
+                  style={{ minHeight: 280 }}
+                >
+                  {/* Vertical Grounded Signpost Pole */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-2 bottom-0 w-3 rounded-t-full"
+                    style={{
+                      left: "50%",
+                      transform: "translateX(-50%)",
+                      background: theme.isDark
+                        ? "linear-gradient(180deg, #C8A2FF 0%, #3E3354 35%, #1E182B 100%)"
+                        : "linear-gradient(180deg, #4B4652 0%, #2D2A33 100%)",
+                      boxShadow: "0 4px 14px rgba(0,0,0,0.45)",
+                    }}
+                  />
+                  {/* Post Top Finial Cap */}
+                  <div
+                    aria-hidden="true"
+                    className="w-5 h-5 rounded-full border-2 z-10 mb-1"
+                    style={{
+                      background: theme.accent,
+                      borderColor: theme.isDark ? "#0D0B14" : "#F5F5F7",
+                      boxShadow: `0 0 14px ${theme.hotspotActiveBg}`,
+                    }}
+                  />
+
+                  {/* Wayfinder Year Arrows Branching Left & Right */}
+                  {otherYears.slice(0, 8).map((yr, idx) => {
+                    const pointRight = idx % 2 === 0;
+                    const arrowClip = pointRight
+                      ? "polygon(0% 0%, 84% 0%, 100% 50%, 84% 100%, 0% 100%)"
+                      : "polygon(16% 0%, 100% 0%, 100% 100%, 16% 100%, 0% 50%)";
+                    return (
+                      <button
+                        key={`sign-${yr}`}
+                        type="button"
+                        onClick={() => onSelectYear(yr)}
+                        aria-label={`Travel to ${yr} wall gallery`}
+                        className="group relative z-20 cursor-pointer transition-all duration-200 hover:scale-105"
+                        style={{
+                          transform: pointRight ? "translateX(54px)" : "translateX(-54px)",
+                        }}
+                      >
+                        <div
+                          className="px-5 py-1.5 min-w-[116px] flex items-center justify-center gap-2 shadow-lg transition-colors"
+                          style={{
+                            clipPath: arrowClip,
+                            background: theme.isDark ? "#1B1628" : "#1D1B22",
+                            color: "#F5F2FB",
+                            borderBottom: `2px solid ${theme.accent}`,
+                            paddingLeft: pointRight ? 16 : 24,
+                            paddingRight: pointRight ? 24 : 16,
+                          }}
+                        >
+                          {!pointRight && (
+                            <span
+                              className="font-mono text-xs font-bold transition-transform group-hover:-translate-x-0.5"
+                              style={{ color: theme.accent }}
+                            >
+                              &larr;
+                            </span>
+                          )}
+                          <span className="font-sans font-extrabold text-sm tracking-wider">
+                            {yr}
+                          </span>
+                          {pointRight && (
+                            <span
+                              className="font-mono text-xs font-bold transition-transform group-hover:translate-x-0.5"
+                              style={{ color: theme.accent }}
+                            >
+                              &rarr;
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Base Ground Socket Ring Anchored Into Floor */}
+                <div
+                  aria-hidden="true"
+                  className="w-16 h-5 rounded-full border -mt-2"
+                  style={{
+                    background: theme.isDark ? "rgba(200,162,255,0.16)" : "rgba(0,0,0,0.16)",
+                    borderColor: theme.hotspotActiveBorder,
+                  }}
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Glossy Floor Strip + Hotspot Ovals + Walking Scribble Character */}
@@ -411,9 +493,8 @@ export default function AchievementsWall2D({
                   width: 112,
                   height: 36,
                   borderRadius: "50%",
-                  border: `${isHighlighted ? 3 : 2}px solid ${
-                    isHighlighted ? theme.hotspotActiveBorder : theme.hotspotBorder
-                  }`,
+                  border: `${isHighlighted ? 3 : 2}px solid ${isHighlighted ? theme.hotspotActiveBorder : theme.hotspotBorder
+                    }`,
                   background: isHighlighted ? theme.hotspotActiveBg : "transparent",
                 }}
               />
@@ -458,6 +539,15 @@ export default function AchievementsWall2D({
             style={{ borderColor: theme.hudBorder, background: theme.hudBg }}
           >
             &larr; &rarr;
+          </span>
+        </div>
+        <div className="flex items-center gap-2 text-xs font-sans font-medium">
+          <span style={{ color: theme.textSecondary }}>Years Hall</span>
+          <span
+            className="px-2 h-6 rounded-[3px] border flex items-center justify-center text-[10px] font-mono"
+            style={{ borderColor: theme.hudBorder, background: theme.hudBg }}
+          >
+            ESC
           </span>
         </div>
         <div className="flex items-center gap-2 text-xs font-sans font-medium">

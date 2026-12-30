@@ -389,21 +389,6 @@ export default function AchievementsRoom3D({
         )}
       </div>
 
-      {/* Top Right Minimal MENU Trigger (matches video) */}
-      <button
-        type="button"
-        onClick={onOpenMenu}
-        className="fixed top-4 right-5 z-40 px-3.5 py-1.5 rounded-full font-sans text-xs sm:text-sm font-medium tracking-[0.16em] uppercase transition-all cursor-pointer hover:opacity-75"
-        style={{
-          color: theme.textPrimary,
-          background: theme.hudBg,
-          border: `1px solid ${theme.hudBorder}`,
-          backdropFilter: "blur(10px)",
-        }}
-      >
-        MENU
-      </button>
-
       {/* ====================================================================
           1-POINT PERSPECTIVE 3D ARCHITECTURAL GALLERY WORLD
           ==================================================================== */}
@@ -716,7 +701,7 @@ export default function AchievementsRoom3D({
                     src={slot.item.image}
                     alt={slot.item.title}
                     title={slot.item.title}
-                    subtitle={slot.item.countLabel}
+                    subtitle={mode === "years" ? "" : slot.item.countLabel}
                     theme={theme}
                     highlighted={isHighlighted}
                     maxWidth={245}
@@ -762,7 +747,7 @@ export default function AchievementsRoom3D({
                     src={slot.item.image}
                     alt={slot.item.title}
                     title={slot.item.title}
-                    subtitle={slot.item.countLabel}
+                    subtitle={mode === "years" ? "" : slot.item.countLabel}
                     theme={theme}
                     highlighted={isHighlighted}
                     maxWidth={245}
@@ -944,16 +929,6 @@ export default function AchievementsRoom3D({
               &rarr;
             </span>
           </div>
-        </div>
-
-        <div className="flex items-center gap-2 text-xs font-sans font-medium">
-          <span style={{ color: theme.textSecondary }}>Open/Close Menu</span>
-          <span
-            className="px-2 h-6 rounded-[3px] border flex items-center justify-center text-[10px] font-mono"
-            style={{ borderColor: theme.hudBorder, background: theme.hudBg }}
-          >
-            ESC
-          </span>
         </div>
 
         <div className="flex items-center gap-2 text-xs font-sans font-medium">
