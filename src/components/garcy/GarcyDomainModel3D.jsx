@@ -2,6 +2,23 @@ import React, { useRef, useMemo, useState, useEffect, Suspense } from "react";
 import dynamic from "next/dynamic";
 import * as THREE from "three";
 
+function canCreateWebGLContext() {
+  if (typeof document === "undefined") return false;
+  try {
+    const testCanvas = document.createElement("canvas");
+    const gl =
+      testCanvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
+      testCanvas.getContext("webgl", { failIfMajorPerformanceCaveat: false }) ||
+      testCanvas.getContext("experimental-webgl");
+    if (!gl) return false;
+    // Release the probe context immediately so we do not waste context slots
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 class WebGLFallbackBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -116,14 +133,6 @@ function FBXModel({ path, targetSize, baseRot }) {
     c.position.z = -center.z * scale;
     c.scale.setScalar(scale);
 
-    // Ensure materials respond to lighting
-    c.traverse((child) => {
-      if (child.isMesh) {
-        child.castShadow = true;
-        child.receiveShadow = true;
-      }
-    });
-
     return c;
   }, [fbx, targetSize]);
 
@@ -177,9 +186,14 @@ export default function GarcyDomainModel3D({
   const containerRef = useRef(null);
   const [inView, setInView] = useState(true);
   const [canvasReady, setCanvasReady] = useState(false);
+  const [webglAvailable, setWebglAvailable] = useState(true);
 
   useEffect(() => {
-    const rafId = requestAnimationFrame(() => setCanvasReady(true));
+    const rafId = requestAnimationFrame(() => {
+      const ok = canCreateWebGLContext();
+      setWebglAvailable(ok);
+      setCanvasReady(true);
+    });
     return () => {
       cancelAnimationFrame(rafId);
       setCanvasReady(false);
@@ -211,10 +225,11 @@ export default function GarcyDomainModel3D({
       ref={containerRef}
       className="relative w-full h-full min-h-[340px] sm:min-h-[420px] flex items-center justify-center cursor-grab active:cursor-grabbing"
     >
-      {canvasReady && (
+      {canvasReady && !webglAvailable && webglFallback}
+      {canvasReady && webglAvailable && (
         <WebGLFallbackBoundary fallback={webglFallback}>
           <Canvas
-            dpr={[1, 1.5]}
+            dpr={[1, 1.35]}
             frameloop={inView ? "always" : "never"}
             camera={{ position: [0, 0.3, 4.6], fov: 44 }}
             gl={(canvas) => {
