@@ -13,25 +13,16 @@ export default function Certificates() {
           <div className="absolute -right-10 bottom-10 h-80 w-80 rounded-full bg-indigo-500/30 blur-3xl animate-pulse"></div>
         </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto px-6 pt-36 pb-20 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-6 pt-14 pb-20 text-center">
 
           <motion.h1
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-4xl font-bold tracking-tight text-white mb-6"
+            className="text-4xl font-bold tracking-tight text-white mb-10"
           >
             Certificate Verification & Downloads 2025
           </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-gray-300 max-w-2xl mx-auto mb-10"
-          >
-            Click the button below to securely access and download your issued certificates.
-          </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}

@@ -119,7 +119,10 @@ export default function StartupsPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage relative overflow-hidden bg-[#242521] text-[#F0EDE3] min-h-screen pb-20">
+      <main
+        className="stage relative overflow-hidden min-h-screen pb-20"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
         
         {/* Floating Header */}
         <GarcyNavbar
@@ -128,36 +131,41 @@ export default function StartupsPage() {
         />
 
         {/* Hero Section */}
-        <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#B97858]/15 border-[#B97858]/40 text-[#DDAF8D]">
-              <FaRocket className="text-[10px]" />
-              <span>Incubation Cell &bull; Commercial Spinoffs</span>
-            </div>
-
-            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#F0EDE3] uppercase font-sans">
+        <section className="pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <h1
+              className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight uppercase font-sans"
+              style={{ color: "var(--aac-text-primary)" }}
+            >
               Student <br />
-              <span className="italic font-serif font-normal text-[#DDAF8D] lowercase tracking-normal text-3xl sm:text-5xl">
+              <span
+                className="italic font-serif font-normal lowercase tracking-normal text-3xl sm:text-5xl"
+                style={{ color: "var(--aac-teal)" }}
+              >
                 startups
               </span>{" "}
               &amp; Spinoffs.
             </h1>
-
-            <p className="text-sm sm:text-base text-[#C0BBAE] leading-relaxed font-sans font-normal">
-              From collegiate engineering prototypes to commercial enterprises. Mentorship, intellectual property protection, and alumni ventures founded at GRIET.
-            </p>
           </div>
 
           {/* Search & Filter Bar */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10 garcy-glass-header p-3">
             <div className="relative w-full sm:w-80">
-              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#C0BBAE] text-xs" />
+              <FaSearch
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"
+                style={{ color: "var(--aac-text-secondary)" }}
+              />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search startups or founders..."
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#36372F] border border-[#535448] text-xs font-mono text-[#F0EDE3] placeholder-[#C0BBAE]/60 focus:outline-none focus:border-[#B97858]"
+                className="w-full pl-9 pr-4 py-2 rounded-xl border text-xs sm:text-sm font-mono font-medium focus:outline-none"
+                style={{
+                  background: "var(--aac-surface)",
+                  borderColor: "var(--aac-border)",
+                  color: "var(--aac-text-primary)",
+                }}
               />
             </div>
 
@@ -167,11 +175,20 @@ export default function StartupsPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
+                  className="px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider font-bold transition-all whitespace-nowrap cursor-pointer border"
+                  style={
                     selectedCategory === cat.id
-                      ? "bg-[#B97858] text-[#F0EDE3] font-bold"
-                      : "text-[#C0BBAE] hover:text-[#F0EDE3]"
-                  }`}
+                      ? {
+                          background: "var(--aac-primary)",
+                          borderColor: "var(--aac-primary)",
+                          color: "var(--aac-primary-contrast)",
+                        }
+                      : {
+                          background: "var(--aac-surface)",
+                          borderColor: "var(--aac-border)",
+                          color: "var(--aac-text-secondary)",
+                        }
+                  }
                 >
                   {cat.label}
                 </button>
@@ -181,69 +198,112 @@ export default function StartupsPage() {
 
           {/* Startups Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredStartups.map((startup, idx) => (
-              <div
-                key={startup.id || idx}
-                className="garcy-glass-card garcy-gold-sheen p-6 sm:p-7 flex flex-col justify-between hover:border-[#B97858]/70 transition-all duration-300 group hover:-translate-y-1 border border-[#535448] shadow-xl bg-[#36372F]"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs font-mono uppercase text-[#C0BBAE] mb-4">
-                    <span className="text-[9.5px] font-bold text-[#DDAF8D] px-2.5 py-0.5 rounded-full bg-[#2D2E28] border border-[#B97858]/30">
-                      {startup.category}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#2D2E28] text-[#DDAF8D] border border-[#B97858]/40 text-[8.5px] font-bold flex items-center gap-1">
-                      <FaCheckCircle className="text-[7.5px]" />
-                      <span>{startup.status}</span>
-                    </span>
-                  </div>
+            {filteredStartups.map((startup, idx) => {
+              const triadTones = [
+                "var(--aac-primary)",
+                "var(--aac-teal)",
+                "var(--aac-burgundy)",
+              ];
+              const tone = triadTones[idx % triadTones.length];
+              return (
+                <div
+                  key={startup.id || idx}
+                  className="aac-emboss-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5"
+                  style={{
+                    background: `color-mix(in srgb, ${tone} 13%, var(--aac-surface))`,
+                    border: `1px solid color-mix(in srgb, ${tone} 36%, var(--aac-border))`,
+                    borderTop: `3px solid ${tone}`,
+                  }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs font-mono uppercase mb-4">
+                      <span
+                        className="text-xs font-bold px-2.5 py-1 rounded-full"
+                        style={{
+                          background: `color-mix(in srgb, ${tone} 18%, var(--aac-bg-elevated))`,
+                          color: tone,
+                        }}
+                      >
+                        {startup.category}
+                      </span>
+                      <span
+                        className="px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 shrink-0"
+                        style={{
+                          background: tone,
+                          color: "var(--aac-primary-contrast)",
+                        }}
+                      >
+                        <FaCheckCircle className="text-xs" />
+                        <span>{startup.status}</span>
+                      </span>
+                    </div>
 
-                  <h2 className="text-xl font-bold text-[#F0EDE3] mb-1 font-sans group-hover:text-[#DDAF8D] transition-colors leading-snug">
-                    {startup.name || startup.title}
-                  </h2>
-
-                  <div className="text-xs font-mono text-[#C0BBAE] mb-4">
-                    Founded by:{" "}
-                    <strong className="text-[#F0EDE3]">
-                      {startup.founder ||
-                        (Array.isArray(startup.founders)
-                          ? startup.founders.join(", ")
-                          : startup.founders || "AAC Team")}
-                    </strong>
-                  </div>
-
-                  <p className="text-xs text-[#C0BBAE] leading-relaxed font-sans mb-6 font-normal">
-                    {startup.description}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[#535448] flex items-center justify-between text-xs font-mono text-[#C0BBAE]">
-                  <span className="text-[10px] text-[#DDAF8D] font-bold uppercase">
-                    {startup.metric ||
-                      (startup.establishedDate
-                        ? `EST. ${new Date(startup.establishedDate).getFullYear()}`
-                        : "AAC INCUBATED")}
-                  </span>
-
-                  {(startup.website || (startup.link && startup.link !== "#")) ? (
-                    <a
-                      href={startup.website || startup.link}
-                      target={startup.website ? "_blank" : undefined}
-                      rel={startup.website ? "noopener noreferrer" : undefined}
-                      className="inline-flex items-center gap-1.5 text-xs text-[#DDAF8D] hover:text-[#F0EDE3] uppercase font-bold transition-colors"
+                    <h2
+                      className="text-xl font-extrabold mb-1.5 font-sans leading-snug"
+                      style={{ color: "var(--aac-text-primary)" }}
                     >
-                      <span>Explore</span>
-                      <FaExternalLinkAlt className="text-[9px]" />
-                    </a>
-                  ) : (
-                    <span className="text-[9px] font-mono text-[#C0BBAE]">GRIET ECOSYSTEM</span>
-                  )}
+                      {startup.name || startup.title}
+                    </h2>
+
+                    <div
+                      className="text-xs font-mono font-semibold mb-4"
+                      style={{ color: "var(--aac-text-secondary)" }}
+                    >
+                      Founded by:{" "}
+                      <strong className="font-bold" style={{ color: "var(--aac-text-primary)" }}>
+                        {startup.founder ||
+                          (Array.isArray(startup.founders)
+                            ? startup.founders.join(", ")
+                            : startup.founders || "AAC Team")}
+                      </strong>
+                    </div>
+
+                    <p
+                      className="text-sm font-medium leading-relaxed font-sans mb-6"
+                      style={{ color: "var(--aac-text-secondary)" }}
+                    >
+                      {startup.description}
+                    </p>
+                  </div>
+
+                  <div
+                    className="pt-4 flex items-center justify-between gap-2 text-xs font-mono"
+                    style={{ borderTop: `1px solid color-mix(in srgb, ${tone} 26%, var(--aac-border))` }}
+                  >
+                    <span className="text-xs font-bold uppercase" style={{ color: tone }}>
+                      {startup.metric ||
+                        (startup.establishedDate
+                          ? `EST. ${new Date(startup.establishedDate).getFullYear()}`
+                          : "AAC INCUBATED")}
+                    </span>
+
+                    {(startup.website || (startup.link && startup.link !== "#")) ? (
+                      <a
+                        href={startup.website || startup.link}
+                        target={startup.website ? "_blank" : undefined}
+                        rel={startup.website ? "noopener noreferrer" : undefined}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs uppercase font-bold transition-transform hover:translate-x-0.5"
+                        style={{
+                          background: tone,
+                          color: "var(--aac-primary-contrast)",
+                        }}
+                      >
+                        <span>Explore</span>
+                        <FaExternalLinkAlt className="text-xs" />
+                      </a>
+                    ) : (
+                      <span className="text-xs font-mono font-bold" style={{ color: "var(--aac-text-secondary)" }}>
+                        GRIET ECOSYSTEM
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {filteredStartups.length === 0 && (
-            <div className="text-center py-16 text-[#C0BBAE] font-mono text-sm">
+            <div className="text-center py-16 font-mono text-sm font-semibold" style={{ color: "var(--aac-text-secondary)" }}>
               No startups found matching your filter criteria.
             </div>
           )}

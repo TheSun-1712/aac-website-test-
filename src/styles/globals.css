@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,25 +6,34 @@
 
 @layer base {
   html {
-    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
-    background-color: #FAF8F5;
-    color: #1f2937;
-    font-weight: 400;
+    background-color: var(--aac-bg, #0E1211);
+    color: var(--aac-text-primary, #F2EFE9);
+    font-weight: 500;
     line-height: 1.6;
   }
 
   body {
     @apply antialiased;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
     overflow-x: hidden;
     cursor: default;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
+    font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-weight: 600;
   }
 
   a {
@@ -51,44 +60,47 @@
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
-/* Gold & Red Text Gradients */
+/* Primary & Accent Text Gradients */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #FFF5D1 0%, #F0D375 50%, #E5C158 100%);
+  background: linear-gradient(135deg, var(--aac-primary-hover, #FF7357) 0%, var(--aac-primary, #F05A3C) 50%, var(--aac-teal, #2AD1A3) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-red-gradient {
-  background: linear-gradient(135deg, #F87171 0%, #EF4444 50%, #DC2626 100%);
+  background: linear-gradient(135deg, var(--aac-primary, #F05A3C) 0%, var(--aac-burgundy, #E06D94) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0F1E4A;
+  background: var(--aac-bg-elevated, #141A18);
 }
 ::-webkit-scrollbar-thumb {
-  background: #E5C158;
-  border-radius: 3px;
+  background: var(--aac-border, #2B3734);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--aac-primary, #F05A3C);
 }
 
 /* Outlined Kinetic Text Stroke effects */
 .text-stroke-gold {
-  -webkit-text-stroke: 1.5px #C5A059;
+  -webkit-text-stroke: 1.5px var(--aac-primary, #F05A3C);
   color: transparent;
 }
 
 .text-stroke-blue {
-  -webkit-text-stroke: 1.5px #172E7C;
+  -webkit-text-stroke: 1.5px var(--aac-teal, #2AD1A3);
   color: transparent;
 }
 
 .text-stroke-red {
-  -webkit-text-stroke: 1.5px #DC2626;
+  -webkit-text-stroke: 1.5px var(--aac-burgundy, #E06D94);
   color: transparent;
 }
 
@@ -97,22 +109,22 @@
   color: transparent;
 }
 
-/* Gold / Red / Blue Glow Effects */
+/* Triad Ambient Glow Effects */
 .shadow-gold-glow {
-  box-shadow: 0 0 25px rgba(197, 160, 89, 0.35);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--aac-primary, #F05A3C) 35%, transparent);
 }
 
 .shadow-red-glow {
-  box-shadow: 0 0 25px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--aac-burgundy, #E06D94) 35%, transparent);
 }
 
 .shadow-blue-glow {
-  box-shadow: 0 0 25px rgba(23, 46, 124, 0.35);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--aac-teal, #2AD1A3) 35%, transparent);
 }
 
 .border-gold-glow {
-  border-color: #C5A059;
-  box-shadow: 0 0 15px rgba(197, 160, 89, 0.3);
+  border-color: var(--aac-primary, #F05A3C);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--aac-primary, #F05A3C) 30%, transparent);
 }
 
 .border-red-glow {
@@ -222,27 +234,27 @@
 
 /* Custom Gradient Backgrounds */
 .bg-gradient-blue-purple {
-  background: linear-gradient(135deg, #172E7C 0%, #4F46E5 100%);
+  background: linear-gradient(135deg, #171A20 0%, #262B35 100%);
 }
 
 .bg-gradient-blue-teal {
-  background: linear-gradient(135deg, #172E7C 0%, #0D9488 100%);
+  background: linear-gradient(135deg, #171A20 0%, #2BB5A0 100%);
 }
 
 .bg-gradient-blue-pink {
-  background: linear-gradient(135deg, #172E7C 0%, #DB2777 100%);
+  background: linear-gradient(135deg, #171A20 0%, #D15B67 100%);
 }
 
-/* Neon button style */
+/* Accent glow button style */
 .neon-button {
-  border: 2px solid #57e1ff;
-  box-shadow: 0 0 15px #57e1ff;
+  border: 1.5px solid #E5A93C;
+  box-shadow: 0 0 14px rgba(229, 169, 60, 0.35);
   transition: all 0.3s ease;
 }
 
 .neon-button:hover {
-  box-shadow: 0 0 25px #57e1ff;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 22px rgba(229, 169, 60, 0.6);
+  text-shadow: 0 0 5px rgba(244, 242, 237, 0.5);
 }
 
 /* Line Clamp */
@@ -270,36 +282,9 @@
   overflow: hidden;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0e1421;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-/* Font Families */
-.font-serif {
-  font-family: var(--font-merriweather), serif;
-}
-
-.font-sans {
-  font-family: "Work Sans Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-}
-
 /* Text gradient for hero section */
 .text-gradient {
-  background: linear-gradient(90deg, #fff 0%, #57e1ff 50%, #3b82f6 100%);
+  background: linear-gradient(90deg, #F4F2ED 0%, #F2C15A 50%, #E5A93C 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

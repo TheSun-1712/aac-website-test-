@@ -9,7 +9,16 @@ import CoreCommitteeTree from "@/components/garcy/CoreCommitteeTree";
 import { useDatabase } from "@/hooks/useDatabase";
 import { coreCommitteeData, getAvailableYears } from "@/components/Data/coreCommitteeData";
 import { mergeYearCommitteeMembers } from "@/components/Data/coreCommitteeTree";
-import { FaLinkedin, FaEnvelope, FaTimes } from "react-icons/fa";
+import {
+  FaLinkedin,
+  FaEnvelope,
+  FaTimes,
+  FaGlobe,
+  FaArrowLeft,
+  FaExternalLinkAlt,
+  FaShareAlt,
+  FaCheck,
+} from "react-icons/fa";
 
 const instigatorData = [
   {
@@ -74,6 +83,7 @@ const headAdvisorData = [
     tier: "DEAN AAC",
     expertise: ["AI & ML Engineering", "Wireless Sensor Networks", "Localization", "Research Incubation"],
     email: "aacgriet.org@gmail.com",
+    website: "https://drmamidikirankumar.vercel.app/",
   },
 ];
 
@@ -166,92 +176,187 @@ function getMemberImage(image) {
 }
 
 /**
- * Editorial portrait tile matching the screencast:
- * Square portrait with gold backing; Name + Role appear cleanly on hover.
+ * Editorial portrait tile:
+ * Square portrait with side floating quick-info card appearing cleanly beside the tile on hover.
  */
 function PortraitTile({ person, index, totalCount, onClick }) {
   const [hovered, setHovered] = useState(false);
+  const [cardSide, setCardSide] = useState("right");
+  const tileWrapRef = useRef(null);
+
+  const handleMouseEnter = () => {
+    if (tileWrapRef.current && typeof window !== "undefined") {
+      const rect = tileWrapRef.current.getBoundingClientRect();
+      setCardSide(rect.right + 285 > window.innerWidth ? "left" : "right");
+    }
+    setHovered(true);
+  };
+
+  const roleText = person.occupation || person.designation || person.role || person.tier || "Member";
+  const shortAbout = person.about
+    ? person.about.length > 130
+      ? `${person.about.slice(0, 127).trim()}...`
+      : person.about
+    : "Leadership & Mentor at Advanced Academic Center, GRIET.";
 
   return (
     <div
+      ref={tileWrapRef}
       onClick={() => onClick(person)}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
       style={{
         position: "relative",
         width: totalCount <= 3 ? 195 : 168,
         height: totalCount <= 3 ? 205 : 176,
         borderRadius: 12,
-        overflow: "hidden",
+        overflow: "visible",
         cursor: "pointer",
-        background: "var(--aac-surface, #36372F)",
-        border: `2px solid ${hovered ? "var(--page-accent, #B9B4A3)" : "var(--aac-border, #535448)"}`,
-        boxShadow: hovered
-          ? "0 24px 48px rgba(185, 180, 163, 0.22)"
-          : "0 14px 32px rgba(14, 14, 12, 0.34)",
-        transform: hovered ? "scale(1.1) translateY(-6px)" : "scale(1)",
-        zIndex: hovered ? 30 : 10,
-        transition: "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.25s ease",
+        zIndex: hovered ? 50 : 10,
         animation: `adminCardIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${Math.min(index * 0.06, 0.5)}s both`,
       }}
     >
-      <img
-        src={getMemberImage(person.image)}
-        alt={person.name}
+      <div
         style={{
           width: "100%",
           height: "100%",
-          objectFit: "cover",
-          display: "block",
-          transition: "transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease",
-          transform: hovered ? "scale(1.06)" : "scale(1)",
-          filter: hovered ? "contrast(1.05)" : "contrast(1)",
-        }}
-        onError={(e) => {
-          e.target.src = "/images/AAC3.png";
-        }}
-      />
-
-      {/* Hover Name + Role Overlay (matches screencast 00:08–00:19) */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "linear-gradient(to top, rgba(8,9,12,0.92) 0%, rgba(8,9,12,0.35) 48%, transparent 100%)",
-          opacity: hovered ? 1 : 0,
-          transition: "opacity 0.28s ease",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "flex-end",
-          padding: "14px 12px",
-          pointerEvents: "none",
+          borderRadius: 12,
+          overflow: "hidden",
+          background: "var(--aac-surface)",
+          border: `2px solid ${hovered ? "var(--aac-primary)" : "var(--aac-border)"}`,
+          boxShadow: hovered
+            ? "0 24px 48px rgba(0, 0, 0, 0.45)"
+            : "0 14px 32px rgba(14, 14, 12, 0.34)",
+          transform: hovered ? "scale(1.06) translateY(-4px)" : "scale(1)",
+          transition: "transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.25s ease",
         }}
       >
-        <div
+        <img
+          src={getMemberImage(person.image)}
+          alt={person.name}
           style={{
-            fontFamily: "Space Grotesk, sans-serif",
-            fontWeight: 700,
-            fontSize: 13.5,
-            color: "#FAF6ED",
-            lineHeight: 1.2,
-            marginBottom: 3,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "top center",
+            display: "block",
+            transition: "transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
+            transform: hovered ? "scale(1.05)" : "scale(1)",
+          }}
+          onError={(e) => {
+            e.target.src = "/images/AAC3.png";
+          }}
+        />
+        <div
+          className="aac-on-photo"
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(to top, rgba(8,9,12,0.88) 0%, rgba(8,9,12,0.22) 42%, transparent 100%)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "flex-end",
+            padding: "11px 11px",
+            pointerEvents: "none",
           }}
         >
-          {person.name}
-        </div>
-        <div
-          style={{
-            fontFamily: "IBM Plex Mono, monospace",
-            fontSize: 9,
-            color: "#A9C8F5",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            lineHeight: 1.3,
-          }}
-        >
-          {person.occupation || person.designation || person.role || person.tier || "Member"}
+          <div
+            style={{
+              fontFamily: "Space Grotesk, sans-serif",
+              fontWeight: 700,
+              fontSize: 13.5,
+              color: "#F7F5F0",
+              lineHeight: 1.2,
+            }}
+          >
+            {person.name}
+          </div>
+          <div
+            style={{
+              fontFamily: "IBM Plex Mono, monospace",
+              fontSize: 12,
+              fontWeight: 600,
+              color: "#F7F5F0",
+              letterSpacing: "0.03em",
+              textTransform: "uppercase",
+              marginTop: 2,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+            }}
+          >
+            {roleText}
+          </div>
         </div>
       </div>
+
+      {/* Hover Side Quick-Info Card beside Portrait */}
+      {hovered && (
+        <div
+          className={`hidden md:flex flex-col gap-2 w-[264px] p-3.5 rounded-xl border shadow-2xl pointer-events-none ${
+            cardSide === "left" ? "right-full mr-3.5" : "left-full ml-3.5"
+          }`}
+          style={{
+            position: "absolute",
+            top: "50%",
+            transform: "translateY(-50%)",
+            background: "var(--aac-surface)",
+            backdropFilter: "blur(12px)",
+            borderColor: "var(--aac-primary)",
+            zIndex: 60,
+          }}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-xs uppercase tracking-wider font-bold" style={{ color: "var(--aac-primary)" }}>
+              {person.tier || "AAC Leadership"}
+            </span>
+            {person.website && (
+              <span
+                className="font-mono text-xs font-bold px-2 py-0.5 rounded border"
+                style={{
+                  background: "color-mix(in srgb, var(--aac-primary) 16%, var(--aac-bg-elevated))",
+                  color: "var(--aac-primary)",
+                  borderColor: "color-mix(in srgb, var(--aac-primary) 40%, transparent)",
+                }}
+              >
+                Web Profile
+              </span>
+            )}
+          </div>
+          <div className="font-sans font-bold text-sm leading-snug" style={{ color: "var(--aac-text-primary)" }}>
+            {person.name}
+          </div>
+          <div className="font-mono text-xs uppercase font-bold" style={{ color: "var(--aac-teal)" }}>
+            {roleText}
+          </div>
+          <p className="font-sans text-sm font-medium leading-relaxed" style={{ color: "var(--aac-text-secondary)" }}>
+            {shortAbout}
+          </p>
+          {Array.isArray(person.expertise) && person.expertise.length > 0 && (
+            <div className="flex flex-wrap gap-1 pt-0.5">
+              {person.expertise.slice(0, 2).map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2 py-0.5 rounded border font-mono text-xs font-semibold"
+                  style={{
+                    background: "var(--aac-bg-elevated)",
+                    borderColor: "var(--aac-border)",
+                    color: "var(--aac-burgundy)",
+                  }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+          <div
+            className="pt-1.5 border-t font-mono text-xs font-bold uppercase tracking-wider"
+            style={{ borderColor: "var(--aac-border)", color: "var(--aac-primary)" }}
+          >
+            Click portrait for full profile &rarr;
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -493,38 +598,39 @@ export default function AdministrationPage() {
       />
 
       <div
+        className="stage admin-page"
         style={{
           minHeight: "100vh",
-          background: "var(--bg)",
-          color: "var(--cloud-white)",
+          background: "var(--aac-bg)",
+          color: "var(--aac-text-primary)",
           display: "flex",
-          paddingTop: 84,
+          paddingTop: "var(--aac-header-height, 0px)",
           scrollBehavior: "smooth",
         }}
       >
         {/* ATTACHED LEFT SIDEBAR */}
         <aside
           style={{
-            width: 230,
+            width: 240,
             flexShrink: 0,
             position: "sticky",
-            top: 84,
-            height: "calc(100vh - 84px)",
-            borderRight: "1px solid var(--garcy-border)",
-            background: "var(--surface)",
+            top: "var(--aac-header-height, 0px)",
+            height: "calc(100vh - var(--aac-header-height, 0px))",
+            borderRight: "1px solid var(--aac-border)",
+            background: "var(--aac-surface)",
             display: "flex",
             flexDirection: "column",
             padding: "28px 0",
             overflowY: "auto",
           }}
         >
-          <div style={{ padding: "0 20px 16px", borderBottom: "1px solid var(--garcy-border)" }}>
+          <div style={{ padding: "0 20px 16px", borderBottom: "1px solid var(--aac-border)" }}>
             <div
               style={{
                 fontFamily: "IBM Plex Mono, monospace",
-                fontSize: 9,
-                color: "var(--garcy-accent)",
-                letterSpacing: "0.2em",
+                fontSize: 12,
+                color: "var(--aac-teal)",
+                letterSpacing: "0.14em",
                 textTransform: "uppercase",
                 fontWeight: 700,
                 marginBottom: 4,
@@ -532,67 +638,76 @@ export default function AdministrationPage() {
             >
               Administration
             </div>
-            <div style={{ fontFamily: "Space Grotesk, sans-serif", fontWeight: 700, fontSize: 15, color: "var(--cloud-white)" }}>
+            <div style={{ fontFamily: "Space Grotesk, sans-serif", fontWeight: 800, fontSize: 16, color: "var(--aac-text-primary)" }}>
               Our People
             </div>
           </div>
 
           <nav style={{ padding: "16px 12px", flex: 1 }}>
-            {CATEGORIES.map((cat) => (
-              <div key={cat.id}>
-                <button
-                  type="button"
-                  onClick={() => setActiveCategory(cat.id)}
-                  style={{
-                    width: "100%",
-                    textAlign: "left",
-                    padding: "10px 12px",
-                    borderRadius: 10,
-                    border: "none",
-                    background: activeCategory === cat.id ? "rgba(49, 95, 155, 0.14)" : "transparent",
-                    color: activeCategory === cat.id ? "var(--garcy-accent)" : "var(--garcy-hud)",
-                    fontFamily: "IBM Plex Mono, monospace",
-                    fontSize: 11,
-                    fontWeight: 600,
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    cursor: "pointer",
-                    borderLeft: activeCategory === cat.id ? "2px solid var(--garcy-accent)" : "2px solid transparent",
-                    transition: "all 0.2s",
-                    marginBottom: 2,
-                  }}
-                >
-                  {cat.label}
-                </button>
+            {CATEGORIES.map((cat, catIdx) => {
+              const triadTones = [
+                "var(--aac-primary)",
+                "var(--aac-teal)",
+                "var(--aac-burgundy)",
+                "var(--aac-primary-hover)",
+              ];
+              const tone = triadTones[catIdx % triadTones.length];
+              const isActive = activeCategory === cat.id;
+              return (
+                <div key={cat.id}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveCategory(cat.id)}
+                    style={{
+                      width: "100%",
+                      textAlign: "left",
+                      padding: "10px 12px",
+                      borderRadius: 10,
+                      border: isActive ? `1px solid ${tone}` : "1px solid transparent",
+                      background: isActive ? tone : "transparent",
+                      color: isActive ? "var(--aac-primary-contrast)" : "var(--aac-text-secondary)",
+                      fontFamily: "IBM Plex Mono, monospace",
+                      fontSize: 12,
+                      fontWeight: 700,
+                      letterSpacing: "0.06em",
+                      textTransform: "uppercase",
+                      cursor: "pointer",
+                      transition: "all 0.2s",
+                      marginBottom: 4,
+                    }}
+                  >
+                    {cat.label}
+                  </button>
 
-                {cat.id === "core" && activeCategory === "core" && (
-                  <div style={{ padding: "6px 0 8px 14px", display: "flex", flexDirection: "column", gap: 2 }}>
-                    {availableYears.map((year) => (
-                      <button
-                        key={year}
-                        type="button"
-                        onClick={() => setSelectedYear(year)}
-                        style={{
-                          textAlign: "left",
-                          padding: "6px 10px",
-                          borderRadius: 7,
-                          border: "none",
-                          background: selectedYear === year ? "rgba(49, 95, 155, 0.12)" : "transparent",
-                          color: selectedYear === year ? "var(--garcy-accent)" : "var(--garcy-hud)",
-                          fontFamily: "IBM Plex Mono, monospace",
-                          fontSize: 10,
-                          fontWeight: selectedYear === year ? 700 : 400,
-                          cursor: "pointer",
-                          transition: "all 0.15s",
-                        }}
-                      >
-                        {year}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+                  {cat.id === "core" && activeCategory === "core" && (
+                    <div style={{ padding: "6px 0 8px 14px", display: "flex", flexDirection: "column", gap: 3 }}>
+                      {availableYears.map((year) => (
+                        <button
+                          key={year}
+                          type="button"
+                          onClick={() => setSelectedYear(year)}
+                          style={{
+                            textAlign: "left",
+                            padding: "6px 10px",
+                            borderRadius: 7,
+                            border: "none",
+                            background: selectedYear === year ? "color-mix(in srgb, var(--aac-teal) 18%, var(--aac-bg-elevated))" : "transparent",
+                            color: selectedYear === year ? "var(--aac-teal)" : "var(--aac-text-secondary)",
+                            fontFamily: "IBM Plex Mono, monospace",
+                            fontSize: 12,
+                            fontWeight: 700,
+                            cursor: "pointer",
+                            transition: "all 0.15s",
+                          }}
+                        >
+                          {year}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>
         </aside>
 
@@ -625,28 +740,6 @@ export default function AdministrationPage() {
           >
             <GarcyLogoParticleField logoSrc="/images/aac-letters.jpg" reactToScroll />
           </div>
-          {/* Subtitle tag */}
-          <div
-            style={{
-              position: "relative",
-              zIndex: 5,
-              textAlign: "center",
-              marginBottom: 24,
-            }}
-          >
-            <span
-              style={{
-                fontFamily: "IBM Plex Mono, monospace",
-                fontSize: 10,
-                color: "var(--garcy-accent)",
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                fontWeight: 700,
-              }}
-            >
-              AAC // {activeCategory === "core" ? `Core Committee ${selectedYear}` : currentCategory?.label}
-            </span>
-          </div>
 
           {/* CENTER STAGE: Giant 2-Line Interactive Serif Text + Portraits / Core Org Tree */}
           <div
@@ -678,6 +771,7 @@ export default function AdministrationPage() {
             >
               {[currentCategory?.line1, currentCategory?.line2].map((line, lineIdx) => {
                 const isLit = hoveredLine === lineIdx;
+                const lineTone = lineIdx === 0 ? "var(--aac-primary)" : "var(--aac-teal)";
                 return (
                   <div
                     key={lineIdx}
@@ -690,9 +784,9 @@ export default function AdministrationPage() {
                       fontSize: "clamp(64px, 12.5vw, 172px)",
                       lineHeight: 0.92,
                       letterSpacing: isLit ? "0.01em" : "-0.025em",
-                      color: isLit ? "var(--garcy-accent)" : "var(--cloud-white)",
-                      opacity: isLit ? 0.92 : 0.14,
-                      textShadow: isLit ? "0 0 42px rgba(49, 95, 155, 0.3)" : "none",
+                      color: isLit ? lineTone : "var(--aac-text-primary)",
+                      opacity: isLit ? 0.92 : 0.16,
+                      textShadow: isLit ? `0 0 42px color-mix(in srgb, ${lineTone} 35%, transparent)` : "none",
                       transform: isLit ? "scale(1.03)" : "scale(1)",
                       transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
                     }}
@@ -757,14 +851,14 @@ export default function AdministrationPage() {
                           }}
                           d={seg.d}
                           fill="none"
-                          stroke="var(--garcy-accent)"
+                          stroke="var(--aac-primary)"
                           strokeWidth="1.75"
                           strokeLinecap="round"
                           strokeDasharray={segLen}
                           strokeDashoffset={segLen * (1 - prog)}
                           style={{
                             opacity: prog <= 0.01 ? 0 : 1,
-                            filter: "drop-shadow(0 0 6px rgba(197, 155, 39, 0.45))",
+                            filter: "drop-shadow(0 0 6px color-mix(in srgb, var(--aac-primary) 45%, transparent))",
                             transition: "opacity 0.15s ease",
                           }}
                         />
@@ -904,65 +998,51 @@ export default function AdministrationPage() {
         }
       `}</style>
 
-      {/* Person Detail Modal */}
-      {selectedPerson && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 9999,
-            background: "rgba(0,0,0,0.82)",
-            backdropFilter: "blur(8px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 24,
-          }}
-          onClick={() => setSelectedPerson(null)}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              background: "var(--surface)",
-              border: "1px solid var(--garcy-accent)",
-              borderRadius: 20,
-              width: "100%",
-              maxWidth: 480,
-              padding: 32,
-              position: "relative",
-              color: "var(--cloud-white)",
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedPerson(null)}
-              style={{
-                position: "absolute",
-                top: 16,
-                right: 16,
-                width: 32,
-                height: 32,
-                borderRadius: 8,
-                background: "var(--bg)",
-                border: "1px solid var(--garcy-border)",
-                color: "var(--garcy-hud)",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-              aria-label="Close modal"
-            >
-              <FaTimes />
-            </button>
+      {/* Projects-Style Split Detailed View Modal */}
+      {selectedPerson && (() => {
+        const isKiranSir =
+          selectedPerson.id === "kiran" ||
+          String(selectedPerson.name || "").toLowerCase().includes("kiran kumar");
+        const websiteUrl =
+          selectedPerson.website ||
+          (isKiranSir ? "https://drmamidikirankumar.vercel.app/" : "");
+        const roleLabel =
+          selectedPerson.occupation ||
+          selectedPerson.designation ||
+          selectedPerson.role ||
+          selectedPerson.tier ||
+          "AAC Member";
+        const tierLabel =
+          selectedPerson.tier ||
+          (activeCategory === "core" ? `CORE COMMITTEE ${selectedYear}` : currentCategory?.label || "LEADERSHIP");
+        const domainLabel =
+          selectedPerson.domain || selectedPerson.department || "Advanced Academic Center, GRIET";
+        const bioText =
+          selectedPerson.about ||
+          `${selectedPerson.name} serves as ${roleLabel} at the Advanced Academic Center (AAC), GRIET Hyderabad, guiding interdisciplinary student research and technical cohorts.`;
 
-            <div style={{ display: "flex", gap: 16, alignItems: "flex-start", marginBottom: 20 }}>
-              <div style={{ width: 72, height: 72, borderRadius: 12, overflow: "hidden", border: "2px solid var(--garcy-accent)", flexShrink: 0 }}>
+        return (
+          <div
+            className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+            onClick={() => setSelectedPerson(null)}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[1340px] my-auto grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch min-h-[520px] lg:min-h-[620px]"
+            >
+              {/* LEFT COLUMN: LARGE FULL-HEIGHT PORTRAIT */}
+              <div
+                className="lg:col-span-5 h-[400px] sm:h-[480px] lg:h-auto relative rounded-2xl sm:rounded-3xl overflow-hidden border shadow-2xl flex flex-col justify-between"
+                style={{
+                  background: "var(--aac-surface)",
+                  borderColor: "var(--aac-border)",
+                }}
+              >
                 <img
                   src={getMemberImage(selectedPerson.image)}
                   alt={selectedPerson.name}
                   referrerPolicy="no-referrer"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  className="w-full h-full object-cover object-top absolute inset-0 select-none"
                   onError={(e) => {
                     const imgEl = e.currentTarget;
                     if (
@@ -971,109 +1051,293 @@ export default function AdministrationPage() {
                       !imgEl.dataset.triedThumb
                     ) {
                       imgEl.dataset.triedThumb = "1";
-                      imgEl.src = `https://drive.google.com/thumbnail?id=${selectedPerson.image}&sz=w600`;
+                      imgEl.src = `https://drive.google.com/thumbnail?id=${selectedPerson.image}&sz=w800`;
                       return;
                     }
                     imgEl.src = "/images/AAC3.png";
                   }}
                 />
-              </div>
-              <div>
-                <div style={{ fontFamily: "Space Grotesk, sans-serif", fontWeight: 700, fontSize: 20, color: "var(--cloud-white)", marginBottom: 4 }}>
-                  {selectedPerson.name}
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/55 pointer-events-none" />
+
+                {/* Top Bar over Portrait */}
+                <div className="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPerson(null)}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border font-sans text-xs font-bold transition-all cursor-pointer shadow-lg"
+                    style={{
+                      background: "var(--aac-surface)",
+                      borderColor: "var(--aac-border)",
+                      color: "var(--aac-text-primary)",
+                    }}
+                  >
+                    <FaArrowLeft className="text-xs" style={{ color: "var(--aac-primary)" }} />
+                    <span>Back to Administration</span>
+                  </button>
+
+                  <span
+                    className="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider font-bold"
+                    style={{
+                      background: "var(--aac-primary)",
+                      color: "var(--aac-primary-contrast)",
+                    }}
+                  >
+                    {tierLabel}
+                  </span>
                 </div>
-                <div style={{ fontFamily: "IBM Plex Mono, monospace", fontSize: 10, color: "var(--garcy-accent)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                  {selectedPerson.occupation || selectedPerson.designation || selectedPerson.role || selectedPerson.tier || "Member"}
-                </div>
-                {selectedPerson.domain && (
-                  <div style={{ fontFamily: "IBM Plex Mono, monospace", fontSize: 9, color: "var(--garcy-hud)", textTransform: "uppercase", letterSpacing: "0.08em", marginTop: 2 }}>
-                    {selectedPerson.domain}
+
+                {/* Bottom Caption over Portrait */}
+                <div className="relative z-10 p-5 sm:p-6 aac-on-photo">
+                  <div className="font-mono text-xs uppercase tracking-[0.2em] font-bold">
+                    aac // griet administration
                   </div>
-                )}
-              </div>
-            </div>
-
-            {selectedPerson.about && (
-              <p style={{ color: "var(--garcy-hud)", fontFamily: "Inter, sans-serif", fontSize: 13, lineHeight: 1.7, marginBottom: 20 }}>
-                {selectedPerson.about}
-              </p>
-            )}
-
-            {selectedPerson.expertise && selectedPerson.expertise.length > 0 && (
-              <div style={{ marginBottom: 16 }}>
-                <div style={{ fontFamily: "IBM Plex Mono, monospace", fontSize: 9, color: "var(--garcy-accent)", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 8 }}>
-                  Expertise
+                  <div className="font-sans font-bold text-xl text-white mt-0.5">
+                    {selectedPerson.name}
+                  </div>
                 </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {selectedPerson.expertise.map((ex) => (
+              </div>
+
+              {/* RIGHT COLUMN: STACKED TOP & BOTTOM EDITORIAL PANELS */}
+              <div className="lg:col-span-7 flex flex-col gap-4 lg:gap-5 min-h-0">
+                {/* TOP-RIGHT PANEL: OVERVIEW, SPEC GRID & TITLE */}
+                <div
+                  className="aac-emboss-card border rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative"
+                  style={{
+                    background: "var(--aac-surface)",
+                    borderColor: "var(--aac-border)",
+                  }}
+                >
+                  <div
+                    className="flex items-center justify-between border-b pb-3 mb-4"
+                    style={{ borderColor: "var(--aac-border)" }}
+                  >
                     <span
-                      key={ex}
+                      className="font-mono text-xs uppercase tracking-widest font-bold"
+                      style={{ color: "var(--aac-primary)" }}
+                    >
+                      Member Dossier
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPerson(null)}
+                      className="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer transition-colors"
                       style={{
-                        padding: "3px 10px",
-                        borderRadius: 6,
-                        background: "rgba(49, 95, 155, 0.12)",
-                        border: "1px solid rgba(49, 95, 155, 0.32)",
-                        color: "var(--garcy-accent)",
-                        fontFamily: "IBM Plex Mono, monospace",
-                        fontSize: 10,
+                        background: "var(--aac-bg-elevated)",
+                        borderColor: "var(--aac-border)",
+                        color: "var(--aac-text-secondary)",
+                      }}
+                      aria-label="Close modal"
+                    >
+                      <FaTimes className="text-xs" />
+                    </button>
+                  </div>
+
+                  <div className="pt-1 mb-4">
+                    <h2
+                      className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight"
+                      style={{ color: "var(--aac-text-primary)" }}
+                    >
+                      {selectedPerson.name}
+                    </h2>
+                    <p
+                      className="font-mono text-xs sm:text-sm mt-1.5 font-bold uppercase tracking-wider"
+                      style={{ color: "var(--aac-teal)" }}
+                    >
+                      {roleLabel}
+                    </p>
+                  </div>
+
+                  <div
+                    className="grid grid-cols-2 gap-y-3 gap-x-6 py-4 border-t font-mono text-xs"
+                    style={{ borderColor: "var(--aac-border)" }}
+                  >
+                    <div>
+                      <span
+                        className="uppercase tracking-wider block text-xs font-bold mb-0.5"
+                        style={{ color: "var(--aac-text-secondary)" }}
+                      >
+                        DESIGNATION
+                      </span>
+                      <span className="font-bold uppercase" style={{ color: "var(--aac-text-primary)" }}>
+                        {roleLabel}
+                      </span>
+                    </div>
+                    <div>
+                      <span
+                        className="uppercase tracking-wider block text-xs font-bold mb-0.5"
+                        style={{ color: "var(--aac-text-secondary)" }}
+                      >
+                        CATEGORY / TIER
+                      </span>
+                      <span className="font-bold uppercase" style={{ color: "var(--aac-text-primary)" }}>
+                        {tierLabel}
+                      </span>
+                    </div>
+                    <div>
+                      <span
+                        className="uppercase tracking-wider block text-xs font-bold mb-0.5"
+                        style={{ color: "var(--aac-text-secondary)" }}
+                      >
+                        DOMAIN / WING
+                      </span>
+                      <span className="font-bold uppercase" style={{ color: "var(--aac-text-primary)" }}>
+                        {domainLabel}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* BOTTOM-RIGHT PANEL: BIOGRAPHY, EXPERTISE & ACTION LINKS */}
+                <div
+                  className="aac-emboss-card flex-1 border rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl"
+                  style={{
+                    background: "var(--aac-surface)",
+                    borderColor: "var(--aac-border)",
+                  }}
+                >
+                  <div className="space-y-4">
+                    <div
+                      className="flex items-center justify-between border-b pb-3 font-mono text-xs uppercase tracking-wider font-bold"
+                      style={{
+                        borderColor: "var(--aac-border)",
+                        color: "var(--aac-text-secondary)",
                       }}
                     >
-                      {ex}
+                      <span className="flex items-center gap-1.5 font-bold" style={{ color: "var(--aac-teal)" }}>
+                        <span className="w-2 h-2 rounded-full" style={{ background: "var(--aac-teal)" }} />
+                        Biography &amp; Contributions
+                      </span>
+                    </div>
+
+                    <p
+                      className="font-sans text-sm font-medium leading-relaxed max-h-40 overflow-y-auto pr-2"
+                      style={{ color: "var(--aac-text-primary)" }}
+                    >
+                      {bioText}
+                    </p>
+
+                    {selectedPerson.expertise && selectedPerson.expertise.length > 0 && (
+                      <div className="pt-2">
+                        <div
+                          className="font-mono text-xs uppercase tracking-wider mb-2 font-bold"
+                          style={{ color: "var(--aac-burgundy)" }}
+                        >
+                          Areas of Expertise
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {selectedPerson.expertise.map((ex, eIdx) => {
+                            const tagTone = eIdx % 2 === 0 ? "var(--aac-primary)" : "var(--aac-teal)";
+                            return (
+                              <span
+                                key={ex}
+                                className="px-2.5 py-1 rounded-lg border font-mono text-xs font-bold"
+                                style={{
+                                  background: `color-mix(in srgb, ${tagTone} 12%, var(--aac-bg-elevated))`,
+                                  borderColor: `color-mix(in srgb, ${tagTone} 35%, var(--aac-border))`,
+                                  color: tagTone,
+                                }}
+                              >
+                                {ex}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Tactile Projects-Style Links Bar */}
+                  <div
+                    className="pt-5 mt-5 border-t flex flex-wrap items-center justify-between gap-3"
+                    style={{ borderColor: "var(--aac-border)" }}
+                  >
+                    <span
+                      className="font-mono text-xs font-bold uppercase tracking-widest"
+                      style={{ color: "var(--aac-text-secondary)" }}
+                    >
+                      Connect &amp; Profiles
                     </span>
-                  ))}
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {websiteUrl && (
+                        <a
+                          href={websiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md"
+                          style={{
+                            background: "var(--aac-primary)",
+                            borderColor: "var(--aac-primary)",
+                            color: "var(--aac-primary-contrast)",
+                          }}
+                        >
+                          <FaGlobe className="text-sm" />
+                          <span>Faculty Portfolio</span>
+                          <FaExternalLinkAlt className="text-xs" />
+                        </a>
+                      )}
+
+                      {selectedPerson.email && (
+                        <a
+                          href={`mailto:${selectedPerson.email}`}
+                          className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border font-mono text-xs font-semibold transition-all"
+                          style={{
+                            background: "var(--aac-bg-elevated)",
+                            borderColor: "var(--aac-border)",
+                            color: "var(--aac-text-primary)",
+                          }}
+                          title="Send Email"
+                        >
+                          <FaEnvelope style={{ color: "var(--aac-teal)" }} />
+                          <span>Email</span>
+                        </a>
+                      )}
+
+                      {selectedPerson.linkedin && (
+                        <a
+                          href={selectedPerson.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border font-mono text-xs font-semibold transition-all"
+                          style={{
+                            background: "var(--aac-bg-elevated)",
+                            borderColor: "var(--aac-border)",
+                            color: "var(--aac-text-primary)",
+                          }}
+                          title="Open LinkedIn Profile"
+                        >
+                          <FaLinkedin style={{ color: "var(--aac-primary)" }} />
+                          <span>LinkedIn</span>
+                        </a>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (typeof window !== "undefined") {
+                            navigator.clipboard?.writeText(websiteUrl || window.location.href);
+                          }
+                        }}
+                        className="w-10 h-10 rounded-xl border flex items-center justify-center transition-all cursor-pointer"
+                        style={{
+                          background: "var(--aac-bg-elevated)",
+                          borderColor: "var(--aac-border)",
+                          color: "var(--aac-text-secondary)",
+                        }}
+                        title="Copy Profile URL"
+                        aria-label="Copy Profile URL"
+                      >
+                        <FaShareAlt className="text-sm" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            )}
-
-            <div style={{ display: "flex", gap: 10 }}>
-              {selectedPerson.email && (
-                <a
-                  href={`mailto:${selectedPerson.email}`}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 8,
-                    background: "rgba(16,185,129,0.1)",
-                    border: "1px solid rgba(16,185,129,0.3)",
-                    color: "#10B981",
-                    textDecoration: "none",
-                    fontFamily: "IBM Plex Mono, monospace",
-                    fontSize: 10,
-                    fontWeight: 600,
-                  }}
-                >
-                  <FaEnvelope /> Email
-                </a>
-              )}
-              {selectedPerson.linkedin && (
-                <a
-                  href={selectedPerson.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 8,
-                    background: "rgba(10,102,194,0.1)",
-                    border: "1px solid rgba(10,102,194,0.3)",
-                    color: "#0A66C2",
-                    textDecoration: "none",
-                    fontFamily: "IBM Plex Mono, monospace",
-                    fontSize: 10,
-                    fontWeight: 600,
-                  }}
-                >
-                  <FaLinkedin /> LinkedIn
-                </a>
-              )}
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       <GarcyFooter />
       <GarcyCommandPalette isOpen={searchOpen} onClose={() => setSearchOpen(false)} />

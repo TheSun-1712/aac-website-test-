@@ -171,14 +171,14 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[120] bg-[#171815]/85 backdrop-blur-xl p-3 sm:p-5 lg:p-7 flex flex-col justify-center items-center pointer-events-auto animate-fadeIn overflow-y-auto">
+    <div className="fixed inset-0 z-[130] bg-[var(--aac-overlay)] backdrop-blur-xl p-3 sm:p-5 lg:p-7 flex flex-col justify-center items-center pointer-events-auto animate-fadeIn overflow-y-auto">
       <div className="w-full max-w-[1720px] h-full max-h-[96vh] flex flex-col">
         
         {/* Top Control Bar with Tabs */}
-        <div className="bg-[#36372F] border border-[#535448] rounded-2xl px-4 sm:px-6 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+        <div className="bg-[var(--aac-surface)] border border-[var(--aac-border)] rounded-2xl px-4 sm:px-6 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
           <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#B97858]" />
-            <span className="font-mono text-xs uppercase tracking-widest text-[#C0BBAE] font-bold">
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--aac-primary)]" />
+            <span className="font-mono text-xs uppercase tracking-widest text-[var(--aac-text-secondary)] font-bold">
               AAC Case Study // {active.id.toUpperCase()}
             </span>
           </div>
@@ -189,10 +189,10 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
                 key={k}
                 type="button"
                 onClick={() => setSelectedCase(k)}
-                className={`px-3 py-1 rounded-lg text-[10.5px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-mono uppercase tracking-wider transition-all cursor-pointer font-bold ${
                   selectedCase === k
-                    ? "bg-[#B97858] text-[#F0EDE3] font-bold shadow-md"
-                    : "bg-[#2D2E28] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
+                    ? "bg-[var(--aac-primary)] text-[var(--aac-primary-contrast)] shadow-md"
+                    : "bg-[var(--aac-bg-elevated)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-text-primary)] border border-[var(--aac-border)]"
                 }`}
               >
                 {k.toUpperCase()}
@@ -202,7 +202,7 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="ml-2 w-8 h-8 rounded-lg bg-[#2D2E28] border border-[#535448] text-[#C0BBAE] hover:text-[#F0EDE3] flex items-center justify-center transition-colors cursor-pointer"
+              className="ml-2 w-8 h-8 rounded-lg bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-text-primary)] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Close"
             >
               <FaTimes className="text-xs" />
@@ -214,38 +214,38 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
         <div className="w-full h-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch flex-1 min-h-0">
           
           {/* LEFT COLUMN */}
-          <div className="lg:col-span-6 h-[440px] sm:h-[500px] lg:h-full relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#535448] bg-[#36372F] shadow-xl group flex flex-col justify-between">
+          <div className="lg:col-span-6 h-[440px] sm:h-[500px] lg:h-full relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--aac-border)] bg-[var(--aac-surface)] shadow-xl group flex flex-col justify-between">
             <img
               src={active.image}
               alt={active.title}
               className="w-full h-full object-cover absolute inset-0 select-none group-hover:scale-[1.02] transition-transform duration-700 ease-out"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#171815]/85 via-transparent to-[#171815]/60 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F13]/85 via-transparent to-[#0D0F13]/60 pointer-events-none" />
 
             {/* Top-Left Bar over image */}
             <div className="relative z-10 p-5 sm:p-7 flex items-center justify-between pointer-events-auto">
               <div className="flex flex-col gap-2.5">
-                <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/90 font-bold drop-shadow">
+                <span className="font-mono text-xs uppercase tracking-[0.25em] text-white/95 font-bold drop-shadow">
                   aac // griet
                 </span>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2D2E28]/90 hover:bg-[#36372F] backdrop-blur-md border border-[#535448] text-[#F0EDE3] font-sans text-xs font-semibold hover:border-[#B97858] transition-all cursor-pointer shadow-lg active:scale-95 group/back"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--aac-surface)] hover:bg-[var(--aac-bg-elevated)] backdrop-blur-md border border-[var(--aac-border)] text-[var(--aac-text-primary)] font-sans text-xs font-bold hover:border-[var(--aac-primary)] transition-all cursor-pointer shadow-lg active:scale-95 group/back"
                 >
-                  <FaArrowLeft className="text-[10px] text-[#DDAF8D] group-hover/back:-translate-x-0.5 transition-transform" />
+                  <FaArrowLeft className="text-xs text-[var(--aac-primary)] group-hover/back:-translate-x-0.5 transition-transform" />
                   <span>Back</span>
                 </button>
               </div>
 
-              <span className="px-3 py-1 rounded-full bg-[#2D2E28]/90 backdrop-blur-md border border-[#535448] text-[10px] font-mono text-[#DDAF8D] uppercase tracking-wider font-bold">
+              <span className="px-3 py-1 rounded-full bg-[var(--aac-teal)] text-white text-xs font-mono uppercase tracking-wider font-bold shadow-md">
                 {active.services.split(",")[0]}
               </span>
             </div>
 
             {/* Bottom over image */}
             <div className="relative z-10 p-5 sm:p-7">
-              <p className="font-mono text-xs text-white/90 font-bold truncate">
+              <p className="font-mono text-xs text-white/95 font-bold truncate">
                 {active.client}
               </p>
             </div>
@@ -255,87 +255,87 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
           <div className="lg:col-span-6 flex flex-col gap-4 lg:gap-6 h-full min-h-0">
             
             {/* Top-Right Panel */}
-            <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
-              <div className="flex items-center justify-between border-b border-[#535448] pb-3 mb-4">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#DDAF8D] font-bold">
+            <div className="flex-1 bg-[var(--aac-surface)] border border-[var(--aac-border)] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
+              <div className="flex items-center justify-between border-b border-[var(--aac-border)] pb-3 mb-4">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--aac-primary)] font-bold">
                   Case Study Overview
                 </span>
-                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">
+                <span className="font-mono text-xs font-bold text-[var(--aac-text-secondary)] uppercase">
                   {active.year}
                 </span>
               </div>
 
               <div className="space-y-3 mb-4">
-                <p className="font-sans text-xs sm:text-sm text-[#F0EDE3]/90 leading-relaxed font-normal">
+                <p className="font-sans text-sm text-[var(--aac-text-primary)] leading-relaxed font-medium">
                   {active.intro}
                 </p>
               </div>
 
               {/* Monospaced Specs Grid */}
-              <div className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 border-y border-[#535448] font-mono text-[10.5px] sm:text-[11.5px]">
+              <div className="grid grid-cols-2 gap-y-3 gap-x-6 my-2 py-4 border-y border-[var(--aac-border)] font-mono text-xs">
                 <div>
-                  <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">CLIENT</span>
-                  <span className="text-[#F0EDE3] font-semibold uppercase">{active.client}</span>
+                  <span className="text-[var(--aac-text-secondary)] uppercase tracking-wider block text-xs font-bold mb-0.5">CLIENT</span>
+                  <span className="text-[var(--aac-text-primary)] font-bold uppercase">{active.client}</span>
                 </div>
                 <div>
-                  <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">FIELD</span>
-                  <span className="text-[#F0EDE3] font-semibold uppercase">{active.field}</span>
+                  <span className="text-[var(--aac-text-secondary)] uppercase tracking-wider block text-xs font-bold mb-0.5">FIELD</span>
+                  <span className="text-[var(--aac-text-primary)] font-bold uppercase">{active.field}</span>
                 </div>
                 <div>
-                  <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">SERVICES</span>
-                  <span className="text-[#F0EDE3] font-semibold uppercase truncate block" title={active.services}>
+                  <span className="text-[var(--aac-text-secondary)] uppercase tracking-wider block text-xs font-bold mb-0.5">SERVICES</span>
+                  <span className="text-[var(--aac-text-primary)] font-bold uppercase truncate block" title={active.services}>
                     {active.services}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#C0BBAE] uppercase tracking-wider block text-[10px] mb-0.5">YEAR</span>
-                  <span className="text-[#DDAF8D] font-bold uppercase">{active.year}</span>
+                  <span className="text-[var(--aac-text-secondary)] uppercase tracking-wider block text-xs font-bold mb-0.5">YEAR</span>
+                  <span className="text-[var(--aac-primary)] font-extrabold uppercase">{active.year}</span>
                 </div>
               </div>
 
               <div className="pt-3">
-                <h2 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#F0EDE3] tracking-tight leading-tight">
+                <h2 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[var(--aac-text-primary)] tracking-tight leading-tight">
                   {active.title}
                 </h2>
-                <p className="font-sans text-xs sm:text-sm text-[#C0BBAE] mt-1.5 font-normal">
+                <p className="font-sans text-sm text-[var(--aac-text-secondary)] mt-1.5 font-medium">
                   {active.subtitle}
                 </p>
               </div>
             </div>
 
             {/* Bottom-Right Panel */}
-            <div className="flex-1 bg-[#36372F] border border-[#535448] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
+            <div className="flex-1 bg-[var(--aac-surface)] border border-[var(--aac-border)] rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-y-auto">
               <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-[#535448] pb-3 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-wider">
-                  <span className="flex items-center gap-1.5 text-[#719889] font-bold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#719889]" />
+                <div className="flex items-center justify-between border-b border-[var(--aac-border)] pb-3 font-mono text-xs text-[var(--aac-text-secondary)] uppercase tracking-wider font-bold">
+                  <span className="flex items-center gap-1.5 text-[var(--aac-teal)] font-bold">
+                    <span className="w-2 h-2 rounded-full bg-[var(--aac-teal)]" />
                     Performance Summary
                   </span>
-                  <span className="text-[#C0BBAE]">GRIET HYDERABAD</span>
+                  <span className="text-[var(--aac-text-secondary)]">GRIET HYDERABAD</span>
                 </div>
 
                 {/* 4 Stat Badges */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {active.stats.map((s) => (
-                    <div key={s.label} className="p-3 rounded-xl bg-[#2D2E28] border border-[#535448]">
-                      <div className="text-base sm:text-lg font-extrabold text-[#DDAF8D] font-mono leading-none mb-1">
+                    <div key={s.label} className="p-3 rounded-xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)]">
+                      <div className="text-base sm:text-lg font-extrabold text-[var(--aac-primary)] font-mono leading-none mb-1">
                         {s.value}
                       </div>
-                      <div className="text-[10px] font-mono text-[#C0BBAE] uppercase tracking-wider truncate">
+                      <div className="text-xs font-mono font-bold text-[var(--aac-text-secondary)] uppercase tracking-wider truncate">
                         {s.label}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="font-sans text-xs sm:text-sm text-[#C0BBAE] leading-relaxed max-h-24 overflow-y-auto pr-1 custom-scroll">
-                  <p className="text-[#F0EDE3]/90">{active.paragraph}</p>
+                <div className="font-sans text-sm text-[var(--aac-text-secondary)] leading-relaxed max-h-24 overflow-y-auto pr-1 custom-scroll">
+                  <p className="text-[var(--aac-text-primary)] font-medium">{active.paragraph}</p>
                 </div>
               </div>
 
               {/* Bottom Icon Action Buttons */}
-              <div className="pt-4 border-t border-[#535448] flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 font-mono text-[10px] text-[#C0BBAE] uppercase tracking-widest">
+              <div className="pt-4 border-t border-[var(--aac-border)] flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-2 font-mono text-xs font-bold text-[var(--aac-text-secondary)] uppercase tracking-widest">
                   <span>Links &amp; Docs</span>
                 </div>
 
@@ -344,7 +344,7 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
                     href={active.githubRepo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] hover:border-[var(--aac-teal)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-teal)] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                     aria-label="GitHub Repository"
                     title="Open GitHub Repository"
                   >
@@ -353,7 +353,7 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
 
                   <a
                     href={active.link}
-                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--aac-primary)] border border-[var(--aac-primary)] text-[var(--aac-primary-contrast)] hover:bg-[var(--aac-primary-hover)] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                     aria-label="Live Project Page"
                     title="Open Live Project Page"
                   >
@@ -362,7 +362,7 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
 
                   <a
                     href={active.paperLink || "/Research"}
-                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] hover:border-[var(--aac-burgundy)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-burgundy)] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                     aria-label="Documentation / Paper"
                     title="View Technical Paper / Patent"
                   >
@@ -372,12 +372,12 @@ export default function GarcyCaseStudies({ isOpen, onClose }) {
                   <button
                     type="button"
                     onClick={handleCopyRef}
-                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#2D2E28] border border-[#535448] hover:border-[#B97858] text-[#C0BBAE] hover:text-[#DDAF8D] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+                    className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--aac-bg-elevated)] border border-[var(--aac-border)] hover:border-[var(--aac-teal)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-teal)] flex items-center justify-center transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
                     aria-label="Share Link"
                     title="Share Link"
                   >
                     {copiedRef ? (
-                      <FaCheck className="text-[#719889] text-sm" />
+                      <FaCheck className="text-[var(--aac-teal)] text-sm" />
                     ) : (
                       <FaShareAlt className="text-base" />
                     )}

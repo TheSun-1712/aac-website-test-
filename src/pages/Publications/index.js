@@ -182,7 +182,7 @@ export default function PublicationsPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage research-page relative overflow-hidden bg-[#242521] text-[#F0EDE3] min-h-screen pb-20">
+      <main className="stage research-page relative overflow-hidden bg-[#111317] text-[#F4F2ED] min-h-screen pb-20">
         {/* Floating Header */}
         <GarcyNavbar
           onOpenSearch={() => setSearchOpen(true)}
@@ -190,40 +190,31 @@ export default function PublicationsPage() {
         />
 
         {/* Hero Section */}
-        <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <section className="pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-4 border backdrop-blur-md bg-[#719889]/15 border-[#719889]/40 text-[#719889]">
-              <FaBookOpen className="text-[10px]" />
-              <span>Peer-Reviewed Literature &bull; IEEE &amp; Scopus Proceedings</span>
-            </div>
-
-            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-4 text-[#F0EDE3] uppercase font-sans">
+            <h1 className="font-extrabold text-4xl sm:text-6xl tracking-tighter leading-tight mb-8 text-[#F4F2ED] uppercase font-sans">
               Scholarly &amp; Research <br />
-              <span className="italic font-serif font-normal text-[#719889] lowercase tracking-normal text-3xl sm:text-5xl">
+              <span className="italic font-serif font-normal text-[#C8A2FF] lowercase tracking-normal text-3xl sm:text-5xl">
                 publications
               </span>{" "}
               Index.
             </h1>
 
-            <p className="text-sm sm:text-base text-[#C0BBAE] leading-relaxed font-sans font-normal mb-8">
-              International journal papers, conference proceedings, and engineering treatises authored by AAC student fellows and faculty mentors.
-            </p>
-
             {/* Interactive Search Bar */}
             <div className="relative max-w-lg mx-auto mb-6">
-              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#C0BBAE] text-xs pointer-events-none" />
+              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9CA4B3] text-xs pointer-events-none" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search publications by title, journal, author, or keyword..."
-                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#36372F] border border-[#535448] text-[#F0EDE3] placeholder-[#C0BBAE]/60 text-xs font-sans focus:outline-none focus:border-[#719889] transition-colors shadow-lg"
+                className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#1E222A] border border-[#303642] text-[#F4F2ED] placeholder-[#9CA4B3]/60 text-xs font-sans focus:outline-none focus:border-[#2BB5A0] transition-colors shadow-lg"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#C0BBAE] hover:text-[#F0EDE3] text-xs p-1"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9CA4B3] hover:text-[#F4F2ED] text-xs p-1"
                 >
                   <FaTimes />
                 </button>
@@ -239,8 +230,8 @@ export default function PublicationsPage() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-4 py-2 rounded-xl text-xs font-sans font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                     selectedCategory === cat.id
-                      ? "bg-[#719889] text-[#242521] font-bold shadow-md"
-                      : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
+                      ? "bg-[#2BB5A0] text-[#111317] font-bold shadow-md"
+                      : "bg-[#1E222A] text-[#9CA4B3] hover:text-[#F4F2ED] border border-[#303642]"
                   }`}
                 >
                   {cat.label}
@@ -251,8 +242,8 @@ export default function PublicationsPage() {
             {/* Dynamic Year Filter Pills */}
             {availableYears.length > 2 && (
               <div className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none pb-2 mb-3">
-                <span className="text-[10px] font-mono text-[#C0BBAE] uppercase tracking-wider mr-1 flex items-center gap-1">
-                  <FaCalendarAlt className="text-[9px] text-[#719889]" />
+                <span className="text-[10px] font-mono text-[#9CA4B3] uppercase tracking-wider mr-1 flex items-center gap-1">
+                  <FaCalendarAlt className="text-[9px] text-[#2BB5A0]" />
                   Year:
                 </span>
                 {availableYears.map((yr) => (
@@ -262,8 +253,8 @@ export default function PublicationsPage() {
                     onClick={() => setSelectedYear(yr)}
                     className={`px-3 py-1 rounded-lg text-[11px] font-mono tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                       selectedYear === yr
-                        ? "bg-[#719889]/20 border border-[#719889] text-[#719889] font-bold"
-                        : "bg-[#36372F] text-[#C0BBAE] hover:text-[#F0EDE3] border border-[#535448]"
+                        ? "bg-[#2BB5A0]/20 border border-[#2BB5A0] text-[#2BB5A0] font-bold"
+                        : "bg-[#1E222A] text-[#9CA4B3] hover:text-[#F4F2ED] border border-[#303642]"
                     }`}
                   >
                     {yr === "all" ? "All Years" : yr}
@@ -273,8 +264,8 @@ export default function PublicationsPage() {
             )}
 
             {/* Result Counter & Active Filter Badge */}
-            <div className="text-[11px] font-mono text-[#C0BBAE] mt-2">
-              Showing <span className="text-[#719889] font-bold">{filtered.length}</span> of {displayPubs.length} publications
+            <div className="text-[11px] font-mono text-[#9CA4B3] mt-2">
+              Showing <span className="text-[#2BB5A0] font-bold">{filtered.length}</span> of {displayPubs.length} publications
               {(searchTerm || selectedCategory !== "all" || selectedYear !== "all") && (
                 <button
                   type="button"
@@ -283,7 +274,7 @@ export default function PublicationsPage() {
                     setSelectedCategory("all");
                     setSelectedYear("all");
                   }}
-                  className="ml-3 text-[10px] text-[#719889] hover:underline cursor-pointer"
+                  className="ml-3 text-[10px] text-[#2BB5A0] hover:underline cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -297,8 +288,8 @@ export default function PublicationsPage() {
           </div>
 
           {/* Publication List Grid */}
-          <div className="pt-8 border-t border-[#535448]">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#F0EDE3] uppercase font-sans tracking-tight mb-6 text-center sm:text-left">
+          <div className="pt-8 border-t border-[#303642]">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#F4F2ED] uppercase font-sans tracking-tight mb-6 text-center sm:text-left">
               Published Papers &amp; Proceedings Archive
             </h2>
 
@@ -306,56 +297,56 @@ export default function PublicationsPage() {
               {filtered.map((pub) => (
                 <div
                   key={pub.id}
-                  className="garcy-glass-card garcy-gold-sheen p-6 flex flex-col justify-between hover:border-[#719889]/70 transition-all duration-300 group hover:-translate-y-1 border border-[#535448] shadow-xl bg-[#36372F]"
+                  className="garcy-glass-card garcy-gold-sheen p-6 flex flex-col justify-between hover:border-[#2BB5A0]/70 transition-all duration-300 group hover:-translate-y-1 border border-[#303642] shadow-xl bg-[#1E222A]"
                 >
                   <div>
                     <div className="flex items-center justify-between text-[10px] font-mono uppercase mb-4">
-                      <span className="text-[#C0BBAE] font-bold truncate max-w-[170px]">
+                      <span className="text-[#9CA4B3] font-bold truncate max-w-[170px]">
                         {pub.category}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#2D2E28] text-[#719889] border border-[#719889]/40 text-[8.5px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#171A20] text-[#2BB5A0] border border-[#2BB5A0]/40 text-[8.5px] font-bold">
                         {pub.date || pub.year}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-[#F0EDE3] mb-2 font-sans group-hover:text-[#719889] transition-colors leading-snug">
+                    <h3 className="text-base font-bold text-[#F4F2ED] mb-2 font-sans group-hover:text-[#2BB5A0] transition-colors leading-snug">
                       {pub.title}
                     </h3>
 
-                    <div className="p-2.5 rounded-lg bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#C0BBAE] mb-4 space-y-0.5">
-                      <div className="text-[#F0EDE3] font-bold">{pub.journal || pub.publication || pub.category}</div>
+                    <div className="p-2.5 rounded-lg bg-[#171A20] border border-[#303642] text-[10px] font-mono text-[#9CA4B3] mb-4 space-y-0.5">
+                      <div className="text-[#F4F2ED] font-bold">{pub.journal || pub.publication || pub.category}</div>
                       {(pub.citation || pub.type) && (
-                        <div className="text-[#719889]">{pub.citation || pub.type}</div>
+                        <div className="text-[#2BB5A0]">{pub.citation || pub.type}</div>
                       )}
                     </div>
 
                     {pub.authors && (
-                      <div className="mb-3 text-[11px] font-mono text-[#C0BBAE]">
-                        <span className="text-[#719889] font-bold">Authors: </span>
+                      <div className="mb-3 text-[11px] font-mono text-[#9CA4B3]">
+                        <span className="text-[#2BB5A0] font-bold">Authors: </span>
                         <span>{Array.isArray(pub.authors) ? pub.authors.join(", ") : pub.authors}</span>
                       </div>
                     )}
 
-                    <p className="text-xs text-[#C0BBAE] leading-relaxed font-sans font-normal line-clamp-3 mb-6">
+                    <p className="text-xs text-[#9CA4B3] leading-relaxed font-sans font-normal line-clamp-3 mb-6">
                       {pub.description || pub.abstract}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#535448] flex items-center justify-between text-xs font-mono text-[#C0BBAE]">
+                  <div className="pt-3 border-t border-[#303642] flex items-center justify-between text-xs font-mono text-[#9CA4B3]">
                     {(pub.link || pub.paperLink || pub.downloadUrl) ? (
                       <a
                         href={pub.link || pub.paperLink || pub.downloadUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group-hover:text-[#719889] transition-colors flex items-center gap-1.5 uppercase font-bold text-[10px]"
+                        className="group-hover:text-[#2BB5A0] transition-colors flex items-center gap-1.5 uppercase font-bold text-[10px]"
                       >
                         <span>Access Document</span>
                         <FaExternalLinkAlt className="text-[9px]" />
                       </a>
                     ) : (
-                      <span className="text-[#C0BBAE]">ACADEMIC ARCHIVE</span>
+                      <span className="text-[#9CA4B3]">ACADEMIC ARCHIVE</span>
                     )}
-                    <span className="text-[9px] font-mono text-[#719889]">PEER-REVIEWED</span>
+                    <span className="text-[9px] font-mono text-[#2BB5A0]">PEER-REVIEWED</span>
                   </div>
                 </div>
               ))}

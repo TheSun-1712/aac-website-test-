@@ -149,7 +149,7 @@ export default function Garcy3DZoomGallery({
 
   if (!items || items.length === 0) {
     return (
-      <div className="w-full py-20 text-center text-[#9E988A] font-sans text-sm">
+      <div className="w-full py-20 text-center text-[var(--aac-text-secondary)] font-sans text-sm font-medium">
         No entries available.
       </div>
     );
@@ -175,7 +175,7 @@ export default function Garcy3DZoomGallery({
             LEFT: 3D CAMERA ZOOM VIEWPORT (IMAGES ONLY - SMOOTH & DIRECT)
             ------------------------------------------------------------------ */}
         <div
-          className="lg:col-span-7 relative w-full h-[360px] sm:h-[440px] lg:h-[540px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#2A261F] bg-[#111318]/90 shadow-[0_25px_60px_rgba(0,0,0,0.85)] flex items-center justify-center cursor-grab active:cursor-grabbing"
+          className="lg:col-span-7 relative w-full h-[360px] sm:h-[440px] lg:h-[540px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--aac-border)] bg-[var(--aac-surface)] shadow-2xl flex items-center justify-center cursor-grab active:cursor-grabbing"
           style={{ perspective: "1000px" }}
         >
           {items.map((item, idx) => {
@@ -221,7 +221,7 @@ export default function Garcy3DZoomGallery({
                   willChange: "transform, opacity",
                 }}
               >
-                <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#2A261F] bg-[#08090C] shadow-2xl flex items-center justify-center">
+                <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[var(--aac-border)] bg-[var(--aac-bg-elevated)] shadow-2xl flex items-center justify-center">
                   <img
                     src={resolvedImg}
                     alt={item.title || "Club Event"}
@@ -231,7 +231,7 @@ export default function Garcy3DZoomGallery({
                     }}
                   />
                   {/* Subtle dark bottom vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#08090C]/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08090C]/70 via-transparent to-transparent pointer-events-none" />
                 </div>
               </div>
             );
@@ -246,12 +246,12 @@ export default function Garcy3DZoomGallery({
             <div className="space-y-5 animate-fadeIn">
               {/* Category & Date Line */}
               <div className="flex flex-wrap items-center gap-3">
-                <span className="px-3 py-1 rounded-full bg-[#E5A93C]/15 border border-[#E5A93C]/40 text-[#E5A93C] text-xs font-semibold uppercase tracking-wider">
+                <span className="px-3 py-1 rounded-full bg-[var(--aac-burgundy)] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm">
                   {activeItem.category || activeItem.categories || activeItem.type || "Event"}
                 </span>
 
-                <span className="text-xs text-[#9E988A] flex items-center gap-1.5 font-medium">
-                  <FaCalendarAlt className="text-[#E5A93C] text-[11px]" />
+                <span className="px-2.5 py-0.5 rounded-full bg-[color-mix(in_srgb,var(--aac-teal)_18%,var(--aac-surface))] border border-[var(--aac-teal)] text-xs text-[var(--aac-text-primary)] flex items-center gap-1.5 font-mono font-bold">
+                  <FaCalendarAlt className="text-[var(--aac-teal)] text-xs" />
                   <span>
                     {activeItem.date ||
                       (activeItem.publishedAt
@@ -262,23 +262,23 @@ export default function Garcy3DZoomGallery({
               </div>
 
               {/* Event Title */}
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-sans tracking-tight leading-snug">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[var(--aac-text-primary)] font-sans tracking-tight leading-snug">
                 {activeItem.title || activeItem.event}
               </h2>
 
               {/* Venue / Location */}
               {(activeItem.location || activeItem.venue || activeItem.registry) && (
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-[#9E988A]">
-                  <FaMapMarkerAlt className="text-[#E5A93C] text-xs flex-shrink-0" />
-                  <span className="text-white/90 font-medium">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-[var(--aac-text-secondary)]">
+                  <FaMapMarkerAlt className="text-[var(--aac-primary)] text-xs flex-shrink-0" />
+                  <span className="text-[var(--aac-text-primary)] font-bold">
                     {activeItem.location || activeItem.venue || activeItem.registry}
                   </span>
                 </div>
               )}
 
               {/* Full Event Narrative Description */}
-              <div className="bg-[#111318] border border-[#2A261F] p-5 sm:p-6 rounded-2xl text-xs sm:text-sm text-[#9E988A] leading-relaxed font-sans shadow-lg">
-                <p className="text-white/90">
+              <div className="bg-[var(--aac-surface)] border border-[var(--aac-border)] p-5 sm:p-6 rounded-2xl text-sm font-medium text-[var(--aac-text-primary)] leading-relaxed font-sans shadow-lg">
+                <p>
                   {activeItem.description ||
                     activeItem.content ||
                     activeItem.detailedDescription ||
@@ -287,8 +287,8 @@ export default function Garcy3DZoomGallery({
                 </p>
 
                 {activeItem.participants && (
-                  <div className="mt-3 pt-3 border-t border-[#2A261F] text-xs text-[#E5A93C] font-semibold">
-                    Delegation: <span className="text-white/90">{activeItem.participants}</span>
+                  <div className="mt-3 pt-3 border-t border-[var(--aac-border)] text-xs text-[var(--aac-teal)] font-mono font-bold">
+                    Delegation: <span className="text-[var(--aac-text-primary)] font-semibold">{activeItem.participants}</span>
                   </div>
                 )}
               </div>
@@ -298,10 +298,10 @@ export default function Garcy3DZoomGallery({
                 {activeItem.path || activeItem.link || activeItem.ctaLink ? (
                   <Link
                     href={activeItem.path || activeItem.link || activeItem.ctaLink || "#"}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#F6C463] text-[#08090C] text-xs font-bold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(229,169,60,0.35)] cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[var(--aac-primary)] hover:bg-[var(--aac-primary-hover)] text-[var(--aac-primary-contrast)] text-xs font-bold uppercase tracking-wider transition-all shadow-[0_0_15px_color-mix(in_srgb,var(--aac-primary)_35%,transparent)] cursor-pointer"
                   >
                     <span>{activeItem.ctaText || "Explore Details"}</span>
-                    <FaExternalLinkAlt className="text-[10px]" />
+                    <FaExternalLinkAlt className="text-xs" />
                   </Link>
                 ) : null}
 
@@ -310,7 +310,7 @@ export default function Garcy3DZoomGallery({
                     href={activeItem.githubRepo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-xl bg-[#111318] border border-[#2A261F] hover:border-[#E5A93C] text-[#9E988A] hover:text-[#E5A93C] flex items-center justify-center transition-all cursor-pointer"
+                    className="w-10 h-10 rounded-xl bg-[var(--aac-surface)] border border-[var(--aac-border)] hover:border-[var(--aac-teal)] text-[var(--aac-text-secondary)] hover:text-[var(--aac-teal)] flex items-center justify-center transition-all cursor-pointer"
                     title="GitHub Repository"
                   >
                     <FaGithub className="text-base" />
@@ -325,14 +325,14 @@ export default function Garcy3DZoomGallery({
       {/* ====================================================================
           CLEAN BOTTOM NAVIGATION CONTROLS (Prev / Next & Item Title)
           ==================================================================== */}
-      <div className="mt-8 pt-4 border-t border-[#2A261F] flex flex-wrap items-center justify-between gap-4 text-xs text-[#9E988A]">
+      <div className="mt-8 pt-4 border-t border-[var(--aac-border)] flex flex-wrap items-center justify-between gap-4 text-xs font-bold text-[var(--aac-text-secondary)]">
         {/* Left & Right Step Buttons */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => handleStep(-1)}
             disabled={activeIndex <= 0}
-            className="w-9 h-9 rounded-xl bg-[#111318] border border-[#2A261F] text-white hover:text-[#E5A93C] disabled:opacity-30 disabled:hover:text-white flex items-center justify-center transition-all cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-[var(--aac-surface)] border border-[var(--aac-border)] text-[var(--aac-text-primary)] hover:text-[var(--aac-primary)] hover:border-[var(--aac-primary)] disabled:opacity-30 flex items-center justify-center transition-all cursor-pointer"
             aria-label="Previous"
           >
             <FaChevronLeft className="text-xs" />
@@ -341,18 +341,18 @@ export default function Garcy3DZoomGallery({
             type="button"
             onClick={() => handleStep(1)}
             disabled={activeIndex >= items.length - 1}
-            className="w-9 h-9 rounded-xl bg-[#111318] border border-[#2A261F] text-white hover:text-[#E5A93C] disabled:opacity-30 disabled:hover:text-white flex items-center justify-center transition-all cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-[var(--aac-surface)] border border-[var(--aac-border)] text-[var(--aac-text-primary)] hover:text-[var(--aac-primary)] hover:border-[var(--aac-primary)] disabled:opacity-30 flex items-center justify-center transition-all cursor-pointer"
             aria-label="Next"
           >
             <FaChevronRight className="text-xs" />
           </button>
-          <span className="ml-2 font-mono text-xs text-[#E5A93C] font-bold">
+          <span className="ml-2 font-mono text-xs text-[var(--aac-primary)] font-bold">
             {activeIndex + 1} / {items.length}
           </span>
         </div>
 
         {/* Center Current Title */}
-        <div className="text-center font-sans font-semibold text-white/90 text-xs sm:text-sm truncate max-w-sm sm:max-w-md">
+        <div className="text-center font-sans font-bold text-[var(--aac-text-primary)] text-sm truncate max-w-sm sm:max-w-md">
           {activeItem?.title || activeItem?.event}
         </div>
 
@@ -365,10 +365,10 @@ export default function Garcy3DZoomGallery({
               onClick={() => {
                 targetProgress.current = i;
               }}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+              className={`h-2 rounded-full transition-all cursor-pointer ${
                 activeIndex === i
-                  ? "w-6 bg-[#E5A93C]"
-                  : "w-1.5 bg-[#2A261F] hover:bg-white/40"
+                  ? "w-6 bg-[var(--aac-primary)]"
+                  : "w-2 bg-[var(--aac-border)] hover:bg-[var(--aac-text-secondary)]"
               }`}
               aria-label={`Jump to ${i + 1}`}
             />

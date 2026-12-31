@@ -28,19 +28,37 @@ function OrgTreePortraitCard({
   person,
   badgeLabel,
   subLabel,
-  accentColor = "var(--aac-primary, #B97858)",
+  accentColor = "var(--aac-primary)",
   isExecutive = false,
   onClick,
   getRef,
 }) {
   const [hovered, setHovered] = useState(false);
+  const [cardSide, setCardSide] = useState("right");
+  const cardBtnRef = useRef(null);
+
+  const assignRefs = useCallback(
+    (el) => {
+      cardBtnRef.current = el;
+      if (typeof getRef === "function") getRef(el);
+    },
+    [getRef]
+  );
+
+  const handleMouseEnter = () => {
+    if (cardBtnRef.current && typeof window !== "undefined") {
+      const rect = cardBtnRef.current.getBoundingClientRect();
+      setCardSide(rect.right + 260 > window.innerWidth ? "left" : "right");
+    }
+    setHovered(true);
+  };
 
   return (
     <button
-      ref={getRef}
+      ref={assignRefs}
       type="button"
       onClick={() => onClick(person)}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
       className="org-uniform-card"
       style={{
@@ -48,26 +66,37 @@ function OrgTreePortraitCard({
         height: "var(--tree-card-h, 214px)",
         padding: 0,
         borderRadius: 14,
-        overflow: "hidden",
+        overflow: "visible",
         cursor: "pointer",
         textAlign: "left",
-        background: "#1B1C18",
-        border: hovered
-          ? `2px solid ${accentColor}`
-          : isExecutive
-            ? "1.5px solid var(--aac-primary, #B97858)"
-            : "1px solid var(--aac-border, #535448)",
-        borderTop: !isExecutive ? `2.5px solid ${accentColor}` : undefined,
-        boxShadow: hovered
-          ? `0 20px 42px rgba(0, 0, 0, 0.55), 0 0 0 2px ${accentColor}38`
-          : "0 12px 28px rgba(0, 0, 0, 0.38)",
-        transform: hovered ? "translateY(-4px) scale(1.03)" : "translateY(0) scale(1)",
-        transition: "all 0.26s cubic-bezier(0.16, 1, 0.3, 1)",
+        background: "transparent",
+        border: "none",
         position: "relative",
-        zIndex: hovered ? 30 : 12,
+        zIndex: hovered ? 50 : 12,
         flexShrink: 0,
       }}
     >
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          borderRadius: 14,
+          overflow: "hidden",
+          background: "var(--aac-bg-elevated)",
+          border: hovered
+            ? `2px solid ${accentColor}`
+            : isExecutive
+              ? "1.5px solid var(--aac-primary)"
+              : "1px solid var(--aac-border)",
+          borderTop: !isExecutive ? `3px solid ${accentColor}` : undefined,
+          boxShadow: hovered
+            ? `0 20px 42px rgba(0, 0, 0, 0.55), 0 0 0 2px color-mix(in srgb, ${accentColor} 28%, transparent)`
+            : "0 12px 28px rgba(0, 0, 0, 0.38)",
+          transform: hovered ? "translateY(-4px) scale(1.03)" : "translateY(0) scale(1)",
+          transition: "all 0.26s cubic-bezier(0.16, 1, 0.3, 1)",
+          position: "relative",
+        }}
+      >
       <img
         src={resolvePortraitUrl(person.image)}
         alt={person.name}
@@ -114,16 +143,16 @@ function OrgTreePortraitCard({
             position: "absolute",
             top: 8,
             left: 8,
-            padding: "2.5px 8px",
+            padding: "3px 9px",
             borderRadius: 999,
-            background: "rgba(18, 19, 15, 0.72)",
+            background: "rgba(13, 15, 19, 0.82)",
             backdropFilter: "blur(6px)",
-            border: `1px solid ${accentColor}88`,
-            color: isExecutive ? "var(--aac-copper-light, #DDAF8D)" : accentColor,
+            border: `1px solid color-mix(in srgb, ${accentColor} 65%, transparent)`,
+            color: "#F7F5F0",
             fontFamily: "IBM Plex Mono, monospace",
-            fontSize: 8.5,
+            fontSize: 12,
             fontWeight: 700,
-            letterSpacing: "0.08em",
+            letterSpacing: "0.06em",
             textTransform: "uppercase",
           }}
         >
@@ -133,6 +162,7 @@ function OrgTreePortraitCard({
 
       {/* Transparent floating nameplate directly over portrait bottom edge */}
       <div
+        className="aac-on-photo"
         style={{
           position: "absolute",
           left: 0,
@@ -147,9 +177,9 @@ function OrgTreePortraitCard({
           style={{
             fontFamily: "Space Grotesk, sans-serif",
             fontWeight: 700,
-            fontSize: 13,
+            fontSize: 13.5,
             lineHeight: 1.2,
-            color: "#FAF8F2",
+            color: "#F7F5F0",
             textShadow: "0 1px 6px rgba(0, 0, 0, 0.92)",
           }}
         >
@@ -159,19 +189,65 @@ function OrgTreePortraitCard({
           <div
             style={{
               fontFamily: "IBM Plex Mono, monospace",
-              fontSize: 8.5,
+              fontSize: 12,
               lineHeight: 1.25,
-              color: accentColor,
+              color: "#F7F5F0",
               marginTop: 3,
               fontWeight: 600,
-              letterSpacing: "0.03em",
+              letterSpacing: "0.02em",
               textShadow: "0 1px 5px rgba(0, 0, 0, 0.95)",
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
             }}
           >
             {subLabel}
           </div>
         )}
       </div>
+      </div>
+
+      {/* Hover Side Quick-Info Card beside Portrait */}
+      {hovered && (
+        <div
+          className={`hidden md:flex flex-col gap-1.5 w-[245px] p-3.5 rounded-xl border shadow-2xl pointer-events-none ${
+            cardSide === "left" ? "right-full mr-3" : "left-full ml-3"
+          }`}
+          style={{
+            position: "absolute",
+            top: "50%",
+            transform: "translateY(-50%)",
+            background: "var(--aac-surface)",
+            backdropFilter: "blur(12px)",
+            borderColor: accentColor,
+            zIndex: 65,
+          }}
+        >
+          <span
+            className="font-mono text-xs uppercase tracking-wider font-bold"
+            style={{ color: accentColor }}
+          >
+            {person.domain || person.department || badgeLabel || "Core Committee"}
+          </span>
+          <div className="font-sans font-bold text-sm leading-snug" style={{ color: "var(--aac-text-primary)" }}>
+            {person.name}
+          </div>
+          <div className="font-mono text-xs uppercase font-bold" style={{ color: "var(--aac-primary)" }}>
+            {person.designation || subLabel}
+          </div>
+          <p className="font-sans text-sm font-medium leading-relaxed" style={{ color: "var(--aac-text-secondary)" }}>
+            {person.about
+              ? person.about.slice(0, 105) + (person.about.length > 105 ? "..." : "")
+              : `Core Committee Member at AAC GRIET.${person.department ? ` Dept: ${person.department}.` : ""}`}
+          </p>
+          <div
+            className="pt-1.5 border-t font-mono text-xs font-bold uppercase tracking-wider"
+            style={{ borderColor: "var(--aac-border)", color: "var(--aac-primary)" }}
+          >
+            Click to view dossier &rarr;
+          </div>
+        </div>
+      )}
     </button>
   );
 }
@@ -234,7 +310,7 @@ export default function CoreCommitteeTree({ members = [], year, onSelectPerson }
       if (Math.abs(first.top - last.top) < 24) {
         paths.push({
           d: `M ${first.right.toFixed(1)} ${bridgeY.toFixed(1)} L ${last.left.toFixed(1)} ${bridgeY.toFixed(1)}`,
-          stroke: "var(--aac-primary, #B97858)",
+          stroke: "var(--aac-primary)",
           width: 2,
           opacity: 0.85,
         });
@@ -244,11 +320,11 @@ export default function CoreCommitteeTree({ members = [], year, onSelectPerson }
         trunkX = first.cx;
         trunkStartY = first.bottom;
       }
-      dots.push({ x: trunkX, y: trunkStartY, color: "var(--aac-copper-light, #DDAF8D)", r: 3.5 });
+      dots.push({ x: trunkX, y: trunkStartY, color: "var(--aac-primary)", r: 3.5 });
     } else if (execBoxes.length === 1) {
       trunkX = execBoxes[0].cx;
       trunkStartY = execBoxes[0].bottom;
-      dots.push({ x: trunkX, y: trunkStartY, color: "var(--aac-copper-light, #DDAF8D)", r: 3.5 });
+      dots.push({ x: trunkX, y: trunkStartY, color: "var(--aac-primary)", r: 3.5 });
     }
 
     // Tier 2: Horizontal distribution bus directly to Domain Heads when Heads share a row
@@ -264,16 +340,16 @@ export default function CoreCommitteeTree({ members = [], year, onSelectPerson }
         if (busY > trunkStartY + 4) {
           paths.push({
             d: `M ${trunkX.toFixed(1)} ${trunkStartY.toFixed(1)} L ${trunkX.toFixed(1)} ${busY.toFixed(1)}`,
-            stroke: "var(--aac-primary, #B97858)",
+            stroke: "var(--aac-primary)",
             width: 2,
             opacity: 0.85,
           });
-          dots.push({ x: trunkX, y: busY, color: "var(--aac-copper-light, #DDAF8D)", r: 3.5 });
+          dots.push({ x: trunkX, y: busY, color: "var(--aac-primary)", r: 3.5 });
         }
 
         paths.push({
           d: `M ${minX.toFixed(1)} ${busY.toFixed(1)} L ${maxX.toFixed(1)} ${busY.toFixed(1)}`,
-          stroke: "var(--aac-primary, #B97858)",
+          stroke: "var(--aac-primary)",
           width: 2,
           opacity: 0.72,
         });
@@ -439,7 +515,7 @@ export default function CoreCommitteeTree({ members = [], year, onSelectPerson }
               person={person}
               badgeLabel={getExecutiveBadge(person.designation)}
               isExecutive
-              accentColor="var(--aac-copper-light, #DDAF8D)"
+              accentColor="var(--aac-primary)"
               onClick={onSelectPerson}
               getRef={(el) => {
                 execRefs.current[idx] = el;
@@ -484,11 +560,12 @@ export default function CoreCommitteeTree({ members = [], year, onSelectPerson }
                       width: "var(--tree-card-w, 178px)",
                       padding: "14px 12px",
                       borderRadius: 12,
-                      border: `1px dashed ${domain.accent}88`,
-                      background: "var(--aac-bg-elevated, #2D2E28)",
+                      border: `1px dashed color-mix(in srgb, ${domain.accent} 55%, transparent)`,
+                      background: "var(--aac-bg-elevated)",
                       textAlign: "center",
                       fontFamily: "IBM Plex Mono, monospace",
-                      fontSize: 10,
+                      fontSize: 12,
+                      fontWeight: 700,
                       color: domain.accent,
                     }}
                   >
@@ -531,7 +608,7 @@ export default function CoreCommitteeTree({ members = [], year, onSelectPerson }
             flexWrap: "wrap",
             marginTop: 40,
             paddingTop: 28,
-            borderTop: "1px dashed rgba(185, 120, 88, 0.32)",
+            borderTop: "1px dashed color-mix(in srgb, var(--aac-primary) 35%, transparent)",
           }}
         >
           {tree.generalMembers.map((person, idx) => (
@@ -539,7 +616,7 @@ export default function CoreCommitteeTree({ members = [], year, onSelectPerson }
               key={person.id || person.name || idx}
               person={person}
               subLabel="Assistant Coordinator"
-              accentColor="var(--aac-copper-light, #DDAF8D)"
+              accentColor="var(--aac-teal)"
               onClick={onSelectPerson}
               getRef={(el) => {
                 generalRefs.current[idx] = el;

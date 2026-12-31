@@ -126,8 +126,8 @@ export default function GarcyLogoParticleField({
           let b = data[idx + 2];
           const a = data[idx + 3];
 
-          // Skip transparent or white/near-white background pixels (including JPEG edge fringe)
-          const isWhiteBg = r > 205 && g > 205 && b > 205;
+          // Skip transparent or bright/off-white JPEG background pixels (including edge compression noise)
+          const isWhiteBg = r > 188 && g > 188 && b > 188;
           if (a > 60 && !isWhiteBg) {
             // Keep black magnet C clearly legible on pure black backgrounds while preserving its dark gunmetal tone
             if (darkBg && r < 55 && g < 55 && b < 55) {

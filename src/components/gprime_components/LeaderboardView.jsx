@@ -98,7 +98,7 @@ function PodiumCard({ team, score, type, index }) {
                 {team}
             </p>
 
-            <p style={{ color: '#f97316', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.75rem' }}>
+            <p style={{ color: '#E5A93C', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.75rem' }}>
                 {Number.isInteger(score) ? score : score.toFixed(3)} pts
             </p>
 
@@ -157,7 +157,7 @@ export default function LeaderboardView({ data }) {
                             padding: '0.5rem 1rem', borderRadius: '2rem',
                             background: sortBy === opt.id ? 'rgba(249,115,22,0.15)' : 'rgba(255,255,255,0.05)',
                             border: `1px solid ${sortBy === opt.id ? 'rgba(249,115,22,0.5)' : 'rgba(255,255,255,0.1)'}`,
-                            color: sortBy === opt.id ? '#f97316' : 'rgba(255,255,255,0.6)',
+                            color: sortBy === opt.id ? '#E5A93C' : 'rgba(255,255,255,0.6)',
                             cursor: 'pointer', transition: 'all 0.2s',
                             fontWeight: 600, fontSize: '0.85rem'
                         }}
@@ -216,7 +216,7 @@ export default function LeaderboardView({ data }) {
                                         <td style={{ padding: '1rem 1.5rem', fontWeight: 700, fontSize: '0.95rem' }}>
                                             {t.team_name}
                                         </td>
-                                        <td style={{ padding: '1rem 1.5rem', textAlign: 'right', fontWeight: 900, color: '#f97316', fontVariantNumeric: 'tabular-nums' }}>
+                                        <td style={{ padding: '1rem 1.5rem', textAlign: 'right', fontWeight: 900, color: '#E5A93C', fontVariantNumeric: 'tabular-nums' }}>
                                             {Number.isInteger(score) ? score : score.toFixed(3)}
                                         </td>
                                     </tr>

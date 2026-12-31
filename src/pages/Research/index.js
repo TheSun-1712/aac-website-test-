@@ -214,7 +214,7 @@ export default function ResearchPage() {
         />
 
         {/* Full-Viewport Edge-to-Edge 2.5D Monograph Road */}
-        <div className="pt-[104px] w-full">
+        <div className="w-full" style={{ paddingTop: "calc(var(--aac-header-height, 0px) + 6px)" }}>
           <GarcyResearchObservatory items={displayResearch} />
         </div>
 

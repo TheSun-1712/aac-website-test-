@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Head from "next/head";
-import Link from "next/link";
 import BackgroundVideo from "@/components/BackgroundVideo";
 import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyFooter from "@/components/garcy/GarcyFooter";
@@ -8,12 +7,12 @@ import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
 import GarcyDomainsGlobeShowcase from "@/components/garcy/GarcyDomainsGlobeShowcase";
 import {
-  FaGraduationCap,
-  FaCheckCircle,
-  FaShieldAlt,
-  FaRocket,
-  FaMapMarkerAlt,
-  FaExternalLinkAlt,
+  FaArrowRight,
+  FaArrowDown,
+  FaBuilding,
+  FaChalkboardTeacher,
+  FaLaptopCode,
+  FaUsers,
 } from "react-icons/fa";
 
 export default function AboutPage() {
@@ -24,75 +23,61 @@ export default function AboutPage() {
   const selectionSteps = [
     {
       step: "01",
-      phase: "STAGE 01",
-      title: "Registration & Profile Submission",
-      subtitle: "Open Application Window",
+      title: "Registration",
       description:
-        "Candidates register basic academic credentials, highlight technical interests, and nominate their target domain of specialization.",
-      criteria: "Open to all enrolled engineering students at GRIET with foundational interest in software, electronics, or AI.",
-      deliverable: "Online registration form & brief statement of engineering purpose.",
-      status: "ROUND 01",
-      tag: "NO PRIOR EXPERIENCE REQUIRED",
+        "Students simply need to fill out the registration form with their basic details and preferred domain. No academic evaluation at this stage.",
     },
     {
       step: "02",
-      phase: "STAGE 02",
       title: "Online Assessment Test",
-      subtitle: "Algorithmic & Domain Diagnostics",
       description:
-        "A structured technical assessment evaluating algorithmic logic, quantitative problem-solving, and foundational domain concepts.",
-      criteria: "Score-based qualification evaluating analytical problem solving, logical flow, and aptitude.",
-      deliverable: "Proctored 60-minute technical evaluation.",
-      status: "ROUND 02",
-      tag: "MERIT EVALUATION",
+        "Candidates take a comprehensive online test to evaluate their technical knowledge and problem-solving abilities. Only those who clear this round proceed to the next stage.",
     },
     {
       step: "03",
-      phase: "STAGE 03",
       title: "Research Paper Writing",
-      subtitle: "Scientific Inquiry & Technical Synthesis",
       description:
-        "Candidates author an in-depth technical brief or literature review on emerging trends in their selected domain, demonstrating scholarly curiosity.",
-      criteria: "Clarity of technical thought, literature citation, analytical depth, and originality.",
-      deliverable: "Formal IEEE-style 2-page technical summary on assigned topics.",
-      status: "ROUND 03",
-      tag: "RESEARCH RIGOR",
+        "Selected candidates demonstrate their research capabilities by writing a technical paper on assigned topics relevant to their chosen domain.",
     },
     {
       step: "04",
-      phase: "STAGE 04",
-      title: "Technical Defense & Oral Interview",
-      subtitle: "Panel Oral Defense",
+      title: "Interview",
       description:
-        "Face-to-face panel defense evaluating technical depth, the submitted research paper, problem approach, teamwork, and cultural alignment with AAC.",
-      criteria: "Oral communication of engineering principles, passion for research, and problem adaptability.",
-      deliverable: "20-minute technical presentation & interview session.",
-      status: "ROUND 04",
-      tag: "PANEL REVIEW",
+        "Personal interview round to assess passion, technical depth, and alignment with AAC's research vision. Questions are asked about the submitted research paper and overall technical understanding.",
     },
     {
       step: "05",
-      phase: "STAGE 05",
-      title: "Final Induction & Lab Onboarding",
-      subtitle: "Official Cohort Onboarding",
+      title: "Final Selection",
       description:
-        "Successful candidates officially join the AAC family, gain access to specialized research laboratories, and are paired with senior cohort mentors.",
-      criteria: "Top percentile cumulative performance across all previous evaluation stages.",
-      deliverable: "AAC Research Fellow Access & Project Cohort Allocation.",
-      status: "FINAL INDUCTION",
-      tag: "ACTIVE FELLOWSHIP",
+        "Students who successfully pass the interview round receive their final selection and officially join AAC to begin their journey in advanced academic research.",
     },
   ];
 
-  const currentStep = selectionSteps[activeStep];
+  const classroomHighlights = [
+    {
+      icon: FaBuilding,
+      title: "Dedicated Classrooms",
+      subtitle: "Modern labs equipped with latest technology",
+    },
+    {
+      icon: FaChalkboardTeacher,
+      title: "Interactive Learning",
+      subtitle: "Hands-on sessions with whiteboards and projectors",
+    },
+    {
+      icon: FaLaptopCode,
+      title: "Practical Sessions",
+      subtitle: "Live coding and project development",
+    },
+  ];
 
   return (
     <>
       <Head>
-        <title>ABOUT AAC GRIET // ADVANCED ACADEMIC CENTER</title>
+        <title>About AAC | Advanced Academic Center - GRIET</title>
         <meta
           name="description"
-          content="Advanced Academic Center (AAC) of GRIET, Hyderabad is an inter-disciplinary research center and elite technology incubator established in 2004."
+          content="Discover the Advanced Academic Center - where innovation meets excellence in technological education and research."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -104,148 +89,346 @@ export default function AboutPage() {
       <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
-      <main className="stage about-page relative overflow-hidden bg-[var(--bg)] text-[var(--cloud-white)] min-h-screen pb-20">
-
+      <main
+        className="stage about-page relative overflow-hidden min-h-screen pb-20"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
         {/* Floating Header */}
         <GarcyNavbar
           onOpenSearch={() => setSearchOpen(true)}
           onOpenCaseStudies={() => setCaseStudiesOpen(true)}
         />
 
-        {/* Hero Section */}
-        <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-[#535448]">
+        {/* Hero / What is AAC */}
+        <section
+          className="pt-10 sm:pt-14 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+          style={{ borderBottom: "1px solid var(--aac-border)" }}
+        >
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span
+              className="inline-block px-3.5 py-1 rounded-full font-mono text-xs font-bold uppercase tracking-wider mb-3"
+              style={{
+                background: "var(--aac-primary)",
+                color: "var(--aac-primary-contrast)",
+              }}
+            >
+              Learn About Us
+            </span>
+            <h1
+              className="font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight font-sans mb-4"
+              style={{ color: "var(--aac-text-primary)" }}
+            >
+              About AAC
+            </h1>
+            <p
+              className="text-base sm:text-lg leading-relaxed font-sans font-medium"
+              style={{ color: "var(--aac-text-secondary)" }}
+            >
+              Discover the Advanced Academic Center - where innovation meets excellence in technological education and research.
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
-            {/* Left Column: Mission Narrative */}
-            <div className="lg:col-span-7">
-              <h1 className="font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tighter leading-none mb-6 text-[#F0EDE3] font-sans">
-                About <br />
-                <span className="italic font-serif font-normal text-[#82977A] lowercase tracking-normal text-3xl sm:text-5xl">
-                  the center.
+            {/* Left Column: What is AAC */}
+            <div className="lg:col-span-7 space-y-5">
+              <div>
+                <span
+                  className="font-mono text-xs font-bold uppercase tracking-wider block mb-1.5"
+                  style={{ color: "var(--aac-primary)" }}
+                >
+                  What is AAC?
                 </span>
-              </h1>
+                <h2
+                  className="font-extrabold text-2xl sm:text-3xl tracking-tight font-sans"
+                  style={{ color: "var(--aac-text-primary)" }}
+                >
+                  Advanced Academic Center
+                </h2>
+              </div>
 
-              <p className="text-base sm:text-lg text-[#C0BBAE] leading-relaxed font-sans mb-6 font-normal">
-                The <strong className="text-[#F0EDE3] font-bold">Advanced Academic Center (AAC)</strong> of GRIET, Hyderabad is an inter-disciplinary research center and technology incubator. Conceived in 2004 by Dr. S.N.N. Pandit, AAC empowers ambitious student researchers to engineer production systems, file patents, publish peer-reviewed papers, and launch commercial ventures.
-              </p>
+              <div
+                className="space-y-4 text-sm sm:text-base leading-relaxed font-sans font-medium"
+                style={{ color: "var(--aac-text-secondary)" }}
+              >
+                <p>
+                  The Advanced Academic Center (AAC) is GRIET&apos;s premier technology club and research hub, where passionate students dive deep into cutting-edge technologies and innovative project development.
+                </p>
+                <p>
+                  Founded with the vision of bridging the gap between academic learning and industry requirements, AAC serves as a catalyst for technological innovation and research excellence.
+                </p>
+                <p>
+                  We foster a collaborative environment where students work on real-world projects, conduct research, participate in hackathons, and develop solutions that make a meaningful impact on society.
+                </p>
+              </div>
 
-              <div className="flex flex-wrap gap-2 text-xs font-mono text-[#C0BBAE]">
-                <span className="px-3 py-1.5 rounded-lg bg-[#36372F] border border-[#535448] text-[#F0EDE3]">
-                  Room 3614, Block 3, GRIET
-                </span>
+              <div className="flex flex-wrap gap-2.5 pt-1 text-xs font-mono font-bold">
+                {["Innovation Hub", "Research Center", "Tech Community"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3.5 py-2 rounded-xl border"
+                    style={{
+                      background: "color-mix(in srgb, var(--aac-primary) 12%, var(--aac-surface))",
+                      borderColor: "color-mix(in srgb, var(--aac-primary) 40%, var(--aac-border))",
+                      color: "var(--aac-text-primary)",
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
 
-            {/* Right Column: Key Metric Tiles */}
+            {/* Right Column: Official Stats */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
-                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">FOUNDING</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#DDAF8D] my-1 font-sans">
-                  2004
+              {[
+                { value: "500+", label: "Projects Completed", tone: "var(--aac-primary)", valColor: "var(--aac-primary)" },
+                { value: "50+", label: "Active Members", tone: "var(--aac-teal)", valColor: "var(--aac-text-primary)" },
+                { value: "10+", label: "Publications", tone: "var(--aac-burgundy)", valColor: "var(--aac-text-primary)" },
+                { value: "20+", label: "Years Legacy", tone: "var(--aac-primary-hover)", valColor: "var(--aac-primary)" },
+              ].map((m) => (
+                <div
+                  key={m.label}
+                  className="aac-emboss-card rounded-2xl p-6 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
+                  style={{
+                    background: `color-mix(in srgb, ${m.tone} 13%, var(--aac-surface))`,
+                    border: `1px solid color-mix(in srgb, ${m.tone} 36%, var(--aac-border))`,
+                    borderTop: `3px solid ${m.tone}`,
+                  }}
+                >
+                  <div
+                    className="text-3xl sm:text-4xl font-extrabold mb-2 font-sans tracking-tight"
+                    style={{ color: m.valColor }}
+                  >
+                    {m.value}
+                  </div>
+                  <span
+                    className="font-mono text-xs font-bold uppercase tracking-wide"
+                    style={{ color: "var(--aac-text-secondary)" }}
+                  >
+                    {m.label}
+                  </span>
                 </div>
-                <span className="font-mono text-[10px] text-[#C0BBAE]">20+ YRS HERITAGE</span>
-              </div>
-
-              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
-                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">PROJECTS</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#F0EDE3] my-1 font-sans">
-                  50+
-                </div>
-                <span className="font-mono text-[10px] text-[#82977A] font-semibold">PROTOTYPES</span>
-              </div>
-
-              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
-                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">PATENTS</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#A75B65] my-1 font-sans">
-                  2
-                </div>
-                <span className="font-mono text-[10px] text-[#C0BBAE]">PUBLISHED IP</span>
-              </div>
-
-              <div className="garcy-glass-card p-6 border border-[#535448] bg-[#36372F]">
-                <span className="font-mono text-[10px] text-[#C0BBAE] uppercase">COHORT</span>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#F0EDE3] my-1 font-sans">
-                  400+
-                </div>
-                <span className="font-mono text-[10px] text-[#82977A] font-semibold">RESEARCH FELLOWS</span>
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 5 Specialized Research Domains & 3D Interactive Globe Showcase */}
+        {/* Technology Domains Interactive 3D Showcase */}
         <GarcyDomainsGlobeShowcase />
 
-        {/* 5-Stage Selection & Induction Protocol */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-[#535448]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[10.5px] font-semibold tracking-wide uppercase mb-3 border bg-[#82977A]/15 border-[#82977A]/40 text-[#82977A]">
-                <span>02 // Recruitment &amp; Onboarding</span>
-              </div>
-              <h2 className="font-extrabold text-3xl sm:text-5xl tracking-tighter text-[#F0EDE3] uppercase font-sans">
-                5-Stage Induction.
-              </h2>
-            </div>
-            <p className="mt-4 md:mt-0 text-xs sm:text-sm text-[#C0BBAE] max-w-sm font-sans font-normal leading-relaxed">
-              Every student cohort undergoes a rigorous merit-driven selection process evaluating aptitude, literature synthesis, and oral defense.
+        {/* 5-Stage Selection Process Flowchart */}
+        <section
+          className="py-16 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto"
+          style={{ borderBottom: "1px solid var(--aac-border)" }}
+        >
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span
+              className="inline-block px-3.5 py-1 rounded-full font-mono text-xs font-bold uppercase tracking-wider mb-3"
+              style={{
+                background: "var(--aac-teal)",
+                color: "#FFFFFF",
+              }}
+            >
+              Join Us
+            </span>
+            <h2
+              className="font-extrabold text-3xl sm:text-5xl tracking-tight font-sans mb-3"
+              style={{ color: "var(--aac-text-primary)" }}
+            >
+              Selection Process
+            </h2>
+            <p
+              className="text-sm sm:text-base font-sans font-medium leading-relaxed"
+              style={{ color: "var(--aac-text-secondary)" }}
+            >
+              Our rigorous selection process ensures we identify the most passionate and talented students
             </p>
           </div>
 
-          {/* Steps Timeline Selector */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-8">
+          {/* Connected Flowchart Pipeline */}
+          <div className="flex flex-col lg:flex-row items-stretch gap-3 lg:gap-0">
             {selectionSteps.map((s, idx) => {
               const isSelected = activeStep === idx;
+              const isLast = idx === selectionSteps.length - 1;
+              const triadTones = [
+                "var(--aac-primary)",
+                "var(--aac-teal)",
+                "var(--aac-burgundy)",
+              ];
+              const tone = triadTones[idx % triadTones.length];
               return (
-                <button
-                  key={s.step}
-                  type="button"
-                  onClick={() => setActiveStep(idx)}
-                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${isSelected
-                    ? "bg-[#36372F] border-[#82977A] shadow-md"
-                    : "bg-[#2D2E28] border-[#535448] hover:border-[#82977A]/60"
-                    }`}
-                >
-                  <div className="text-[10px] font-mono text-[#82977A] font-bold mb-1">
-                    {s.phase}
+                <div key={s.step} className="flex flex-col lg:flex-row items-stretch flex-1 min-w-0">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveStep(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveStep(idx);
+                      }
+                    }}
+                    className="aac-emboss-card w-full rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 cursor-pointer hover:-translate-y-1"
+                    style={{
+                      background: isSelected
+                        ? `color-mix(in srgb, ${tone} 20%, var(--aac-surface))`
+                        : `color-mix(in srgb, ${tone} 11%, var(--aac-surface))`,
+                      border: isSelected
+                        ? `2px solid ${tone}`
+                        : `1px solid color-mix(in srgb, ${tone} 34%, var(--aac-border))`,
+                      borderTop: `3px solid ${tone}`,
+                    }}
+                  >
+                    <div>
+                      <span
+                        className="w-9 h-9 rounded-full flex items-center justify-center font-mono text-xs font-extrabold shadow-sm mb-4"
+                        style={{
+                          background: tone,
+                          color: idx % triadTones.length === 0 ? "var(--aac-primary-contrast)" : "#FFFFFF",
+                        }}
+                      >
+                        {s.step}
+                      </span>
+
+                      <h3
+                        className="text-lg font-extrabold font-sans leading-snug mb-2"
+                        style={{ color: "var(--aac-text-primary)" }}
+                      >
+                        {s.title}
+                      </h3>
+
+                      <p
+                        className="text-sm font-medium leading-relaxed font-sans"
+                        style={{ color: "var(--aac-text-secondary)" }}
+                      >
+                        {s.description}
+                      </p>
+                    </div>
                   </div>
-                  <div className="text-xs font-bold text-[#F0EDE3] font-sans truncate">
-                    {s.title}
-                  </div>
-                </button>
+
+                  {!isLast && (
+                    <div
+                      className="flex items-center justify-center shrink-0 py-1 lg:py-0 lg:px-1.5"
+                      style={{ color: tone }}
+                      aria-hidden="true"
+                    >
+                      <div className="lg:hidden flex flex-col items-center">
+                        <div className="w-px h-3 opacity-60" style={{ background: tone }} />
+                        <FaArrowDown className="text-xs" />
+                      </div>
+                      <div className="hidden lg:flex items-center">
+                        <div className="w-3 h-px opacity-75" style={{ background: tone }} />
+                        <FaArrowRight className="text-xs -ml-0.5" />
+                      </div>
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
+        </section>
 
-          {/* Active Step Card */}
-          <div className="garcy-glass-card p-6 sm:p-8 border border-[#535448] bg-[#36372F]">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
-              <div>
-                <span className="text-[10px] font-mono text-[#82977A] font-bold uppercase tracking-wider">
-                  {currentStep.phase} &bull; {currentStep.subtitle}
+        {/* Learning Environment / How Classes Work */}
+        <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span
+              className="inline-block px-3.5 py-1 rounded-full font-mono text-xs font-bold uppercase tracking-wider mb-3"
+              style={{
+                background: "var(--aac-burgundy)",
+                color: "#FFFFFF",
+              }}
+            >
+              Learning Environment
+            </span>
+            <h2
+              className="font-extrabold text-3xl sm:text-5xl tracking-tight font-sans"
+              style={{ color: "var(--aac-text-primary)" }}
+            >
+              How Classes Work
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Highlights Stack */}
+            <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+              {classroomHighlights.map((item, idx) => {
+                const Icon = item.icon;
+                const tones = ["var(--aac-primary)", "var(--aac-teal)", "var(--aac-burgundy)"];
+                const tone = tones[idx % tones.length];
+                return (
+                  <div
+                    key={item.title}
+                    className="aac-emboss-card rounded-2xl p-5 flex items-start gap-4"
+                    style={{
+                      background: `color-mix(in srgb, ${tone} 11%, var(--aac-surface))`,
+                      border: `1px solid color-mix(in srgb, ${tone} 32%, var(--aac-border))`,
+                    }}
+                  >
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-lg"
+                      style={{
+                        background: tone,
+                        color: idx === 0 ? "var(--aac-primary-contrast)" : "#FFFFFF",
+                      }}
+                    >
+                      <Icon />
+                    </div>
+                    <div>
+                      <h3
+                        className="font-sans font-extrabold text-base sm:text-lg mb-1"
+                        style={{ color: "var(--aac-text-primary)" }}
+                      >
+                        {item.title}
+                      </h3>
+                      <p
+                        className="font-sans text-sm font-medium"
+                        style={{ color: "var(--aac-text-secondary)" }}
+                      >
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+
+              <div
+                className="rounded-2xl p-5 flex items-center gap-3.5 border"
+                style={{
+                  background: "color-mix(in srgb, var(--aac-primary) 14%, var(--aac-surface))",
+                  borderColor: "color-mix(in srgb, var(--aac-primary) 42%, var(--aac-border))",
+                }}
+              >
+                <FaUsers className="text-xl shrink-0" style={{ color: "var(--aac-primary)" }} />
+                <span
+                  className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider"
+                  style={{ color: "var(--aac-text-primary)" }}
+                >
+                  30-40 students per domain
                 </span>
-                <h3 className="text-2xl font-extrabold text-[#F0EDE3] font-sans mt-1">
-                  {currentStep.title}
-                </h3>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#2D2E28] border border-[#535448] text-[10px] font-mono text-[#DDAF8D] font-bold">
-                {currentStep.tag}
-              </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#C0BBAE] leading-relaxed font-sans mb-6">
-              {currentStep.description}
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#535448] text-xs font-mono text-[#C0BBAE]">
-              <div>
-                <span className="text-[#F0EDE3] font-bold uppercase block mb-1">Eligibility:</span>
-                <span>{currentStep.criteria}</span>
-              </div>
-              <div>
-                <span className="text-[#82977A] font-bold uppercase block mb-1">Deliverable:</span>
-                <span>{currentStep.deliverable}</span>
-              </div>
+            {/* Official Class Environment Narrative */}
+            <div
+              className="lg:col-span-7 aac-emboss-card rounded-2xl p-6 sm:p-8 space-y-4 text-sm sm:text-base leading-relaxed font-sans font-medium"
+              style={{
+                background: "var(--aac-surface)",
+                border: "1px solid var(--aac-border)",
+                color: "var(--aac-text-secondary)",
+              }}
+            >
+              <p>
+                Our classes are conducted in dedicated AAC rooms equipped with state-of-the-art technology, creating an immersive learning environment.
+              </p>
+              <p>
+                Each session combines theoretical concepts with hands-on practice. Students work directly on computers, following along with instructors who demonstrate concepts on smart boards and projectors.
+              </p>
+              <p>
+                Our unique approach includes peer learning, where senior students mentor juniors, creating a collaborative atmosphere that accelerates learning and builds strong technical communities.
+              </p>
+              <p>
+                Classes are structured around project-based learning, ensuring students don&apos;t just learn concepts but apply them to build real-world solutions.
+              </p>
             </div>
           </div>
         </section>

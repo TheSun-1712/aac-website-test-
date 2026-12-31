@@ -25,8 +25,8 @@ export default function ArchiveDirectory({
   selectedId = null,
   onSelectRecord,
   renderRecordMeta,
-  accentColor = "#B97858",
-  accentSoftBg = "rgba(185, 120, 88, 0.16)",
+  accentColor = "#E5A93C",
+  accentSoftBg = "rgba(229, 169, 60, 0.16)",
   emptyMessage = "No matching records found.",
 }) {
   return (
@@ -147,7 +147,7 @@ export default function ArchiveDirectory({
                         active
                           ? {
                               background: accentColor,
-                              color: "#242521",
+                              color: "#111317",
                               border: `1px solid ${accentColor}`,
                               fontWeight: 700,
                             }

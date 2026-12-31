@@ -84,7 +84,7 @@ export default function Page() {
         >
           <span
             style={{
-              background: 'linear-gradient(135deg, #f97316, #dc2626)',
+              background: 'linear-gradient(135deg, #E5A93C, #dc2626)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}
@@ -127,7 +127,7 @@ export default function Page() {
                   : 'rgba(255,255,255,0.1)'
               }`,
               color: activeTab === 'analytics'
-                ? '#f97316'
+                ? '#E5A93C'
                 : 'rgba(255,255,255,0.6)',
               cursor: 'pointer',
               transition: 'all 0.2s',
@@ -152,7 +152,7 @@ export default function Page() {
                   : 'rgba(255,255,255,0.1)'
               }`,
               color: activeTab === 'leaderboard'
-                ? '#f97316'
+                ? '#E5A93C'
                 : 'rgba(255,255,255,0.6)',
               cursor: 'pointer',
               transition: 'all 0.2s',

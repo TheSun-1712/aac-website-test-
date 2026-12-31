@@ -98,7 +98,7 @@ const SECTIONS = [
     icon: <FaRocket />,
     categoryKey: "category",
     dateKey: "establishedDate",
-    color: "#F97316",
+    color: "#E5A93C",
   },
   {
     id: "alumni",
@@ -199,11 +199,11 @@ export default function AdminDashboard() {
         <title>ADMIN CONSOLE // ADVANCED ACADEMIC CENTER</title>
       </Head>
 
-      <div className="min-h-screen bg-[#08090C] text-[#FAF6ED] flex flex-col font-sans">
+      <div className="min-h-screen bg-[#111317] text-[#F4F2ED] flex flex-col font-sans">
         {/* Top Header Bar */}
-        <header className="h-16 bg-[#111318] border-b border-[#2A261F] px-6 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 bg-[#1E222A] border-b border-[#303642] px-6 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#E5A93C]/10 border border-[#2A261F] flex items-center justify-center text-[#E5A93C] font-mono font-bold text-sm">
+            <div className="w-8 h-8 rounded-lg bg-[#E5A93C]/10 border border-[#303642] flex items-center justify-center text-[#E5A93C] font-mono font-bold text-sm">
               AAC
             </div>
             <div>
@@ -213,7 +213,7 @@ export default function AdminDashboard() {
                   v2.0
                 </span>
               </h1>
-              <p className="text-[10px] font-mono text-[#9E988A]">GRIET // AAC</p>
+              <p className="text-[10px] font-mono text-[#9CA4B3]">GRIET // AAC</p>
             </div>
           </div>
 
@@ -221,7 +221,7 @@ export default function AdminDashboard() {
             <Link
               href="/"
               target="_blank"
-              className="text-xs font-mono uppercase tracking-wider text-[#9E988A] hover:text-[#E5A93C] flex items-center gap-1.5 transition-colors"
+              className="text-xs font-mono uppercase tracking-wider text-[#9CA4B3] hover:text-[#E5A93C] flex items-center gap-1.5 transition-colors"
             >
               <span>Visit Website</span>
               <FaExternalLinkAlt className="text-[10px]" />
@@ -244,8 +244,8 @@ export default function AdminDashboard() {
         {/* Dashboard Shell: Sidebar + Main Content */}
         <div className="flex-1 flex flex-col md:flex-row">
           {/* Left Navigation Sidebar */}
-          <aside className="w-full md:w-64 bg-[#111318] border-r border-[#2A261F] p-4 shrink-0 flex flex-col gap-1">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#9E988A] px-3 py-2 font-semibold">
+          <aside className="w-full md:w-64 bg-[#1E222A] border-r border-[#303642] p-4 shrink-0 flex flex-col gap-1">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#9CA4B3] px-3 py-2 font-semibold">
               Content Collections
             </span>
             <nav className="flex flex-col gap-1 overflow-y-auto max-h-[calc(100vh-140px)]">
@@ -262,8 +262,8 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all text-left cursor-pointer ${
                       isActive
-                        ? "bg-[#E5A93C] text-[#08090C] shadow-md shadow-[#E5A93C]/20 font-bold"
-                        : "text-[#9E988A] hover:bg-white/5 hover:text-white"
+                        ? "bg-[#E5A93C] text-[#111317] shadow-md shadow-[#E5A93C]/20 font-bold"
+                        : "text-[#9CA4B3] hover:bg-white/5 hover:text-white"
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -273,8 +273,8 @@ export default function AdminDashboard() {
                     <span
                       className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                         isActive
-                          ? "bg-[#08090C]/20 text-[#08090C]"
-                          : "bg-white/5 text-[#9E988A]"
+                          ? "bg-[#111317]/20 text-[#111317]"
+                          : "bg-white/5 text-[#9CA4B3]"
                       }`}
                     >
                       {count}
@@ -286,19 +286,19 @@ export default function AdminDashboard() {
           </aside>
 
           {/* Main Content Workspace */}
-          <main className="flex-1 p-6 md:p-8 bg-[#08090C] overflow-x-hidden">
+          <main className="flex-1 p-6 md:p-8 bg-[#111317] overflow-x-hidden">
             {/* Action Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#2A261F]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#303642]">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight">
                     {activeSectionConfig?.label}
                   </h2>
-                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#E5A93C]/10 text-[#E5A93C] border border-[#2A261F] font-semibold">
+                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#E5A93C]/10 text-[#E5A93C] border border-[#303642] font-semibold">
                     {currentDB?.data?.length || 0} Total
                   </span>
                 </div>
-                <p className="text-xs text-[#9E988A]">
+                <p className="text-xs text-[#9CA4B3]">
                   Manage, add, update, and remove items in this section.
                 </p>
               </div>
@@ -307,7 +307,7 @@ export default function AdminDashboard() {
                 <button
                   type="button"
                   onClick={handleOpenAdd}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#F6C463] text-[#08090C] text-xs font-bold tracking-wide transition-all shadow-lg shadow-[#E5A93C]/20 cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#F6C463] text-[#111317] text-xs font-bold tracking-wide transition-all shadow-lg shadow-[#E5A93C]/20 cursor-pointer"
                 >
                   <FaPlus className="text-[10px]" />
                   <span>Add New {activeSectionConfig?.singular}</span>
@@ -317,19 +317,19 @@ export default function AdminDashboard() {
 
             {/* Search Filter Bar */}
             <div className="relative mb-6">
-              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9E988A] text-xs" />
+              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA4B3] text-xs" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={`Search ${activeSectionConfig?.label.toLowerCase()} by title, description, or category...`}
-                className="w-full bg-[#111318] border border-[#2A261F] rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-[#9E988A]/60 focus:outline-none focus:border-[#E5A93C] transition-colors"
+                className="w-full bg-[#1E222A] border border-[#303642] rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-[#9CA4B3]/60 focus:outline-none focus:border-[#E5A93C] transition-colors"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9E988A] hover:text-white text-xs p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA4B3] hover:text-white text-xs p-1"
                 >
                   <FaTimes />
                 </button>
@@ -369,7 +369,7 @@ export default function AdminDashboard() {
                 )}
               </div>
             ) : (
-              <div className="border border-white/10 rounded-2xl overflow-hidden bg-[#111318]">
+              <div className="border border-white/10 rounded-2xl overflow-hidden bg-[#1E222A]">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
@@ -540,7 +540,7 @@ export default function AdminDashboard() {
           ==================================================================== */}
       {deleteModal.isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-md bg-[#111318] border border-red-500/30 rounded-2xl p-6 shadow-2xl">
+          <div className="w-full max-w-md bg-[#1E222A] border border-red-500/30 rounded-2xl p-6 shadow-2xl">
             <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2 text-red-400">
               <FaTrash />
               <span>Confirm Permanent Deletion</span>
@@ -758,7 +758,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-2xl bg-[#111318] border border-white/15 rounded-2xl shadow-2xl my-8 overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-2xl bg-[#1E222A] border border-white/15 rounded-2xl shadow-2xl my-8 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
           <div>
@@ -795,7 +795,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   handleChange("event", e.target.value);
                 }}
                 placeholder="e.g. Autonomous Multi-Rotor UAV"
-                className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
               />
             </div>
           )}
@@ -812,7 +812,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                 value={formData.name || ""}
                 onChange={(e) => handleChange("name", e.target.value)}
                 placeholder={section === "startups" ? "e.g. Koolgen Interactives" : "e.g. Jayanth Potluri"}
-                className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
               />
             </div>
           )}
@@ -843,7 +843,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   handleChange("designation", e.target.value);
                 }}
                 placeholder="e.g. Robotics, President, or Healthcare"
-                className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
               />
             </div>
 
@@ -877,7 +877,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   handleChange("establishedDate", e.target.value);
                 }}
                 placeholder="e.g. 2025 or OCTOBER 2024"
-                className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
               />
             </div>
           </div>
@@ -894,7 +894,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   value={formData.department || ""}
                   onChange={(e) => handleChange("department", e.target.value)}
                   placeholder="e.g. CSE, IT, ECE"
-                  className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                  className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
                 />
               </div>
               <div>
@@ -906,7 +906,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   value={formData.linkedin || ""}
                   onChange={(e) => handleChange("linkedin", e.target.value)}
                   placeholder="https://linkedin.com/in/username"
-                  className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                  className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
                 />
               </div>
             </div>
@@ -923,7 +923,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   value={formData.company || ""}
                   onChange={(e) => handleChange("company", e.target.value)}
                   placeholder="e.g. Google Cloud, Microsoft"
-                  className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                  className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
                 />
               </div>
               <div>
@@ -935,7 +935,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   value={formData.currentLocation || ""}
                   onChange={(e) => handleChange("currentLocation", e.target.value)}
                   placeholder="e.g. Bengaluru, India"
-                  className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                  className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
                 />
               </div>
             </div>
@@ -953,7 +953,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   value={formData.applicationNumber || ""}
                   onChange={(e) => handleChange("applicationNumber", e.target.value)}
                   placeholder="e.g. 201941002559"
-                  className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                  className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
                 />
               </div>
               <div>
@@ -965,7 +965,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   value={formData.shortTitle || ""}
                   onChange={(e) => handleChange("shortTitle", e.target.value)}
                   placeholder="e.g. Automated Pill Reminder Device"
-                  className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                  className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
                 />
               </div>
             </div>
@@ -1011,7 +1011,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   handleChange("names", e.target.value);
                 }}
                 placeholder="e.g. Jayanth Potluri, Steven Gopaldas"
-                className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
               />
             </div>
           )}
@@ -1040,7 +1040,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   handleChange("mainImage", e.target.value);
                 }}
                 placeholder="https://... or /images/..."
-                className="flex-1 bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                className="flex-1 bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
               />
               {previewImg && (
                 <div className="w-10 h-10 rounded-lg overflow-hidden border border-white/15 bg-black/50 shrink-0">
@@ -1086,7 +1086,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                   handleChange("paperLink", e.target.value);
                 }}
                 placeholder="https://..."
-                className="w-full bg-[#08090C] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
+                className="w-full bg-[#111317] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C]"
               />
             </div>
           )}
@@ -1115,12 +1115,12 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
                 handleChange("mission", e.target.value);
               }}
               placeholder="Provide complete details, summary, or background for this entry..."
-              className="w-full bg-[#08090C] border border-white/15 rounded-xl p-3 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C] leading-relaxed resize-y"
+              className="w-full bg-[#111317] border border-white/15 rounded-xl p-3 text-xs text-white placeholder-white/35 focus:outline-none focus:border-[#E5A93C] leading-relaxed resize-y"
             />
           </div>
 
           {/* Form Actions Footer */}
-          <div className="pt-4 border-t border-white/10 flex items-center justify-end gap-3 sticky bottom-0 bg-[#111318] py-2">
+          <div className="pt-4 border-t border-white/10 flex items-center justify-end gap-3 sticky bottom-0 bg-[#1E222A] py-2">
             <button
               type="button"
               onClick={onClose}
@@ -1132,7 +1132,7 @@ function ItemFormModal({ section, sectionConfig, item, onClose, onSave, isSaving
             <button
               type="submit"
               disabled={isSaving}
-              className="px-6 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#1255D1] text-xs font-bold text-white transition-all shadow-md shadow-[#E5A93C]/20 flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#F2C15A] text-xs font-bold text-[#111317] transition-all shadow-md shadow-[#E5A93C]/20 flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSaving ? (
                 <>

@@ -17,9 +17,9 @@ const CARDS = [
     link: "/projects",
     scatter: -0.38,
     spin: -25,
-    surface: "#0E172A",
-    border: "rgba(96, 165, 250, 0.42)",
-    accent: "#7DD3FC",
+    surface: "#0F0D16",
+    border: "rgba(200, 162, 255, 0.44)",
+    accent: "#C8A2FF",
   },
   {
     id: "research",
@@ -31,9 +31,9 @@ const CARDS = [
     link: "/Research",
     scatter: 0.35,
     spin: 20,
-    surface: "#0A1D1F",
-    border: "rgba(45, 212, 191, 0.40)",
-    accent: "#5EEAD4",
+    surface: "#120F1C",
+    border: "rgba(196, 181, 253, 0.42)",
+    accent: "#DDD6FE",
   },
   {
     id: "events",
@@ -45,9 +45,9 @@ const CARDS = [
     link: "/Events",
     scatter: -0.25,
     spin: -15,
-    surface: "#1D150A",
-    border: "rgba(245, 158, 11, 0.42)",
-    accent: "#FCD34D",
+    surface: "#0D0B14",
+    border: "rgba(167, 139, 250, 0.42)",
+    accent: "#C4B5FD",
   },
   {
     id: "patents",
@@ -59,9 +59,9 @@ const CARDS = [
     link: "/Patents",
     scatter: 0.28,
     spin: 18,
-    surface: "#151129",
-    border: "rgba(167, 139, 250, 0.40)",
-    accent: "#C4B5FD",
+    surface: "#141021",
+    border: "rgba(216, 180, 254, 0.42)",
+    accent: "#E9D5FF",
   },
   {
     id: "publications",
@@ -73,9 +73,9 @@ const CARDS = [
     link: "/Publications",
     scatter: -0.32,
     spin: -22,
-    surface: "#0B1E15",
-    border: "rgba(52, 211, 153, 0.40)",
-    accent: "#6EE7B7",
+    surface: "#0F0C18",
+    border: "rgba(167, 139, 250, 0.42)",
+    accent: "#C8A2FF",
   },
   {
     id: "news",
@@ -87,9 +87,9 @@ const CARDS = [
     link: "/News",
     scatter: 0.42,
     spin: 32,
-    surface: "#221015",
-    border: "rgba(251, 113, 133, 0.42)",
-    accent: "#FDA4AF",
+    surface: "#130F1E",
+    border: "rgba(200, 162, 255, 0.44)",
+    accent: "#D8B4FE",
   },
   {
     id: "achievements",
@@ -101,9 +101,9 @@ const CARDS = [
     link: "/Achievements",
     scatter: -0.22,
     spin: -18,
-    surface: "#21140B",
-    border: "rgba(251, 146, 60, 0.42)",
-    accent: "#FDBA74",
+    surface: "#0E0B15",
+    border: "rgba(196, 181, 253, 0.42)",
+    accent: "#C4B5FD",
   },
   {
     id: "administration",
@@ -115,9 +115,9 @@ const CARDS = [
     link: "/Administration",
     scatter: 0.35,
     spin: 22,
-    surface: "#141A24",
-    border: "rgba(148, 163, 184, 0.44)",
-    accent: "#CBD5E1",
+    surface: "#120F1B",
+    border: "rgba(167, 139, 250, 0.42)",
+    accent: "#DDD6FE",
   },
   {
     id: "about",
@@ -129,9 +129,9 @@ const CARDS = [
     link: "/About",
     scatter: -0.45,
     spin: -30,
-    surface: "#1E1022",
-    border: "rgba(232, 121, 249, 0.38)",
-    accent: "#F0ABFC",
+    surface: "#100D18",
+    border: "rgba(216, 180, 254, 0.42)",
+    accent: "#C8A2FF",
   },
 ];
 
@@ -201,30 +201,37 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
       const sinVal = Math.sin(radians);
 
       const targetY = (index - (count - 1) / 2) * step;
-      const time = flightTimeRef.current - index * 60;
+      const time = Math.max(0, flightTimeRef.current - index * 45);
 
-      // Authentic rise and assemble curves from Garcy moment.js
-      const rise = clamp(time / 1400, 0, 1);
-      const assemble = smooth(clamp((time - 800) / 1600, 0, 1));
-      const lift = 1 - Math.pow(1 - rise, 3);
+      // Phase 1: Deep-distance radial perimeter fly-in BEFORE entering spiral assembly
+      const flyIn = smooth(clamp(time / 920, 0, 1));
+      // Phase 2: Existing untouched spiral arrangement handoff
+      const assemble = smooth(clamp((time - 720) / 1550, 0, 1));
 
+      const deepX = cardData.scatter * width * 2.6;
+      const deepY = (index % 2 === 0 ? -1 : 1) * height * 1.1 + (index - (count - 1) / 2) * 85;
       const cloudX = cardData.scatter * width * 0.85;
       const cloudY = (index - (count - 1) / 2) * 35;
 
-      const x = mix(cloudX, sinVal * radius, assemble);
-      const y = mix(height * 0.85 + index * 14, mix(cloudY, targetY, assemble), lift);
-      const z = mix(-240, depth * (isMobile ? 240 : 420), assemble);
+      const entryX = mix(deepX, cloudX, flyIn);
+      const entryY = mix(deepY, cloudY, flyIn);
+      const entryZ = mix(-1850, -240, flyIn);
+
+      const x = mix(entryX, sinVal * radius, assemble);
+      const y = mix(entryY, targetY, assemble);
+      const z = mix(entryZ, depth * (isMobile ? 240 : 420), assemble);
 
       const wPx = `${cardWidth.toFixed(0)}px`;
       const hPx = `${cardHeight.toFixed(0)}px`;
       if (card.style.width !== wPx) card.style.width = wPx;
       if (card.style.height !== hPx) card.style.height = hPx;
-      card.style.opacity = (clamp(rise * 3, 0, 1) * (0.58 + ((depth + 1) / 2) * 0.42)).toFixed(3);
+      card.style.opacity = (clamp(time / 240, 0, 1) * (0.58 + ((depth + 1) / 2) * 0.42)).toFixed(3);
 
-      // Perspective tilt & rotation around center
+      // Perspective tilt & rotation around center (keeps distant scale compact -> glides into helix scale)
       const rotY = a * assemble;
       const rotZ = cardData.spin * (1 - assemble);
-      const scale = 0.78 + ((depth + 1) / 2) * 0.28;
+      const helixScale = 0.78 + ((depth + 1) / 2) * 0.28;
+      const scale = mix(0.24, helixScale, clamp(flyIn * 1.05, 0, 1));
 
       card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
       card.style.zIndex = Math.round(((depth + 1) / 2) * 25) + 5;
@@ -471,12 +478,12 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
           <h2 className="font-black text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-none uppercase drop-shadow-md font-sans">
             CURIOSITY
           </h2>
-          <h2 className="font-serif italic font-semibold text-2xl sm:text-3xl md:text-4xl text-[#DDAF8D] tracking-tight leading-none mt-1">
+          <h2
+            className="font-serif italic font-semibold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-none mt-1"
+            style={{ color: "var(--aac-primary, #C8A2FF)" }}
+          >
             begins here.
           </h2>
-          <p className="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.24em] text-[#C0BBAE] mt-3 font-medium">
-            Advanced Academic Center // GRIET
-          </p>
         </div>
       </div>
 
@@ -544,7 +551,7 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
                 </span>
               </div>
 
-              {/* Bottom Title, Subtitle & Explore Link */}
+              {/* Bottom Title & Explore Link */}
               <div>
                 <h3
                   className="font-bold text-[15px] sm:text-[16px] text-white font-sans leading-tight transition-colors"
@@ -552,12 +559,6 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
                 >
                   {card.title}
                 </h3>
-                <p
-                  className="font-sans text-[11.5px] text-[#E5E7EB] leading-relaxed mt-1.5 line-clamp-2"
-                  style={{ textShadow: "0 1px 6px rgba(0,0,0,0.9)" }}
-                >
-                  {card.subtitle}
-                </p>
 
                 <div
                   className="flex items-center justify-between pt-2.5 mt-3"
@@ -579,11 +580,6 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
         ))}
       </div>
 
-      {/* Hint Text (.tornado-hint) */}
-      <p className="tornado-hint" style={{ color: "#9E988A" }} aria-hidden="true">
-        DRAG TO ROTATE HELIX &bull; SCROLL DOWN TO EVENTS
-      </p>
-
       {/* Down arrow to scroll to Events or navigate to /projects */}
       <button
         type="button"
@@ -592,10 +588,10 @@ export default function GarcyTornado({ onNavigateProjects, onScrollDown, onNavig
           else if (onNavigateProjects) onNavigateProjects();
           else router.push("/projects");
         }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center cursor-pointer group pointer-events-auto"
+        className="absolute bottom-5 right-5 sm:bottom-6 sm:right-10 z-40 flex items-center justify-center cursor-pointer group pointer-events-auto"
         aria-label={onScrollDown ? "Scroll to events" : "Continue to projects"}
       >
-        <div className="w-10 h-10 rounded-full border border-[#535448] bg-[#242521]/90 flex items-center justify-center text-[#C0BBAE] group-hover:border-[#B97858] group-hover:text-[#DDAF8D] transition-all shadow-lg">
+        <div className="w-10 h-10 rounded-full border border-[#2C243D] bg-[#0B0911]/90 flex items-center justify-center text-[#C8A2FF] group-hover:border-[#C8A2FF] group-hover:text-white group-hover:bg-[#5E3E99]/40 transition-all shadow-lg">
           <svg width="12" height="12" viewBox="0 0 10 10" fill="none">
             <path
               d="M5 1v8M1 5.5l4 3.5 4-3.5"

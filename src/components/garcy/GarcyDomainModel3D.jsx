@@ -2,6 +2,23 @@ import React, { useRef, useMemo, useState, useEffect, Suspense } from "react";
 import dynamic from "next/dynamic";
 import * as THREE from "three";
 
+function canCreateWebGLContext() {
+  if (typeof document === "undefined") return false;
+  try {
+    const testCanvas = document.createElement("canvas");
+    const gl =
+      testCanvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
+      testCanvas.getContext("webgl", { failIfMajorPerformanceCaveat: false }) ||
+      testCanvas.getContext("experimental-webgl");
+    if (!gl) return false;
+    // Release the probe context immediately so we do not waste context slots
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 class WebGLFallbackBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -116,14 +133,6 @@ function FBXModel({ path, targetSize, baseRot }) {
     c.position.z = -center.z * scale;
     c.scale.setScalar(scale);
 
-    // Ensure materials respond to lighting
-    c.traverse((child) => {
-      if (child.isMesh) {
-        child.castShadow = true;
-        child.receiveShadow = true;
-      }
-    });
-
     return c;
   }, [fbx, targetSize]);
 
@@ -144,7 +153,7 @@ function FBXModel({ path, targetSize, baseRot }) {
 }
 
 // Fallback tech hologram while loading
-function FallbackHologram({ color = "#E5A93C" }) {
+function FallbackHologram({ color = "#C8A2FF" }) {
   const meshRef = useRef();
   const { useFrame } = require("@react-three/fiber");
 
@@ -170,12 +179,26 @@ function FallbackHologram({ color = "#E5A93C" }) {
 
 export default function GarcyDomainModel3D({
   domainIndex = 0,
-  accentColor = "#E5A93C",
+  accentColor = "#C8A2FF",
 }) {
   const modelSpec = DOMAIN_MODELS[domainIndex % DOMAIN_MODELS.length];
   const { OrbitControls } = require("@react-three/drei");
   const containerRef = useRef(null);
   const [inView, setInView] = useState(true);
+  const [canvasReady, setCanvasReady] = useState(false);
+  const [webglAvailable, setWebglAvailable] = useState(true);
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      const ok = canCreateWebGLContext();
+      setWebglAvailable(ok);
+      setCanvasReady(true);
+    });
+    return () => {
+      cancelAnimationFrame(rafId);
+      setCanvasReady(false);
+    };
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -191,7 +214,7 @@ export default function GarcyDomainModel3D({
   const webglFallback = (
     <div
       className="w-40 h-40 rounded-full border-2 flex items-center justify-center font-mono text-xs uppercase tracking-widest"
-      style={{ borderColor: accentColor, color: accentColor, background: "rgba(36, 37, 33, 0.7)" }}
+      style={{ borderColor: accentColor, color: accentColor, background: "rgba(17, 19, 23, 0.7)" }}
     >
       AAC 3D Lab
     </div>
@@ -202,47 +225,68 @@ export default function GarcyDomainModel3D({
       ref={containerRef}
       className="relative w-full h-full min-h-[340px] sm:min-h-[420px] flex items-center justify-center cursor-grab active:cursor-grabbing"
     >
-      <WebGLFallbackBoundary fallback={webglFallback}>
-        <Canvas
-          dpr={[1, 1.5]}
-          frameloop={inView ? "always" : "never"}
-          camera={{ position: [0, 0.3, 4.6], fov: 44 }}
-          gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
-          style={{ pointerEvents: "auto" }}
-        >
-          <ambientLight intensity={1.3} />
-          <directionalLight position={[4, 6, 4]} intensity={2.0} color="#FFFFFF" />
-          <directionalLight
-            position={[-5, -2, -4]}
-            intensity={1.4}
-            color={accentColor}
-          />
-          <pointLight position={[0, 3, 3]} intensity={1.1} color="#FFFFFF" />
-
-          <Suspense fallback={<FallbackHologram color={accentColor} />}>
-            {modelSpec.type === "glb" ? (
-              <GLBModel
-                key={modelSpec.path}
-                path={modelSpec.path}
-                targetSize={modelSpec.targetSize}
-                baseRot={modelSpec.baseRot}
-              />
-            ) : (
-              <FBXModel
-                key={modelSpec.path}
-                path={modelSpec.path}
-                targetSize={modelSpec.targetSize}
-                baseRot={modelSpec.baseRot}
-              />
-            )}
-            <OrbitControls
-              enableZoom={false}
-              enablePan={false}
-              rotateSpeed={0.8}
+      {canvasReady && !webglAvailable && webglFallback}
+      {canvasReady && webglAvailable && (
+        <WebGLFallbackBoundary fallback={webglFallback}>
+          <Canvas
+            dpr={[1, 1.35]}
+            frameloop={inView ? "always" : "never"}
+            camera={{ position: [0, 0.3, 4.6], fov: 44 }}
+            gl={(canvas) => {
+              try {
+                return new THREE.WebGLRenderer({
+                  canvas,
+                  antialias: true,
+                  alpha: true,
+                  powerPreference: "default",
+                  failIfMajorPerformanceCaveat: false,
+                });
+              } catch {
+                return new THREE.WebGLRenderer({
+                  canvas,
+                  antialias: false,
+                  alpha: true,
+                  powerPreference: "default",
+                  failIfMajorPerformanceCaveat: false,
+                });
+              }
+            }}
+            style={{ pointerEvents: "auto" }}
+          >
+            <ambientLight intensity={1.3} />
+            <directionalLight position={[4, 6, 4]} intensity={2.0} color="#FFFFFF" />
+            <directionalLight
+              position={[-5, -2, -4]}
+              intensity={1.4}
+              color={accentColor}
             />
-          </Suspense>
-        </Canvas>
-      </WebGLFallbackBoundary>
+            <pointLight position={[0, 3, 3]} intensity={1.1} color="#FFFFFF" />
+
+            <Suspense fallback={<FallbackHologram color={accentColor} />}>
+              {modelSpec.type === "glb" ? (
+                <GLBModel
+                  key={modelSpec.path}
+                  path={modelSpec.path}
+                  targetSize={modelSpec.targetSize}
+                  baseRot={modelSpec.baseRot}
+                />
+              ) : (
+                <FBXModel
+                  key={modelSpec.path}
+                  path={modelSpec.path}
+                  targetSize={modelSpec.targetSize}
+                  baseRot={modelSpec.baseRot}
+                />
+              )}
+              <OrbitControls
+                enableZoom={false}
+                enablePan={false}
+                rotateSpeed={0.8}
+              />
+            </Suspense>
+          </Canvas>
+        </WebGLFallbackBoundary>
+      )}
     </div>
   );
 }

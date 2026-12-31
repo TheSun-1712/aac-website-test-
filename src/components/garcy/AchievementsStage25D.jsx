@@ -4,15 +4,18 @@ import PerspectiveRoadStage from "@/components/archive/PerspectiveRoadStage";
 import Stage25DCard from "@/components/archive/Stage25DCard";
 import { optimizeImageUrl } from "@/lib/placeholders";
 
-const COPPER = "#B97858";
-const GOLD = "#C2A36B";
+const PRIMARY = "var(--aac-primary)";
 
-const WINGS_ORDER = [
-  { id: "institutional", word: "INSTITUTIONAL", subtitle: "WING 01 // HONORS & AWARDS", accent: GOLD },
-  { id: "competition", word: "COMPETITIONS", subtitle: "WING 02 // HACKATHONS & PODIUMS", accent: COPPER },
-  { id: "research", word: "RESEARCH & IP", subtitle: "WING 03 // PATENTS & SCOPUS", accent: "#719889" },
-  { id: "collaborations", word: "ALLIANCES", subtitle: "WING 04 // STRATEGIC MOUs", accent: "#A75B65" },
-];
+const YEAR_ACCENTS = ["var(--aac-primary)", "var(--aac-teal)", "var(--aac-burgundy)"];
+
+function getBadgeTextColor(accent) {
+  return accent === "var(--aac-primary)" ? "var(--aac-primary-contrast)" : "#FFFFFF";
+}
+
+function extractYearGroupKey(item) {
+  const m = String(item?.date || item?.year || "").match(/\b(20\d\d)\b/);
+  return m ? m[1] : "HERITAGE";
+}
 
 const PLACEHOLDER_LOGOS = [
   "/images/aac1.png",
@@ -103,28 +106,45 @@ export default function AchievementsStage25D({
   const [brokenImages, setBrokenImages] = useState({});
 
   const groups = useMemo(() => {
-    const map = new Map(
-      WINGS_ORDER.map((w) => [
-        w.id,
-        { id: w.id, word: w.word, subtitle: w.subtitle, accent: w.accent, items: [] },
-      ])
-    );
+    const yearMap = new Map();
     items.forEach((item, idx) => {
-      const wingId = classifyWing(item);
-      const bucket = map.get(wingId) || map.get("institutional");
+      const yearKey = extractYearGroupKey(item);
+      if (!yearMap.has(yearKey)) {
+        yearMap.set(yearKey, []);
+      }
       const masterIdx = allItems.indexOf(item);
       const id = extractExhibitId(item, masterIdx >= 0 ? masterIdx : idx);
-      bucket.items.push({ id, item });
+      yearMap.get(yearKey).push({ id, item });
     });
-    return Array.from(map.values()).filter((g) => g.items.length > 0);
+
+    const sortedKeys = Array.from(yearMap.keys()).sort((a, b) => {
+      if (a === "HERITAGE") return 1;
+      if (b === "HERITAGE") return -1;
+      return Number(b) - Number(a);
+    });
+
+    return sortedKeys.map((yearKey, idx) => {
+      const entries = yearMap.get(yearKey) || [];
+      const countLabel = entries.length === 1 ? "1 MILESTONE" : `${entries.length} MILESTONES`;
+      return {
+        id: `year-${yearKey}`,
+        word: yearKey,
+        subtitle:
+          yearKey === "HERITAGE"
+            ? `FOUNDATIONAL HONORS & MOUS // ${countLabel}`
+            : `YEAR ${yearKey} CHRONICLE // ${countLabel}`,
+        accent: YEAR_ACCENTS[idx % YEAR_ACCENTS.length],
+        items: entries,
+      };
+    });
   }, [items, allItems]);
 
   if (items.length === 0) {
     return (
       <div
-        className="m-6 p-12 text-center rounded-2xl border font-mono text-xs"
+        className="m-6 p-12 text-center rounded-2xl border font-mono text-sm font-medium"
         style={{
-          background: "rgba(45, 46, 40, 0.72)",
+          background: "var(--aac-surface)",
           borderColor: "var(--aac-border)",
           color: "var(--aac-text-secondary)",
         }}
@@ -139,25 +159,25 @@ export default function AchievementsStage25D({
       specimenVariant="trophy"
       groups={groups}
       selectedId={selectedId}
-      defaultAccent={GOLD}
+      defaultAccent={PRIMARY}
       renderCard={({ item, id, group, isSelected }) => {
         const rawImg = getAchievementPhoto(item);
         const showPhoto = isRealPhoto(rawImg) && !brokenImages[id];
         const title = cleanTitle(item.title || "Achievement");
         const yearLabel = extractYearLabel(item);
-        const cardAccent = group?.accent || GOLD;
+        const cardAccent = group?.accent || PRIMARY;
 
         return (
           <Stage25DCard
             variant="plinth"
-            accentColor={isSelected ? "#DDAF8D" : cardAccent}
+            accentColor={isSelected ? PRIMARY : cardAccent}
             isSelected={isSelected}
             disableSelfTilt
             onClick={() => onSelectExhibit?.(id)}
             plinthFooter={
               <span
-                className="text-[9px] font-mono uppercase tracking-[0.2em]"
-                style={{ color: isSelected ? "#DDAF8D" : cardAccent }}
+                className="text-xs font-mono font-bold uppercase tracking-[0.2em]"
+                style={{ color: isSelected ? PRIMARY : cardAccent }}
               >
                 {item.tag || yearLabel}
               </span>
@@ -167,8 +187,8 @@ export default function AchievementsStage25D({
               <div
                 className="relative h-48 w-full overflow-hidden border-b"
                 style={{
-                  background: "#1B1C18",
-                  borderColor: "rgba(194, 163, 107, 0.35)",
+                  background: "var(--aac-bg-elevated)",
+                  borderColor: "var(--aac-border)",
                 }}
               >
                 <img
@@ -185,25 +205,25 @@ export default function AchievementsStage25D({
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(27,28,24,0.06) 45%, rgba(27,28,24,0.82) 100%)",
+                      "linear-gradient(180deg, rgba(14,18,17,0.06) 45%, rgba(14,18,17,0.78) 100%)",
                   }}
                 />
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span
-                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold"
+                    className="px-2.5 py-0.5 rounded-full text-xs font-mono uppercase tracking-wider font-bold shadow-sm"
                     style={{
-                      background: "rgba(27, 28, 24, 0.9)",
-                      border: `1px solid ${cardAccent}66`,
-                      color: cardAccent,
+                      background: cardAccent,
+                      color: getBadgeTextColor(cardAccent),
                     }}
                   >
                     {item.category || "Honor"}
                   </span>
                   <span
-                    className="px-2 py-0.5 rounded text-[10px] font-mono"
+                    className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border"
                     style={{
-                      background: "rgba(27, 28, 24, 0.88)",
-                      color: "#F0EDE3",
+                      background: "color-mix(in srgb, var(--aac-burgundy) 22%, var(--aac-surface))",
+                      borderColor: "var(--aac-burgundy)",
+                      color: "var(--aac-text-primary)",
                     }}
                   >
                     {yearLabel}
@@ -214,29 +234,35 @@ export default function AchievementsStage25D({
               <div
                 className="relative h-48 w-full p-5 flex flex-col justify-between border-b"
                 style={{
-                  background: "linear-gradient(155deg, #EFE7D7 0%, #E3D6BF 100%)",
-                  borderColor: "rgba(136, 107, 73, 0.45)",
-                  color: "#302D27",
+                  background: "linear-gradient(155deg, var(--aac-paper, #F7EFE0) 0%, var(--aac-paper-alt, #FAF4E8) 100%)",
+                  borderColor: "var(--aac-paper-border, #D2C3A7)",
+                  color: "var(--aac-paper-text, #201D18)",
                 }}
               >
                 <div
                   className="flex items-center justify-between gap-2 border-b pb-2"
-                  style={{ borderColor: "rgba(48, 45, 39, 0.18)" }}
+                  style={{ borderColor: "var(--aac-paper-border, #D2C3A7)" }}
                 >
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#88543F]">
+                  <span
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider"
+                    style={{
+                      background: cardAccent,
+                      color: getBadgeTextColor(cardAccent),
+                    }}
+                  >
                     <FaAward className="text-xs" />
                     {item.category || "Recognition"}
                   </span>
-                  <span className="text-[10px] font-mono font-semibold text-[#685E4F]">
+                  <span className="text-xs font-mono font-bold" style={{ color: "var(--aac-paper-muted, #6C6355)" }}>
                     {yearLabel}
                   </span>
                 </div>
-                <div className="font-serif font-bold text-lg leading-snug line-clamp-3">
+                <div className="font-serif font-extrabold text-lg leading-snug line-clamp-3">
                   {title}
                 </div>
-                <div className="flex items-center justify-between text-[10px] font-mono text-[#685E4F]">
+                <div className="flex items-center justify-between text-xs font-mono font-semibold" style={{ color: "var(--aac-paper-muted, #6C6355)" }}>
                   <span className="truncate">{item.registry || "AAC Hall Archive"}</span>
-                  <FaTrophy className="text-xs shrink-0 text-[#9C783F]" />
+                  <FaTrophy className="text-sm shrink-0" style={{ color: "var(--aac-primary)" }} />
                 </div>
               </div>
             )}
@@ -244,20 +270,20 @@ export default function AchievementsStage25D({
             <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
               <div className="space-y-1.5">
                 <h3
-                  className="font-sans font-bold text-base sm:text-lg leading-snug line-clamp-2 transition-colors group-hover:text-[#DDAF8D]"
+                  className="font-sans font-extrabold text-lg leading-snug line-clamp-2 transition-colors"
                   style={{
-                    color: isSelected ? "#DDAF8D" : "var(--aac-text-primary)",
+                    color: isSelected ? PRIMARY : "var(--aac-text-primary)",
                   }}
                 >
                   {title}
                 </h3>
                 {item.registry && (
-                  <div className="text-xs font-mono font-semibold truncate" style={{ color: GOLD }}>
+                  <div className="text-xs font-mono font-bold truncate" style={{ color: "var(--aac-teal)" }}>
                     {item.registry}
                   </div>
                 )}
                 <p
-                  className="text-xs font-sans line-clamp-2 leading-relaxed pt-0.5"
+                  className="text-sm font-medium font-sans line-clamp-2 leading-relaxed pt-0.5"
                   style={{ color: "var(--aac-text-secondary)" }}
                 >
                   {cleanTitle(item.desc || item.description)}
@@ -265,18 +291,18 @@ export default function AchievementsStage25D({
               </div>
 
               <div
-                className="pt-2 border-t flex items-center justify-between text-[11px] font-mono font-semibold"
-                style={{ borderColor: "rgba(240, 237, 227, 0.1)" }}
+                className="pt-2.5 border-t flex items-center justify-between text-xs font-mono font-bold"
+                style={{ borderColor: "var(--aac-border)" }}
               >
-                <span style={{ color: isSelected ? "#DDAF8D" : cardAccent }}>
+                <span style={{ color: isSelected ? PRIMARY : cardAccent }}>
                   {isSelected ? "Inspecting Exhibit" : "Inspect Exhibit →"}
                 </span>
                 {item.link && (
                   <span
-                    className="inline-flex items-center gap-1 text-[10px]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold"
                     style={{ color: "var(--aac-text-secondary)" }}
                   >
-                    <FaExternalLinkAlt className="text-[9px]" />
+                    <FaExternalLinkAlt className="text-xs" />
                     Record
                   </span>
                 )}

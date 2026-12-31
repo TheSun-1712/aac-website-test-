@@ -59,7 +59,7 @@ const Layout = ({ children }) => {
 
   return (
     <div 
-      className="flex flex-col min-h-screen bg-[#08090C] text-[#EAF1FF]" 
+      className="flex flex-col min-h-screen bg-[#08090C] text-[#F4F2ED]" 
       style={{ overflow: 'hidden' }}
     >
       <GarcyNavbar onOpenSearch={() => setSearchOpen(true)} />

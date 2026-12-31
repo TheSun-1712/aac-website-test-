@@ -1,31 +1,16 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Head from "next/head";
-import Link from "next/link";
 import BackgroundVideo from "@/components/BackgroundVideo";
 import GarcyNavbar from "@/components/garcy/GarcyNavbar";
-import GarcyFooter from "@/components/garcy/GarcyFooter";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
 import GarcyAchievementsGallery from "@/components/garcy/GarcyAchievementsGallery";
 import { useDatabase } from "@/hooks/useDatabase";
-import {
-  FaTrophy,
-  FaSearch,
-  FaTimes,
-  FaFilter,
-  FaCalendarAlt,
-  FaAward,
-  FaListUl,
-} from "react-icons/fa";
 
 export default function AchievementsPage() {
   const { data: dbAchievements } = useDatabase("achievements");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedFilter, setSelectedFilter] = useState("all");
-  const [selectedYear, setSelectedYear] = useState("all");
   const [searchOpen, setSearchOpen] = useState(false);
   const [caseStudiesOpen, setCaseStudiesOpen] = useState(false);
-  const [viewMode, setViewMode] = useState("honors"); // "honors" | "index"
 
   const defaultAchievements = [
     {
@@ -102,61 +87,6 @@ export default function AchievementsPage() {
   const displayAchievements =
     dbAchievements && dbAchievements.length > 0 ? dbAchievements : defaultAchievements;
 
-  const filters = [
-    { id: "all", label: "All Milestones" },
-    { id: "award", label: "National Honors" },
-    { id: "mou", label: "Strategic MOUs" },
-    { id: "hackathon", label: "Hackathons" },
-    { id: "patent", label: "Patents" },
-  ];
-
-  // Dynamically extract distinct years from achievements
-  const availableYears = useMemo(() => {
-    const years = new Set();
-    displayAchievements.forEach((item) => {
-      const match = (item.date || "").match(/\b(20\d\d)\b/);
-      if (match) {
-        years.add(match[1]);
-      } else if (item.year) {
-        years.add(String(item.year));
-      } else if (item.publishedAt) {
-        years.add(new Date(item.publishedAt).getFullYear().toString());
-      } else if (item.createdAt) {
-        years.add(new Date(item.createdAt).getFullYear().toString());
-      }
-    });
-    return ["all", ...Array.from(years).sort((a, b) => b.localeCompare(a))];
-  }, [displayAchievements]);
-
-  const filtered = useMemo(() => {
-    return displayAchievements.filter((item) => {
-      const title = (item.title || "").toLowerCase();
-      const desc = (item.desc || item.description || "").toLowerCase();
-      const category = (item.category || "").toLowerCase();
-      const registry = (item.registry || "").toLowerCase();
-      const q = searchTerm.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        title.includes(q) ||
-        desc.includes(q) ||
-        category.includes(q) ||
-        registry.includes(q);
-
-      const matchesFilter = selectedFilter === "all" || item.type === selectedFilter;
-
-      let itemYear = "";
-      const match = (item.date || "").match(/\b(20\d\d)\b/);
-      if (match) itemYear = match[1];
-      else if (item.year) itemYear = String(item.year);
-      else if (item.publishedAt) itemYear = new Date(item.publishedAt).getFullYear().toString();
-      else if (item.createdAt) itemYear = new Date(item.createdAt).getFullYear().toString();
-
-      const matchesYear = selectedYear === "all" || itemYear === selectedYear;
-
-      return matchesSearch && matchesFilter && matchesYear;
-    });
-  }, [displayAchievements, searchTerm, selectedFilter, selectedYear]);
-
   return (
     <>
       <Head>
@@ -174,24 +104,19 @@ export default function AchievementsPage() {
       <div className="reel-dither" aria-hidden="true" />
       <div className="spotlight" aria-hidden="true" />
 
-      {/* Main Stage Canvas */}
+      {/* Main 100vh Immersive Scribble Gallery Canvas */}
       <main
-        className="stage achievements-page relative overflow-x-clip min-h-screen"
+        className="stage achievements-page relative w-screen h-screen overflow-hidden"
         style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
       >
-        {/* Floating Header */}
+        {/* Hover-Revealed Global Navbar */}
         <GarcyNavbar
           onOpenSearch={() => setSearchOpen(true)}
           onOpenCaseStudies={() => setCaseStudiesOpen(true)}
         />
 
-        {/* Edge-to-Edge Full-Viewport 2.5D Trophy Promenade */}
-        <div className="pt-[104px] w-full">
-          <GarcyAchievementsGallery items={displayAchievements} />
-        </div>
-
-        {/* Global Footer */}
-        <GarcyFooter />
+        {/* Edge-to-Edge 3D Scribble Gallery Explorer */}
+        <GarcyAchievementsGallery items={displayAchievements} />
 
         {/* Command Palette */}
         <GarcyCommandPalette

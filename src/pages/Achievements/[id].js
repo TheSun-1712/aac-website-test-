@@ -12,7 +12,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/effect-fade';
 import { FaArrowLeft, FaArrowRight, FaCalendar, FaTag, FaUsers } from 'react-icons/fa';
 import Layout from '@/components/Layout';
-import LoadingSpinner from '@/components/LoadingSpinner';
+import AgenticBlueprintLoader from '@/components/garcy/AgenticBlueprintLoader';
 import { useDatabase } from '@/hooks/useDatabase';
 
 const AchievementDetail = () => {
@@ -39,11 +39,11 @@ const AchievementDetail = () => {
   // Format date
   const getFormattedDate = (dateString) => {
     if (!dateString) return 'No date';
-    
+
     try {
       const date = new Date(dateString);
       if (isNaN(date.getTime())) return 'Invalid date';
-      
+
       return date.toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',
@@ -54,13 +54,11 @@ const AchievementDetail = () => {
     }
   };
 
-  // Show loading spinner while data is being fetched
+  // Show section-matched Linux blueprint loader while data is being fetched
   if (isDataLoading) {
     return (
       <Layout>
-        <div className="min-h-screen bg-[#0e1421] flex items-center justify-center">
-          <LoadingSpinner size="lg" text="Loading achievement details..." />
-        </div>
+        <AgenticBlueprintLoader targetPath={router.asPath || '/Achievements/record'} inline />
       </Layout>
     );
   }
@@ -69,21 +67,32 @@ const AchievementDetail = () => {
   if (!achievement) {
     return (
       <Layout>
-        <div className="min-h-screen bg-[#0e1421] flex items-center justify-center">
+        <div
+          className="stage achievements-page min-h-screen pt-10 sm:pt-14 flex items-center justify-center"
+          style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+        >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <div className="w-24 h-24 mx-auto mb-8 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center">
-              <span className="text-4xl">❌</span>
+            <div
+              className="w-24 h-24 mx-auto mb-8 rounded-full flex items-center justify-center"
+              style={{ background: "var(--aac-burgundy)", color: "var(--aac-primary-contrast)" }}
+            >
+              <span className="text-3xl font-mono font-bold">404</span>
             </div>
-            <h2 className="text-3xl font-bold text-white mb-4">Achievement Not Found</h2>
-            <p className="text-gray-400 mb-8 text-lg">The achievement you&apos;re looking for doesn&apos;t exist or has been removed.</p>
+            <h2 className="text-3xl font-bold mb-4" style={{ color: "var(--aac-text-primary)" }}>
+              Achievement Not Found
+            </h2>
+            <p className="mb-8 text-lg" style={{ color: "var(--aac-text-secondary)" }}>
+              The achievement you&apos;re looking for doesn&apos;t exist or has been removed.
+            </p>
             <Link
               href="/Achievements"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold hover:shadow-lg transition-all duration-300 hover:scale-105"
+              style={{ background: "var(--aac-primary)", color: "var(--aac-primary-contrast)" }}
             >
               <FaArrowLeft />
               Back to Achievements
@@ -103,9 +112,12 @@ const AchievementDetail = () => {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-[#0e1421]">
+      <div
+        className="stage achievements-page min-h-screen"
+        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+      >
         {/* Hero Section */}
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-24 pb-20 mb-12 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-10 sm:pt-14 pb-20 mb-12 overflow-hidden">
           {/* Animated background blobs */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute -top-[20%] -left-[20%] w-[60%] h-[60%] bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
@@ -117,14 +129,14 @@ const AchievementDetail = () => {
           <div className="absolute inset-0 opacity-5">
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-y-12 animate-pulse"></div>
           </div>
-          
+
           <div className="container mx-auto mt-7 px-4 relative z-10 text-center">
             {/* Enhanced badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-white/20 to-white/10 backdrop-blur-md text-white rounded-full mb-6 border border-white/20 shadow-lg">
               <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
               <span className="text-sm font-medium">Achievement Details</span>
             </div>
-            
+
             {/* Title with gradient effect */}
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
               <span className="bg-gradient-to-r from-white via-blue-100 to-indigo-200 bg-clip-text text-transparent">
@@ -139,7 +151,7 @@ const AchievementDetail = () => {
                 </>
               )}
             </h1>
-            
+
             <p className="text-xl md:text-2xl text-blue-100/90 max-w-4xl mx-auto leading-relaxed">
               Celebrating excellence and recognition in {achievement.category}
             </p>
@@ -163,9 +175,14 @@ const AchievementDetail = () => {
           >
             <Link
               href="/Achievements"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 text-white rounded-xl font-medium hover:bg-white/10 transition-all duration-200 border border-white/20 hover:border-white/30 hover:scale-105"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 border hover:scale-105"
+              style={{
+                background: "var(--aac-surface)",
+                borderColor: "var(--aac-border)",
+                color: "var(--aac-text-primary)",
+              }}
             >
-              <FaArrowLeft />
+              <FaArrowLeft style={{ color: "var(--aac-primary)" }} />
               <span>Back to Achievements</span>
             </Link>
           </motion.div>
@@ -178,19 +195,37 @@ const AchievementDetail = () => {
             className="mb-12"
           >
             <div className="flex flex-wrap justify-center gap-4 mb-6">
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-blue-300 rounded-full border border-white/20 shadow-lg">
-                <FaCalendar className="text-blue-400" />
+              <div
+                className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold shadow-lg"
+                style={{
+                  background: "var(--aac-primary)",
+                  color: "var(--aac-primary-contrast)",
+                }}
+              >
+                <FaCalendar />
                 <span>{formattedDate}</span>
               </div>
-              
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-emerald-300 rounded-full border border-white/20 shadow-lg">
-                <FaTag className="text-emerald-400" />
+
+              <div
+                className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold shadow-lg"
+                style={{
+                  background: "var(--aac-teal)",
+                  color: "var(--aac-primary-contrast)",
+                }}
+              >
+                <FaTag />
                 <span>{achievement.category}</span>
               </div>
-              
+
               {achievement.names && achievement.names.length > 0 && (
-                <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 text-purple-300 rounded-full border border-white/20 shadow-lg">
-                  <FaUsers className="text-purple-400" />
+                <div
+                  className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold shadow-lg"
+                  style={{
+                    background: "var(--aac-burgundy)",
+                    color: "var(--aac-primary-contrast)",
+                  }}
+                >
+                  <FaUsers />
                   <span>{achievement.names.length} Contributor{achievement.names.length !== 1 ? 's' : ''}</span>
                 </div>
               )}
@@ -207,11 +242,12 @@ const AchievementDetail = () => {
               className="relative backdrop-blur-sm bg-white/5 rounded-2xl overflow-hidden shadow-xl border border-white/10 hover:border-white/20 transition-all duration-300"
             >
               <div className="aspect-[16/9] w-full relative">
-                {/* Loading spinner overlay for images */}
+                {/* Subtle pulse overlay while exhibit image decodes */}
                 {imageLoading && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-gray-900/50 z-20">
-                    <LoadingSpinner size="md" text="Loading images..." showText={false} />
-                  </div>
+                  <div
+                    className="absolute inset-0 flex items-center justify-center z-20 animate-pulse"
+                    style={{ background: "var(--aac-bg-elevated)" }}
+                  />
                 )}
 
                 {displayImages.length > 1 ? (
@@ -261,7 +297,7 @@ const AchievementDetail = () => {
                         </div>
                       </SwiperSlide>
                     ))}
-                    
+
                     {/* Custom navigation buttons */}
                     <div className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10">
                       <button
@@ -297,7 +333,7 @@ const AchievementDetail = () => {
                   </div>
                 )}
               </div>
-              
+
               {/* Thumbnail Preview */}
               {displayImages.length > 1 && (
                 <div className="p-4">
@@ -310,11 +346,10 @@ const AchievementDetail = () => {
                             swiperRef.current.slideTo(index);
                           }
                         }}
-                        className={`relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 transition-all border ${
-                          activeImageIndex === index 
-                            ? 'ring-2 ring-blue-500 opacity-100 scale-105 border-blue-500/50' 
+                        className={`relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 transition-all border ${activeImageIndex === index
+                            ? 'ring-2 ring-blue-500 opacity-100 scale-105 border-blue-500/50'
                             : 'opacity-60 hover:opacity-90 border-white/20 hover:border-white/40'
-                        }`}
+                          }`}
                       >
                         <Image
                           src={image}
@@ -328,7 +363,7 @@ const AchievementDetail = () => {
                 </div>
               )}
             </motion.div>
-              
+
             {/* Achievement Description */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
@@ -339,9 +374,9 @@ const AchievementDetail = () => {
               <div className="backdrop-blur-sm bg-white/5 rounded-2xl shadow-xl p-6 mb-6 flex-grow border border-white/10 hover:border-white/20 transition-all duration-300">
                 {/* Gradient section line */}
                 <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-500 h-1.5 w-24 mb-6 rounded-full shadow-lg"></div>
-                
+
                 <h2 className="text-2xl font-bold mb-6 text-white">About This Achievement</h2>
-                
+
                 <div className="space-y-4 text-gray-300">
                   <p className="leading-relaxed">{achievement.description}</p>
                 </div>
@@ -383,7 +418,7 @@ const AchievementDetail = () => {
                     Explore other remarkable accomplishments
                   </p>
                 </div>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {otherAchievements.map((otherAchievement, index) => (
                     <motion.div
@@ -396,7 +431,7 @@ const AchievementDetail = () => {
                     >
                       <Link href={`/Achievements/${otherAchievement.id}`}>
                         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
-                        
+
                         <div className="h-40 relative overflow-hidden rounded-t-2xl">
                           <Image
                             src={otherAchievement.mainImage || otherAchievement.images?.[0] || 'https://via.placeholder.com/400x160/1a2535/ffffff?text=Achievement'}
@@ -406,7 +441,7 @@ const AchievementDetail = () => {
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                         </div>
-                        
+
                         <div className="p-4 relative z-10">
                           <h3 className="font-bold text-white line-clamp-2 mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
                             {otherAchievement.title}

@@ -24,9 +24,9 @@ import {
   extractResearchYear,
 } from "@/components/archive/researchMetadata";
 
-const JADE = "#719889";
-const JADE_LIGHT = "#A8BFAE";
-const JADE_BG = "rgba(113, 152, 137, 0.16)";
+const JADE = "var(--aac-teal)";
+const JADE_LIGHT = "var(--aac-teal)";
+const JADE_BG = "color-mix(in srgb, var(--aac-teal) 18%, var(--aac-surface))";
 
 function extractYearNum(item) {
   const m = String(item?.date || item?.year || item?.publishedAt || "").match(
@@ -429,40 +429,52 @@ export default function GarcyResearchObservatory({ items = [] }) {
                 background: "var(--aac-surface)",
                 borderColor: active ? JADE_LIGHT : "var(--aac-border)",
                 boxShadow: active
-                  ? "0 14px 32px rgba(113, 152, 137, 0.2)"
-                  : "0 8px 22px rgba(12, 12, 10, 0.25)",
+                  ? "0 14px 32px color-mix(in srgb, var(--aac-teal) 24%, transparent)"
+                  : "0 8px 22px var(--aac-shadow-card)",
               }}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2 text-[11px] font-mono">
-                  <span style={{ color: JADE_LIGHT }}>{extractResearchDomain(item)}</span>
-                  <span style={{ color: "var(--aac-text-secondary)" }}>
+                <div className="flex items-center justify-between gap-2 mb-2 text-xs font-mono font-bold">
+                  <span
+                    className="px-2.5 py-0.5 rounded-full"
+                    style={{ background: "var(--aac-teal)", color: "#FFFFFF" }}
+                  >
+                    {extractResearchDomain(item)}
+                  </span>
+                  <span
+                    className="px-2 py-0.5 rounded border"
+                    style={{
+                      background: "color-mix(in srgb, var(--aac-burgundy) 22%, var(--aac-surface))",
+                      borderColor: "var(--aac-burgundy)",
+                      color: "var(--aac-text-primary)",
+                    }}
+                  >
                     {extractResearchYear(item)}
                   </span>
                 </div>
                 <h3
-                  className="font-sans font-bold text-base leading-snug mb-1.5"
+                  className="font-sans font-extrabold text-lg leading-snug mb-1.5"
                   style={{ color: "var(--aac-text-primary)" }}
                 >
                   {item.title}
                 </h3>
                 {authors && (
                   <p
-                    className="text-xs font-mono truncate mb-2"
+                    className="text-xs font-mono font-semibold truncate mb-2"
                     style={{ color: "var(--aac-text-secondary)" }}
                   >
                     {authors}
                   </p>
                 )}
                 <p
-                  className="text-xs font-sans line-clamp-2 leading-relaxed"
+                  className="text-sm font-medium font-sans line-clamp-2 leading-relaxed"
                   style={{ color: "var(--aac-text-secondary)" }}
                 >
                   {item.abstract || item.description}
                 </p>
               </div>
               <div
-                className="pt-2.5 border-t flex items-center justify-between text-[11px] font-mono font-semibold"
+                className="pt-2.5 border-t flex items-center justify-between text-xs font-mono font-bold"
                 style={{ borderColor: "var(--aac-border)", color: JADE_LIGHT }}
               >
                 <span>Open Research Dossier</span>
@@ -486,10 +498,11 @@ export default function GarcyResearchObservatory({ items = [] }) {
 
     return (
       <article
-        className="w-full lg:w-[540px] xl:w-[600px] h-full flex flex-col rounded-xl border backdrop-blur-xl shadow-2xl overflow-hidden pointer-events-auto"
+        className="w-full lg:w-[540px] xl:w-[600px] h-full max-h-full flex flex-col rounded-xl border backdrop-blur-xl shadow-2xl overflow-hidden pointer-events-auto"
         style={{
-          background: "rgba(36, 37, 33, 0.96)",
-          borderColor: JADE_LIGHT,
+          background: "var(--aac-surface)",
+          borderColor: "var(--aac-teal)",
+          color: "var(--aac-text-primary)",
         }}
         aria-label="Selected Research Dossier"
       >
@@ -501,25 +514,28 @@ export default function GarcyResearchObservatory({ items = [] }) {
         >
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold border"
+              className="px-3 py-1 rounded-full text-xs font-mono font-bold"
               style={{
-                background: JADE_BG,
-                color: JADE_LIGHT,
-                borderColor: "rgba(113, 152, 137, 0.45)",
+                background: "var(--aac-teal)",
+                color: "#FFFFFF",
               }}
             >
               {extractResearchDomain(selectedItem)}
             </span>
             <span
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold"
-              style={{ color: "var(--aac-copper-light, #DDAF8D)" }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border"
+              style={{
+                background: "color-mix(in srgb, var(--aac-burgundy) 22%, var(--aac-surface))",
+                borderColor: "var(--aac-burgundy)",
+                color: "var(--aac-text-primary)",
+              }}
             >
-              <FaCalendarAlt className="text-[10px]" />
+              <FaCalendarAlt className="text-xs" />
               <span>{extractResearchYear(selectedItem)}</span>
             </span>
             {selectedItem.status && (
               <span
-                className="px-2 py-0.5 rounded text-[10px] font-mono uppercase border"
+                className="px-2.5 py-0.5 rounded text-xs font-mono font-bold uppercase border"
                 style={{
                   background: "var(--aac-bg-elevated)",
                   borderColor: "var(--aac-border)",
@@ -536,24 +552,24 @@ export default function GarcyResearchObservatory({ items = [] }) {
               type="button"
               onClick={selectPrev}
               disabled={filteredItems.length <= 1}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-mono cursor-pointer disabled:opacity-40"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-mono font-bold cursor-pointer disabled:opacity-40"
               style={{
                 background: "var(--aac-bg-elevated)",
                 borderColor: "var(--aac-border)",
                 color: "var(--aac-text-primary)",
               }}
             >
-              <FaChevronLeft className="text-[9px]" />
+              <FaChevronLeft className="text-xs" />
               <span>Prev</span>
             </button>
-            <span className="text-[11px] font-mono" style={{ color: "var(--aac-text-secondary)" }}>
+            <span className="text-xs font-mono font-bold" style={{ color: "var(--aac-text-secondary)" }}>
               {activeFilteredIdx >= 0 ? activeFilteredIdx + 1 : 1}/{filteredItems.length || 1}
             </span>
             <button
               type="button"
               onClick={selectNext}
               disabled={filteredItems.length <= 1}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-mono cursor-pointer disabled:opacity-40"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-mono font-bold cursor-pointer disabled:opacity-40"
               style={{
                 background: "var(--aac-bg-elevated)",
                 borderColor: "var(--aac-border)",
@@ -561,7 +577,7 @@ export default function GarcyResearchObservatory({ items = [] }) {
               }}
             >
               <span>Next</span>
-              <FaChevronRight className="text-[9px]" />
+              <FaChevronRight className="text-xs" />
             </button>
             <button
               type="button"
@@ -588,7 +604,7 @@ export default function GarcyResearchObservatory({ items = [] }) {
             {selectedItem.title}
           </h2>
           <div
-            className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm font-sans"
+            className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm font-medium font-sans"
             style={{ color: "var(--aac-text-secondary)" }}
           >
             {authors && (
@@ -599,7 +615,7 @@ export default function GarcyResearchObservatory({ items = [] }) {
             )}
             {venue && (
               <span className="inline-flex items-center gap-1.5">
-                <FaFlask style={{ color: "var(--aac-copper-light, #DDAF8D)" }} />
+                <FaFlask style={{ color: "var(--aac-primary)" }} />
                 <span>{venue}</span>
               </span>
             )}
@@ -621,10 +637,10 @@ export default function GarcyResearchObservatory({ items = [] }) {
             role="tab"
             aria-selected={dossierTab === "overview"}
             onClick={() => setDossierTab("overview")}
-            className="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer transition-colors"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer transition-colors"
             style={
               dossierTab === "overview"
-                ? { background: JADE, color: "#242521" }
+                ? { background: "var(--aac-primary)", color: "var(--aac-primary-contrast)" }
                 : { color: "var(--aac-text-secondary)" }
             }
           >
@@ -635,14 +651,14 @@ export default function GarcyResearchObservatory({ items = [] }) {
             role="tab"
             aria-selected={dossierTab === "read"}
             onClick={() => setDossierTab("read")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer transition-colors"
             style={
               dossierTab === "read"
-                ? { background: JADE, color: "#242521" }
+                ? { background: "var(--aac-primary)", color: "var(--aac-primary-contrast)" }
                 : { color: "var(--aac-text-secondary)" }
             }
           >
-            <FaFilePdf className="text-[11px]" />
+            <FaFilePdf className="text-xs" />
             <span>Read Paper</span>
           </button>
         </div>
@@ -651,13 +667,13 @@ export default function GarcyResearchObservatory({ items = [] }) {
           <div className="space-y-5">
             <div>
               <h3
-                className="text-xs font-mono uppercase tracking-wider font-semibold mb-1.5"
+                className="text-xs font-mono uppercase tracking-wider font-bold mb-1.5"
                 style={{ color: JADE_LIGHT }}
               >
                 Abstract
               </h3>
               <p
-                className="text-sm sm:text-base leading-relaxed font-sans"
+                className="text-sm sm:text-base font-medium leading-relaxed font-sans"
                 style={{ color: "var(--aac-text-primary)" }}
               >
                 {abstractText}
@@ -675,13 +691,13 @@ export default function GarcyResearchObservatory({ items = [] }) {
                     }}
                   >
                     <h4
-                      className="text-xs font-mono uppercase tracking-wider font-semibold mb-1"
+                      className="text-xs font-mono uppercase tracking-wider font-bold mb-1"
                       style={{ color: JADE_LIGHT }}
                     >
                       Methodology
                     </h4>
                     <p
-                      className="text-sm font-sans leading-relaxed"
+                      className="text-sm font-medium font-sans leading-relaxed"
                       style={{ color: "var(--aac-text-secondary)" }}
                     >
                       {selectedItem.methodology}
@@ -697,13 +713,13 @@ export default function GarcyResearchObservatory({ items = [] }) {
                     }}
                   >
                     <h4
-                      className="text-xs font-mono uppercase tracking-wider font-semibold mb-1"
-                      style={{ color: "var(--aac-copper-light, #DDAF8D)" }}
+                      className="text-xs font-mono uppercase tracking-wider font-bold mb-1"
+                      style={{ color: "var(--aac-primary)" }}
                     >
                       Findings &amp; Outcomes
                     </h4>
                     <p
-                      className="text-sm font-sans leading-relaxed"
+                      className="text-sm font-medium font-sans leading-relaxed"
                       style={{ color: "var(--aac-text-secondary)" }}
                     >
                       {selectedItem.findings || selectedItem.outcomes}
@@ -717,10 +733,10 @@ export default function GarcyResearchObservatory({ items = [] }) {
             {verifiedRelatedRecords.length > 0 && (
               <div className="pt-3 border-t" style={{ borderColor: "var(--aac-border)" }}>
                 <div
-                  className="text-xs font-mono uppercase tracking-wider font-semibold mb-2 flex items-center gap-1.5"
+                  className="text-xs font-mono uppercase tracking-wider font-bold mb-2 flex items-center gap-1.5"
                   style={{ color: JADE_LIGHT }}
                 >
-                  <FaLink className="text-[10px]" />
+                  <FaLink className="text-xs" />
                   <span>Verified Related Research</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -736,9 +752,9 @@ export default function GarcyResearchObservatory({ items = [] }) {
                         color: "var(--aac-text-primary)",
                       }}
                     >
-                      <span className="font-semibold block line-clamp-1">{rel.item.title}</span>
+                      <span className="font-bold block line-clamp-1">{rel.item.title}</span>
                       <span
-                        className="text-[10px] font-mono block"
+                        className="text-xs font-mono font-semibold block"
                         style={{ color: JADE_LIGHT }}
                       >
                         {rel.reason}
@@ -756,7 +772,7 @@ export default function GarcyResearchObservatory({ items = [] }) {
               <>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
-                    className="text-xs font-mono"
+                    className="text-xs font-mono font-semibold"
                     style={{ color: "var(--aac-text-secondary)" }}
                   >
                     Embedded Document Preview
@@ -766,24 +782,24 @@ export default function GarcyResearchObservatory({ items = [] }) {
                       href={pdfEmbedUrl}
                       download
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold"
-                      style={{ background: JADE, color: "#242521" }}
+                      style={{ background: "var(--aac-primary)", color: "var(--aac-primary-contrast)" }}
                     >
-                      <FaDownload className="text-[10px]" />
+                      <FaDownload className="text-xs" />
                       <span>Download PDF</span>
                     </a>
                     <a
                       href={pdfEmbedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold border"
                       style={{
-                        background: "var(--aac-bg-elevated)",
-                        borderColor: "var(--aac-border)",
+                        background: "color-mix(in srgb, var(--aac-teal) 20%, var(--aac-surface))",
+                        borderColor: "var(--aac-teal)",
                         color: "var(--aac-text-primary)",
                       }}
                     >
                       <span>Open External</span>
-                      <FaExternalLinkAlt className="text-[10px]" />
+                      <FaExternalLinkAlt className="text-xs" />
                     </a>
                   </div>
                 </div>
@@ -822,9 +838,9 @@ export default function GarcyResearchObservatory({ items = [] }) {
                     target={externalDocUrl.startsWith("http") ? "_blank" : "_self"}
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold"
-                    style={{ background: JADE, color: "#242521" }}
+                    style={{ background: "var(--aac-primary)", color: "var(--aac-primary-contrast)" }}
                   >
-                    <FaExternalLinkAlt className="text-[10px]" />
+                    <FaExternalLinkAlt className="text-xs" />
                     <span>{selectedItem.ctaText || "Open Linked Publication"}</span>
                   </a>
                 )}
@@ -841,7 +857,7 @@ export default function GarcyResearchObservatory({ items = [] }) {
           <button
             type="button"
             onClick={clearSelection}
-            className="px-4 py-2 rounded-lg text-xs font-mono font-semibold border cursor-pointer"
+            className="px-4 py-2 rounded-lg text-xs font-mono font-bold border cursor-pointer"
             style={{
               background: "var(--aac-bg-elevated)",
               borderColor: "var(--aac-border)",
@@ -855,9 +871,9 @@ export default function GarcyResearchObservatory({ items = [] }) {
             <Link
               href={selectedItem.path}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold"
-              style={{ background: JADE, color: "#242521" }}
+              style={{ background: "var(--aac-teal)", color: "#FFFFFF" }}
             >
-              <FaBookOpen className="text-[10px]" />
+              <FaBookOpen className="text-xs" />
               <span>{selectedItem.ctaText || "Explore Related Portal"}</span>
             </Link>
           )}
@@ -877,7 +893,7 @@ export default function GarcyResearchObservatory({ items = [] }) {
       onSetMobileDrawerOpen={setMobileDrawerOpen}
       recordCount={filteredItems.length}
       accentColor={JADE_LIGHT}
-      stageTint="rgba(113, 152, 137, 0.11)"
+      stageTint="color-mix(in srgb, var(--aac-teal) 12%, transparent)"
       mainContent={
         viewMode === "25d" ? (
           <ResearchStage25D

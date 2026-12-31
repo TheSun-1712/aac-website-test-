@@ -14,7 +14,7 @@ export default function PerspectiveRoadStage({
   groups = [], // [{ id, word, subtitle, accent, items: [{ id, item, tagLabel }] }]
   selectedId = null,
   renderCard, // ({ item, id, rowIdx, colIdx, group, isHovered, isSelected, onHoverChange }) => ReactNode
-  defaultAccent = "#B97858",
+  defaultAccent = "var(--aac-primary)",
 }) {
   const stageViewportRef = useRef(null);
   const roadStageRef = useRef(null);
@@ -327,15 +327,12 @@ export default function PerspectiveRoadStage({
   return (
     <div
       ref={stageViewportRef}
-      className="relative w-full h-[calc(100vh-102px)] min-h-[600px] overflow-hidden flex flex-col select-none"
+      className="relative w-full h-[calc(100vh-var(--aac-header-height,0px)-6px)] min-h-[600px] overflow-hidden flex flex-col select-none"
     >
-      {/* Upper Pinned Horizon & Rotating 2.5D Specimen */}
+      {/* Upper Pinned Horizon & Compact Particle Disintegration Lockup */}
       <HorizonSpecimenSpin
-        variant={specimenVariant}
         milestones={milestones}
         activeIndex={activeMilestoneIdx}
-        spinDeg={activeMilestoneIdx * 48}
-        velocityTiltDeg={0}
         reducedMotion={reducedMotion}
         onSelectMilestone={(idx, ms) => {
           setActiveMilestoneIdx(idx);
@@ -356,13 +353,13 @@ export default function PerspectiveRoadStage({
           perspectiveOrigin: "50% 8%",
         }}
       >
-        {/* Horizon Mist Band */}
+        {/* Horizon Mist Band (Theme-Aware) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-14 z-20"
+          className="pointer-events-none absolute inset-x-0 top-0 h-12 z-20"
           style={{
             background:
-              "linear-gradient(180deg, rgba(36, 37, 33, 0.72) 0%, transparent 100%)",
+              "linear-gradient(180deg, color-mix(in srgb, var(--aac-bg) 82%, transparent) 0%, transparent 100%)",
           }}
         />
 
@@ -372,7 +369,10 @@ export default function PerspectiveRoadStage({
             className="hidden sm:flex flex-col items-center gap-1.5 absolute right-4 top-1/2 -translate-y-1/2 z-30"
             title="Click or drag along road track"
           >
-            <span className="text-[9px] font-mono uppercase tracking-widest opacity-60">
+            <span
+              className="text-[11px] font-mono font-bold uppercase tracking-widest"
+              style={{ color: "var(--aac-text-secondary)" }}
+            >
               Road
             </span>
             <input
@@ -409,45 +409,25 @@ export default function PerspectiveRoadStage({
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-4 right-4 sm:left-8 sm:right-8 border-x rounded-t-3xl"
             style={{
-              borderColor: `${activeAccent}42`,
+              borderColor: `color-mix(in srgb, ${activeAccent} 28%, transparent)`,
               background:
-                "linear-gradient(180deg, rgba(45,46,40,0.34) 0%, rgba(27,28,24,0.68) 100%)",
-              boxShadow: "inset 0 0 80px rgba(0, 0, 0, 0.45)",
+                "linear-gradient(180deg, color-mix(in srgb, var(--aac-bg-elevated) 55%, transparent) 0%, color-mix(in srgb, var(--aac-surface) 82%, transparent) 100%)",
+              boxShadow: "var(--aac-shadow-card)",
             }}
           />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[2px]"
             style={{
-              background: `repeating-linear-gradient(180deg, ${activeAccent}77 0px, ${activeAccent}77 18px, transparent 18px, transparent 42px)`,
+              background: `repeating-linear-gradient(180deg, color-mix(in srgb, ${activeAccent} 48%, transparent) 0px, color-mix(in srgb, ${activeAccent} 48%, transparent) 18px, transparent 18px, transparent 42px)`,
             }}
           />
 
           {/* Balanced 2–3 Cards Per Row Along the Boulevard */}
           <div className="relative z-10 space-y-10">
             {rows.map((row) => {
-              const rowAccent = row.primaryGroup?.accent || activeAccent;
-              const rowStepLabel = String(row.rowIdx + 1).padStart(2, "0");
-
               return (
                 <div key={row.rowIdx} className="relative">
-                  {/* Row Marker Strip */}
-                  <div className="flex items-center justify-center mb-3.5">
-                    <button
-                      type="button"
-                      onClick={() => scrollToRow(row.rowIdx)}
-                      className="px-3.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-[0.2em] border cursor-pointer transition-transform hover:scale-105"
-                      style={{
-                        background: "rgba(27, 28, 24, 0.9)",
-                        borderColor: `${rowAccent}55`,
-                        color: rowAccent,
-                      }}
-                    >
-                      ROW {rowStepLabel} · {row.entries.length}{" "}
-                      {row.entries.length === 1 ? "ITEM" : "ITEMS"}
-                    </button>
-                  </div>
-
                   {/* Multi-Lane Row: Always renders 2 or 3 cards side-by-side cleanly */}
                   <div
                     className={`grid gap-6 items-stretch ${
@@ -507,20 +487,6 @@ export default function PerspectiveRoadStage({
               );
             })}
           </div>
-        </div>
-
-        {/* Bottom Subtle Drive Cue */}
-        <div
-          className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full border text-[10px] font-mono uppercase tracking-widest hidden sm:block"
-          style={{
-            background: "rgba(27, 28, 24, 0.84)",
-            borderColor: "rgba(240, 237, 227, 0.14)",
-            color: "#C0BBAE",
-          }}
-        >
-          {canScrollRoad
-            ? "Scroll inside road to drive smoothly · Hover to straighten · Click any card"
-            : "Hover any card to straighten · Click milestone pills or any card to inspect"}
         </div>
       </div>
     </div>

@@ -14,7 +14,7 @@ function StreakDots({ count, maxPossible = 15 }) {
                 <div key={i} style={{
                     width: 10, height: 10, borderRadius: 2,
                     background: i < count
-                        ? 'linear-gradient(135deg, #f97316, #dc2626)'
+                        ? 'linear-gradient(135deg, #E5A93C, #dc2626)'
                         : 'rgba(255,255,255,0.07)',
                     boxShadow: i < count ? '0 0 6px rgba(249,115,22,0.5)' : 'none',
                     transition: 'background 0.2s',
@@ -56,7 +56,7 @@ export default function CascadeStats({ team }) {
                 <div className="card-sm" style={{ padding: '0.8rem 1rem' }}>
                     <div style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.3rem' }}>Max Streak</div>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
-                        <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#f97316', fontVariantNumeric: 'tabular-nums' }}>{maxStreak}</div>
+                        <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#E5A93C', fontVariantNumeric: 'tabular-nums' }}>{maxStreak}</div>
                         <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)' }}>in a row</span>
                     </div>
                 </div>
@@ -114,7 +114,7 @@ export default function CascadeStats({ team }) {
                                         {q.title}
                                     </span>
                                     {q.is_streak_eligible && (
-                                        <span title="Streak eligible" style={{ fontSize: '0.65rem', color: '#f97316', flexShrink: 0 }}>🔥</span>
+                                        <span title="Streak eligible" style={{ fontSize: '0.65rem', color: '#E5A93C', flexShrink: 0 }}>🔥</span>
                                     )}
                                 </div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
