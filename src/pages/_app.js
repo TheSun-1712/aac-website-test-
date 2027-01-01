@@ -13,6 +13,7 @@ import { applyTheme, getStoredTheme } from '@/lib/themeConfig';
 import '../styles/globals.css';
 import '../styles/gprime2026-results.css';
 import '../styles/garcy.css';
+import '../styles/newspaper.css';
 
 // Import styles for Swiper
 import 'swiper/css';
