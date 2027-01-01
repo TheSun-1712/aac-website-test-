@@ -1,21 +1,11 @@
 import { useState, useMemo } from "react";
 import Head from "next/head";
-import Link from "next/link";
-import BackgroundVideo from "@/components/BackgroundVideo";
 import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyFooter from "@/components/garcy/GarcyFooter";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
 import GarcyResearchObservatory from "@/components/garcy/GarcyResearchObservatory";
 import { useDatabase } from "@/hooks/useDatabase";
-import {
-  FaLightbulb,
-  FaFileAlt,
-  FaRocket,
-  FaBook,
-  FaEnvelope,
-  FaArrowRight,
-} from "react-icons/fa";
 
 const defaultResearch = [
   {
@@ -124,37 +114,6 @@ const defaultResearch = [
   },
 ];
 
-const subpagePortals = [
-  {
-    title: "Patents & Intellectual Property",
-    tag: "OFFICIALLY PUBLISHED",
-    path: "/Patents",
-    icon: FaLightbulb,
-    description: "Automated pill reminder device, smart glove for sign language translation, and new utility patents.",
-  },
-  {
-    title: "Peer-Reviewed Publications",
-    tag: "SCOPUS / IEEE",
-    path: "/Publications",
-    icon: FaFileAlt,
-    description: "Scholarly journal papers, machine learning treatises, and conference proceedings authored by AAC fellows.",
-  },
-  {
-    title: "Startups & Commercial Spinoffs",
-    tag: "INCUBATED VENTURES",
-    path: "/Startups",
-    icon: FaRocket,
-    description: "Commercial student enterprises, deep-tech hardware spinouts, and seed-funded initiatives originating from AAC.",
-  },
-  {
-    title: "Authored Books & Manuals",
-    tag: "ENGINEERING TEXTS",
-    path: "/Books",
-    icon: FaBook,
-    description: "Technical volumes, game engineering handbooks, and open-source computing guides written by AAC faculty.",
-  },
-];
-
 export default function ResearchPage() {
   const { data: dbPublications, loading: loadingPublications } = useDatabase("publications");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -166,20 +125,27 @@ export default function ResearchPage() {
         ...pub,
         id: pub.id || `pub-${idx}`,
         title: pub.title || "Untitled Publication",
+        publication: pub.publication || pub.journal || "",
         venue: pub.publication || pub.journal || pub.category || "AAC Research",
+        citation: pub.citation || "",
         description: pub.abstract || pub.description || "",
+        abstract: pub.abstract || pub.description || "",
         date: pub.year
           ? String(pub.year)
           : pub.publishedAt
             ? new Date(pub.publishedAt).getFullYear().toString()
             : pub.date || "",
+        authors: pub.authors || pub.participants || [],
         participants: Array.isArray(pub.authors)
           ? pub.authors.join(", ")
           : pub.authors || "",
-        category: pub.category || pub.type || "PUBLICATION",
-        image: pub.image || "",
-        pdfUrl: pub.downloadUrl || "",
-        paperLink: pub.paperLink || "",
+        category: pub.category || pub.type || "Research",
+        type: pub.type || "",
+        keywords: pub.keywords || null,
+        image: pub.image || pub.cover || "",
+        downloadUrl: pub.downloadUrl || "",
+        pdfUrl: pub.downloadUrl || pub.pdfUrl || "",
+        paperLink: pub.paperLink || pub.link || "",
       }));
     }
     return loadingPublications ? [] : defaultResearch;
@@ -188,19 +154,13 @@ export default function ResearchPage() {
   return (
     <>
       <Head>
-        <title>RESEARCH & INNOVATION // AAC GRIET</title>
+        <title>Research Papers // AAC GRIET</title>
         <meta
           name="description"
-          content="Explore student research initiatives, patents, peer-reviewed publications, and deep-tech prototypes at the Advanced Academic Center, GRIET."
+          content="Explore peer-reviewed publications, patents, and deep-tech research papers at the Advanced Academic Center, GRIET."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-
-      <BackgroundVideo />
-
-      {/* Ambient Dither & Dynamic Spotlight */}
-      <div className="reel-dither" aria-hidden="true" />
-      <div className="spotlight" aria-hidden="true" />
 
       {/* Main Stage Canvas */}
       <main
@@ -213,143 +173,10 @@ export default function ResearchPage() {
           onOpenCaseStudies={() => setCaseStudiesOpen(true)}
         />
 
-        {/* Full-Viewport Edge-to-Edge 2.5D Monograph Road */}
-        <div className="w-full" style={{ paddingTop: "calc(var(--aac-header-height, 0px) + 6px)" }}>
+        {/* Full-Viewport Liquid Glass Research Papers Stage */}
+        <div className="w-full" style={{ paddingTop: "var(--aac-header-height, 0px)" }}>
           <GarcyResearchObservatory items={displayResearch} />
         </div>
-
-        {/* Subpage Exploration Portals (below the 100vh observatory fold) */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
-          <div
-            className="pt-10"
-            style={{ borderTop: "1px solid var(--aac-border)" }}
-          >
-            <div className="text-center max-w-xl mx-auto mb-10">
-              <h2
-                className="text-2xl sm:text-3xl font-extrabold uppercase font-sans tracking-tight"
-                style={{ color: "var(--aac-text-primary)" }}
-              >
-                Explore Research Portals
-              </h2>
-              <p
-                className="text-xs sm:text-sm mt-2 font-sans"
-                style={{ color: "var(--aac-text-secondary)" }}
-              >
-                Access official patent registrations, IEEE proceedings, incubated ventures, and published books.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {subpagePortals.map((portal) => {
-                const Icon = portal.icon;
-                return (
-                  <Link
-                    key={portal.path}
-                    href={portal.path}
-                    className="garcy-glass-card p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1"
-                    style={{
-                      border: "1px solid var(--aac-border)",
-                      background: "var(--aac-surface)",
-                      borderRadius: "var(--aac-radius-md)",
-                    }}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <span
-                          className="w-10 h-10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform"
-                          style={{
-                            background: "var(--aac-bg-elevated)",
-                            border: "1px solid var(--aac-border)",
-                            color: "var(--aac-cobalt)",
-                          }}
-                        >
-                          <Icon size={16} />
-                        </span>
-                        <span
-                          className="text-[9px] font-mono px-2 py-0.5 rounded-full font-semibold"
-                          style={{
-                            color: "var(--aac-teal)",
-                            background: "rgba(71, 125, 118, 0.12)",
-                            border: "1px solid rgba(71, 125, 118, 0.35)",
-                          }}
-                        >
-                          {portal.tag}
-                        </span>
-                      </div>
-
-                      <h3
-                        className="text-base font-bold uppercase tracking-tight group-hover:opacity-80 transition-colors mb-2 font-sans"
-                        style={{ color: "var(--aac-text-primary)" }}
-                      >
-                        {portal.title}
-                      </h3>
-
-                      <p
-                        className="text-xs leading-relaxed font-sans line-clamp-3"
-                        style={{ color: "var(--aac-text-secondary)" }}
-                      >
-                        {portal.description}
-                      </p>
-                    </div>
-
-                    <div
-                      className="mt-5 pt-3 flex items-center justify-between text-xs font-mono font-semibold"
-                      style={{
-                        borderTop: "1px solid var(--aac-border)",
-                        color: "var(--aac-cobalt)",
-                      }}
-                    >
-                      <span>Open Section</span>
-                      <FaArrowRight className="text-[10px] group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-
-            {/* Proposal Submission Callout */}
-            <div
-              className="mt-8 p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md"
-              style={{
-                border: "1px solid var(--aac-border)",
-                background: "var(--aac-surface)",
-              }}
-            >
-              <div className="space-y-1 text-center sm:text-left">
-                <span
-                  className="text-[10px] font-mono font-bold uppercase tracking-wider block"
-                  style={{ color: "var(--aac-teal)" }}
-                >
-                  Collaborative R&D Pipeline
-                </span>
-                <h3
-                  className="text-xl sm:text-2xl font-extrabold font-sans uppercase"
-                  style={{ color: "var(--aac-text-primary)" }}
-                >
-                  Have an R&D Proposal or Innovation?
-                </h3>
-                <p
-                  className="text-xs max-w-xl font-sans"
-                  style={{ color: "var(--aac-text-secondary)" }}
-                >
-                  AAC welcomes student and faculty project proposals in autonomous robotics, biomedical wearables, and embedded AI.
-                </p>
-              </div>
-
-              <a
-                href="mailto:aacgriet.org@gmail.com"
-                className="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-md flex-shrink-0"
-                style={{
-                  background: "var(--aac-cobalt)",
-                  color: "#FAF7F1",
-                }}
-              >
-                <FaEnvelope className="text-xs" />
-                <span>Submit R&D Proposal</span>
-              </a>
-            </div>
-          </div>
-        </section>
 
         {/* Global Footer */}
         <GarcyFooter />
