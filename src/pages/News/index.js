@@ -1,11 +1,10 @@
 import { useState } from "react";
 import Head from "next/head";
-import BackgroundVideo from "@/components/BackgroundVideo";
 import GarcyNavbar from "@/components/garcy/GarcyNavbar";
 import GarcyFooter from "@/components/garcy/GarcyFooter";
 import GarcyCommandPalette from "@/components/garcy/GarcyCommandPalette";
 import GarcyCaseStudies from "@/components/garcy/GarcyCaseStudies";
-import GarcyNewsSignalRoom from "@/components/garcy/GarcyNewsSignalRoom";
+import NewspaperDeskStage from "@/components/garcy/NewspaperDeskStage";
 import { useDatabase } from "@/hooks/useDatabase";
 
 const fallbackNews = [
@@ -79,16 +78,10 @@ export default function NewsPage() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <BackgroundVideo />
-
-      {/* Ambient Dither & Dynamic Spotlight */}
-      <div className="reel-dither" aria-hidden="true" />
-      <div className="spotlight" aria-hidden="true" />
-
-      {/* Main Stage Canvas */}
+      {/* Main Desk Canvas */}
       <main
-        className="stage news-page relative overflow-x-clip min-h-screen"
-        style={{ background: "var(--aac-bg)", color: "var(--aac-text-primary)" }}
+        className="stage news-page relative min-h-screen"
+        style={{ background: "#0b0704", color: "var(--aac-text-primary)" }}
       >
         {/* Floating Header */}
         <GarcyNavbar
@@ -96,9 +89,9 @@ export default function NewsPage() {
           onOpenCaseStudies={() => setCaseStudiesOpen(true)}
         />
 
-        {/* Edge-to-Edge Full-Viewport 2.5D Road Stage */}
-        <div className="w-full" style={{ paddingTop: "calc(var(--aac-header-height, 0px) + 6px)" }}>
-          <GarcyNewsSignalRoom items={newsList} />
+        {/* Desk, Architect Lamp & Crumpled Newspaper Stage */}
+        <div className="w-full">
+          <NewspaperDeskStage items={newsList} />
         </div>
 
         {/* Global Footer */}

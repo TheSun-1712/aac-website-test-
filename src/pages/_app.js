@@ -13,6 +13,7 @@ import { applyTheme, getStoredTheme } from '@/lib/themeConfig';
 import '../styles/globals.css';
 import '../styles/gprime2026-results.css';
 import '../styles/garcy.css';
+import '../styles/newspaper.css';
 
 // Import styles for Swiper
 import 'swiper/css';
@@ -152,6 +153,13 @@ function MyApp({ Component, pageProps, router }) {
     const startLoader = (rawUrl) => {
       clearTimers();
       const dest = typeof rawUrl === 'string' && rawUrl.trim() ? rawUrl : routerRef.current.asPath;
+      // News uses its own full-viewport Rotary Printing Press entrance instead of AgenticBlueprintLoader
+      if (/^\/News(\/|$|\?|#)/i.test(dest)) {
+        cursorDoneRef.current = true;
+        routeReadyRef.current = true;
+        setLoading(false);
+        return;
+      }
       const bp = getBlueprintForPath(dest);
       startTimeRef.current = performance.now();
       cursorDoneRef.current = bp.isHome;

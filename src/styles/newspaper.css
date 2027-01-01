@@ -1,0 +1,278 @@
+/* ==========================================================================
+   THE AAC CHRONICLE — WOODEN TABLE, MAIN-CHARACTER LAMP & 3D PAPER FLIP
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=UnifrakturMaguntia&display=swap');
+
+/* Classic Newspaper Typography */
+.aac-font-masthead {
+  font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif;
+}
+
+.aac-font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.aac-font-prose {
+  font-family: 'Old Standard TT', Georgia, serif;
+}
+
+.aac-font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+/* Warm editorial study room backdrop behind the wooden desk */
+.aac-room-backdrop {
+  background-color: #1c120b;
+  background-image:
+    /* Warm ambient overhead study glow */
+    radial-gradient(ellipse 78% 60% at 48% 36%, rgba(124, 78, 40, 0.34) 0%, rgba(56, 34, 18, 0.28) 45%, rgba(18, 11, 6, 0.92) 100%),
+    /* Subtle vertical wood wall paneling in the background */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 210, 160, 0.025) 0px,
+      rgba(255, 210, 160, 0.025) 2px,
+      transparent 2px,
+      transparent 64px
+    ),
+    linear-gradient(180deg, #25170d 0%, #180f08 60%, #110a05 100%);
+}
+
+/* Realistic wooden table surface with SVG wood grain & horizontal plank seams */
+.aac-desk-surface {
+  background-color: #2b1a0e;
+  background-image:
+    /* Room perimeter vignette */
+    radial-gradient(ellipse 85% 82% at 48% 48%, transparent 25%, rgba(8, 4, 2, 0.88) 100%),
+    /* Horizontal wooden table plank seams */
+    repeating-linear-gradient(
+      180deg,
+      rgba(12, 6, 2, 0.55) 0px,
+      rgba(12, 6, 2, 0.55) 2px,
+      rgba(130, 82, 44, 0.14) 2px,
+      rgba(130, 82, 44, 0.14) 4px,
+      transparent 4px,
+      transparent 176px
+    ),
+    /* Wood grain SVG texture stretched horizontally */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.16' numOctaves='4' seed='7'/%3E%3CfeColorMatrix type='matrix' values='0.32 0 0 0 0.18  0.18 0 0 0 0.10  0.08 0 0 0 0.04  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+    /* Base warm walnut gradient */
+    linear-gradient(160deg, #4b2d18 0%, #331e10 48%, #211209 100%);
+  background-size: 100% 100%, 100% 176px, 600px 300px, 100% 100%;
+}
+
+/* Physical wooden table slab with beveled front & back edges for standing FOV */
+.aac-table-slab {
+  box-shadow:
+    0 -18px 45px rgba(0, 0, 0, 0.75),
+    0 28px 60px rgba(0, 0, 0, 0.95),
+    inset 0 2px 0 rgba(230, 175, 118, 0.18),
+    inset 0 -10px 18px rgba(10, 5, 2, 0.65);
+  border-top: 2px solid rgba(156, 107, 50, 0.35);
+  border-bottom: 14px solid #1c1008;
+}
+
+/* Incandescent lamp flicker on mount */
+@keyframes aacLampFlicker {
+  0% { opacity: 0.08; }
+  18% { opacity: 0.65; }
+  30% { opacity: 0.25; }
+  52% { opacity: 0.92; }
+  68% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+
+.aac-lamp-pool {
+  animation: aacLampFlicker 650ms ease-out forwards;
+  background: radial-gradient(
+    ellipse 64% 68% at 46% 48%,
+    rgba(255, 224, 170, 0.44) 0%,
+    rgba(232, 172, 88, 0.22) 48%,
+    rgba(28, 18, 10, 0.56) 100%
+  );
+  transition: opacity 420ms ease-out;
+}
+
+.aac-lamp-beam-cast {
+  background: linear-gradient(
+    132deg,
+    rgba(255, 232, 186, 0.30) 0%,
+    rgba(245, 187, 126, 0.14) 36%,
+    rgba(245, 187, 126, 0.03) 65%,
+    transparent 85%
+  );
+  clip-path: polygon(10% 10%, 26% 6%, 92% 72%, 34% 96%);
+  transition: opacity 420ms ease-out;
+}
+
+.aac-lamp-ambient-off {
+  background: radial-gradient(circle at 16% 22%, rgba(35, 26, 18, 0.32) 0%, rgba(5, 3, 2, 0.90) 72%);
+  transition: opacity 420ms ease-out;
+}
+
+@keyframes aacChainPull {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(10px); }
+  100% { transform: translateY(0); }
+}
+
+.aac-chain-pulling {
+  animation: aacChainPull 260ms ease-out;
+}
+
+/* Coffee ring stain prop */
+.aac-coffee-ring {
+  border: 3px solid rgba(111, 70, 20, 0.32);
+  box-shadow:
+    inset 0 0 10px rgba(111, 70, 20, 0.22),
+    0 0 6px rgba(111, 70, 20, 0.18),
+    4px 2px 0 -1px rgba(111, 70, 20, 0.14);
+}
+
+/* Warm newsprint paper */
+.aac-newsprint-sheet {
+  position: relative;
+  background-color: #f5efe2;
+  color: #1f1b16;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(128, 98, 60, 0.09) 0%, transparent 32%),
+    radial-gradient(circle at 89% 84%, rgba(112, 84, 50, 0.10) 0%, transparent 36%),
+    radial-gradient(circle at 50% 44%, #f7f1e5 0%, #efe6d5 65%, #e6dac4 100%);
+}
+
+.aac-newsprint-aged {
+  background-color: #ebe0cc;
+  color: #1f1b16;
+}
+
+.aac-paper-shadow-main {
+  box-shadow: 16px 28px 56px -10px rgba(0, 0, 0, 0.85), 4px 8px 18px -6px rgba(0, 0, 0, 0.58);
+}
+
+.aac-paper-shadow-main:hover {
+  box-shadow: 22px 38px 68px -10px rgba(0, 0, 0, 0.94), 6px 12px 24px -6px rgba(0, 0, 0, 0.65);
+}
+
+.aac-paper-shadow-stack {
+  box-shadow: 8px 14px 28px -8px rgba(0, 0, 0, 0.78), 3px 4px 10px -3px rgba(0, 0, 0, 0.5);
+}
+
+.aac-paper-shadow-stack:hover {
+  box-shadow: 16px 28px 48px -8px rgba(0, 0, 0, 0.9), 6px 10px 18px -4px rgba(0, 0, 0, 0.6);
+}
+
+/* Fold crease */
+.aac-newsprint-fold {
+  background: linear-gradient(
+    180deg,
+    transparent 49.4%,
+    rgba(31, 27, 22, 0.08) 49.8%,
+    rgba(255, 255, 255, 0.25) 50.2%,
+    transparent 50.7%
+  );
+}
+
+/* Center spine crease for 2-page spread */
+.aac-spine-crease {
+  background: linear-gradient(
+    90deg,
+    rgba(31, 27, 22, 0) 0%,
+    rgba(31, 27, 22, 0.14) 47%,
+    rgba(31, 27, 22, 0.28) 50%,
+    rgba(31, 27, 22, 0.10) 54%,
+    rgba(31, 27, 22, 0) 100%
+  );
+}
+
+/* Page corner curl */
+.aac-page-corner-curl {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, transparent 50%, #d4c4b5 50%, #eae0cc 65%, #f5efe2 100%);
+  box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.18);
+  transition: width 180ms ease, height 180ms ease;
+}
+
+.aac-page-corner-curl:hover {
+  width: 62px;
+  height: 62px;
+}
+
+/* Masking tape strip for taped photo prints */
+.aac-tape-strip {
+  background-color: rgba(245, 239, 226, 0.78);
+  border-left: 1px dashed rgba(130, 117, 104, 0.35);
+  border-right: 1px dashed rgba(130, 117, 104, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* Paper grain SVG noise overlay */
+.aac-paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* Classic broadsheet drop cap (used only on non-clamped full paragraphs) */
+.aac-dropcap::first-letter {
+  font-family: 'Playfair Display', Georgia, serif;
+  float: left;
+  font-size: 2.9rem;
+  line-height: 0.88;
+  font-weight: 700;
+  padding-right: 0.5rem;
+  padding-top: 0.12rem;
+  padding-bottom: 0.05rem;
+  color: #1f1b16;
+}
+
+/* Broadsheet multi-column flow for full untruncated articles */
+@media (min-width: 768px) {
+  .aac-broadsheet-cols {
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid rgba(31, 27, 22, 0.2);
+  }
+}
+
+/* Double horizontal press rule */
+.aac-double-rule {
+  border-top: 3px solid #1f1b16;
+  border-bottom: 1px solid #1f1b16;
+  height: 7px;
+}
+
+/* Vintage newsprint photo treatment */
+.aac-news-photo {
+  filter: sepia(14%) contrast(103%) saturate(88%);
+  transition: filter 250ms ease, transform 350ms ease;
+}
+
+.aac-news-photo:hover,
+.group:hover .aac-news-photo {
+  filter: sepia(4%) contrast(106%) saturate(96%);
+}
+
+/* 3D Perspective & real paper leaf flip */
+.aac-spread-perspective {
+  perspective: 2400px;
+}
+
+.aac-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.aac-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aac-lamp-pool,
+  .aac-chain-pulling {
+    animation: none !important;
+    opacity: 1;
+  }
+  .aac-news-photo,
+  .aac-page-corner-curl {
+    transition: none !important;
+  }
+}
